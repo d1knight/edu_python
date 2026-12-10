@@ -74,6 +74,18 @@ class AccountsTests(TestCase):
             title_uz="O'zgaruvchilar",
             title_kaa='Ózgeriwshiler',
         )
+        Topic.objects.create(
+            number=2,
+            title_ru='Числа',
+            title_uz='Sonlar',
+            title_kaa='Sanlar',
+        )
+        Topic.objects.create(
+            number=3,
+            title_ru='Строки',
+            title_uz='Matnlar',
+            title_kaa='Tekstler',
+        )
         admin_user = User.objects.create_superuser(
             phone='+998900000099',
             first_name='Admin',
@@ -93,7 +105,8 @@ class AccountsTests(TestCase):
         resp = client.get(changelist_url)
         self.assertEqual(resp.status_code, 200)
         self.assertContains(resp, 'Тема №1: Переменные')
-        self.assertContains(resp, 'topic-access-checkbox')
+        self.assertContains(resp, 'topic-access-open-btn')
+        self.assertContains(resp, 'topic-access-catalog')
 
         toggle_url = reverse('admin:accounts_user_toggle_access', args=[student.pk])
 
@@ -105,6 +118,7 @@ class AccountsTests(TestCase):
         )
         self.assertEqual(res_on.status_code, 200)
         self.assertTrue(res_on.json()['ok'])
+        self.assertEqual(res_on.json()['summary_text'], 'Тема №1 (1/3)')
         student.refresh_from_db()
         self.assertTrue(student.has_admin_access_to_topic(1))
         self.assertFalse(student.has_full_access)
@@ -116,8 +130,31 @@ class AccountsTests(TestCase):
             content_type='application/json',
         )
         self.assertEqual(res_off.status_code, 200)
+        self.assertEqual(res_off.json()['summary_text'], 'Нет доступа (0/3)')
         student.refresh_from_db()
         self.assertFalse(student.has_admin_access_to_topic(1))
+
+        # Quick range 1..2
+        res_range = client.post(
+            toggle_url,
+            data=json.dumps({'mode': 'range', 'upto': 2}),
+            content_type='application/json',
+        )
+        self.assertEqual(res_range.status_code, 200)
+        self.assertEqual(res_range.json()['summary_text'], 'Темы 1–2 (2/3)')
+        student.refresh_from_db()
+        self.assertTrue(student.has_admin_access_to_topic(1))
+        self.assertTrue(student.has_admin_access_to_topic(2))
+        self.assertFalse(student.has_admin_access_to_topic(3))
+
+        # Clear all
+        res_clear = client.post(
+            toggle_url,
+            data=json.dumps({'mode': 'clear'}),
+            content_type='application/json',
+        )
+        self.assertEqual(res_clear.status_code, 200)
+        self.assertEqual(res_clear.json()['summary_text'], 'Нет доступа (0/3)')
 
         # Toggle full access ON via checkbox endpoint
         res_full = client.post(
@@ -126,6 +163,7 @@ class AccountsTests(TestCase):
             content_type='application/json',
         )
         self.assertEqual(res_full.status_code, 200)
+        self.assertEqual(res_full.json()['summary_text'], 'Полный доступ (3/3)')
         student.refresh_from_db()
         self.assertTrue(student.has_full_access)
 

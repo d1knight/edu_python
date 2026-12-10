@@ -11,7 +11,8 @@ from django.contrib.auth.forms import ReadOnlyPasswordHashField
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404
 from django.urls import path, reverse
-from django.utils.html import format_html, format_html_join
+from django.utils.html import format_html
+from django.utils.safestring import mark_safe
 
 from accounts.models import User, is_valid_phone, normalize_phone
 from courses.models import Topic
@@ -145,7 +146,36 @@ class UserAdmin(BaseUserAdmin):
 
     def changelist_view(self, request, extra_context=None):
         self._cached_topics = list(Topic.objects.order_by('number'))
+        self._catalog_emitted = False
         return super().changelist_view(request, extra_context=extra_context)
+
+    @staticmethod
+    def _summarize_user_access(user: User, topics: list[Topic]) -> tuple[str, str, list[int]]:
+        """Return compact localized badge text, CSS variant class, and effective allowed topic IDs."""
+        total = len(topics)
+        explicit_ids = {t.id for t in user.allowed_topics.all()}
+        if user.has_full_access:
+            all_ids = [t.id for t in topics]
+            return f'Полный доступ ({total}/{total})', 'is-full', all_ids
+
+        allowed_topics = [
+            t for t in topics
+            if t.id in explicit_ids or user.has_admin_access_to_topic(t.number)
+        ]
+        allowed_ids = [t.id for t in allowed_topics]
+        if not allowed_ids:
+            return f'Нет доступа (0/{total})', 'is-none', []
+
+        nums = sorted(t.number for t in allowed_topics)
+        if len(nums) == 1:
+            text = f'Тема №{nums[0]} (1/{total})'
+        elif nums == list(range(nums[0], nums[-1] + 1)):
+            text = f'Темы {nums[0]}–{nums[-1]} ({len(nums)}/{total})'
+        elif len(nums) <= 5:
+            text = f'Темы: {", ".join(map(str, nums))} ({len(nums)}/{total})'
+        else:
+            text = f'Открыто тем: {len(nums)}/{total}'
+        return text, 'is-partial', allowed_ids
 
     def get_urls(self):
         custom_urls = [
@@ -191,13 +221,35 @@ class UserAdmin(BaseUserAdmin):
                 user.allowed_topics.add(topic)
             else:
                 user.allowed_topics.remove(topic)
+        elif mode == 'range':
+            try:
+                upto = int(payload.get('upto', 0))
+            except (TypeError, ValueError):
+                return JsonResponse({'ok': False, 'error': 'Invalid range value'}, status=400)
+            if upto < 1:
+                return JsonResponse({'ok': False, 'error': 'Range must be >= 1'}, status=400)
+            user.has_full_access = False
+            user.access_from_topic = None
+            user.access_to_topic = None
+            user.save(update_fields=['has_full_access', 'access_from_topic', 'access_to_topic'])
+            user.allowed_topics.set(Topic.objects.filter(number__lte=upto))
+        elif mode == 'clear':
+            user.has_full_access = False
+            user.access_from_topic = None
+            user.access_to_topic = None
+            user.save(update_fields=['has_full_access', 'access_from_topic', 'access_to_topic'])
+            user.allowed_topics.clear()
         else:
             return JsonResponse({'ok': False, 'error': 'Unknown mode'}, status=400)
 
+        topics = list(Topic.objects.order_by('number'))
+        summary_text, badge_class, allowed_ids = self._summarize_user_access(user, topics)
         return JsonResponse({
             'ok': True,
             'has_full_access': user.has_full_access,
-            'allowed_topic_ids': list(user.allowed_topics.values_list('id', flat=True)),
+            'allowed_topic_ids': allowed_ids,
+            'summary_text': summary_text,
+            'badge_class': badge_class,
         })
 
     @admin.display(description='ФИО')
@@ -211,45 +263,48 @@ class UserAdmin(BaseUserAdmin):
             topics = list(Topic.objects.order_by('number'))
 
         toggle_url = reverse('admin:accounts_user_toggle_access', args=[obj.pk])
-        allowed_ids = {t.id for t in obj.allowed_topics.all()}
-        full_checked = 'checked' if obj.has_full_access else ''
+        summary_text, badge_class, allowed_ids = self._summarize_user_access(obj, topics)
 
-        topic_items = format_html_join(
-            '',
-            '<label class="topic-access-item" title="{}">'
-            '<input type="checkbox" class="topic-access-checkbox" data-mode="topic" data-topic-id="{}" data-toggle-url="{}" {} {}>'
-            '<span>Тема №{}: {}</span>'
-            '</label>',
-            (
-                (
-                    f'Тема №{t.number}: {t.title_ru}',
-                    t.id,
-                    toggle_url,
-                    'checked' if (obj.has_full_access or t.id in allowed_ids or obj.has_admin_access_to_topic(t.number)) else '',
-                    'disabled' if obj.has_full_access else '',
-                    t.number,
-                    t.title_ru,
-                )
-                for t in topics
-            ),
-        )
-
-        empty_msg = format_html('<span class="text-muted small">Темы ещё не добавлены</span>') if not topics else ''
+        catalog_html = ''
+        if not getattr(self, '_catalog_emitted', False):
+            self._catalog_emitted = True
+            catalog_json = json.dumps(
+                [
+                    {
+                        'id': t.id,
+                        'number': t.number,
+                        'title': f'Тема №{t.number}: {t.title_ru}',
+                    }
+                    for t in topics
+                ],
+                ensure_ascii=False,
+            ).replace('</', '<\\/')
+            catalog_html = mark_safe(
+                f'<script id="topic-access-catalog" type="application/json">{catalog_json}</script>'
+            )
 
         return format_html(
-            '<div class="topic-access-wrap" data-user-id="{}">'
-            '<label class="topic-access-full">'
-            '<input type="checkbox" class="topic-access-checkbox" data-mode="full" data-toggle-url="{}" {}>'
-            '<span>Полный доступ</span>'
-            '</label>'
-            '<div class="topic-access-list">{}{}</div>'
-            '<span class="topic-access-status" aria-live="polite"></span>'
+            '{}'
+            '<div class="topic-access-cell" data-user-id="{}">'
+            '<span class="topic-access-badge {}">{}</span>'
+            '<button type="button" class="topic-access-open-btn" '
+            'data-user-id="{}" '
+            'data-user-name="{}" '
+            'data-user-phone="{}" '
+            'data-toggle-url="{}" '
+            'data-has-full="{}" '
+            'data-allowed-ids="{}">Настроить</button>'
             '</div>',
+            catalog_html,
             obj.pk,
+            badge_class,
+            summary_text,
+            obj.pk,
+            obj.get_full_name(),
+            obj.phone,
             toggle_url,
-            full_checked,
-            topic_items,
-            empty_msg,
+            '1' if obj.has_full_access else '0',
+            json.dumps(allowed_ids),
         )
 
     @admin.display(description='Прогресс')
