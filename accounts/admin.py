@@ -210,6 +210,7 @@ class UserAdmin(BaseUserAdmin):
             user.access_from_topic = None
             user.access_to_topic = None
             user.save(update_fields=['has_full_access', 'access_from_topic', 'access_to_topic'])
+            granted = enabled
         elif mode == 'topic':
             topic_id = payload.get('topic_id')
             topic = get_object_or_404(Topic, pk=topic_id)
@@ -222,6 +223,7 @@ class UserAdmin(BaseUserAdmin):
                 user.allowed_topics.add(topic)
             else:
                 user.allowed_topics.remove(topic)
+            granted = enabled
         elif mode == 'range':
             try:
                 upto = int(payload.get('upto', 0))
@@ -234,14 +236,26 @@ class UserAdmin(BaseUserAdmin):
             user.access_to_topic = None
             user.save(update_fields=['has_full_access', 'access_from_topic', 'access_to_topic'])
             user.allowed_topics.set(Topic.objects.filter(number__lte=upto))
+            granted = True
         elif mode == 'clear':
             user.has_full_access = False
             user.access_from_topic = None
             user.access_to_topic = None
             user.save(update_fields=['has_full_access', 'access_from_topic', 'access_to_topic'])
             user.allowed_topics.clear()
+            granted = False
         else:
             return JsonResponse({'ok': False, 'error': 'Unknown mode'}, status=400)
+
+        if granted:
+            AccessRequest.objects.filter(
+                user=user,
+                status=AccessRequest.STATUS_PENDING,
+            ).update(
+                status=AccessRequest.STATUS_APPROVED,
+                reviewed_by=request.user,
+                reviewed_at=timezone.now(),
+            )
 
         topics = list(Topic.objects.order_by('number'))
         summary_text, badge_class, allowed_ids = self._summarize_user_access(user, topics)
@@ -325,7 +339,16 @@ class UserAdmin(BaseUserAdmin):
 
     @admin.action(description='Выдать полный доступ ко всем темам')
     def grant_full_access(self, request, queryset):
+        user_ids = list(queryset.values_list('id', flat=True))
         updated = queryset.update(has_full_access=True, access_from_topic=None, access_to_topic=None)
+        AccessRequest.objects.filter(
+            user_id__in=user_ids,
+            status=AccessRequest.STATUS_PENDING,
+        ).update(
+            status=AccessRequest.STATUS_APPROVED,
+            reviewed_by=request.user,
+            reviewed_at=timezone.now(),
+        )
         self.message_user(request, f'Полный доступ выдан пользователям: {updated}.', messages.SUCCESS)
 
     @admin.action(description='Закрыть весь доступ к темам')
@@ -351,7 +374,17 @@ class AccessRequestAdmin(admin.ModelAdmin):
         js = ('admin/js/topic_access.js',)
 
     def get_queryset(self, request):
-        return super().get_queryset(request).select_related('user', 'reviewed_by')
+        return (
+            super()
+            .get_queryset(request)
+            .select_related('user', 'reviewed_by')
+            .prefetch_related('user__allowed_topics')
+        )
+
+    def changelist_view(self, request, extra_context=None):
+        self._cached_topics = list(Topic.objects.order_by('number'))
+        self._catalog_emitted = False
+        return super().changelist_view(request, extra_context=extra_context)
 
     def get_urls(self):
         custom_urls = [
@@ -426,6 +459,29 @@ class AccessRequestAdmin(admin.ModelAdmin):
             req_obj.reviewed_by = request.user
             req_obj.save(update_fields=['status', 'reviewed_at', 'reviewed_by'])
             note = 'Полный доступ выдан ✓'
+        elif decision == 'approve_selected':
+            raw_ids = payload.get('topic_ids', [])
+            if not isinstance(raw_ids, list) or not raw_ids:
+                return JsonResponse({'ok': False, 'error': 'Выберите хотя бы одну тему'}, status=400)
+            try:
+                topic_ids = [int(tid) for tid in raw_ids]
+            except (TypeError, ValueError):
+                return JsonResponse({'ok': False, 'error': 'Invalid topic IDs'}, status=400)
+            selected_topics = list(Topic.objects.filter(id__in=topic_ids).order_by('number'))
+            if not selected_topics:
+                return JsonResponse({'ok': False, 'error': 'Темы не найдены'}, status=400)
+            student.has_full_access = False
+            student.access_from_topic = None
+            student.access_to_topic = None
+            student.save(update_fields=['has_full_access', 'access_from_topic', 'access_to_topic'])
+            student.allowed_topics.set(selected_topics)
+            req_obj.status = AccessRequest.STATUS_APPROVED
+            req_obj.reviewed_at = now
+            req_obj.reviewed_by = request.user
+            req_obj.save(update_fields=['status', 'reviewed_at', 'reviewed_by'])
+            all_topics = list(Topic.objects.order_by('number'))
+            summary_text, _, _ = UserAdmin._summarize_user_access(student, all_topics)
+            note = f'{summary_text} ✓'
         elif decision == 'approve_range':
             try:
                 upto = int(payload.get('upto', 1))
@@ -486,25 +542,56 @@ class AccessRequestAdmin(admin.ModelAdmin):
 
     @admin.display(description='Решение')
     def quick_actions_display(self, obj: AccessRequest) -> str:
+        topics = getattr(self, '_cached_topics', None)
+        if topics is None:
+            topics = list(Topic.objects.order_by('number'))
+
+        catalog_html = ''
+        if not getattr(self, '_catalog_emitted', False):
+            self._catalog_emitted = True
+            catalog_json = json.dumps(
+                [
+                    {
+                        'id': t.id,
+                        'number': t.number,
+                        'title': f'Тема №{t.number}: {t.title_ru}',
+                    }
+                    for t in topics
+                ],
+                ensure_ascii=False,
+            ).replace('</', '<\\/')
+            catalog_html = mark_safe(
+                f'<script id="topic-access-catalog" type="application/json">{catalog_json}</script>'
+            )
+
         if obj.status == AccessRequest.STATUS_PENDING:
             decide_url = reverse('admin:accounts_accessrequest_decide', args=[obj.pk])
+            _, _, allowed_ids = UserAdmin._summarize_user_access(obj.user, topics)
             return format_html(
+                '{}'
                 '<div class="ar-actions-wrap" data-request-id="{}">'
-                '<button type="button" class="ar-decide-btn ar-btn-approve" data-decision="approve_full" data-decide-url="{}">✓ Полный</button>'
-                '<span class="ar-range-group">'
-                '<input type="number" min="1" value="1" class="ar-range-input" title="До какой темы открыть">'
-                '<button type="button" class="ar-decide-btn ar-btn-range" data-decision="approve_range" data-decide-url="{}">✓ Темы 1–N</button>'
-                '</span>'
+                '<button type="button" class="ar-decide-btn ar-btn-approve" data-decision="approve_full" data-decide-url="{}">✓ Полный доступ</button>'
+                '<button type="button" class="ar-open-selective-btn ar-btn-range" '
+                'data-request-id="{}" '
+                'data-user-name="{}" '
+                'data-user-phone="{}" '
+                'data-decide-url="{}" '
+                'data-allowed-ids="{}">✓ Выборочный</button>'
                 '<button type="button" class="ar-decide-btn ar-btn-reject" data-decision="reject" data-decide-url="{}">✕ Отказать</button>'
                 '</div>',
+                catalog_html,
                 obj.pk,
                 decide_url,
+                obj.pk,
+                obj.user.get_full_name(),
+                obj.user.phone,
                 decide_url,
+                json.dumps(allowed_ids),
                 decide_url,
             )
         reviewer = obj.reviewed_by.get_full_name() if obj.reviewed_by else 'Админ'
         comment_part = f' • {obj.admin_comment}' if obj.admin_comment else ''
-        return format_html('<span class="text-muted small">{}{}</span>', reviewer, comment_part)
+        return format_html('{}<span class="text-muted small">{}{}</span>', catalog_html, reviewer, comment_part)
 
     @admin.action(description='Одобрить (Полный доступ)')
     def approve_full_access(self, request, queryset):

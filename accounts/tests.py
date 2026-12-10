@@ -197,9 +197,9 @@ class AccountsTests(TestCase):
         self.assertIn(forbidden.status_code, (302, 403))
 
     def test_access_request_submission_approve_and_reject_flow(self):
-        Topic.objects.create(number=1, title_ru='Тема 1', title_uz='1-mavzu', title_kaa='1-tema')
+        t1 = Topic.objects.create(number=1, title_ru='Тема 1', title_uz='1-mavzu', title_kaa='1-tema')
         Topic.objects.create(number=2, title_ru='Тема 2', title_uz='2-mavzu', title_kaa='2-tema')
-        Topic.objects.create(number=3, title_ru='Тема 3', title_uz='3-mavzu', title_kaa='3-tema')
+        t3 = Topic.objects.create(number=3, title_ru='Тема 3', title_uz='3-mavzu', title_kaa='3-tema')
 
         admin_user = User.objects.create_superuser(
             phone='+998900000101',
@@ -257,7 +257,8 @@ class AccountsTests(TestCase):
         ar_list_resp = admin_client.get(reverse('admin:accounts_accessrequest_changelist'))
         self.assertEqual(ar_list_resp.status_code, 200)
         self.assertContains(ar_list_resp, 'Kamol Umarov')
-        self.assertContains(ar_list_resp, 'ar-decide-btn')
+        self.assertContains(ar_list_resp, 'ar-open-selective-btn')
+        self.assertContains(ar_list_resp, 'topic-access-catalog')
 
         # Non-staff student cannot call decide endpoint
         decide_url1 = reverse('admin:accounts_accessrequest_decide', args=[req1.pk])
@@ -289,33 +290,32 @@ class AccountsTests(TestCase):
         req2 = AccessRequest.objects.filter(user=student, status=AccessRequest.STATUS_PENDING).first()
         self.assertIsNotNone(req2)
 
-        # Admin approves range 1..2
+        # Admin approves selectively (Topics 1 and 3 only, leaving Topic 2 locked)
         decide_url2 = reverse('admin:accounts_accessrequest_decide', args=[req2.pk])
-        app_range = admin_client.post(
+        app_sel = admin_client.post(
             decide_url2,
-            data=json.dumps({'decision': 'approve_range', 'upto': 2}),
+            data=json.dumps({'decision': 'approve_selected', 'topic_ids': [t1.id, t3.id]}),
             content_type='application/json',
         )
-        self.assertEqual(app_range.status_code, 200)
-        self.assertEqual(app_range.json()['status'], AccessRequest.STATUS_APPROVED)
+        self.assertEqual(app_sel.status_code, 200)
+        self.assertEqual(app_sel.json()['status'], AccessRequest.STATUS_APPROVED)
         student.refresh_from_db()
         self.assertTrue(student.has_admin_access_to_topic(1))
-        self.assertTrue(student.has_admin_access_to_topic(2))
-        self.assertFalse(student.has_admin_access_to_topic(3))
+        self.assertFalse(student.has_admin_access_to_topic(2))
+        self.assertTrue(student.has_admin_access_to_topic(3))
+        self.assertEqual(admin_client.get(summary_url).json()['count'], 0)
 
-        # Student requests expansion from locked Topic 3 page and admin approves full access
-        req3_resp = client.post(
+        # Granting access via UserAdmin auto-resolves pending AccessRequests too
+        client.post(
             reverse('accounts:request_access'),
-            {'message': 'Откройте остальные темы', 'next': '/topics/3/'},
+            {'message': 'Откройте остальные темы', 'next': '/topics/2/'},
         )
-        self.assertRedirects(req3_resp, '/topics/3/', fetch_redirect_response=False)
-        req3 = AccessRequest.objects.filter(user=student, status=AccessRequest.STATUS_PENDING).first()
-        app_full = admin_client.post(
-            reverse('admin:accounts_accessrequest_decide', args=[req3.pk]),
-            data=json.dumps({'decision': 'approve_full'}),
+        self.assertEqual(admin_client.get(summary_url).json()['count'], 1)
+        admin_client.post(
+            reverse('admin:accounts_user_toggle_access', args=[student.pk]),
+            data=json.dumps({'mode': 'full', 'topic_id': None, 'enabled': True}),
             content_type='application/json',
         )
-        self.assertEqual(app_full.status_code, 200)
         student.refresh_from_db()
         self.assertTrue(student.has_full_access)
         self.assertEqual(admin_client.get(summary_url).json()['count'], 0)

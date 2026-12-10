@@ -10,8 +10,17 @@
   }
 
   function updateNavBadges(count) {
-    const links = document.querySelectorAll('a[href*="/admin/accounts/accessrequest/"]');
+    const links = document.querySelectorAll('.main-header a[href], .main-sidebar a[href]');
     links.forEach((link) => {
+      let pathname = '';
+      try {
+        pathname = new URL(link.getAttribute('href'), window.location.origin).pathname;
+      } catch (_e) {
+        return;
+      }
+      if (pathname !== '/admin/accounts/accessrequest/') {
+        return;
+      }
       let badge = link.querySelector('.ar-nav-badge');
       if (count > 0) {
         if (!badge) {
