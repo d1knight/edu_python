@@ -702,3 +702,156 @@ class CoursePlatformTests(TestCase):
         self.client.post(set_lang_url, {'lang': 'ru', 'next': dashboard_url})
         resp_ru = self.client.get(dashboard_url)
         self.assertContains(resp_ru, '<span class="lang-trigger-code">RU</span>', html=True)
+
+    def test_load_topic_05_and_localized_variables(self):
+        for fname in ('topic_02.json', 'topic_03.json', 'topic_04.json', 'topic_05.json'):
+            call_command('load_topic', str(Path(settings.BASE_DIR) / 'data' / 'topics' / fname))
+
+        t1 = Topic.objects.get(number=1)
+        t2 = Topic.objects.get(number=2)
+        t3 = Topic.objects.get(number=3)
+        t4 = Topic.objects.get(number=4)
+        t5 = Topic.objects.get(number=5)
+        self.assertEqual(t1.stages.count(), 7)
+        self.assertEqual(t2.stages.count(), 6)
+        self.assertEqual(t3.stages.count(), 6)
+        self.assertEqual(t4.stages.count(), 8)
+        self.assertEqual(t5.title_ru, 'Списки (list)')
+        self.assertEqual(t5.title_uz, "Ro'yxatlar (list)")
+        self.assertEqual(t5.title_kaa, 'Dizimler (list)')
+        self.assertEqual(t5.stages.count(), 8)
+        self.assertEqual(StageTask.objects.filter(stage__topic=t5).count(), 80)
+        self.assertEqual(t5.homework_tasks.count(), 5)
+
+        self.student.has_full_access = True
+        self.student.save()
+        for t in (t1, t2, t3, t4):
+            for task in StageTask.objects.filter(stage__topic=t):
+                UserStageTaskProgress.objects.create(user=self.student, task=task, is_completed=True, attempts=1)
+            for hw in HomeworkTask.objects.filter(topic=t):
+                UserHomeworkTaskProgress.objects.create(user=self.student, task=hw, is_completed=True, attempts=1)
+
+        # Unlock Topic 5 Stage 3 by completing Stages 1..2 of Topic 5
+        for st_num in range(1, 3):
+            for task in t5.stages.get(number=st_num).tasks.all():
+                UserStageTaskProgress.objects.create(user=self.student, task=task, is_completed=True, attempts=1)
+
+        set_lang_url = reverse('set_language')
+        stage3_url = reverse('courses:stage_detail', args=[5, 3])
+
+        self.client.post(set_lang_url, {'lang': 'ru', 'next': stage3_url})
+        resp_ru = self.client.get(stage3_url)
+        self.assertEqual(resp_ru.status_code, 200)
+        self.assertContains(resp_ru, 'pokupki = [&quot;хлеб&quot;, &quot;молоко&quot;]')
+        self.assertNotContains(resp_ru, 'satip_aliw')
+
+        self.client.post(set_lang_url, {'lang': 'uz', 'next': stage3_url})
+        resp_uz = self.client.get(stage3_url)
+        self.assertEqual(resp_uz.status_code, 200)
+        self.assertContains(resp_uz, 'xaridlar = [&quot;non&quot;, &quot;sut&quot;]')
+        self.assertNotContains(resp_uz, 'satip_aliw')
+
+        self.client.post(set_lang_url, {'lang': 'kaa', 'next': stage3_url})
+        resp_kaa = self.client.get(stage3_url)
+        self.assertEqual(resp_kaa.status_code, 200)
+        self.assertContains(resp_kaa, 'satip_aliw = [&quot;nan&quot;, &quot;sút&quot;]')
+
+    def test_load_topic_06_and_07_and_localized_variables(self):
+        for fname in (
+            'topic_02.json',
+            'topic_03.json',
+            'topic_04.json',
+            'topic_05.json',
+            'topic_06.json',
+            'topic_07.json',
+        ):
+            call_command('load_topic', str(Path(settings.BASE_DIR) / 'data' / 'topics' / fname))
+
+        t1 = Topic.objects.get(number=1)
+        t2 = Topic.objects.get(number=2)
+        t3 = Topic.objects.get(number=3)
+        t4 = Topic.objects.get(number=4)
+        t5 = Topic.objects.get(number=5)
+        t6 = Topic.objects.get(number=6)
+        t7 = Topic.objects.get(number=7)
+        self.assertEqual(t1.stages.count(), 7)
+        self.assertEqual(t2.stages.count(), 6)
+        self.assertEqual(t3.stages.count(), 6)
+        self.assertEqual(t4.stages.count(), 8)
+        self.assertEqual(t5.stages.count(), 8)
+
+        self.assertEqual(t6.title_ru, 'Кортежи (tuple) и range')
+        self.assertEqual(t6.title_uz, 'Kortejlar (tuple) va range')
+        self.assertEqual(t6.title_kaa, 'Kortejler (tuple) hám range')
+        self.assertEqual(t6.stages.count(), 6)
+        self.assertEqual(StageTask.objects.filter(stage__topic=t6).count(), 60)
+        self.assertEqual(t6.homework_tasks.count(), 5)
+
+        self.assertEqual(t7.title_ru, 'Словари (dict)')
+        self.assertEqual(t7.title_uz, "Lug'atlar (dict)")
+        self.assertEqual(t7.title_kaa, 'Sózlikler (dict)')
+        self.assertEqual(t7.stages.count(), 7)
+        self.assertEqual(StageTask.objects.filter(stage__topic=t7).count(), 70)
+        self.assertEqual(t7.homework_tasks.count(), 6)
+
+        self.student.has_full_access = True
+        self.student.save()
+        for t in (t1, t2, t3, t4, t5):
+            for task in StageTask.objects.filter(stage__topic=t):
+                UserStageTaskProgress.objects.create(user=self.student, task=task, is_completed=True, attempts=1)
+            for hw in HomeworkTask.objects.filter(topic=t):
+                UserHomeworkTaskProgress.objects.create(user=self.student, task=hw, is_completed=True, attempts=1)
+
+        # Unlock Topic 6 Stage 3 by completing Stages 1..2 of Topic 6
+        for st_num in range(1, 3):
+            for task in t6.stages.get(number=st_num).tasks.all():
+                UserStageTaskProgress.objects.create(user=self.student, task=task, is_completed=True, attempts=1)
+
+        set_lang_url = reverse('set_language')
+        t6_stage3_url = reverse('courses:stage_detail', args=[6, 3])
+
+        self.client.post(set_lang_url, {'lang': 'ru', 'next': t6_stage3_url})
+        resp6_ru = self.client.get(t6_stage3_url)
+        self.assertEqual(resp6_ru.status_code, 200)
+        self.assertContains(resp6_ru, 'vremennyy = list(tsveta)')
+        self.assertNotContains(resp6_ru, 'waqtinsha')
+
+        self.client.post(set_lang_url, {'lang': 'uz', 'next': t6_stage3_url})
+        resp6_uz = self.client.get(t6_stage3_url)
+        self.assertEqual(resp6_uz.status_code, 200)
+        self.assertContains(resp6_uz, 'vaqtincha = list(ranglar)')
+        self.assertNotContains(resp6_uz, 'waqtinsha')
+
+        self.client.post(set_lang_url, {'lang': 'kaa', 'next': t6_stage3_url})
+        resp6_kaa = self.client.get(t6_stage3_url)
+        self.assertEqual(resp6_kaa.status_code, 200)
+        self.assertContains(resp6_kaa, 'waqtinsha = list(renler)')
+
+        # Complete rest of Topic 6 + Topic 7 Stages 1..5 to unlock Topic 7 Stage 6
+        for st_num in range(3, 7):
+            for task in t6.stages.get(number=st_num).tasks.all():
+                UserStageTaskProgress.objects.create(user=self.student, task=task, is_completed=True, attempts=1)
+        for hw in HomeworkTask.objects.filter(topic=t6):
+            UserHomeworkTaskProgress.objects.create(user=self.student, task=hw, is_completed=True, attempts=1)
+        for st_num in range(1, 6):
+            for task in t7.stages.get(number=st_num).tasks.all():
+                UserStageTaskProgress.objects.create(user=self.student, task=task, is_completed=True, attempts=1)
+
+        t7_stage6_url = reverse('courses:stage_detail', args=[7, 6])
+
+        self.client.post(set_lang_url, {'lang': 'ru', 'next': t7_stage6_url})
+        resp7_ru = self.client.get(t7_stage6_url)
+        self.assertEqual(resp7_ru.status_code, 200)
+        self.assertContains(resp7_ru, 'sklad = {&quot;яблоко&quot;: 50, &quot;хлеб&quot;: 30, &quot;молоко&quot;: 20}')
+        self.assertNotContains(resp7_ru, 'sút')
+
+        self.client.post(set_lang_url, {'lang': 'uz', 'next': t7_stage6_url})
+        resp7_uz = self.client.get(t7_stage6_url)
+        self.assertEqual(resp7_uz.status_code, 200)
+        self.assertContains(resp7_uz, 'ombor = {&quot;olma&quot;: 50, &quot;non&quot;: 30, &quot;sut&quot;: 20}')
+        self.assertNotContains(resp7_uz, 'sút')
+
+        self.client.post(set_lang_url, {'lang': 'kaa', 'next': t7_stage6_url})
+        resp7_kaa = self.client.get(t7_stage6_url)
+        self.assertEqual(resp7_kaa.status_code, 200)
+        self.assertContains(resp7_kaa, 'sklad = {&quot;alma&quot;: 50, &quot;nan&quot;: 30, &quot;sút&quot;: 20}')

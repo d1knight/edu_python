@@ -1,0 +1,3290 @@
+{
+  "number": 6,
+  "is_published": true,
+  "title": {
+    "ru": "Кортежи (tuple) и range",
+    "uz": "Kortejlar (tuple) va range",
+    "kaa": "Kortejler (tuple) hám range"
+  },
+  "description": {
+    "ru": "Неизменяемые кортежи (tuple), создание из одного и нескольких элементов, индексы и срезы, обход неизменяемости через list(), распаковка со звёздочкой *, обмен значений, divmod(), выбор между list и tuple, а также функция range().",
+    "uz": "O'zgarmas kortejlar (tuple), bitta va bir nechta elementli kortej yaratish, indeks va kesimlar, list() orqali yangilash, * bilan ochish, qiymatlarni almashtirish, divmod(), list va tuple tanlovi hamda range() funksiyasi.",
+    "kaa": "Ózgermeytuǵın kortejler (tuple), bir hám bir neshe elementli kortej jaratıw, indeks hám kesimler, list() arqalı jańalaw, * penen ashıw, mánislerdi almastırıw, divmod(), list hám tuple tańlawı hám range() funkciyası."
+  },
+  "homework_intro": {
+    "ru": "Закрепите тему на 5 практических заданиях: названия месяцев в кортеже, распаковка и обмен значений, последовательности range(), объединение кортежей и выбор дня недели.",
+    "uz": "Mavzuni 5 ta amaliy topshiriq bilan mustahkamlang: oylar korteji, kortejni ochish va almashtirish, range() ketma-ketliklari, kortejlarni birlashtirish va hafta kuni tanlash.",
+    "kaa": "Temanı 5 ámeliy tapsırma arqalı bekkemleń: aylar korteji, kortejdi ashıw hám almastırıw, range() izbe-izlikleri, kortejlerdi biriktiriw hám hápte kúnin tańlaw."
+  },
+  "stages": [
+    {
+      "number": 1,
+      "title": {
+        "ru": "Кортеж (tuple) и способы его создания",
+        "uz": "Kortej (tuple) va uni yaratish usullari",
+        "kaa": "Kortej (tuple) hám onı jaratıw usılları"
+      },
+      "theory": {
+        "ru": "### Что это такое?\n**Кортеж (`tuple`)** — это упорядоченная коллекция в круглых скобках `(...)`, похожая на список, но **неизменяемая**: после создания кортежа в него нельзя добавить или удалить элементы.\n\n### Зачем это нужно в программировании?\nВ программе много постоянных данных: дни недели, координаты города `(42.46, 59.61)`, цвет RGB `(255, 128, 0)`. Если хранить их в обычном списке, случайный вызов `.append()` или `.remove()` незаметно испортит данные. Кортеж защищает их от случайных изменений и сразу покажет ошибку, а ещё в следующем уроке пригодится как ключ словаря!\n\n### Как это используется?\n- **Обычный и пустой кортеж:** `koordinata = (42.46, 59.61)`, `pustoy = ()`.\n- **Без скобок:** кортеж создаёт не скобка, а **запятая** (`razmery = 1920, 1080`).\n- **Ловушка одного элемента:** `(5)` — это просто число `int`, а кортеж из 1 элемента пишется с запятой: **`(5,)`**.\n- **Функция `tuple()`:** преобразует список или строку в кортеж (`tuple([1, 2, 3])`, `tuple(\"abc\")`).",
+        "uz": "### Bu nima?\n**Kortej (`tuple`)** — bu oddiy qavslar `(...)` ichidagi tartibli to'plam bo'lib, ro'yxatga o'xshaydi, lekin **o'zgarmas**dir: yaratilgandan keyin element qo'shib yoki o'chirib bo'lmaydi.\n\n### Dasturlashda bu nima uchun kerak?\nDasturlarda o'zgarmas ma'lumotlar ko'p: hafta kunlari, shahar koordinatasi `(42.46, 59.61)`, RGB rangi `(255, 128, 0)`. Agar ularni ro'yxatda saqlasangiz, tasodifiy `.append()` ma'lumotni buzishi mumkin. Kortej bunday xatolardan himoya qiladi va keyingi darsda lug'at kaliti bo'la oladi!\n\n### Qanday ishlatiladi?\n- **Oddiy va bo'sh kortej:** `koordinata = (42.46, 59.61)`, `bosh_kortej = ()`.\n- **Qavssiz yaratish:** kortejni qavs emas, **vergul** yaratadi (`olchamlar = 1920, 1080`).\n- **Bitta elementli tuzoq:** `(5)` — bu oddiy `int` son, bitta elementli kortej uchun oxiriga **vergul** shart: **`(5,)`**.\n- **`tuple()` funksiyasi:** ro'yxat yoki matnni kortejga aylantiradi (`tuple([1, 2, 3])`, `tuple(\"abc\")`).",
+        "kaa": "### Bul ne?\n**Kortej (`tuple`)** — bul ápiwayı qawsırmalar `(...)` ishindegi tártipli toplam bolıp, dizimge uqsaydı, biraq **ózgermeytuǵın** túr: jaratılǵannan keyin element qosıp yamasa óshirip bolmaydı.\n\n### Programmalastırıwda bul ne ushın kerek?\nBaǵdarlamada ózgermewi tiyis maǵlıwmat kóp: hápte kúnleri, qala koordinatası `(42.46, 59.61)`, RGB reńi `(255, 128, 0)`. Olardı dizimde saqlasańız, tosattan `.append()` jazıp buzıp qoyıwıńız múmkin. Kortej bunday qátege jol qoymaydı hám kelesi sabaqta sózlik gilti bola aladı!\n\n### Qalay qollanıladı?\n- **Ápiwayı hám bos kortej:** `koordinata = (42.46, 59.61)`, `bos_kortej = ()`.\n- **Qawsırmasız jaratıw:** kortejdi qawsırma emes, **útir** jaratadı (`olshemler = 1920, 1080`).\n- **Bir elementli qáte:** `(5)` — bul ápiwayı `int` san, bir elementli kortej ushın sońına **útir** qoyıw shárt: **`(5,)`**.\n- **`tuple()` funkciyası:** dizim yamasa tekstti kortejge aylandıradı (`tuple([1, 2, 3])`, `tuple(\"abc\")`)."
+      },
+      "code_examples": [
+        {
+          "title_ru": "Создание кортежей, запись без скобок и один элемент",
+          "title_uz": "Kortej yaratish, qavssiz yozish va bitta elementli kortej",
+          "title_kaa": "Kortej jaratıw, qawsırmasız jazıw hám bir elementli kortej",
+          "code_ru": "koordinata = (42.46, 59.61)\nrazmery = 1920, 1080\nodin = (5,)\nchislo = (5)\nprint(koordinata)\nprint(type(razmery))\nprint(type(odin))\nprint(type(chislo))",
+          "code_uz": "koordinata = (42.46, 59.61)\nolchamlar = 1920, 1080\nbitta = (5,)\nson = (5)\nprint(koordinata)\nprint(type(olchamlar))\nprint(type(bitta))\nprint(type(son))",
+          "code_kaa": "koordinata = (42.46, 59.61)\nolshemler = 1920, 1080\nbir = (5,)\nsan = (5)\nprint(koordinata)\nprint(type(olshemler))\nprint(type(bir))\nprint(type(san))",
+          "output_ru": "(42.46, 59.61)\n<class 'tuple'>\n<class 'tuple'>\n<class 'int'>",
+          "output_uz": "(42.46, 59.61)\n<class 'tuple'>\n<class 'tuple'>\n<class 'int'>",
+          "output_kaa": "(42.46, 59.61)\n<class 'tuple'>\n<class 'tuple'>\n<class 'int'>"
+        },
+        {
+          "title_ru": "Функция tuple() из списка и строки",
+          "title_uz": "Ro'yxat va satrdan tuple() funksiyasi",
+          "title_kaa": "Dizim hám tekstten tuple() funkciyası",
+          "code_ru": "print(tuple([1, 2, 3]))\nprint(tuple(\"abc\"))",
+          "code_uz": "print(tuple([1, 2, 3]))\nprint(tuple(\"abc\"))",
+          "code_kaa": "print(tuple([1, 2, 3]))\nprint(tuple(\"abc\"))",
+          "output_ru": "(1, 2, 3)\n('a', 'b', 'c')",
+          "output_uz": "(1, 2, 3)\n('a', 'b', 'c')",
+          "output_kaa": "(1, 2, 3)\n('a', 'b', 'c')"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Что в Python создаёт кортеж из одного элемента со значением 5?",
+            "uz": "Python da qiymati 5 bo'lgan bitta elementli kortejni qaysi yozuv yaratadi?",
+            "kaa": "Pythonda mánisi 5 bolǵan bir elementli kortejdi qaysı jazıw jaratadı?"
+          },
+          "hint": {
+            "ru": "В кортеже из 1 элемента обязательно нужна запятая!",
+            "uz": "1 ta elementli kortejda albatta vergul bo'lishi shart!",
+            "kaa": "1 elementli kortejde álbette útir bolıwı shárt!"
+          },
+          "explanation": {
+            "ru": "Запись (5,) создаёт tuple, а (5) без запятой — это обычное число int.",
+            "uz": "(5,) yozuvi tuple yaratadi, vergulsiz (5) esa oddiy int sonidir.",
+            "kaa": "(5,) jazıwı tuple jaratadı, útirsiz (5) bolsa ápiwayı int sanı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "(5)",
+                  "uz": "(5)",
+                  "kaa": "(5)"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "(5,)",
+                  "uz": "(5,)",
+                  "kaa": "(5,)"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "[5]",
+                  "uz": "[5]",
+                  "kaa": "[5]"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "{5}",
+                  "uz": "{5}",
+                  "kaa": "{5}"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какой тип данных у переменной x = 1920, 1080 без круглых скобок?",
+            "uz": "Qavssiz yozilgan x = 1920, 1080 o'zgaruvchisining ma'lumot turi nima?",
+            "kaa": "Qawsırmasız jazılǵan x = 1920, 1080 ózgeriwshisiniń maǵlıwmat túri ne?"
+          },
+          "hint": {
+            "ru": "Кортеж в Python создаёт запятая.",
+            "uz": "Python da kortejni vergul yaratadi.",
+            "kaa": "Pythonda kortejdi útir jaratadı."
+          },
+          "explanation": {
+            "ru": "Перечисление через запятую автоматически создаёт tuple.",
+            "uz": "Vergul bilan sanab yozish avtomatik ravishda tuple yaratadi.",
+            "kaa": "Útir menen sanap jazıw avtomatikalıq túrde tuple jaratadı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "list",
+                  "uz": "list",
+                  "kaa": "list"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "int",
+                  "uz": "int",
+                  "kaa": "int"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "tuple",
+                  "uz": "tuple",
+                  "kaa": "tuple"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "str",
+                  "uz": "str",
+                  "kaa": "str"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "c"
+          }
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Зачем использовать tuple вместо list для неизменяемых данных (например, дней недели)?",
+            "uz": "Nima uchun o'zgarmas ma'lumotlar (masalan, hafta kunlari) uchun list o'rniga tuple ishlatiladi?",
+            "kaa": "Ne ushın ózgermeytuǵın maǵlıwmatlar (mısalı, hápte kúnleri) ushın list ornına tuple qollanıladı?"
+          },
+          "hint": {
+            "ru": "Подумайте о защите от случайного append() или remove().",
+            "uz": "Tasodifiy append() yoki remove() dan himoyalanish haqida o'ylang.",
+            "kaa": "Tosattan append() yamasa remove() jazıp qoyıwdan qorǵanıw haqqında oylań."
+          },
+          "explanation": {
+            "ru": "Кортеж защищает данные от случайного изменения и сразу выдаёт ошибку при попытке их поменять.",
+            "uz": "Kortej ma'lumotlarni tasodifiy o'zgartirishdan himoya qiladi.",
+            "kaa": "Kortej maǵlıwmattı tosattan ózgertiwden qorǵaydı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "Чтобы защитить постоянные данные от случайного изменения",
+                  "uz": "Doimiy ma'lumotlarni tasodifiy o'zgartirishdan himoyalash uchun",
+                  "kaa": "Turaqlı maǵlıwmattı tosattan ózgertiwden qorǵaw ushın"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "Потому что у tuple есть метод append()",
+                  "uz": "Chunki tuple da append() metodi bor",
+                  "kaa": "Sebebi tuple da append() metodı bar"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "Потому что tuple нельзя выводить через print()",
+                  "uz": "Chunki tuple ni print() bilan chiqarib bo'lmaydi",
+                  "kaa": "Sebebi tuple dı print() menen shıǵarıp bolmaydı"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "tuple хранит только 2 элемента",
+                  "uz": "tuple faqat 2 ta element saqlaydi",
+                  "kaa": "tuple tek 2 element saqlaydı"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "a"
+          }
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "У x запятой нет, а у y запятая есть.",
+            "uz": "x da vergul yo'q, y da esa vergul bor.",
+            "kaa": "x ta útir joq, y te bolsa útir bar."
+          },
+          "explanation": {
+            "ru": "x — это int, а y — это tuple.",
+            "uz": "x bu int, y esa tuple.",
+            "kaa": "x bul int, y bolsa tuple."
+          },
+          "code_snippet": "x = (10)\ny = (10,)\nprint(type(x))\nprint(type(y))",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "<class 'int'>\n<class 'tuple'>"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет эта программа?",
+            "uz": "Ushbu dastur nimani chiqaradi?",
+            "kaa": "Bul baǵdarlama neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "tuple() превращает список и строку в кортеж в круглых скобках.",
+            "uz": "tuple() ro'yxat va satrni dumaloq qavsdagi kortejga aylantiradi.",
+            "kaa": "tuple() dizim hám tekstti ápiwayı qawsırmadaǵı kortejge aylandıradı."
+          },
+          "explanation": {
+            "ru": "Получаем (1, 2, 3) и ('H', 'i').",
+            "uz": "(1, 2, 3) va ('H', 'i') chiqadi.",
+            "kaa": "(1, 2, 3) hám ('H', 'i') shıǵadı."
+          },
+          "code_snippet": "print(tuple([1, 2, 3]))\nprint(tuple(\"Hi\"))",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "(1, 2, 3)\n('H', 'i')"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 6,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Добавьте недостающий символ, чтобы b стал кортежем из одного элемента.",
+            "uz": "b bitta elementli kortej bo'lishi uchun yetishmayotgan belgini yozing.",
+            "kaa": "b bir elementli kortej bolıwı ushın jetispey atırǵan belgini jazıń."
+          },
+          "hint": {
+            "ru": "Один символ после числа 7.",
+            "uz": "7 sonidan keyingi bitta belgi.",
+            "kaa": "7 sanınan keyingi bir belgi."
+          },
+          "explanation": {
+            "ru": "Запятая делает (7,) кортежем.",
+            "uz": "Vergul (7,) ni kortejga aylantiradi.",
+            "kaa": "Útir (7,) ti kortejge aylandıradı."
+          },
+          "code_snippet": "b = (7____)",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              ","
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Вставьте функцию для преобразования строки \"Py\" в кортеж.",
+            "uz": "\"Py\" satrini kortejga aylantiradigan funksiyani yozing.",
+            "kaa": "\"Py\" tekstin kortejge aylandıratuǵın funkciyanı jazıń."
+          },
+          "hint": {
+            "ru": "Название типа кортежа.",
+            "uz": "Kortej turining nomi.",
+            "kaa": "Kortej túriniń atı."
+          },
+          "explanation": {
+            "ru": "tuple(\"Py\") вернёт ('P', 'y').",
+            "uz": "tuple(\"Py\") natijasi ('P', 'y') bo'ladi.",
+            "kaa": "tuple(\"Py\") nátiyjesi ('P', 'y') boladı."
+          },
+          "code_snippet": "print(____(\"Py\"))",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "tuple"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 8,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Создайте кортеж koordinata = (42.46, 59.61) и выведите в 2 строках его значение и тип через type().",
+            "uz": "koordinata = (42.46, 59.61) kortejini yarating va 2 qatorda uning qiymati hamda type() turini chiqaring.",
+            "kaa": "koordinata = (42.46, 59.61) kortejin jaratıń hám 2 qatarda onıń mánisin hám type() túrin shıǵarıń."
+          },
+          "hint": {
+            "ru": "Используйте круглые скобки и print(type(koordinata)).",
+            "uz": "Oddiy qavslar va print(type(koordinata)) dan foydalaning.",
+            "kaa": "Ápiwayı qawsırmalar hám print(type(koordinata)) dan paydalanıń."
+          },
+          "explanation": {
+            "ru": "Вы создали кортеж координат и убедились, что его тип — tuple.",
+            "uz": "Siz koordinatalar kortejini yaratdingiz va uning turi tuple ekanini tekshirdingiz.",
+            "kaa": "Siz koordinatalar kortejin jarattıńız hám onıń túri tuple ekenin tekserdińiz."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": "koordinata = \n"
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "(42.46, 59.61)\n<class 'tuple'>",
+                "required_patterns": [
+                  "type\\("
+                ],
+                "test_code": "assert koordinata == (42.46, 59.61) and isinstance(koordinata, tuple)"
+              },
+              "uz": {
+                "expected_output": "(42.46, 59.61)\n<class 'tuple'>",
+                "required_patterns": [
+                  "type\\("
+                ],
+                "test_code": "assert koordinata == (42.46, 59.61) and isinstance(koordinata, tuple)"
+              },
+              "kaa": {
+                "expected_output": "(42.46, 59.61)\n<class 'tuple'>",
+                "required_patterns": [
+                  "type\\("
+                ],
+                "test_code": "assert koordinata == (42.46, 59.61) and isinstance(koordinata, tuple)"
+              }
+            }
+          }
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Создайте кортеж из ОДНОГО элемента odin со значением 100 (обязательно как tuple!) и пустой кортеж pustoy = (), затем выведите их типы в 2 строках.",
+            "uz": "Qiymati 100 bo'lgan BITTA elementli bitta kortejini (albatta tuple!) va bo'sh bosh_kortej = () yarating, so'ng 2 qatorda ularning type() larini chiqaring.",
+            "kaa": "Mánisi 100 bolǵan BIR elementli bir kortejin (álbette tuple!) hám bos bos_kortej = () jaratıń, soń 2 qatarda olardıń type() túrlerin shıǵarıń."
+          },
+          "hint": {
+            "ru": "Не забудьте запятую: (100,).",
+            "uz": "Vergulni unutmang: (100,).",
+            "kaa": "Útirdi umıtpań: (100,)."
+          },
+          "explanation": {
+            "ru": "Оба объекта имеют тип <class 'tuple'>.",
+            "uz": "Ikkala obyekt ham <class 'tuple'> turiga ega.",
+            "kaa": "Eki obyekt te <class 'tuple'> túrine iye."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "odin = \npustoy = \n",
+              "uz": "bitta = \nbosh_kortej = \n",
+              "kaa": "bir = \nbos_kortej = \n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "<class 'tuple'>\n<class 'tuple'>",
+                "required_patterns": [
+                  "100,",
+                  "\\(\\)",
+                  "type\\("
+                ],
+                "test_code": "assert odin == (100,) and pustoy == ()"
+              },
+              "uz": {
+                "expected_output": "<class 'tuple'>\n<class 'tuple'>",
+                "required_patterns": [
+                  "100,",
+                  "\\(\\)",
+                  "type\\("
+                ],
+                "test_code": "assert bitta == (100,) and bosh_kortej == ()"
+              },
+              "kaa": {
+                "expected_output": "<class 'tuple'>\n<class 'tuple'>",
+                "required_patterns": [
+                  "100,",
+                  "\\(\\)",
+                  "type\\("
+                ],
+                "test_code": "assert bir == (100,) and bos_kortej == ()"
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Преобразуйте список [10, 20, 30] в кортеж с помощью tuple(), сохраните в kortej и выведите его и его тип в 2 строках.",
+            "uz": "[10, 20, 30] ro'yxatini tuple() yordamida kortej ga aylantiring va 2 qatorda uni hamda turini chiqaring.",
+            "kaa": "[10, 20, 30] dizimin tuple() járdeminde kortej ge aylandırıń hám 2 qatarda onı hám túrin shıǵarıń."
+          },
+          "hint": {
+            "ru": "Используйте tuple([10, 20, 30]).",
+            "uz": "tuple([10, 20, 30]) dan foydalaning.",
+            "kaa": "tuple([10, 20, 30]) dan paydalanıń."
+          },
+          "explanation": {
+            "ru": "Список легко превращается в защищённый кортеж через tuple().",
+            "uz": "Ro'yxat tuple() orqali osonlikcha himoyalangan kortejga aylanadi.",
+            "kaa": "Dizim tuple() arqalı ańsat qorǵalǵan kortejge aylanadı."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": "kortej = \n"
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "(10, 20, 30)\n<class 'tuple'>",
+                "required_patterns": [
+                  "tuple\\(",
+                  "type\\("
+                ],
+                "test_code": "assert kortej == (10, 20, 30)"
+              },
+              "uz": {
+                "expected_output": "(10, 20, 30)\n<class 'tuple'>",
+                "required_patterns": [
+                  "tuple\\(",
+                  "type\\("
+                ],
+                "test_code": "assert kortej == (10, 20, 30)"
+              },
+              "kaa": {
+                "expected_output": "(10, 20, 30)\n<class 'tuple'>",
+                "required_patterns": [
+                  "tuple\\(",
+                  "type\\("
+                ],
+                "test_code": "assert kortej == (10, 20, 30)"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": {
+        "ru": "Доступ к элементам кортежа: индексы, срезы, index() и count()",
+        "uz": "Kortej elementlariga murojaat: indeks, kesim, index() va count()",
+        "kaa": "Kortej elementlerine múrájat: indeks, kesim, index() hám count()"
+      },
+      "theory": {
+        "ru": "### Что это такое?\nЧтение данных из кортежа работает абсолютно так же, как в списках: индексы с `0` и `-1`, срезы `[start:stop]`, `len()`, `in`, а также два безопасных метода — `.index()` и `.count()`.\n\n### Зачем это нужно в программировании?\nКогда у вас есть постоянный кортеж месяцев года или тарифов, вам нужно быстро взять первый месяц `[0]`, последний `[-1]`, выбрать летние месяцы срезом `[5:8]` или узнать порядковый индекс октября через `.index()`. Ни один из этих инструментов не изменяет кортеж — они только читают информацию.\n\n### Как это используется?\n- `kortej[0]` и `kortej[-1]` — первый и последний элементы.\n- `kortej[2:5]` — срез кортежа **тоже возвращает кортеж** (в круглых скобках `(...)`).\n- `len(kortej)` и `x in kortej` — длина и проверка наличия.\n- У `tuple` есть **всего два метода**: `.index(x)` (позиция `x`) и `.count(x)` (сколько раз встречается `x`).",
+        "uz": "### Bu nima?\nKortejdan ma'lumot o'qish xuddi ro'yxatlardagi kabi ishlaydi: `0` va `-1` indekslar, `[start:stop]` kesimlari, `len()`, `in`, hamda ikkita xavfsiz metod — `.index()` va `.count()`.\n\n### Dasturlashda bu nima uchun kerak?\nOylar yoki hafta kunlari kortejidan birinchi oyni `[0]`, oxirgisini `[-1]`, yoz oylarini `[5:8]` kesimi bilan olish yoki `.index()` orqali oy tartib raqamini topish juda qulay. Bularning hech biri kortejga zarar yetkazmaydi.\n\n### Qanday ishlatiladi?\n- `kortej[0]` va `kortej[-1]` — birinchi va oxirgi element.\n- `kortej[2:5]` — kortej kesimi **ham kortej qaytaradi** (`(...)`).\n- `len(kortej)` va `x in kortej` — uzunlik va bor-yo'qligini tekshirish.\n- `tuple` da **faqat ikkita metod** bor: `.index(x)` va `.count(x)`.",
+        "kaa": "### Bul ne?\nKortejden maǵlıwmat oqıw dizimdegidey isleydi: `0` hám `-1` indeksler, `[start:stop]` kesimler, `len()`, `in`, sonday-aq eki qáwipsiz metod — `.index()` hám `.count()`.\n\n### Programmalastırıwda bul ne ushın kerek?\nAylar yamasa hápte kúnleri kortejinen birinshi aydı `[0]`, aqırǵısın `[-1]`, jaz ayların `[5:8]` kesimi menen alıw yamasa `.index()` arqalı aydıń indeksin tabıw júdá qolaylı. Bulardıń hesh biri kortejge qol tiygizbeydi.\n\n### Qalay qollanıladı?\n- `kortej[0]` hám `kortej[-1]` — birinshi hám aqırǵı element.\n- `kortej[2:5]` — kortej kesimi **de kortej qaytaradı** (`(...)`).\n- `len(kortej)` hám `x in kortej` — uzınlıq hám bar-joqlıǵın tekseriw.\n- `tuple` da **tek eki metod** bar: `.index(x)` hám `.count(x)`."
+      },
+      "code_examples": [
+        {
+          "title_ru": "Индексы, срез, len, in, index и count на кортеже",
+          "title_uz": "Kortejda indeks, kesim, len, in, index va count",
+          "title_kaa": "Kortejde indeks, kesim, len, in, index hám count",
+          "code_ru": "dni = (\"Пн\", \"Вт\", \"Ср\", \"Чт\", \"Пт\", \"Сб\", \"Вс\")\nprint(dni[0])\nprint(dni[-1])\nprint(dni[5:])\nprint(len(dni))\nprint(\"Ср\" in dni)\nprint(dni.index(\"Пт\"))\nprint(dni.count(\"Пн\"))",
+          "code_uz": "kunlar = (\"Du\", \"Se\", \"Ch\", \"Pa\", \"Ju\", \"Sh\", \"Ya\")\nprint(kunlar[0])\nprint(kunlar[-1])\nprint(kunlar[5:])\nprint(len(kunlar))\nprint(\"Ch\" in kunlar)\nprint(kunlar.index(\"Ju\"))\nprint(kunlar.count(\"Du\"))",
+          "code_kaa": "kunler = (\"Dú\", \"Si\", \"Sá\", \"Pi\", \"Ju\", \"Sh\", \"Ek\")\nprint(kunler[0])\nprint(kunler[-1])\nprint(kunler[5:])\nprint(len(kunler))\nprint(\"Sá\" in kunler)\nprint(kunler.index(\"Ju\"))\nprint(kunler.count(\"Dú\"))",
+          "output_ru": "Пн\nВс\n('Сб', 'Вс')\n7\nTrue\n4\n1",
+          "output_uz": "Du\nYa\n('Sh', 'Ya')\n7\nTrue\n4\n1",
+          "output_kaa": "Dú\nEk\n('Sh', 'Ek')\n7\nTrue\n4\n1"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какие методы есть у кортежа (tuple)?",
+            "uz": "Kortejda (tuple) qaysi metodlar mavjud?",
+            "kaa": "Kortejde (tuple) qaysı metodlar bar?"
+          },
+          "hint": {
+            "ru": "Всего два метода чтения, которые не меняют кортеж.",
+            "uz": "Kortejni o'zgartirmaydigan faqat ikkita o'qish metodi.",
+            "kaa": "Kortejdi ózgertpeytuǵın tek eki oqıw metodı."
+          },
+          "explanation": {
+            "ru": "У tuple есть только index() и count().",
+            "uz": "tuple da faqat index() va count() metodlari bor.",
+            "kaa": "tuple da tek index() hám count() metodları bar."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "append() и remove()",
+                  "uz": "append() va remove()",
+                  "kaa": "append() hám remove()"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "Только index() и count()",
+                  "uz": "Faqat index() va count()",
+                  "kaa": "Tek index() hám count()"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "sort() и reverse()",
+                  "uz": "sort() va reverse()",
+                  "kaa": "sort() hám reverse()"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "У tuple нет никаких методов",
+                  "uz": "tuple da hech qanday metod yo'q",
+                  "kaa": "tuple da hesh qanday metod joq"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какой тип данных возвращает срез кортежа t[1:3]?",
+            "uz": "t[1:3] kortej kesimi qaysi ma'lumot turini qaytaradi?",
+            "kaa": "t[1:3] kortej kesimi qaysı maǵlıwmat túrin qaytaradı?"
+          },
+          "hint": {
+            "ru": "Срез всегда возвращает тот же тип коллекции.",
+            "uz": "Kesim har doim o'sha kolleksiya turini qaytaradi.",
+            "kaa": "Kesim hár dayım sol kollekciya túrin qaytaradı."
+          },
+          "explanation": {
+            "ru": "Срез кортежа возвращает новый кортеж (tuple).",
+            "uz": "Kortej kesimi yangi kortej (tuple) qaytaradi.",
+            "kaa": "Kortej kesimi jańa kortej (tuple) qaytaradı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "list",
+                  "uz": "list",
+                  "kaa": "list"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "tuple",
+                  "uz": "tuple",
+                  "kaa": "tuple"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "str",
+                  "uz": "str",
+                  "kaa": "str"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "int",
+                  "uz": "int",
+                  "kaa": "int"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Что вернёт выражение (5, 4, 5, 3).count(5)?",
+            "uz": "(5, 4, 5, 3).count(5) ifodasi nimani qaytaradi?",
+            "kaa": "(5, 4, 5, 3).count(5) ańlatpası neni qaytaradı?"
+          },
+          "hint": {
+            "ru": "Посчитайте, сколько раз 5 встречается в кортеже.",
+            "uz": "Kortejda 5 necha marta uchrashini sanang.",
+            "kaa": "Kortejde 5 neshe márte ushrasıwın sanań."
+          },
+          "explanation": {
+            "ru": "Пятёрка встречается 2 раза.",
+            "uz": "5 soni 2 marta uchraydi.",
+            "kaa": "5 sanı 2 márte ushırasadı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "0",
+                  "uz": "0",
+                  "kaa": "0"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "2",
+                  "uz": "2",
+                  "kaa": "2"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "3",
+                  "uz": "3",
+                  "kaa": "3"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "TypeError",
+                  "uz": "TypeError",
+                  "kaa": "TypeError"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Обратите внимание: t[1:3] выводится в круглых скобках.",
+            "uz": "E'tibor bering: t[1:3] dumaloq qavslarda chiqadi.",
+            "kaa": "Itibar beriń: t[1:3] ápiwayı qawsırmalarda shıǵadı."
+          },
+          "explanation": {
+            "ru": "t[0] -> 10, t[-1] -> 40, t[1:3] -> (20, 30).",
+            "uz": "t[0] -> 10, t[-1] -> 40, t[1:3] -> (20, 30).",
+            "kaa": "t[0] -> 10, t[-1] -> 40, t[1:3] -> (20, 30)."
+          },
+          "code_snippet": "t = (10, 20, 30, 40)\nprint(t[0])\nprint(t[-1])\nprint(t[1:3])",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "10\n40\n(20, 30)"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет эта программа?",
+            "uz": "Ushbu dastur nimani chiqaradi?",
+            "kaa": "Bul baǵdarlama neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Индекс \"C\" равен 2, а \"B\" в кортеже дважды.",
+            "uz": "\"C\" ning indeksi 2, \"B\" esa kortejda 2 marta.",
+            "kaa": "\"C\" tiń indeksi 2, \"B\" bolsa kortejde 2 márte."
+          },
+          "explanation": {
+            "ru": "Получаем 4, True, 2, 2.",
+            "uz": "Natija: 4, True, 2, 2.",
+            "kaa": "Nátiyje: 4, True, 2, 2."
+          },
+          "code_snippet": "k = (\"A\", \"B\", \"C\", \"B\")\nprint(len(k))\nprint(\"C\" in k)\nprint(k.index(\"C\"))\nprint(k.count(\"B\"))",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "4\nTrue\n2\n2"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 6,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Вставьте метод, чтобы узнать индекс элемента \"Март\" в кортеже.",
+            "uz": "Kortejdagi \"Mart\" elementining indeksini topadigan metodni yozing.",
+            "kaa": "Kortejdegi \"Mart\" elementiniń indeksin tabatuǵın metodtı jazıń."
+          },
+          "hint": {
+            "ru": "Метод так и называется: index.",
+            "uz": "Metod nomi: index.",
+            "kaa": "Metod atı: index."
+          },
+          "explanation": {
+            "ru": "aylar.index(\"Mart\") вернёт позицию элемента.",
+            "uz": "oylar.index(\"Mart\") element o'rnini qaytaradi.",
+            "kaa": "aylar.index(\"Mart\") element ornın qaytaradı."
+          },
+          "code_snippet": {
+            "ru": "print(mesyatsy.____(\"Март\"))",
+            "uz": "print(oylar.____(\"Mart\"))",
+            "kaa": "print(aylar.____(\"Mart\"))"
+          },
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "index"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Вставьте метод, который посчитает, сколько раз число 5 встречается в кортеже.",
+            "uz": "Kortejda 5 soni necha marta uchrashini sanaydigan metodni yozing.",
+            "kaa": "Kortejde 5 sanı neshe márte ushrasıwın sanaytuǵın metodtı jazıń."
+          },
+          "hint": {
+            "ru": "Второй из двух методов tuple.",
+            "uz": "tuple ning ikki metodidan ikkinchisi.",
+            "kaa": "tuple dıń eki metodınıń ekinshisi."
+          },
+          "explanation": {
+            "ru": ".count(5) подсчитывает вхождения.",
+            "uz": ".count(5) uchrashlar sonini sanaydi.",
+            "kaa": ".count(5) ushrasıwlar sanın sanaydı."
+          },
+          "code_snippet": {
+            "ru": "print(otsenki.____(5))",
+            "uz": "print(baholar.____(5))",
+            "kaa": "print(bahalar.____(5))"
+          },
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "count"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 8,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дан кортеж dni = (\"Пн\", \"Вт\", \"Ср\", \"Чт\", \"Пт\", \"Сб\", \"Вс\"). Выведите в 3 строках: первый день [0], последний [-1] и выходные [5:].",
+            "uz": "kunlar = (\"Du\", \"Se\", \"Ch\", \"Pa\", \"Ju\", \"Sh\", \"Ya\") berilgan. 3 qatorda: birinchi kun [0], oxirgi [-1] va dam olish kunlari [5:] ni chiqaring.",
+            "kaa": "kunler = (\"Dú\", \"Si\", \"Sá\", \"Pi\", \"Ju\", \"Sh\", \"Ek\") berilgen. 3 qatarda: birinshi kún [0], aqırǵı [-1] hám dem alıs kúnleri [5:] nı shıǵarıń."
+          },
+          "hint": {
+            "ru": "Используйте [0], [-1] и [5:].",
+            "uz": "[0], [-1] va [5:] dan foydalaning.",
+            "kaa": "[0], [-1] hám [5:] den paydalanıń."
+          },
+          "explanation": {
+            "ru": "Срез [5:] вернул кортеж выходных дней.",
+            "uz": "[5:] kesimi dam olish kunlari kortejini qaytardi.",
+            "kaa": "[5:] kesimi dem alıs kúnleri kortejin qaytardı."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "dni = (\"Пн\", \"Вт\", \"Ср\", \"Чт\", \"Пт\", \"Сб\", \"Вс\")\n",
+              "uz": "kunlar = (\"Du\", \"Se\", \"Ch\", \"Pa\", \"Ju\", \"Sh\", \"Ya\")\n",
+              "kaa": "kunler = (\"Dú\", \"Si\", \"Sá\", \"Pi\", \"Ju\", \"Sh\", \"Ek\")\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "Пн\nВс\n('Сб', 'Вс')",
+                "required_patterns": [
+                  "\\[0\\]",
+                  "\\[-1\\]",
+                  "\\[5:\\]"
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['Пн', 'Вс', \"('Сб', 'Вс')\"]"
+              },
+              "uz": {
+                "expected_output": "Du\nYa\n('Sh', 'Ya')",
+                "required_patterns": [
+                  "\\[0\\]",
+                  "\\[-1\\]",
+                  "\\[5:\\]"
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['Du', 'Ya', \"('Sh', 'Ya')\"]"
+              },
+              "kaa": {
+                "expected_output": "Dú\nEk\n('Sh', 'Ek')",
+                "required_patterns": [
+                  "\\[0\\]",
+                  "\\[-1\\]",
+                  "\\[5:\\]"
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['Dú', 'Ek', \"('Sh', 'Ek')\"]"
+              }
+            }
+          }
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дан кортеж bally = (5, 4, 5, 3, 5). Выведите в 3 строках: длину кортежа (len), сколько раз встречается 5 (.count) и индекс тройки (.index).",
+            "uz": "ballar = (5, 4, 5, 3, 5) berilgan. 3 qatorda: uzunligini (len), 5 necha marta uchrashini (.count) va 3 ning indeksini (.index) chiqaring.",
+            "kaa": "ballar = (5, 4, 5, 3, 5) berilgen. 3 qatarda: uzınlıǵın (len), 5 neshe márte ushrasıwın (.count) hám 3 tiń indeksin (.index) shıǵarıń."
+          },
+          "hint": {
+            "ru": "Вызовите len(), .count(5) и .index(3).",
+            "uz": "len(), .count(5) va .index(3) ni chaqiring.",
+            "kaa": "len(), .count(5) hám .index(3) ti shaqırıń."
+          },
+          "explanation": {
+            "ru": "Длина 5, пятёрок 3, индекс тройки 3.",
+            "uz": "Uzunligi 5, beshlar 3 ta, 3 ning indeksi 3.",
+            "kaa": "Uzınlıǵı 5, besler 3 dane, 3 tiń indeksi 3."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "bally = (5, 4, 5, 3, 5)\n",
+              "uz": "ballar = (5, 4, 5, 3, 5)\n",
+              "kaa": "ballar = (5, 4, 5, 3, 5)\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "5\n3\n3",
+                "required_patterns": [
+                  "len\\(",
+                  "\\.count\\(",
+                  "\\.index\\("
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['5', '3', '3']"
+              },
+              "uz": {
+                "expected_output": "5\n3\n3",
+                "required_patterns": [
+                  "len\\(",
+                  "\\.count\\(",
+                  "\\.index\\("
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['5', '3', '3']"
+              },
+              "kaa": {
+                "expected_output": "5\n3\n3",
+                "required_patterns": [
+                  "len\\(",
+                  "\\.count\\(",
+                  "\\.index\\("
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['5', '3', '3']"
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дан кортеж sezony = (\"Зима\", \"Весна\", \"Лето\", \"Осень\"). Выведите в 2 строках: есть ли \"Лето\" в sezony (in) и срез первых двух сезонов [:2].",
+            "uz": "fasllar = (\"Qish\", \"Bahor\", \"Yoz\", \"Kuz\") berilgan. 2 qatorda: fasllar da \"Yoz\" borligini (in) va birinchi ikki fasl kesimi [:2] ni chiqaring.",
+            "kaa": "pasillar = (\"Qıs\", \"Báhár\", \"Jaz\", \"Gúz\") berilgen. 2 qatarda: pasillar da \"Jaz\" bar ekenligin (in) hám birinshi eki pasıl kesimi [:2] nı shıǵarıń."
+          },
+          "hint": {
+            "ru": "Напишите print(\"Лето\" in sezony) и print(sezony[:2]).",
+            "uz": "print(\"Yoz\" in fasllar) va print(fasllar[:2]) deb yozing.",
+            "kaa": "print(\"Jaz\" in pasillar) hám print(pasillar[:2]) dep jazıń."
+          },
+          "explanation": {
+            "ru": "Оператор in и срезы работают с кортежами точно так же, как со списками.",
+            "uz": "in operatori va kesimlar kortejlarda ham ro'yxatlardagidek ishlaydi.",
+            "kaa": "in operatorı hám kesimler kortejlerde de dizimdegidey isleydi."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "sezony = (\"Зима\", \"Весна\", \"Лето\", \"Осень\")\n",
+              "uz": "fasllar = (\"Qish\", \"Bahor\", \"Yoz\", \"Kuz\")\n",
+              "kaa": "pasillar = (\"Qıs\", \"Báhár\", \"Jaz\", \"Gúz\")\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "True\n('Зима', 'Весна')",
+                "required_patterns": [
+                  "\\bin\\b",
+                  "\\[:2\\]"
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['True', \"('Зима', 'Весна')\"]"
+              },
+              "uz": {
+                "expected_output": "True\n('Qish', 'Bahor')",
+                "required_patterns": [
+                  "\\bin\\b",
+                  "\\[:2\\]"
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['True', \"('Qish', 'Bahor')\"]"
+              },
+              "kaa": {
+                "expected_output": "True\n('Qıs', 'Báhár')",
+                "required_patterns": [
+                  "\\bin\\b",
+                  "\\[:2\\]"
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['True', \"('Qıs', 'Báhár')\"]"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": {
+        "ru": "Неизменяемость кортежа, преобразование через list() и операторы + и *",
+        "uz": "Kortejning o'zgarmasligi, list() orqali yangilash hamda + va *",
+        "kaa": "Kortejdiń ózgermeytuǵınlıǵı, list() arqalı jańalaw hám + penen *"
+      },
+      "theory": {
+        "ru": "### Что это такое?\nКортеж нельзя изменить напрямую: `k[0] = ...` вызывает `TypeError`, а `k.append()` — `AttributeError`. Но можно собрать **новый** кортеж с помощью `+`, `*` или временного списка `list(k)` → изменение → `tuple(...)`.\n\n### Зачем это нужно в программировании?\nИногда постоянный справочник (например, список цветов или тарифов) всё же нужно разово обновить при настройке программы. Понимание этого приёма помогает аккуратно создать обновлённую версию кортежа или объединить два кортежа без риска испортить старый. Если же менять приходится часто — лучше сразу выбрать `list`.\n\n### Как это используется?\n- `k[0] = ...` → `TypeError: 'tuple' object does not support item assignment`.\n- `k.append(...)` → `AttributeError: 'tuple' object has no attribute 'append'`.\n- **Обновление через список:** `vremennyy = list(tsveta)` → `vremennyy[1] = \"синий\"` → `tsveta = tuple(vremennyy)`.\n- **`+` и `*`:** `(1, 2) + (3, 4)` → `(1, 2, 3, 4)`, `(\"Ha\",) * 3` → `(\"Ha\", \"Ha\", \"Ha\")`.",
+        "uz": "### Bu nima?\nKortejni to'g'ridan-to'g'ri o'zgartirib bo'lmaydi: `k[0] = ...` `TypeError`, `k.append()` esa `AttributeError` beradi. Lekin `+`, `*` yoki vaqtincha `list(k)` → o'zgartirish → `tuple(...)` orqali **yangi** kortej yaratish mumkin.\n\n### Dasturlashda bu nima uchun kerak?\nBa'zan doimiy ro'yxatni (masalan, ranglar to'plamini) dastur sozlamasida bir marta yangilashga to'g'ri keladi. Bu usul eski kortejni buzmasdan yangi kortej tuzish imkonini beradi. Agar o'zgartirish tez-tez kerak bo'lsa — boshidan `list` oling.\n\n### Qanday ishlatiladi?\n- `k[0] = ...` → `TypeError`.\n- `k.append(...)` → `AttributeError`.\n- **Ro'yxat orqali yangilash:** `vaqtincha = list(ranglar)` → `vaqtincha[1] = \"ko'k\"` → `ranglar = tuple(vaqtincha)`.\n- **`+` va `*`:** `(1, 2) + (3, 4)` → `(1, 2, 3, 4)`, `(\"Ha\",) * 3` → `(\"Ha\", \"Ha\", \"Ha\")`.",
+        "kaa": "### Bul ne?\nKortejdi tikkeley ózgertip bolmaydı: `k[0] = ...` `TypeError`, `k.append()` bolsa `AttributeError` beredi. Biraq `+`, `*` yamasa waqtınsha `list(k)` → ózgertiw → `tuple(...)` arqalı **jańa** kortej jaratıw múmkin.\n\n### Programmalastırıwda bul ne ushın kerek?\nGeyde turaqlı maǵlıwmatlardı (mısalı, reńler toplamın) bir márte jańalawǵa tuwra keledi. Bul usıl eski kortejdi buzbastan jańa kortej dúziwge múmkinshilik beredi. Eger bunı jiyi islew kerek bolsa — basından `list` alıń.\n\n### Qalay qollanıladı?\n- `k[0] = ...` → `TypeError`.\n- `k.append(...)` → `AttributeError`.\n- **Dizim arqalı jańalaw:** `waqtinsha = list(renler)` → `waqtinsha[1] = \"kók\"` → `renler = tuple(waqtinsha)`.\n- **`+` hám `*`:** `(1, 2) + (3, 4)` → `(1, 2, 3, 4)`, `(\"Ha\",) * 3` → `(\"Ha\", \"Ha\", \"Ha\")`."
+      },
+      "code_examples": [
+        {
+          "title_ru": "Обновление кортежа через list() -> tuple()",
+          "title_uz": "Kortejni list() -> tuple() orqali yangilash",
+          "title_kaa": "Kortejdi list() -> tuple() arqalı jańalaw",
+          "code_ru": "tsveta = (\"красный\", \"жёлтый\", \"зелёный\")\nvremennyy = list(tsveta)\nvremennyy[1] = \"синий\"\ntsveta = tuple(vremennyy)\nprint(tsveta)",
+          "code_uz": "ranglar = (\"qizil\", \"sariq\", \"yashil\")\nvaqtincha = list(ranglar)\nvaqtincha[1] = \"ko'k\"\nranglar = tuple(vaqtincha)\nprint(ranglar)",
+          "code_kaa": "renler = (\"qızıl\", \"sarı\", \"jasıl\")\nwaqtinsha = list(renler)\nwaqtinsha[1] = \"kók\"\nrenler = tuple(waqtinsha)\nprint(renler)",
+          "output_ru": "('красный', 'синий', 'зелёный')",
+          "output_uz": "('qizil', \"ko'k\", 'yashil')",
+          "output_kaa": "('qızıl', 'kók', 'jasıl')"
+        },
+        {
+          "title_ru": "Операторы + и * для кортежей",
+          "title_uz": "Kortejlarda + va * operatorlari",
+          "title_kaa": "Kortejlerde + hám * operatorları",
+          "code_ru": "a = (1, 2, 3)\nb = a + (4, 5)\nprint(b)\nprint((\"Ha\",) * 3)",
+          "code_uz": "a = (1, 2, 3)\nb = a + (4, 5)\nprint(b)\nprint((\"Ha\",) * 3)",
+          "code_kaa": "a = (1, 2, 3)\nb = a + (4, 5)\nprint(b)\nprint((\"Ha\",) * 3)",
+          "output_ru": "(1, 2, 3, 4, 5)\n('Ha', 'Ha', 'Ha')",
+          "output_uz": "(1, 2, 3, 4, 5)\n('Ha', 'Ha', 'Ha')",
+          "output_kaa": "(1, 2, 3, 4, 5)\n('Ha', 'Ha', 'Ha')"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какая ошибка возникнет при попытке выполнить k = (1, 2, 3); k.append(4)?",
+            "uz": "k = (1, 2, 3); k.append(4) bajarilganda qanday xato chiqadi?",
+            "kaa": "k = (1, 2, 3); k.append(4) orınlanǵanda qanday qátelik shıǵadı?"
+          },
+          "hint": {
+            "ru": "У объекта tuple вообще нет атрибута (метода) append.",
+            "uz": "tuple obyektida append atributi (metodi) umuman yo'q.",
+            "kaa": "tuple obyektinde append atributı (metodı) ulıwma joq."
+          },
+          "explanation": {
+            "ru": "Возникнет AttributeError, а при k[0] = 9 — TypeError.",
+            "uz": "AttributeError chiqadi, k[0] = 9 da esa TypeError.",
+            "kaa": "AttributeError shıǵadı, k[0] = 9 da bolsa TypeError."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "IndexError",
+                  "uz": "IndexError",
+                  "kaa": "IndexError"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "AttributeError",
+                  "uz": "AttributeError",
+                  "kaa": "AttributeError"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "ValueError",
+                  "uz": "ValueError",
+                  "kaa": "ValueError"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "Ошибки не будет",
+                  "uz": "Xato bo'lmaydi",
+                  "kaa": "Qáte bolmaydı"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Как правильно получить обновлённый кортеж, если нужно поменять один элемент?",
+            "uz": "Agar bitta elementni o'zgartirish kerak bo'lsa, yangilangan kortejni qanday to'g'ri olish mumkin?",
+            "kaa": "Eger bir elementti ózgertiw kerek bolsa, jańalanǵan kortejdi qalay durıs alıw múmkin?"
+          },
+          "hint": {
+            "ru": "Временно перевести в list, изменить элемент и вернуть в tuple.",
+            "uz": "Vaqtincha list ga aylantirib, o'zgartirib, yana tuple ga qaytarish.",
+            "kaa": "Waqtınsha list ke aylandırıp, ózgertip, jáne tuple ǵa qaytarıw."
+          },
+          "explanation": {
+            "ru": "Приём list(k) -> изменение -> tuple(...) создаёт новый кортеж.",
+            "uz": "list(k) -> o'zgartirish -> tuple(...) yangi kortej yaratadi.",
+            "kaa": "list(k) -> ózgertiw -> tuple(...) jańa kortej jaratadı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "k[0] = 5",
+                  "uz": "k[0] = 5",
+                  "kaa": "k[0] = 5"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "list(k) -> изменить -> tuple(...)",
+                  "uz": "list(k) -> o'zgartirish -> tuple(...)",
+                  "kaa": "list(k) -> ózgertiw -> tuple(...)"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "k.replace(0, 5)",
+                  "uz": "k.replace(0, 5)",
+                  "kaa": "k.replace(0, 5)"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "k.insert(0, 5)",
+                  "uz": "k.insert(0, 5)",
+                  "kaa": "k.insert(0, 5)"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Как добавить число 4 к кортежу a = (1, 2, 3) с помощью оператора +?",
+            "uz": "+ operatori yordamida a = (1, 2, 3) kortejiga 4 sonini qanday qo'shish mumkin?",
+            "kaa": "+ operatorı járdeminde a = (1, 2, 3) kortejine 4 sanın qalay qosıw múmkin?"
+          },
+          "hint": {
+            "ru": "Складывать кортеж можно только с кортежем (даже из 1 элемента)!",
+            "uz": "Kortejni faqat kortejga qo'shish mumkin (hatto 1 elementli bo'lsa ham)!",
+            "kaa": "Kortejdi tek kortejge qosıw múmkin (hátte 1 elementli bolsa da)!"
+          },
+          "explanation": {
+            "ru": "a + (4,) складывает два кортежа, а a + (4) вызовет TypeError.",
+            "uz": "a + (4,) ikki kortejni qo'shadi, a + (4) esa TypeError beradi.",
+            "kaa": "a + (4,) eki kortejdi qosadı, a + (4) bolsa TypeError beredi."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "a + 4",
+                  "uz": "a + 4",
+                  "kaa": "a + 4"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "a + (4)",
+                  "uz": "a + (4)",
+                  "kaa": "a + (4)"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "a + (4,)",
+                  "uz": "a + (4,)",
+                  "kaa": "a + (4,)"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "a.append(4)",
+                  "uz": "a.append(4)",
+                  "kaa": "a.append(4)"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "c"
+          }
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Сначала превращаем в список, меняем второй элемент, возвращаем в кортеж.",
+            "uz": "Avval ro'yxatga o'tkazamiz, ikkinchi elementni almashtiramiz, yana kortej qilamiz.",
+            "kaa": "Dáslep dizimge ótkeremiz, ekinshi elementti almastıramız, jáne kortej etemiz."
+          },
+          "explanation": {
+            "ru": "Получается ('A', 'X', 'C').",
+            "uz": "('A', 'X', 'C') hosil bo'ladi.",
+            "kaa": "('A', 'X', 'C') payda boladı."
+          },
+          "code_snippet": "k = (\"A\", \"B\", \"C\")\ns = list(k)\ns[1] = \"X\"\nk = tuple(s)\nprint(k)",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "('A', 'X', 'C')"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет эта программа?",
+            "uz": "Ushbu dastur nimani chiqaradi?",
+            "kaa": "Bul baǵdarlama neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Оператор * повторяет элементы кортежа, а + объединяет два кортежа.",
+            "uz": "* elementi takrorlaydi, + esa ikki kortejni birlashtiradi.",
+            "kaa": "* elementi tákirarlaydı, + bolsa eki kortejdi biriktiredi."
+          },
+          "explanation": {
+            "ru": "Выводится (1, 2, 3, 4) и ('OK', 'OK', 'OK').",
+            "uz": "(1, 2, 3, 4) va ('OK', 'OK', 'OK') chiqadi.",
+            "kaa": "(1, 2, 3, 4) hám ('OK', 'OK', 'OK') shıǵadı."
+          },
+          "code_snippet": "print((1, 2) + (3, 4))\nprint((\"OK\",) * 3)",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "(1, 2, 3, 4)\n('OK', 'OK', 'OK')"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 6,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Вставьте функцию, чтобы превратить кортеж k во временный изменяемый список.",
+            "uz": "k kortejini vaqtinchalik o'zgaruvchan ro'yxatga aylantiradigan funksiyani yozing.",
+            "kaa": "k kortejin waqtınsha ózgeretuǵın dizimge aylandıratuǵın funkciyanı jazıń."
+          },
+          "hint": {
+            "ru": "Имя типа списка в Python.",
+            "uz": "Python da ro'yxat turining nomi.",
+            "kaa": "Pythonda dizim túriniń atı."
+          },
+          "explanation": {
+            "ru": "list(k) создаёт изменяемый список из элементов кортежа.",
+            "uz": "list(k) kortej elementlaridan o'zgaruvchan ro'yxat yaratadi.",
+            "kaa": "list(k) kortej elementlerinen ózgeretuǵın dizim jaratadı."
+          },
+          "code_snippet": "s = ____(k)",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "list"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Допишите одноэлементный кортеж (\"Вс\",), чтобы добавить воскресенье к кортежу дней.",
+            "uz": "Kunlar kortejiga \"Ya\" ni qo'shish uchun bitta elementli (\"Ya\",) kortejini to'ldiring.",
+            "kaa": "Kúnler kortejine \"Ek\" ti qosıw ushın bir elementli (\"Ek\",) kortejin toltırıń."
+          },
+          "hint": {
+            "ru": "После строки нужна запятая!",
+            "uz": "Satrdan keyin vergul kerak!",
+            "kaa": "Tekstten keyin útir kerek!"
+          },
+          "explanation": {
+            "ru": "Только с запятой (\"Вс\",) является кортежем.",
+            "uz": "Faqat vergul bilan (\"Ya\",) kortej bo'ladi.",
+            "kaa": "Tek útir menen (\"Ek\",) kortej boladı."
+          },
+          "code_snippet": {
+            "ru": "vse = (\"Сб\",) + (\"Вс\"____)",
+            "uz": "hammasi = (\"Sh\",) + (\"Ya\"____)",
+            "kaa": "barligi = (\"Sh\",) + (\"Ek\"____)"
+          },
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              ","
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 8,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дан кортеж tsveta = (\"красный\", \"жёлтый\", \"зелёный\"). Преобразуйте его в список vremennyy, замените \"жёлтый\" на \"синий\", верните обратно в tsveta через tuple() и выведите tsveta.",
+            "uz": "ranglar = (\"qizil\", \"sariq\", \"yashil\") berilgan. Uni vaqtincha ro'yxatiga aylantirib \"sariq\" ni \"ko'k\" ga almashtiring, tuple() bilan ranglar ga qaytaring va chiqaring.",
+            "kaa": "renler = (\"qızıl\", \"sarı\", \"jasıl\") berilgen. Onı waqtinsha dizimine aylandırıp \"sarı\" nı \"kók\" ke almastırıń, tuple() penen renler ge qaytarıń hám shıǵarıń."
+          },
+          "hint": {
+            "ru": "vremennyy = list(tsveta); vremennyy[1] = \"синий\"; tsveta = tuple(vremennyy).",
+            "uz": "vaqtincha = list(ranglar); vaqtincha[1] = \"ko'k\"; ranglar = tuple(vaqtincha).",
+            "kaa": "waqtinsha = list(renler); waqtinsha[1] = \"kók\"; renler = tuple(waqtinsha)."
+          },
+          "explanation": {
+            "ru": "Вы безопасно создали обновлённый кортеж через временный список.",
+            "uz": "Siz vaqtinchalik ro'yxat orqali yangilangan kortej yaratdingiz.",
+            "kaa": "Siz waqtınsha dizim arqalı jańalanǵan kortej jarattıńız."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "tsveta = (\"красный\", \"жёлтый\", \"зелёный\")\n",
+              "uz": "ranglar = (\"qizil\", \"sariq\", \"yashil\")\n",
+              "kaa": "renler = (\"qızıl\", \"sarı\", \"jasıl\")\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "('красный', 'синий', 'зелёный')",
+                "required_patterns": [
+                  "list\\(",
+                  "tuple\\("
+                ],
+                "test_code": "assert tsveta == ('красный', 'синий', 'зелёный') and isinstance(tsveta, tuple)"
+              },
+              "uz": {
+                "expected_output": "('qizil', \"ko'k\", 'yashil')",
+                "required_patterns": [
+                  "list\\(",
+                  "tuple\\("
+                ],
+                "test_code": "assert ranglar == ('qizil', \"ko'k\", 'yashil') and isinstance(ranglar, tuple)"
+              },
+              "kaa": {
+                "expected_output": "('qızıl', 'kók', 'jasıl')",
+                "required_patterns": [
+                  "list\\(",
+                  "tuple\\("
+                ],
+                "test_code": "assert renler == ('qızıl', 'kók', 'jasıl') and isinstance(renler, tuple)"
+              }
+            }
+          }
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Даны кортежи a = (10, 20) и b = (30, 40). Объедините их через + в c, добавьте к c одноэлементный кортеж (50,) и выведите c.",
+            "uz": "a = (10, 20) va b = (30, 40) berilgan. Ularni + bilan c ga birlashtiring, c ga (50,) bitta elementli kortejini qo'shing va c ni chiqaring.",
+            "kaa": "a = (10, 20) hám b = (30, 40) berilgen. Olardı + penen c ǵa biriktiriń, c ǵa (50,) bir elementli kortejin qosıń hám c nı shıǵarıń."
+          },
+          "hint": {
+            "ru": "Напишите c = a + b + (50,).",
+            "uz": "c = a + b + (50,) deb yozing.",
+            "kaa": "c = a + b + (50,) dep jazıń."
+          },
+          "explanation": {
+            "ru": "Все 5 чисел объединились в новый кортеж (10, 20, 30, 40, 50).",
+            "uz": "Barcha 5 son yangi (10, 20, 30, 40, 50) kortejiga birlashdi.",
+            "kaa": "Barlıq 5 san jańa (10, 20, 30, 40, 50) kortejine birikti."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": "a = (10, 20)\nb = (30, 40)\nc = \n"
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "(10, 20, 30, 40, 50)",
+                "required_patterns": [
+                  "\\+",
+                  "50,"
+                ],
+                "test_code": "assert c == (10, 20, 30, 40, 50)"
+              },
+              "uz": {
+                "expected_output": "(10, 20, 30, 40, 50)",
+                "required_patterns": [
+                  "\\+",
+                  "50,"
+                ],
+                "test_code": "assert c == (10, 20, 30, 40, 50)"
+              },
+              "kaa": {
+                "expected_output": "(10, 20, 30, 40, 50)",
+                "required_patterns": [
+                  "\\+",
+                  "50,"
+                ],
+                "test_code": "assert c == (10, 20, 30, 40, 50)"
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Создайте кортеж из четырёх строк \"Python\" с помощью умножения * и одноэлементного кортежа (\"Python\",), сохраните в povtor и выведите его.",
+            "uz": "(\"Python\",) bitta elementli kortejini * operatori bilan 4 marta takrorlab takror o'zgaruvchisiga saqlang va chiqaring.",
+            "kaa": "(\"Python\",) bir elementli kortejin * operatorı menen 4 márte tákirarlap takirar ózgeriwshisine saqlań hám shıǵarıń."
+          },
+          "hint": {
+            "ru": "Используйте (\"Python\",) * 4.",
+            "uz": "(\"Python\",) * 4 dan foydalaning.",
+            "kaa": "(\"Python\",) * 4 ten paydalanıń."
+          },
+          "explanation": {
+            "ru": "Умножение одноэлементного кортежа быстро создаёт кортеж повторений.",
+            "uz": "Bitta elementli kortejni ko'paytirish takroriy kortejni tez yaratadi.",
+            "kaa": "Bir elementli kortejdi kóbeytiw tákirarlanıwshı kortejdi tez jaratadı."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "povtor = \nprint(povtor)\n",
+              "uz": "takror = \nprint(takror)\n",
+              "kaa": "takirar = \nprint(takirar)\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "('Python', 'Python', 'Python', 'Python')",
+                "required_patterns": [
+                  "\\*",
+                  ","
+                ],
+                "test_code": "assert povtor == ('Python', 'Python', 'Python', 'Python')"
+              },
+              "uz": {
+                "expected_output": "('Python', 'Python', 'Python', 'Python')",
+                "required_patterns": [
+                  "\\*",
+                  ","
+                ],
+                "test_code": "assert takror == ('Python', 'Python', 'Python', 'Python')"
+              },
+              "kaa": {
+                "expected_output": "('Python', 'Python', 'Python', 'Python')",
+                "required_patterns": [
+                  "\\*",
+                  ","
+                ],
+                "test_code": "assert takirar == ('Python', 'Python', 'Python', 'Python')"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": {
+        "ru": "Распаковка кортежей (Unpacking), *, обмен значений и divmod()",
+        "uz": "Kortejlarni ochish (Unpacking), *, qiymat almashtirish va divmod()",
+        "kaa": "Kortejlerdi ashıw (Unpacking), *, mánis almastırıw hám divmod()"
+      },
+      "theory": {
+        "ru": "### Что это такое?\n**Распаковка (Unpacking)** — это раздача элементов кортежа сразу в несколько переменных одной строкой (`shirota, dolgota = koordinata`).\n\n### Зачем это нужно в программировании?\nРаспаковка делает код чистым и выразительным: вместо непонятных `student[0]`, `student[1]` сразу получаете `imya, familiya, vozrast = student`. С её помощью в Python можно поменять значения двух переменных **в одну строку** (`a, b = b, a`) без третьей переменной, а также получать сразу два результата от функций вроде `divmod(135, 60)` (часы и минуты).\n\n### Как это используется?\n- **Точное совпадение:** число переменных слева должно совпадать с длиной кортежа, иначе будет `ValueError: too many values to unpack`.\n- **Звёздочка `*`:** собирает все оставшиеся элементы в **список (`list`)**, например: `pervyy, *ostalnye = (5, 4, 3, 5)`.\n- **Обмен значений:** `a, b = b, a`.\n- **`divmod(135, 60)`:** возвращает кортеж `(2, 15)` -> удобно распаковать `chasy, minuty = divmod(135, 60)`.",
+        "uz": "### Bu nima?\n**Kortejni ochish (Unpacking)** — kortej elementlarini bir qatorda bir nechta o'zgaruvchiga bo'lib berish (`kenglik, uzunlik = koordinata`).\n\n### Dasturlashda bu nima uchun kerak?\nBu kodni tushunarli qiladi: `student[0]`, `student[1]` o'rniga darhol `ism, familiya, yosh = student` olasiz. Python da ikki o'zgaruvchi qiymatini **bitta qatorda** (`a, b = b, a`) uchinchi o'zgaruvchisiz almashtirish, shuningdek `divmod(135, 60)` dan soat va daqiqani birdaniga ajratib olish mumkin.\n\n### Qanday ishlatiladi?\n- **Aniq tenglik:** chapdagi o'zgaruvchilar soni kortej uzunligiga teng bo'lishi shart (aks holda `ValueError`).\n- **Yulduzcha `*`:** qolgan barcha elementlarni **ro'yxatga (`list`)** yig'adi: `birinchi, *qolganlar = (5, 4, 3, 5)`.\n- **Qiymat almashtirish:** `a, b = b, a`.\n- **`divmod(135, 60)`:** `(2, 15)` kortejini qaytaradi -> `soat, daqiqa = divmod(135, 60)`.",
+        "kaa": "### Bul ne?\n**Kortejdi ashıw (Unpacking)** — kortej elementlerin bir qatarda bir neshe ózgeriwshige bólip beriw (`kenlik, uzinliq = koordinata`).\n\n### Programmalastırıwda bul ne ushın kerek?\nBul kodtı túsinikli etedi: `student[0]`, `student[1]` ornına dárhal `ati, familiyasi, jasi = student` alasız. Pythonda eki ózgeriwshiniń mánisin **bir qatarda** (`a, b = b, a`) úshinshi ózgeriwshisiz almastırıw, sonday-aq `divmod(135, 60)` tan saat hám minuttı birden ajıratıp alıw múmkin.\n\n### Qalay qollanıladı?\n- **Dál teńlik:** sheptegi ózgeriwshiler sanı kortej uzınlıǵına teń bolıwı shárt (bolmasa `ValueError`).\n- **Juldızsha `*`:** qalǵan barlıq elementlerdi **dizimge (`list`)** jıynaydı: `birinshi, *qalganlari = (5, 4, 3, 5)`.\n- **Mánis almastırıw:** `a, b = b, a`.\n- **`divmod(135, 60)`:** `(2, 15)` kortejin qaytaradı -> `saat, minut = divmod(135, 60)`."
+      },
+      "code_examples": [
+        {
+          "title_ru": "Распаковка, звёздочка * и обмен значений",
+          "title_uz": "Ochish, * belgisi va qiymatlarni almashtirish",
+          "title_kaa": "Ashıw, * belgisi hám mánislerdi almastırıw",
+          "code_ru": "student = (\"Айбек\", \"Курбанов\", 17)\nimya, familiya, vozrast = student\nprint(f\"{familiya} {imya}, {vozrast}\")\n\nbally = (5, 4, 3, 5)\npervyy, *ostalnye = bally\nprint(pervyy, ostalnye)\n\na = 5\nb = 10\na, b = b, a\nprint(a, b)",
+          "code_uz": "talaba = (\"Oybek\", \"Qurbonov\", 17)\nism, familiya, yosh = talaba\nprint(f\"{familiya} {ism}, {yosh}\")\n\nballar = (5, 4, 3, 5)\nbirinchi, *qolganlar = ballar\nprint(birinchi, qolganlar)\n\na = 5\nb = 10\na, b = b, a\nprint(a, b)",
+          "code_kaa": "student = (\"Aybek\", \"Qurbanov\", 17)\nati, familiyasi, jasi = student\nprint(f\"{familiyasi} {ati}, {jasi}\")\n\nbahalar = (5, 4, 3, 5)\nbirinshi, *qalganlari = bahalar\nprint(birinshi, qalganlari)\n\na = 5\nb = 10\na, b = b, a\nprint(a, b)",
+          "output_ru": "Курбанов Айбек, 17\n5 [4, 3, 5]\n10 5",
+          "output_uz": "Qurbonov Oybek, 17\n5 [4, 3, 5]\n10 5",
+          "output_kaa": "Qurbanov Aybek, 17\n5 [4, 3, 5]\n10 5"
+        },
+        {
+          "title_ru": "Функция divmod() возвращает кортеж",
+          "title_uz": "divmod() funksiyasi kortej qaytaradi",
+          "title_kaa": "divmod() funkciyası kortej qaytaradı",
+          "code_ru": "rezultat = divmod(135, 60)\nprint(rezultat, type(rezultat))\nchasy, minuty = divmod(135, 60)\nprint(chasy, minuty)",
+          "code_uz": "natija = divmod(135, 60)\nprint(natija, type(natija))\nsoat, daqiqa = divmod(135, 60)\nprint(soat, daqiqa)",
+          "code_kaa": "natiyje = divmod(135, 60)\nprint(natiyje, type(natiyje))\nsaat, minut = divmod(135, 60)\nprint(saat, minut)",
+          "output_ru": "(2, 15) <class 'tuple'>\n2 15",
+          "output_uz": "(2, 15) <class 'tuple'>\n2 15",
+          "output_kaa": "(2, 15) <class 'tuple'>\n2 15"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какой тип данных получает переменная со звёздочкой (*ostalnye) при распаковке кортежа?",
+            "uz": "Kortejni ochishda yulduzchali o'zgaruvchi (*qolganlar) qanday ma'lumot turini oladi?",
+            "kaa": "Kortejdi ashıwda juldızshalı ózgeriwshi (*qalganlari) qanday maǵlıwmat túrin aladı?"
+          },
+          "hint": {
+            "ru": "Обратите внимание: результат выводится в квадратных скобках [...].",
+            "uz": "E'tibor bering: natija kvadrat qavslar [...] ichida chiqadi.",
+            "kaa": "Itibar beriń: nátiyje kvadrat qawsırmalar [...] ishinde shıǵadı."
+          },
+          "explanation": {
+            "ru": "Переменная со звёздочкой * всегда собирает оставшиеся элементы в список (list).",
+            "uz": "Yulduzchali * o'zgaruvchi qolgan elementlarni har doim ro'yxat (list) sifatida saqlaydi.",
+            "kaa": "Juldızshalı * ózgeriwshi qalǵan elementlerdi hár dayım dizim (list) etip saqlaydı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "tuple",
+                  "uz": "tuple",
+                  "kaa": "tuple"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "list",
+                  "uz": "list",
+                  "kaa": "list"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "str",
+                  "uz": "str",
+                  "kaa": "str"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "int",
+                  "uz": "int",
+                  "kaa": "int"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Что произойдёт при выполнении: a, b = (1, 2, 3)?",
+            "uz": "a, b = (1, 2, 3) bajarilganda nima sodir bo'ladi?",
+            "kaa": "a, b = (1, 2, 3) orınlanǵanda ne júz beredi?"
+          },
+          "hint": {
+            "ru": "Слева 2 переменные, справа 3 значения.",
+            "uz": "Chapda 2 ta o'zgaruvchi, o'ngda 3 ta qiymat.",
+            "kaa": "Shepte 2 ózgeriwshi, ońda 3 mánis."
+          },
+          "explanation": {
+            "ru": "Количество не совпадает, поэтому Python выдаст ValueError.",
+            "uz": "Miqdor mos kelmagani uchun Python ValueError beradi.",
+            "kaa": "Sanı teń emesligi ushın Python ValueError beredi."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "b получит (2, 3)",
+                  "uz": "b (2, 3) ni oladi",
+                  "kaa": "b (2, 3) ti aladı"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "Ошибка ValueError",
+                  "uz": "ValueError xatosi",
+                  "kaa": "ValueError qáteligi"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "3 отбросится",
+                  "uz": "3 tashlab yuboriladi",
+                  "kaa": "3 taslap ketiledi"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "IndexError",
+                  "uz": "IndexError",
+                  "kaa": "IndexError"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какой тип данных возвращает встроенная функция divmod(135, 60)?",
+            "uz": "O'rnatilgan divmod(135, 60) funksiyasi qaysi ma'lumot turini qaytaradi?",
+            "kaa": "Ornatılǵan divmod(135, 60) funkciyası qaysı maǵlıwmat túrin qaytaradı?"
+          },
+          "hint": {
+            "ru": "Когда функция возвращает несколько значений, Python упаковывает их в неизменяемую коллекцию.",
+            "uz": "Funksiya bir nechta qiymat qaytarganda Python ularni o'zgarmas kolleksiyaga soladi.",
+            "kaa": "Funkciya bir neshe mánis qaytarǵanda Python olardı ózgermeytuǵın kollekciyaǵa saladı."
+          },
+          "explanation": {
+            "ru": "divmod() возвращает кортеж (tuple) из частного и остатка.",
+            "uz": "divmod() bo'linma va qoldiqdan iborat kortej (tuple) qaytaradi.",
+            "kaa": "divmod() bólinbe hám qaldıqtan turatuǵın kortej (tuple) qaytaradı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "list",
+                  "uz": "list",
+                  "kaa": "list"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "tuple",
+                  "uz": "tuple",
+                  "kaa": "tuple"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "dict",
+                  "uz": "dict",
+                  "kaa": "dict"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "int",
+                  "uz": "int",
+                  "kaa": "int"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Помните: переменная с * получает список оставшихся элементов.",
+            "uz": "Esda tuting: * li o'zgaruvchi qolgan elementlar ro'yxatini oladi.",
+            "kaa": "Este saqlań: * lı ózgeriwshi qalǵan elementler dizimin aladı."
+          },
+          "explanation": {
+            "ru": "x получит 10, а y — список [20, 30, 40].",
+            "uz": "x ga 10, y ga esa [20, 30, 40] ro'yxati tushadi.",
+            "kaa": "x qa 10, y ke bolsa [20, 30, 40] dizimi túsedi."
+          },
+          "code_snippet": "x, *y = (10, 20, 30, 40)\nprint(x)\nprint(y)",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "10\n[20, 30, 40]"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет программа с обменом значений и divmod()?",
+            "uz": "Qiymat almashtirish va divmod() ishlatilgan dastur nimani chiqaradi?",
+            "kaa": "Mánis almastırıw hám divmod() qollanılǵan baǵdarlama neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "125 // 60 = 2, остаток 5. И a, b меняются местами.",
+            "uz": "125 // 60 = 2, qoldiq 5. a va b esa o'rin almashadi.",
+            "kaa": "125 // 60 = 2, qaldıq 5. a hám b bolsa orın almasadı."
+          },
+          "explanation": {
+            "ru": "Получаем 20 10 и 2 5.",
+            "uz": "20 10 va 2 5 chiqadi.",
+            "kaa": "20 10 hám 2 5 shıǵadı."
+          },
+          "code_snippet": "a, b = 10, 20\na, b = b, a\nprint(a, b)\nc, m = divmod(125, 60)\nprint(c, m)",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "20 10\n2 5"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 6,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Добавьте символ перед ostatok, чтобы он забрал все остальные элементы кортежа кроме первого.",
+            "uz": "birinchi dan tashqari qolgan barcha elementlarni yig'ib olishi uchun qolgan oldiga belgi qo'ying.",
+            "kaa": "birinshi den basqa qalǵan barlıq elementlerdi jıynap alıwı ushın qalgan aldına belgi qoyıń."
+          },
+          "hint": {
+            "ru": "Знак звёздочки.",
+            "uz": "Yulduzcha belgisi.",
+            "kaa": "Juldızsha belgisi."
+          },
+          "explanation": {
+            "ru": "*ostatok собирает все оставшиеся значения в список.",
+            "uz": "*qolgan barcha qolgan qiymatlarni ro'yxatga yig'adi.",
+            "kaa": "*qalgan barlıq qalǵan mánislerdi dizimge jıynaydı."
+          },
+          "code_snippet": {
+            "ru": "pervyy, ____ostatok = (1, 2, 3, 4)",
+            "uz": "birinchi, ____qolgan = (1, 2, 3, 4)",
+            "kaa": "birinshi, ____qalgan = (1, 2, 3, 4)"
+          },
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "*"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Допишите обмен переменных в одну строку: после \"=\" переставьте переменные.",
+            "uz": "O'zgaruvchilarni bitta qatorda almashtiring: \"=\" dan keyin ikkinchi o'zgaruvchini yozing.",
+            "kaa": "Ózgeriwshilerdi bir qatarda almastırıń: \"=\" nan keyin ekinshi ózgeriwshini jazıń."
+          },
+          "hint": {
+            "ru": "Справа пишем y, x.",
+            "uz": "O'ng tomonda y, x yozamiz.",
+            "kaa": "Oń tárepte y, x jazamız."
+          },
+          "explanation": {
+            "ru": "x, y = y, x меняет значения за один шаг.",
+            "uz": "x, y = y, x bir qadamda qiymatlarni almashtiradi.",
+            "kaa": "x, y = y, x bir qádemde mánislerdi almastıradı."
+          },
+          "code_snippet": "x, y = y, ____",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "x"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 8,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дан кортеж koordinata = (42.46, 59.61). Распакуйте его в переменные shirota и dolgota одной строкой и выведите их в 2 строках.",
+            "uz": "koordinata = (42.46, 59.61) berilgan. Uni bir qatorda kenglik va uzunlik o'zgaruvchilariga oching va 2 qatorda chiqaring.",
+            "kaa": "koordinata = (42.46, 59.61) berilgen. Onı bir qatarda kenlik hám uzinliq ózgeriwshilerine ashıń hám 2 qatarda shıǵarıń."
+          },
+          "hint": {
+            "ru": "Напишите shirota, dolgota = koordinata.",
+            "uz": "kenglik, uzunlik = koordinata deb yozing.",
+            "kaa": "kenlik, uzinliq = koordinata dep jazıń."
+          },
+          "explanation": {
+            "ru": "Каждая координата попала в свою понятную переменную.",
+            "uz": "Har bir koordinata o'zining tushunarli o'zgaruvchisiga tushdi.",
+            "kaa": "Hár bir koordinata óziniń túsinikli ózgeriwshisine tústi."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "koordinata = (42.46, 59.61)\n",
+              "uz": "koordinata = (42.46, 59.61)\n",
+              "kaa": "koordinata = (42.46, 59.61)\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "42.46\n59.61",
+                "required_patterns": [
+                  "shirota\\s*,\\s*dolgota\\s*="
+                ],
+                "test_code": "assert shirota == 42.46 and dolgota == 59.61"
+              },
+              "uz": {
+                "expected_output": "42.46\n59.61",
+                "required_patterns": [
+                  "kenglik\\s*,\\s*uzunlik\\s*="
+                ],
+                "test_code": "assert kenglik == 42.46 and uzunlik == 59.61"
+              },
+              "kaa": {
+                "expected_output": "42.46\n59.61",
+                "required_patterns": [
+                  "kenlik\\s*,\\s*uzinliq\\s*="
+                ],
+                "test_code": "assert kenlik == 42.46 and uzinliq == 59.61"
+              }
+            }
+          }
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Даны a = \"Али\" и b = \"Мадина\". Поменяйте их значения местами одной строкой через кортежную распаковку (a, b = b, a) и выведите a и b в 2 строках.",
+            "uz": "a = \"Ali\" va b = \"Madina\" berilgan. Ularning qiymatlarini bir qatorda almashtiring (a, b = b, a) va 2 qatorda chiqaring.",
+            "kaa": "a = \"Ali\" hám b = \"Madina\" berilgen. Olardıń mánislerin bir qatarda almastırıń (a, b = b, a) hám 2 qatarda shıǵarıń."
+          },
+          "hint": {
+            "ru": "Напишите a, b = b, a.",
+            "uz": "a, b = b, a deb yozing.",
+            "kaa": "a, b = b, a dep jazıń."
+          },
+          "explanation": {
+            "ru": "Без временной переменной значения поменялись за один шаг.",
+            "uz": "Vaqtinchalik o'zgaruvchisiz qiymatlar bir qadamda almashdi.",
+            "kaa": "Waqtınsha ózgeriwshisiz mánisler bir qádemde almastı."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "a = \"Али\"\nb = \"Мадина\"\n",
+              "uz": "a = \"Ali\"\nb = \"Madina\"\n",
+              "kaa": "a = \"Ali\"\nb = \"Madina\"\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "Мадина\nАли",
+                "required_patterns": [
+                  "a\\s*,\\s*b\\s*=\\s*b\\s*,\\s*a"
+                ],
+                "test_code": "assert a == 'Мадина' and b == 'Али'"
+              },
+              "uz": {
+                "expected_output": "Madina\nAli",
+                "required_patterns": [
+                  "a\\s*,\\s*b\\s*=\\s*b\\s*,\\s*a"
+                ],
+                "test_code": "assert a == 'Madina' and b == 'Ali'"
+              },
+              "kaa": {
+                "expected_output": "Madina\nAli",
+                "required_patterns": [
+                  "a\\s*,\\s*b\\s*=\\s*b\\s*,\\s*a"
+                ],
+                "test_code": "assert a == 'Madina' and b == 'Ali'"
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Используя divmod(135, 60) и распаковку, сохраните часы и минуты в переменные chasy, minuty и выведите строку: 2 ч 15 мин.",
+            "uz": "divmod(135, 60) va ochishdan foydalanib soat, daqiqa o'zgaruvchilariga saqlang va 2 soat 15 daq deb chiqaring.",
+            "kaa": "divmod(135, 60) hám ashıwdan paydalanıp saat, minut ózgeriwshilerine saqlań hám 2 saat 15 min dep shıǵarıń."
+          },
+          "hint": {
+            "ru": "chasy, minuty = divmod(135, 60).",
+            "uz": "soat, daqiqa = divmod(135, 60).",
+            "kaa": "saat, minut = divmod(135, 60)."
+          },
+          "explanation": {
+            "ru": "divmod() удобно возвращает частное и остаток в одном кортеже.",
+            "uz": "divmod() bo'linma va qoldiqni bitta kortejda qaytaradi.",
+            "kaa": "divmod() bólinbe hám qaldıqtı bir kortejde qaytaradı."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "chasy, minuty = \n",
+              "uz": "soat, daqiqa = \n",
+              "kaa": "saat, minut = \n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "2 ч 15 мин",
+                "required_patterns": [
+                  "divmod\\("
+                ],
+                "test_code": "assert chasy == 2 and minuty == 15"
+              },
+              "uz": {
+                "expected_output": "2 soat 15 daq",
+                "required_patterns": [
+                  "divmod\\("
+                ],
+                "test_code": "assert soat == 2 and daqiqa == 15"
+              },
+              "kaa": {
+                "expected_output": "2 saat 15 min",
+                "required_patterns": [
+                  "divmod\\("
+                ],
+                "test_code": "assert saat == 2 and minut == 15"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": {
+        "ru": "List или Tuple: как выбрать и работать с постоянными данными",
+        "uz": "List yoki Tuple: qaysi birini tanlash va doimiy ma'lumotlar bilan ishlash",
+        "kaa": "List pe, tuple ma: qaysısın tańlaw hám turaqlı maǵlıwmatlar menen islesiw"
+      },
+      "theory": {
+        "ru": "### Что это такое?\nСравнение двух основных упорядоченных коллекций Python: изменяемого **`list`** (`[...]`) и неизменяемого **`tuple`** (`(...)`).\n\n### Зачем это нужно в программировании?\nУмение выбрать правильную структуру отличает уверенного разработчика: для корзины покупок или сообщений чата берут `list` (элементы постоянно добавляются и удаляются), а для дней недели, координат или тарифов — `tuple` (данные не должны меняться во время работы программы). С кортежами также отлично работают `.join()`, `sorted()` и `sum()`!\n\n### Как это используется?\n- **`list`:** запись `[1, 2, 3]`, можно менять, много методов (`.append`, `.remove`, `.sort`), **нельзя** использовать как ключ словаря.\n- **`tuple`:** запись `(1, 2, 3)`, менять нельзя, только `.count()` и `.index()`, **можно** использовать как ключ словаря.\n- **Переход от 1-based к 0-based:** пользователь вводит день `1..7`, а программист берёт `dni[nomer - 1]`.",
+        "uz": "### Bu nima?\nPython ning ikki asosiy tartibli kolleksiyasini taqqoslash: o'zgaruvchan **`list`** (`[...]`) va o'zgarmas **`tuple`** (`(...)`).\n\n### Dasturlashda bu nima uchun kerak?\nTo'g'ri strukturani tanlash dasturni xavfsiz qiladi: xarid savati yoki chat xabarlari uchun `list` (tez-tez o'zgaradi), hafta kunlari yoki koordinatalar uchun esa `tuple` (hech qachon o'zgarmaydi) tanlanadi. Kortejlar bilan `.join()`, `sorted()` va `sum()` ham bemalol ishlaydi!\n\n### Qanday ishlatiladi?\n- **`list`:** `[1, 2, 3]`, o'zgartirish mumkin, metodlari ko'p, lug'at kaliti **bo'la olmaydi**.\n- **`tuple`:** `(1, 2, 3)`, o'zgartirib bo'lmaydi, faqat `.count()` va `.index()`, lug'at kaliti **bo'la oladi**.\n- **1 dan 0 ga o'tish:** foydalanuvchi `1..7` kiritadi, kod esa `kunlar[raqam - 1]` ni oladi.",
+        "kaa": "### Bul ne?\nPythonnıń eki tiykarǵı tártipli kollekciyasın salıstırıw: ózgeretuǵın **`list`** (`[...]`) hám ózgermeytuǵın **`tuple`** (`(...)`).\n\n### Programmalastırıwda bul ne ushın kerek?\nDurıs strukturanı tańlaw baǵdarlamanı qáwipsiz etedi: satıp alıw dizimi yamasa chat xabarları ushın `list` (jiyi ózgeredi), hápte kúnleri yamasa koordinatalar ushın bolsa `tuple` (hesh qashan ózgermeydi) alınadı. Kortejler menen `.join()`, `sorted()` hám `sum()` da jaqsı isleydi!\n\n### Qalay qollanıladı?\n- **`list`:** `[1, 2, 3]`, ózgertiwge boladı, metodları kóp, sózlikte gilt **bola almaydı**.\n- **`tuple`:** `(1, 2, 3)`, ózgertiwge bolmaydı, tek `.count()` hám `.index()`, sózlikte gilt **bola aladı**.\n- **1 den 0 ge ótiw:** paydalanıwshı `1..7` kirgizedi, kod bolsa `kunler[nomer - 1]` di aladı."
+      },
+      "code_examples": [
+        {
+          "title_ru": "Работа со справочником дней недели на кортеже",
+          "title_uz": "Kortej asosida hafta kunlari bilan ishlash",
+          "title_kaa": "Kortej tiykarında hápte kúnleri menen islesiw",
+          "code_ru": "dni = (\"Пн\", \"Вт\", \"Ср\", \"Чт\", \"Пт\", \"Сб\", \"Вс\")\nnomer = 3\nprint(\"День:\", dni[nomer - 1])\nprint(\"Будни:\", \", \".join(dni[:5]))\nprint(\"Выходные:\", \", \".join(dni[5:]))",
+          "code_uz": "kunlar = (\"Du\", \"Se\", \"Ch\", \"Pa\", \"Ju\", \"Sh\", \"Ya\")\nraqam = 3\nprint(\"Kun:\", kunlar[raqam - 1])\nprint(\"Ish kunlari:\", \", \".join(kunlar[:5]))\nprint(\"Dam olish:\", \", \".join(kunlar[5:]))",
+          "code_kaa": "kunler = (\"Dú\", \"Si\", \"Sá\", \"Pi\", \"Ju\", \"Sh\", \"Ek\")\nnomer = 3\nprint(\"Kún:\", kunler[nomer - 1])\nprint(\"Jumıs kúnleri:\", \", \".join(kunler[:5]))\nprint(\"Dem alıs:\", \", \".join(kunler[5:]))",
+          "output_ru": "День: Ср\nБудни: Пн, Вт, Ср, Чт, Пт\nВыходные: Сб, Вс",
+          "output_uz": "Kun: Ch\nIsh kunlari: Du, Se, Ch, Pa, Ju\nDam olish: Sh, Ya",
+          "output_kaa": "Kún: Sá\nJumıs kúnleri: Dú, Si, Sá, Pi, Ju\nDem alıs: Sh, Ek"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Для каких данных лучше выбрать tuple вместо list?",
+            "uz": "Qaysi ma'lumotlar uchun list o'rniga tuple tanlagan ma'qul?",
+            "kaa": "Qaysı maǵlıwmatlar ushın list ornına tuple tańlaǵan durıs?"
+          },
+          "hint": {
+            "ru": "Выберите данные, которые не должны меняться во время работы программы.",
+            "uz": "Dastur ishlashi davomida o'zgarmasligi kerak bo'lgan ma'lumotni tanlang.",
+            "kaa": "Baǵdarlama islep turǵanda ózgermewi tiyis maǵlıwmattı tańlań."
+          },
+          "explanation": {
+            "ru": "Координаты города и дни недели постоянны — для них идеально подходит tuple.",
+            "uz": "Shahar koordinatalari va hafta kunlari o'zgarmas — ularga tuple mos keladi.",
+            "kaa": "Qala koordinataları hám hápte kúnleri turaqlı — olarǵa tuple sáykes keledi."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "Корзина товаров в магазине",
+                  "uz": "Do'kondagi xarid savati",
+                  "kaa": "Dúkandaǵı satıp alıw sebeti"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "Сообщения чата",
+                  "uz": "Chat xabarlari",
+                  "kaa": "Chat xabarları"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "Дни недели и координаты на карте",
+                  "uz": "Hafta kunlari va xarita koordinatalari",
+                  "kaa": "Hápte kúnleri hám karta koordinataları"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "Очередь задач на сегодня",
+                  "uz": "Bugungi vazifalar navbati",
+                  "kaa": "Búgingi tapsırmalar gezegi"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "c"
+          }
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Можно ли использовать tuple как ключ в словаре (dict)?",
+            "uz": "tuple ni lug'atda (dict) kalit sifatida ishlatish mumkinmi?",
+            "kaa": "tuple dı sózlikte (dict) gilt retinde qollanıwǵa bola ma?"
+          },
+          "hint": {
+            "ru": "Ключом словаря может быть только неизменяемый тип данных.",
+            "uz": "Lug'at kaliti faqat o'zgarmas ma'lumot turi bo'lishi mumkin.",
+            "kaa": "Sózlik gilti tek ózgermeytuǵın maǵlıwmat túri bola aladı."
+          },
+          "explanation": {
+            "ru": "Да! В отличие от list, кортеж неизменяем, поэтому может быть ключом словаря.",
+            "uz": "Ha! list dan farqli o'laroq, tuple o'zgarmas va kalit bo'la oladi.",
+            "kaa": "Awa! list ten parqlı túrde, tuple ózgermeydi hám gilt bola aladı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "Да, может, потому что tuple неизменяем",
+                  "uz": "Ha, mumkin, chunki tuple o'zgarmas",
+                  "kaa": "Awa, boladı, sebebi tuple ózgermeydi"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "Нет, только list может быть ключом",
+                  "uz": "Yo'q, faqat list kalit bo'ladi",
+                  "kaa": "Yaq, tek list gilt boladı"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "Только если в нём 1 элемент",
+                  "uz": "Faqat 1 ta element bo'lsa",
+                  "kaa": "Tek 1 element bolsa"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "Нет, ключом бывает только int",
+                  "uz": "Yo'q, kalit faqat int bo'ladi",
+                  "kaa": "Yaq, gilt tek int boladı"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "a"
+          }
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Если пользователь вводит номер дня недели (от 1 до 7), по какому индексу нужно брать день из кортежа dni?",
+            "uz": "Foydalanuvchi hafta kuni raqamini (1 dan 7 gacha) kiritsa, kunlar kortejidan qaysi indeks olinadi?",
+            "kaa": "Paydalanıwshı hápte kúni nomerin (1 den 7 ge shekem) kirgizse, kunler kortejinen qaysı indeks alınadı?"
+          },
+          "hint": {
+            "ru": "Индексы начинаются с 0, поэтому для 1-го дня нужен индекс 0.",
+            "uz": "Indekslar 0 dan boshlanadi, shuning uchun 1-kun uchun 0-indeks kerak.",
+            "kaa": "Indeksler 0 den baslanadı, sonlıqtan 1-kún ushın 0-indeks kerek."
+          },
+          "explanation": {
+            "ru": "Нужно вычесть единицу: dni[nomer - 1].",
+            "uz": "Birni ayirish kerak: kunlar[raqam - 1].",
+            "kaa": "Birdi alıw kerek: kunler[nomer - 1]."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "dni[nomer]",
+                  "uz": "kunlar[raqam]",
+                  "kaa": "kunler[nomer]"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "dni[nomer - 1]",
+                  "uz": "kunlar[raqam - 1]",
+                  "kaa": "kunler[nomer - 1]"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "dni[nomer + 1]",
+                  "uz": "kunlar[raqam + 1]",
+                  "kaa": "kunler[nomer + 1]"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "dni[-nomer]",
+                  "uz": "kunlar[-raqam]",
+                  "kaa": "kunler[-nomer]"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Функции sum() и sorted() отлично работают и с кортежами!",
+            "uz": "sum() va sorted() funksiyalari kortejlar bilan ham yaxshi ishlaydi!",
+            "kaa": "sum() hám sorted() funkciyaları kortejler menen de jaqsı isleydi!"
+          },
+          "explanation": {
+            "ru": "sum((30, 10, 20)) даёт 60, а sorted() возвращает отсортированный список [10, 20, 30].",
+            "uz": "sum((30, 10, 20)) 60 beradi, sorted() esa [10, 20, 30] ro'yxatini qaytaradi.",
+            "kaa": "sum((30, 10, 20)) 60 beredi, sorted() bolsa [10, 20, 30] dizimin qaytaradı."
+          },
+          "code_snippet": "bally = (30, 10, 20)\nprint(sum(bally))\nprint(sorted(bally))",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "60\n[10, 20, 30]"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет программа с join() по кортежу?",
+            "uz": "Kortej ustida join() ishlatilgan dastur nimani chiqaradi?",
+            "kaa": "Kortej ústinde join() qollanılǵan baǵdarlama neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Срез [:2] берёт первые два элемента кортежа и соединяет через \", \".",
+            "uz": "[:2] kesimi kortejning dastlabki ikki elementini \", \" bilan birlashtiradi.",
+            "kaa": "[:2] kesimi kortejdiń dáslepki eki elementin \", \" penen biriktiredi."
+          },
+          "explanation": {
+            "ru": "Выводится \"Пн, Вт\" (или \"Du, Se\" / \"Dú, Si\").",
+            "uz": "\"Du, Se\" chiqadi.",
+            "kaa": "\"Dú, Si\" shıǵadı."
+          },
+          "code_snippet": {
+            "ru": "dni = (\"Пн\", \"Вт\", \"Ср\")\nprint(\", \".join(dni[:2]))",
+            "uz": "kunlar = (\"Du\", \"Se\", \"Ch\")\nprint(\", \".join(kunlar[:2]))",
+            "kaa": "kunler = (\"Dú\", \"Si\", \"Sá\")\nprint(\", \".join(kunler[:2]))"
+          },
+          "options": {},
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "accepted": [
+                  "Пн, Вт"
+                ]
+              },
+              "uz": {
+                "accepted": [
+                  "Du, Se"
+                ]
+              },
+              "kaa": {
+                "accepted": [
+                  "Dú, Si"
+                ]
+              }
+            },
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 6,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Допишите индекс, чтобы при nomer = 1 выбрать первый элемент кортежа (индекс 0).",
+            "uz": "raqam = 1 bo'lganda kortejning birinchi elementini (0-indeks) olish uchun ifodani to'ldiring.",
+            "kaa": "nomer = 1 bolǵanda kortejdiń birinshi elementin (0-indeks) alıw ushın ańlatpanı toltırıń."
+          },
+          "hint": {
+            "ru": "Вычтите 1 из номера.",
+            "uz": "Raqamdan 1 ni ayiring.",
+            "kaa": "Nomerden 1 di alıń."
+          },
+          "explanation": {
+            "ru": "nomer - 1 переводит человеческий счёт (с 1) в компьютерный (с 0).",
+            "uz": "raqam - 1 odamlar sanog'ini (1 dan) kompyuter sanog'iga (0 dan) o'tkazadi.",
+            "kaa": "nomer - 1 adamlar sanawın (1 den) kompyuter sanawına (0 den) ótkeredi."
+          },
+          "code_snippet": {
+            "ru": "print(dni[____])",
+            "uz": "print(kunlar[____])",
+            "kaa": "print(kunler[____])"
+          },
+          "options": {},
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "accepted": [
+                  "nomer - 1",
+                  "nomer-1"
+                ]
+              },
+              "uz": {
+                "accepted": [
+                  "raqam - 1",
+                  "raqam-1"
+                ]
+              },
+              "kaa": {
+                "accepted": [
+                  "nomer - 1",
+                  "nomer-1"
+                ]
+              }
+            },
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Вставьте функцию, чтобы отсортировать элементы кортежа (без изменения самого кортежа).",
+            "uz": "Kortej elementlarini saralash uchun funksiyani yozing.",
+            "kaa": "Kortej elementlerin saralaw ushın funkciyanı jazıń."
+          },
+          "hint": {
+            "ru": "У кортежа нет метода .sort(), используйте встроенную функцию.",
+            "uz": "Kortejda .sort() metodi yo'q, o'rnatilgan funksiyani ishlating.",
+            "kaa": "Kortejde .sort() metodı joq, ornatılǵan funkciyanı qollanıń."
+          },
+          "explanation": {
+            "ru": "sorted(kortej) работает с любым кортежем.",
+            "uz": "sorted(kortej) har qanday kortejda ishlaydi.",
+            "kaa": "sorted(kortej) hár qanday kortejde isleydi."
+          },
+          "code_snippet": {
+            "ru": "print(____(tseny))",
+            "uz": "print(____(narxlar))",
+            "kaa": "print(____(bahalar))"
+          },
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "sorted"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 8,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Прочитайте номер дня недели (от 1 до 7) через int(input()) и выведите название этого дня из кортежа dni.",
+            "uz": "int(input()) orqali hafta kuni raqamini (1 dan 7 gacha) o'qing va kunlar kortejidan shu kun nomini chiqaring.",
+            "kaa": "int(input()) arqalı hápte kúni nomerin (1 den 7 ge shekem) oqıń hám kunler kortejinen sol kún atın shıǵarıń."
+          },
+          "hint": {
+            "ru": "Используйте dni[nomer - 1].",
+            "uz": "kunlar[raqam - 1] dan foydalaning.",
+            "kaa": "kunler[nomer - 1] den paydalanıń."
+          },
+          "explanation": {
+            "ru": "При вводе 5 индекс 4 выдает Пятницу.",
+            "uz": "5 kiritilganda 4-indeks Juma ni beradi.",
+            "kaa": "5 kirgizilgende 4-indeks Juma nı beredi."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "dni = (\"Понедельник\", \"Вторник\", \"Среда\", \"Четверг\", \"Пятница\", \"Суббота\", \"Воскресенье\")\nnomer = int(input())\n",
+              "uz": "kunlar = (\"Dushanba\", \"Seshanba\", \"Chorshanba\", \"Payshanba\", \"Juma\", \"Shanba\", \"Yakshanba\")\nraqam = int(input())\n",
+              "kaa": "kunler = (\"Dúyshembi\", \"Siyshembi\", \"Sárshembi\", \"Piyshembi\", \"Juma\", \"Shembi\", \"Ekshembi\")\nnomer = int(input())\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "Пятница",
+                "mock_inputs": [
+                  "5"
+                ],
+                "required_patterns": [
+                  "input\\(",
+                  "\\[.*-\\s*1\\]"
+                ],
+                "test_code": "assert __stdout__.strip() == 'Пятница'"
+              },
+              "uz": {
+                "expected_output": "Juma",
+                "mock_inputs": [
+                  "5"
+                ],
+                "required_patterns": [
+                  "input\\(",
+                  "\\[.*-\\s*1\\]"
+                ],
+                "test_code": "assert __stdout__.strip() == 'Juma'"
+              },
+              "kaa": {
+                "expected_output": "Juma",
+                "mock_inputs": [
+                  "5"
+                ],
+                "required_patterns": [
+                  "input\\(",
+                  "\\[.*-\\s*1\\]"
+                ],
+                "test_code": "assert __stdout__.strip() == 'Juma'"
+              }
+            }
+          }
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дан кортеж tseny = (15000, 8000, 22000). Выведите в 3 строках: сумму (sum), максимум (max) и отсортированный список (sorted).",
+            "uz": "narxlar = (15000, 8000, 22000) berilgan. 3 qatorda: yig'indini (sum), eng kattasini (max) va saralangan ro'yxatni (sorted) chiqaring.",
+            "kaa": "bahalar = (15000, 8000, 22000) berilgen. 3 qatarda: qosındını (sum), eń úlkenin (max) hám saralanǵan dizimdi (sorted) shıǵarıń."
+          },
+          "hint": {
+            "ru": "Вызовите sum(), max() и sorted().",
+            "uz": "sum(), max() va sorted() ni chaqiring.",
+            "kaa": "sum(), max() hám sorted() tı shaqırıń."
+          },
+          "explanation": {
+            "ru": "Статистические функции работают и с кортежами.",
+            "uz": "Statistika funksiyalari kortejlar bilan ham ishlaydi.",
+            "kaa": "Statistika funkciyaları kortejler menen de isleydi."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "tseny = (15000, 8000, 22000)\n",
+              "uz": "narxlar = (15000, 8000, 22000)\n",
+              "kaa": "bahalar = (15000, 8000, 22000)\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "45000\n22000\n[8000, 15000, 22000]",
+                "required_patterns": [
+                  "sum\\(",
+                  "max\\(",
+                  "sorted\\("
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['45000', '22000', '[8000, 15000, 22000]']"
+              },
+              "uz": {
+                "expected_output": "45000\n22000\n[8000, 15000, 22000]",
+                "required_patterns": [
+                  "sum\\(",
+                  "max\\(",
+                  "sorted\\("
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['45000', '22000', '[8000, 15000, 22000]']"
+              },
+              "kaa": {
+                "expected_output": "45000\n22000\n[8000, 15000, 22000]",
+                "required_patterns": [
+                  "sum\\(",
+                  "max\\(",
+                  "sorted\\("
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['45000', '22000', '[8000, 15000, 22000]']"
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дан кортеж dni = (\"Пн\", \"Вт\", \"Ср\", \"Чт\", \"Пт\", \"Сб\", \"Вс\"). Выведите в 2 строках рабочие дни (первые 5) и выходные (последние 2), соединённые через \" | \" с помощью .join().",
+            "uz": "kunlar = (\"Du\", \"Se\", \"Ch\", \"Pa\", \"Ju\", \"Sh\", \"Ya\") berilgan. 2 qatorda ish kunlari (birinchi 5 ta) va dam olish kunlarini (oxirgi 2 ta) \" | \" bilan .join() orqali chiqaring.",
+            "kaa": "kunler = (\"Dú\", \"Si\", \"Sá\", \"Pi\", \"Ju\", \"Sh\", \"Ek\") berilgen. 2 qatarda jumıs kúnlerin (birinshi 5) hám dem alıs kúnlerin (aqırǵı 2) \" | \" penen .join() arqalı shıǵarıń."
+          },
+          "hint": {
+            "ru": "Используйте \" | \".join(dni[:5]) и \" | \".join(dni[5:]).",
+            "uz": "\" | \".join(kunlar[:5]) va \" | \".join(kunlar[5:]) dan foydalaning.",
+            "kaa": "\" | \".join(kunler[:5]) hám \" | \".join(kunler[5:]) dan paydalanıń."
+          },
+          "explanation": {
+            "ru": "Метод join() без проблем работает и со срезами кортежа.",
+            "uz": "join() metodi kortej kesimlari bilan ham muammosiz ishlaydi.",
+            "kaa": "join() metodı kortej kesimleri menen de mashqalasız isleydi."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "dni = (\"Пн\", \"Вт\", \"Ср\", \"Чт\", \"Пт\", \"Сб\", \"Вс\")\n",
+              "uz": "kunlar = (\"Du\", \"Se\", \"Ch\", \"Pa\", \"Ju\", \"Sh\", \"Ya\")\n",
+              "kaa": "kunler = (\"Dú\", \"Si\", \"Sá\", \"Pi\", \"Ju\", \"Sh\", \"Ek\")\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "Пн | Вт | Ср | Чт | Пт\nСб | Вс",
+                "required_patterns": [
+                  "\\.join\\(",
+                  "\\[:5\\]",
+                  "\\[5:\\]"
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['Пн | Вт | Ср | Чт | Пт', 'Сб | Вс']"
+              },
+              "uz": {
+                "expected_output": "Du | Se | Ch | Pa | Ju\nSh | Ya",
+                "required_patterns": [
+                  "\\.join\\(",
+                  "\\[:5\\]",
+                  "\\[5:\\]"
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['Du | Se | Ch | Pa | Ju', 'Sh | Ya']"
+              },
+              "kaa": {
+                "expected_output": "Dú | Si | Sá | Pi | Ju\nSh | Ek",
+                "required_patterns": [
+                  "\\.join\\(",
+                  "\\[:5\\]",
+                  "\\[5:\\]"
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['Dú | Si | Sá | Pi | Ju', 'Sh | Ek']"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": {
+        "ru": "Функция range(): последовательности чисел и работа с ними",
+        "uz": "range() funksiyasi: sonlar ketma-ketligi va ular bilan ishlash",
+        "kaa": "range() funkciyası: sanlar izbe-izligi hám olar menen islesiw"
+      },
+      "theory": {
+        "ru": "### Что это такое?\n**`range()`** — это встроенная функция, создающая неизменяемую последовательность целых чисел по правилам `range(stop)`, `range(start, stop)` или `range(start, stop, step)`.\n\n### Зачем это нужно в программировании?\nЧтобы сгенерировать числа от 1 до 100 или от 1 до миллиона, не нужно писать их вручную и занимать гигабайты памяти: `range()` запоминает только начало, конец и шаг, поэтому даже `range(1, 1_000_000)` почти не тратит память! С его помощью в одну строку считают `sum(range(1, 101))` (`5050`), а в будущих темах циклов `range()` станет главным инструментом повторения.\n\n### Как это используется?\n- **Конец `stop` НЕ включается:** `list(range(5))` → `[0, 1, 2, 3, 4]`, а `list(range(1, 6))` → `[1, 2, 3, 4, 5]`.\n- **Шаг `step`:** `list(range(0, 20, 5))` → `[0, 5, 10, 15]`.\n- **Обратный отсчёт:** отрицательный шаг `list(range(10, 0, -2))` → `[10, 8, 6, 4, 2]`.\n- **Операции без `list()`:** у `range` сразу работают `len()`, `sum()`, `in` и индекс `[9]`!",
+        "uz": "### Bu nima?\n**`range()`** — bu `range(stop)`, `range(start, stop)` yoki `range(start, stop, step)` qoidasi asosida o'zgarmas butun sonlar ketma-ketligini yaratadigan funksiya.\n\n### Dasturlashda bu nima uchun kerak?\n1 dan 100 gacha yoki milliongacha sonlarni qo'lda yozish shart emas: `range()` sonlarni oldindan xotiraga to'ldirmaydi, faqat boshlanishi, oxiri va qadamini eslab turadi. Shuning uchun millionta sonli `range` ham xotiradan deyarli joy olmaydi! Bir qatorda `sum(range(1, 101))` (`5050`) ni hisoblash mumkin.\n\n### Qanday ishlatiladi?\n- **`stop` qiymati kirmaydi:** `list(range(5))` → `[0, 1, 2, 3, 4]`, `list(range(1, 6))` → `[1, 2, 3, 4, 5]`.\n- **`step` qadami:** `list(range(0, 20, 5))` → `[0, 5, 10, 15]`.\n- **Teskari sanash:** manfiy qadam `list(range(10, 0, -2))` → `[10, 8, 6, 4, 2]`.\n- **`list()` siz ham ishlaydi:** `len()`, `sum()`, `in` va indeks `[9]` to'g'ridan-to'g'ri ishlaydi!",
+        "kaa": "### Bul ne?\n**`range()`** — bul `range(stop)`, `range(start, stop)` yamasa `range(start, stop, step)` qaǵıydası boyınsha ózgermeytuǵın pútin sanlar izbe-izligin jaratatuǵın funkciya.\n\n### Programmalastırıwda bul ne ushın kerek?\n1 den 100 ge yamasa millionǵa shekemgi sanlardı qoldan jazıw shárt emes: `range()` sanlardı aldın ala yadqa toltırıp qoymaydı, tek baslanıwı, aqırı hám qádemin biledi. Sonlıqtan millionlaǵan sannan turatuǵın `range` te yadtan orın almaydı! Bir qatarda `sum(range(1, 101))` (`5050`) nı tabıwǵa boladı.\n\n### Qalay qollanıladı?\n- **`stop` mánisi kirmeydi:** `list(range(5))` → `[0, 1, 2, 3, 4]`, `list(range(1, 6))` → `[1, 2, 3, 4, 5]`.\n- **`step` qádemi:** `list(range(0, 20, 5))` → `[0, 5, 10, 15]`.\n- **Keri sanaw:** teris qádem `list(range(10, 0, -2))` → `[10, 8, 6, 4, 2]`.\n- **`list()` siz de isleydi:** `len()`, `sum()`, `in` hám indeks `[9]` tikkeley isleydi!"
+      },
+      "code_examples": [
+        {
+          "title_ru": "Три формы range() и список list(range(...))",
+          "title_uz": "range() ning uch ko'rinishi va list(range(...))",
+          "title_kaa": "range() tıń úsh túri hám list(range(...))",
+          "code_ru": "print(range(5))\nprint(list(range(5)))\nprint(list(range(1, 6)))\nprint(list(range(0, 20, 5)))\nprint(list(range(10, 0, -2)))",
+          "code_uz": "print(range(5))\nprint(list(range(5)))\nprint(list(range(1, 6)))\nprint(list(range(0, 20, 5)))\nprint(list(range(10, 0, -2)))",
+          "code_kaa": "print(range(5))\nprint(list(range(5)))\nprint(list(range(1, 6)))\nprint(list(range(0, 20, 5)))\nprint(list(range(10, 0, -2)))",
+          "output_ru": "range(0, 5)\n[0, 1, 2, 3, 4]\n[1, 2, 3, 4, 5]\n[0, 5, 10, 15]\n[10, 8, 6, 4, 2]",
+          "output_uz": "range(0, 5)\n[0, 1, 2, 3, 4]\n[1, 2, 3, 4, 5]\n[0, 5, 10, 15]\n[10, 8, 6, 4, 2]",
+          "output_kaa": "range(0, 5)\n[0, 1, 2, 3, 4]\n[1, 2, 3, 4, 5]\n[0, 5, 10, 15]\n[10, 8, 6, 4, 2]"
+        },
+        {
+          "title_ru": "len, sum, in и индекс на range(1, 101)",
+          "title_uz": "range(1, 101) da len, sum, in va indeks",
+          "title_kaa": "range(1, 101) de len, sum, in hám indeks",
+          "code_ru": "chisla = range(1, 101)\nprint(len(chisla))\nprint(sum(chisla))\nprint(50 in chisla)\nprint(chisla[9])",
+          "code_uz": "sonlar = range(1, 101)\nprint(len(sonlar))\nprint(sum(sonlar))\nprint(50 in sonlar)\nprint(sonlar[9])",
+          "code_kaa": "sanlar = range(1, 101)\nprint(len(sanlar))\nprint(sum(sanlar))\nprint(50 in sanlar)\nprint(sanlar[9])",
+          "output_ru": "100\n5050\nTrue\n10",
+          "output_uz": "100\n5050\nTrue\n10",
+          "output_kaa": "100\n5050\nTrue\n10"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какие числа входят в последовательность range(1, 6)?",
+            "uz": "range(1, 6) ketma-ketligiga qaysi sonlar kiradi?",
+            "kaa": "range(1, 6) izbe-izligine qaysı sanlar kiredi?"
+          },
+          "hint": {
+            "ru": "Правая граница stop (число 6) не включается.",
+            "uz": "O'ng chegara stop (6 soni) kirmaydi.",
+            "kaa": "Oń shegara stop (6 sanı) kirmeydi."
+          },
+          "explanation": {
+            "ru": "range(1, 6) даёт числа 1, 2, 3, 4, 5.",
+            "uz": "range(1, 6) natijasi: 1, 2, 3, 4, 5.",
+            "kaa": "range(1, 6) nátiyjesi: 1, 2, 3, 4, 5."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "1, 2, 3, 4, 5, 6",
+                  "uz": "1, 2, 3, 4, 5, 6",
+                  "kaa": "1, 2, 3, 4, 5, 6"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "1, 2, 3, 4, 5",
+                  "uz": "1, 2, 3, 4, 5",
+                  "kaa": "1, 2, 3, 4, 5"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "0, 1, 2, 3, 4, 5",
+                  "uz": "0, 1, 2, 3, 4, 5",
+                  "kaa": "0, 1, 2, 3, 4, 5"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "2, 3, 4, 5",
+                  "uz": "2, 3, 4, 5",
+                  "kaa": "2, 3, 4, 5"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Почему print(range(1, 1000000)) выводит range(1, 1000000), а не миллион чисел и не тратит много памяти?",
+            "uz": "Nima uchun print(range(1, 1000000)) millionta sonni emas, range(1, 1000000) ni chiqaradi va kam xotira sarflaydi?",
+            "kaa": "Ne ushın print(range(1, 1000000)) million sandı emes, al range(1, 1000000) dı shıǵaradı hám az yad jumsaydı?"
+          },
+          "hint": {
+            "ru": "range хранит формулу (старт, стоп, шаг), а не все числа сразу.",
+            "uz": "range barcha sonlarni oldindan yaratmaydi, faqat start, stop, step ni biladi.",
+            "kaa": "range barlıq sanlardı aldın ala jaratpaydı, tek start, stop, step ti biledi."
+          },
+          "explanation": {
+            "ru": "Числа вычисляются по мере необходимости, что экономит память.",
+            "uz": "Sonlar kerak bo'lganda hisoblanadi, bu xotirani tejaydi.",
+            "kaa": "Sanlar kerek bolǵanda esaplanadı, bul yadtı únemleydi."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "Не создаёт все числа заранее, а хранит только границы и шаг",
+                  "uz": "Barcha sonlarni oldindan yaratmay, faqat chegara va qadamni saqlaydi",
+                  "kaa": "Barlıq sanlardı aldın ala jaratpay, tek shegara hám qádemdi saqlaydı"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "Потому что range(1, 1000000) пустой",
+                  "uz": "Chunki range(1, 1000000) bo'sh",
+                  "kaa": "Sebebi range(1, 1000000) bos"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "print() не умеет печатать числа больше 1000",
+                  "uz": "print() 1000 dan katta sonlarni chiqara olmaydi",
+                  "kaa": "print() 1000 nan úlken sanlardı shıǵara almaydı"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "range работает только для строк",
+                  "uz": "range faqat satrlar uchun ishlaydi",
+                  "kaa": "range tek tekstler ushın isleydi"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "a"
+          }
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Что делает третий аргумент -2 в выражении range(10, 0, -2)?",
+            "uz": "range(10, 0, -2) ifodasidagi uchinchi -2 argumenti nima vazifa bajaradi?",
+            "kaa": "range(10, 0, -2) ańlatpasındaǵı úshinshi -2 argumenti ne jumıs atqaradı?"
+          },
+          "hint": {
+            "ru": "Отрицательный шаг заставляет счётчик уменьшаться.",
+            "uz": "Manfiy qadam sanoqni kamayishga majbur qiladi.",
+            "kaa": "Teris qádem sanawdı kemeyiwge májbúrleydi."
+          },
+          "explanation": {
+            "ru": "Задаёт шаг уменьшения на 2: 10, 8, 6, 4, 2.",
+            "uz": "2 ga kamayish qadamini beradi: 10, 8, 6, 4, 2.",
+            "kaa": "2 ge kemeyiw qádemin beredi: 10, 8, 6, 4, 2."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "Останавливает программу",
+                  "uz": "Dasturni to'xtatadi",
+                  "kaa": "Baǵdarlamanı toqtatadı"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "Задаёт обратный шаг: числа уменьшаются на 2",
+                  "uz": "Teskari qadam beradi: sonlar 2 ga kamayadi",
+                  "kaa": "Keri qádem beredi: sanlar 2 ge kemeyedi"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "Повторяет числа дважды",
+                  "uz": "Sonlarni ikki marta takrorlaydi",
+                  "kaa": "Sanlardı eki márte tákirarlaydı"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "Удаляет 0 из списка",
+                  "uz": "Ro'yxatdan 0 ni o'chiradi",
+                  "kaa": "Dizimnen 0 di óshiredi"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Посчитайте числа с шагом 3 от 0 до 10 (не включая 10) и обратный шаг -1 от 5 до 0.",
+            "uz": "0 dan 10 gacha (10 kirmaydi) 3 qadam bilan va 5 dan 0 gacha -1 qadam bilan hisoblang.",
+            "kaa": "0 den 10 ǵa shekem (10 kirmeydi) 3 qádem menen hám 5 ten 0 ge shekem -1 qádem menen esaplań."
+          },
+          "explanation": {
+            "ru": "Получаем [0, 3, 6, 9] и [5, 4, 3, 2, 1].",
+            "uz": "[0, 3, 6, 9] va [5, 4, 3, 2, 1] chiqadi.",
+            "kaa": "[0, 3, 6, 9] hám [5, 4, 3, 2, 1] shıǵadı."
+          },
+          "code_snippet": "print(list(range(0, 10, 3)))\nprint(list(range(5, 0, -1)))",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "[0, 3, 6, 9]\n[5, 4, 3, 2, 1]"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет программа?",
+            "uz": "Ushbu dastur nimani chiqaradi?",
+            "kaa": "Bul baǵdarlama neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Сумма 1+2+...+10 = 55, а 5 в range(1, 11) есть.",
+            "uz": "1+2+...+10 yig'indisi 55, 5 esa range(1, 11) da bor.",
+            "kaa": "1+2+...+10 qosındısı 55, 5 bolsa range(1, 11) de bar."
+          },
+          "explanation": {
+            "ru": "Длина 10, сумма 55, и True.",
+            "uz": "Uzunligi 10, yig'indisi 55 va True.",
+            "kaa": "Uzınlıǵı 10, qosındısı 55 hám True."
+          },
+          "code_snippet": "r = range(1, 11)\nprint(len(r))\nprint(sum(r))\nprint(5 in r)",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "10\n55\nTrue"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 6,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните правую границу range(), чтобы получить [1, 2, 3, 4, 5].",
+            "uz": "[1, 2, 3, 4, 5] olish uchun range() ning o'ng chegarasini yozing.",
+            "kaa": "[1, 2, 3, 4, 5] alıw ushın range() tıń oń shegarasın jazıń."
+          },
+          "hint": {
+            "ru": "stop не включается, поэтому нужно число на 1 больше 5.",
+            "uz": "stop kirmagani uchun 5 dan 1 ga katta son kerak.",
+            "kaa": "stop kirmegeni ushın 5 ten 1 ge úlken san kerek."
+          },
+          "explanation": {
+            "ru": "range(1, 6) заканчивается на 5.",
+            "uz": "range(1, 6) 5 bilan tugaydi.",
+            "kaa": "range(1, 6) 5 penen tamamlanadı."
+          },
+          "code_snippet": "print(list(range(1, ____)))",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "6"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Вставьте шаг, чтобы получить список чётных чисел [2, 4, 6, 8, 10].",
+            "uz": "[2, 4, 6, 8, 10] juft sonlar ro'yxatini olish uchun qadamni yozing.",
+            "kaa": "[2, 4, 6, 8, 10] jup sanlar dizimin alıw ushın qádemdi jazıń."
+          },
+          "hint": {
+            "ru": "Шаг между чётными числами равен 2.",
+            "uz": "Juft sonlar orasidagi qadam 2 ga teng.",
+            "kaa": "Jup sanlar arasındaǵı qádem 2 ge teń."
+          },
+          "explanation": {
+            "ru": "range(2, 11, 2) даёт чётные числа от 2 до 10.",
+            "uz": "range(2, 11, 2) 2 dan 10 gacha juft sonlarni beradi.",
+            "kaa": "range(2, 11, 2) 2 den 10 ǵa shekemgi jup sanlardı beredi."
+          },
+          "code_snippet": "print(list(range(2, 11, ____)))",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "2"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 8,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Выведите в 2 строках с помощью list(range(...)): все числа от 0 до 5 (включительно) и числа от 10 до 50 с шагом 10 (включительно).",
+            "uz": "list(range(...)) yordamida 2 qatorda: 0 dan 5 gacha (5 ham) va 10 dan 50 gacha 10 qadam bilan (50 ham) sonlarni chiqaring.",
+            "kaa": "list(range(...)) járdeminde 2 qatarda: 0 den 5 ke shekem (5 te) hám 10 nan 50 ge shekem 10 qádem menen (50 de) sanlardı shıǵarıń."
+          },
+          "hint": {
+            "ru": "Используйте range(6) и range(10, 51, 10).",
+            "uz": "range(6) va range(10, 51, 10) dan foydalaning.",
+            "kaa": "range(6) hám range(10, 51, 10) nan paydalanıń."
+          },
+          "explanation": {
+            "ru": "Получаем [0, 1, 2, 3, 4, 5] и [10, 20, 30, 40, 50].",
+            "uz": "[0, 1, 2, 3, 4, 5] va [10, 20, 30, 40, 50] chiqadi.",
+            "kaa": "[0, 1, 2, 3, 4, 5] hám [10, 20, 30, 40, 50] shıǵadı."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": "# Выведите два списка через list(range(...))\n"
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "[0, 1, 2, 3, 4, 5]\n[10, 20, 30, 40, 50]",
+                "required_patterns": [
+                  "list\\(range\\(",
+                  "range\\(10,\\s*51,\\s*10\\)"
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['[0, 1, 2, 3, 4, 5]', '[10, 20, 30, 40, 50]']"
+              },
+              "uz": {
+                "expected_output": "[0, 1, 2, 3, 4, 5]\n[10, 20, 30, 40, 50]",
+                "required_patterns": [
+                  "list\\(range\\(",
+                  "range\\(10,\\s*51,\\s*10\\)"
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['[0, 1, 2, 3, 4, 5]', '[10, 20, 30, 40, 50]']"
+              },
+              "kaa": {
+                "expected_output": "[0, 1, 2, 3, 4, 5]\n[10, 20, 30, 40, 50]",
+                "required_patterns": [
+                  "list\\(range\\(",
+                  "range\\(10,\\s*51,\\s*10\\)"
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['[0, 1, 2, 3, 4, 5]', '[10, 20, 30, 40, 50]']"
+              }
+            }
+          }
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Создайте последовательность chisla = range(1, 101). Выведите в 3 строках: её длину (len), сумму всех чисел (sum) и 10-й элемент по индексу [9].",
+            "uz": "sonlar = range(1, 101) yarating. 3 qatorda: uzunligini (len), barcha sonlar yig'indisini (sum) va [9] indeksli elementni chiqaring.",
+            "kaa": "sanlar = range(1, 101) jaratıń. 3 qatarda: uzınlıǵın (len), barlıq sanlar qosındısın (sum) hám [9] indeksli elementti shıǵarıń."
+          },
+          "hint": {
+            "ru": "Используйте len(chisla), sum(chisla) и chisla[9].",
+            "uz": "len(sonlar), sum(sonlar) va sonlar[9] dan foydalaning.",
+            "kaa": "len(sanlar), sum(sanlar) hám sanlar[9] dan paydalanıń."
+          },
+          "explanation": {
+            "ru": "Сумма от 1 до 100 равна 5050, а 10-й элемент равен 10.",
+            "uz": "1 dan 100 gacha yig'indi 5050, 10-element esa 10.",
+            "kaa": "1 den 100 ge shekem qosındı 5050, 10-element bolsa 10."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "chisla = range(1, 101)\n",
+              "uz": "sonlar = range(1, 101)\n",
+              "kaa": "sanlar = range(1, 101)\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "100\n5050\n10",
+                "required_patterns": [
+                  "len\\(",
+                  "sum\\(",
+                  "\\[9\\]"
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['100', '5050', '10']"
+              },
+              "uz": {
+                "expected_output": "100\n5050\n10",
+                "required_patterns": [
+                  "len\\(",
+                  "sum\\(",
+                  "\\[9\\]"
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['100', '5050', '10']"
+              },
+              "kaa": {
+                "expected_output": "100\n5050\n10",
+                "required_patterns": [
+                  "len\\(",
+                  "sum\\(",
+                  "\\[9\\]"
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['100', '5050', '10']"
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "С помощью range() с отрицательным шагом и list() выведите обратный отсчёт от 10 до 2 с шагом -2: [10, 8, 6, 4, 2].",
+            "uz": "Manfiy qadamli range() va list() yordamida 10 dan 2 gacha -2 qadam bilan teskari sanoqni chiqaring: [10, 8, 6, 4, 2].",
+            "kaa": "Teris qádemli range() hám list() járdeminde 10 nan 2 ge shekem -2 qádem menen keri sanawdı shıǵarıń: [10, 8, 6, 4, 2]."
+          },
+          "hint": {
+            "ru": "Напишите print(list(range(10, 0, -2))).",
+            "uz": "print(list(range(10, 0, -2))) deb yozing.",
+            "kaa": "print(list(range(10, 0, -2))) dep jazıń."
+          },
+          "explanation": {
+            "ru": "Отрицательный шаг в range() легко строит убывающие последовательности.",
+            "uz": "range() dagi manfiy qadam kamayuvchi ketma-ketlikni oson tuzadi.",
+            "kaa": "range() taǵı teris qádem kemeyiwshi izbe-izlikti ańsat dúzedi."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": "# Используйте list(range(10, ..., -2))\n"
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "[10, 8, 6, 4, 2]",
+                "required_patterns": [
+                  "list\\(range\\(",
+                  "-2"
+                ],
+                "test_code": "assert __stdout__.strip() == '[10, 8, 6, 4, 2]'"
+              },
+              "uz": {
+                "expected_output": "[10, 8, 6, 4, 2]",
+                "required_patterns": [
+                  "list\\(range\\(",
+                  "-2"
+                ],
+                "test_code": "assert __stdout__.strip() == '[10, 8, 6, 4, 2]'"
+              },
+              "kaa": {
+                "expected_output": "[10, 8, 6, 4, 2]",
+                "required_patterns": [
+                  "list\\(range\\(",
+                  "-2"
+                ],
+                "test_code": "assert __stdout__.strip() == '[10, 8, 6, 4, 2]'"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "number": 1,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Домашнее задание №1 — «Названия месяцев»:\n1. Создайте кортеж mesyatsy из 12 месяцев.\n2. Выведите первый месяц ([0]), последний месяц ([-1]), срез летних месяцев ([5:8]) и количество месяцев (len).\n3. Прочитайте номер месяца через int(input()) (например, 10) и выведите его название (10-й месяц: Октябрь):\n- Первый месяц: Январь\n- Последний месяц: Декабрь\n- Летние месяцы: ('Июнь', 'Июль', 'Август')\n- Количество месяцев: 12\n- 10-й месяц: Октябрь",
+        "uz": "1-uy vazifasi — «Oylar nomlari»:\n1. 12 oydan iborat oylar kortejini yarating.\n2. Birinchi oy ([0]), oxirgi oy ([-1]), yoz oylari kesimi ([5:8]) va oylar sonini (len) chiqaring.\n3. int(input()) orqali oy raqamini (masalan, 10) o'qing va oy nomini chiqaring:\n- Birinchi oy: Yanvar\n- Oxirgi oy: Dekabr\n- Yoz oylari: ('Iyun', 'Iyul', 'Avgust')\n- Oylar soni: 12\n- 10-oy: Oktyabr",
+        "kaa": "1-úy tapsırması — «Ay atları»:\n1. 12 ay atınan turatuǵın aylar kortejin jaratıń.\n2. Birinshi ay ([0]), aqırǵı ay ([-1]), jaz ayları kesimi ([5:8]) hám aylar sanın (len) shıǵarıń.\n3. int(input()) arqalı ay nomerin (mısalı, 10) oqıń hám aydıń atın shıǵarıń:\n- Birinshi ay: Yanvar\n- Aqırǵı ay: Dekabr\n- Jaz ayları: ('Iyun', 'Iyul', 'Avgust')\n- Aylar sanı: 12\n- 10-ay: Oktyabr"
+      },
+      "hint": {
+        "ru": "Для 10-го месяца используйте индекс nomer - 1.",
+        "uz": "10-oy uchun raqam - 1 indeksidan foydalaning.",
+        "kaa": "10-ay ushın nomer - 1 indeksinen paydalanıń."
+      },
+      "explanation": {
+        "ru": "Вы объединили индексацию, срезы, длину и выбор по номеру на кортеже.",
+        "uz": "Siz kortejda indekslash, kesim, uzunlik va raqam bo'yicha tanlashni birlashtirdingiz.",
+        "kaa": "Siz kortejde indekslaw, kesim, uzınlıq hám nomer boyınsha tańlawdı biriktirdińiz."
+      },
+      "code_snippet": "",
+      "options": {
+        "starter_code": {
+          "ru": "mesyatsy = (\"Январь\", \"Февраль\", \"Март\", \"Апрель\", \"Май\", \"Июнь\",\n            \"Июль\", \"Август\", \"Сентябрь\", \"Октябрь\", \"Ноябрь\", \"Декабрь\")\n",
+          "uz": "oylar = (\"Yanvar\", \"Fevral\", \"Mart\", \"Aprel\", \"May\", \"Iyun\",\n         \"Iyul\", \"Avgust\", \"Sentyabr\", \"Oktyabr\", \"Noyabr\", \"Dekabr\")\n",
+          "kaa": "aylar = (\"Yanvar\", \"Fevral\", \"Mart\", \"Aprel\", \"May\", \"Iyun\",\n         \"Iyul\", \"Avgust\", \"Sentyabr\", \"Oktyabr\", \"Noyabr\", \"Dekabr\")\n"
+        }
+      },
+      "correct_answer": {
+        "by_lang": {
+          "ru": {
+            "expected_output": "Первый месяц: Январь\nПоследний месяц: Декабрь\nЛетние месяцы: ('Июнь', 'Июль', 'Август')\nКоличество месяцев: 12\n10-й месяц: Октябрь",
+            "mock_inputs": [
+              "10"
+            ],
+            "required_patterns": [
+              "\\[0\\]",
+              "\\[-1\\]",
+              "\\[5:8\\]",
+              "len\\(",
+              "int\\(input\\("
+            ],
+            "test_code": "assert len(mesyatsy) == 12"
+          },
+          "uz": {
+            "expected_output": "Birinchi oy: Yanvar\nOxirgi oy: Dekabr\nYoz oylari: ('Iyun', 'Iyul', 'Avgust')\nOylar soni: 12\n10-oy: Oktyabr",
+            "mock_inputs": [
+              "10"
+            ],
+            "required_patterns": [
+              "\\[0\\]",
+              "\\[-1\\]",
+              "\\[5:8\\]",
+              "len\\(",
+              "int\\(input\\("
+            ],
+            "test_code": "assert len(oylar) == 12"
+          },
+          "kaa": {
+            "expected_output": "Birinshi ay: Yanvar\nAqırǵı ay: Dekabr\nJaz ayları: ('Iyun', 'Iyul', 'Avgust')\nAylar sanı: 12\n10-ay: Oktyabr",
+            "mock_inputs": [
+              "10"
+            ],
+            "required_patterns": [
+              "\\[0\\]",
+              "\\[-1\\]",
+              "\\[5:8\\]",
+              "len\\(",
+              "int\\(input\\("
+            ],
+            "test_code": "assert len(aylar) == 12"
+          }
+        }
+      }
+    },
+    {
+      "number": 2,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Домашнее задание №2 — «Распаковка кортежа»:\n1. Создайте кортеж student = (\"Мадина\", \"Алиева\", 16, \"Нукус\").\n2. Распакуйте его в 4 переменные (imya, familiya, vozrast, gorod) и выведите в 4 строках.\n3. Создайте x = \"лево\" и y = \"право\", поменяйте их местами одной строкой (x, y = y, x) и выведите:\nИмя: Мадина\nФамилия: Алиева\nВозраст: 16\nГород: Нукус\nПосле обмена: x = право, y = лево",
+        "uz": "2-uy vazifasi — «Kortejni ochish»:\n1. talaba = (\"Madina\", \"Aliyeva\", 16, \"Nukus\") kortejini yarating.\n2. Uni 4 ta o'zgaruvchiga (ism, familiya, yosh, shahar) ochib, har birini alohida chiqaring.\n3. x = \"chap\" va y = \"o'ng\" ni yaratib bir qatorda almashtiring (x, y = y, x) va chiqaring:\nIsm: Madina\nFamiliya: Aliyeva\nYosh: 16\nShahar: Nukus\nAlmashtirgandan keyin: x = o'ng, y = chap",
+        "kaa": "2-úy tapsırması — «Kortejdi ashıw»:\n1. student = (\"Madina\", \"Aliyeva\", 16, \"Nókis\") kortejin jaratıń.\n2. Onı 4 ózgeriwshige (ati, familiya, jasi, qala) ashıp, hár birin bólek shıǵarıń.\n3. x = \"shep\" hám y = \"oń\" dı jaratıp bir qatarda almastırıń (x, y = y, x) hám shıǵarıń:\nAtı: Madina\nFamiliyası: Aliyeva\nJası: 16\nQalası: Nókis\nAlmastırǵannan keyin: x = oń, y = shep"
+      },
+      "hint": {
+        "ru": "Распаковка: imya, familiya, vozrast, gorod = student, обмен: x, y = y, x.",
+        "uz": "Ochish: ism, familiya, yosh, shahar = talaba, almashtirish: x, y = y, x.",
+        "kaa": "Ashıw: ati, familiya, jasi, qala = student, almastırıw: x, y = y, x."
+      },
+      "explanation": {
+        "ru": "Распаковка и однострочный обмен переменных делают код компактным.",
+        "uz": "Ochish va bir qatorli almashtirish kodni ixcham qiladi.",
+        "kaa": "Ashıw hám bir qatarlı almastırıw kodtı ıqsham etedi."
+      },
+      "code_snippet": "",
+      "options": {
+        "starter_code": {
+          "ru": "student = (\"Мадина\", \"Алиева\", 16, \"Нукус\")\nx = \"лево\"\ny = \"право\"\n",
+          "uz": "talaba = (\"Madina\", \"Aliyeva\", 16, \"Nukus\")\nx = \"chap\"\ny = \"o'ng\"\n",
+          "kaa": "student = (\"Madina\", \"Aliyeva\", 16, \"Nókis\")\nx = \"shep\"\ny = \"oń\"\n"
+        }
+      },
+      "correct_answer": {
+        "by_lang": {
+          "ru": {
+            "expected_output": "Имя: Мадина\nФамилия: Алиева\nВозраст: 16\nГород: Нукус\nПосле обмена: x = право, y = лево",
+            "required_patterns": [
+              "x\\s*,\\s*y\\s*=\\s*y\\s*,\\s*x"
+            ],
+            "test_code": "assert x == 'право' and y == 'лево' and imya == 'Мадина'"
+          },
+          "uz": {
+            "expected_output": "Ism: Madina\nFamiliya: Aliyeva\nYosh: 16\nShahar: Nukus\nAlmashtirgandan keyin: x = o'ng, y = chap",
+            "required_patterns": [
+              "x\\s*,\\s*y\\s*=\\s*y\\s*,\\s*x"
+            ],
+            "test_code": "assert x == \"o'ng\" and y == 'chap' and ism == 'Madina'"
+          },
+          "kaa": {
+            "expected_output": "Atı: Madina\nFamiliyası: Aliyeva\nJası: 16\nQalası: Nókis\nAlmastırǵannan keyin: x = oń, y = shep",
+            "required_patterns": [
+              "x\\s*,\\s*y\\s*=\\s*y\\s*,\\s*x"
+            ],
+            "test_code": "assert x == 'oń' and y == 'shep' and ati == 'Madina'"
+          }
+        }
+      }
+    },
+    {
+      "number": 3,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Домашнее задание №3 — «Работа с range()»:\nС помощью range(), list() и sum() выведите ровно 4 строки:\n1-10: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\nЧётные: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]\nСумма 1-100: 5050\nОбратный отсчёт: [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]",
+        "uz": "3-uy vazifasi — «range() bilan ishlash»:\nrange(), list() va sum() yordamida aynan 4 qator chiqaring:\n1-10: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\nJuft sonlar: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]\n1-100 yig'indisi: 5050\nTeskari sanoq: [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]",
+        "kaa": "3-úy tapsırması — «range() menen islesiw»:\nrange(), list() hám sum() járdeminde dál 4 qatar shıǵarıń:\n1-10: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\nJup sanlar: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]\n1-100 qosındısı: 5050\nKeri sanaw: [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]"
+      },
+      "hint": {
+        "ru": "Для обратного отсчёта от 10 до 1 используйте range(10, 0, -1).",
+        "uz": "10 dan 1 gacha teskari sanoq uchun range(10, 0, -1) dan foydalaning.",
+        "kaa": "10 nan 1 ge shekem keri sanaw ushın range(10, 0, -1) den paydalanıń."
+      },
+      "explanation": {
+        "ru": "Вы уверенно применили все три формы range() и быструю сумму sum().",
+        "uz": "Siz range() ning uchala shaklini va sum() ni ishonchli qo'lladingiz.",
+        "kaa": "Siz range() tıń úsh túrin hám sum() dı isenimli qollandıńız."
+      },
+      "code_snippet": "",
+      "options": {
+        "starter_code": "# Используйте range(), list() и sum()\n"
+      },
+      "correct_answer": {
+        "by_lang": {
+          "ru": {
+            "expected_output": "1-10: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\nЧётные: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]\nСумма 1-100: 5050\nОбратный отсчёт: [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]",
+            "required_patterns": [
+              "range\\(",
+              "list\\(",
+              "sum\\("
+            ],
+            "test_code": "assert len(__stdout__.strip().splitlines()) == 4"
+          },
+          "uz": {
+            "expected_output": "1-10: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\nJuft sonlar: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]\n1-100 yig'indisi: 5050\nTeskari sanoq: [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]",
+            "required_patterns": [
+              "range\\(",
+              "list\\(",
+              "sum\\("
+            ],
+            "test_code": "assert len(__stdout__.strip().splitlines()) == 4"
+          },
+          "kaa": {
+            "expected_output": "1-10: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\nJup sanlar: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]\n1-100 qosındısı: 5050\nKeri sanaw: [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]",
+            "required_patterns": [
+              "range\\(",
+              "list\\(",
+              "sum\\("
+            ],
+            "test_code": "assert len(__stdout__.strip().splitlines()) == 4"
+          }
+        }
+      }
+    },
+    {
+      "number": 4,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Домашнее задание №4 — «Новый кортеж»:\n1. Дан кортеж dni = (\"Понедельник\", \"Вторник\", \"Среда\").\n2. С помощью + добавьте (\"Четверг\", \"Пятница\") в новый кортеж rabochie, выведите его и количество дней (5).\n3. С помощью одноэлементного кортежа (\"Суббота\",) получите shest_dney = rabochie + (\"Суббота\",) и выведите его:\n('Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница')\nКоличество дней: 5\n('Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота')",
+        "uz": "4-uy vazifasi — «Yangi kortej»:\n1. kunlar = (\"Dushanba\", \"Seshanba\", \"Chorshanba\") berilgan.\n2. + operatori bilan (\"Payshanba\", \"Juma\") ni qo'shib ish_kunlari kortejini yarating, uni va kunlar sonini (5) chiqaring.\n3. Bitta elementli (\"Shanba\",) korteji bilan olti_kun = ish_kunlari + (\"Shanba\",) ni chiqaring:\n('Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma')\nKunlar soni: 5\n('Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba')",
+        "kaa": "4-úy tapsırması — «Jańa kortej»:\n1. kunler = (\"Dúyshembi\", \"Siyshembi\", \"Sárshembi\") berilgen.\n2. + operatorı menen (\"Piyshembi\", \"Juma\") kúnlerin qosıp jumis_kunleri kortejin jaratıń, onı hám kúnler sanın (5) shıǵarıń.\n3. Bir elementli (\"Shembi\",) korteji menen alti_kun = jumis_kunleri + (\"Shembi\",) dı shıǵarıń:\n('Dúyshembi', 'Siyshembi', 'Sárshembi', 'Piyshembi', 'Juma')\nKúnler sanı: 5\n('Dúyshembi', 'Siyshembi', 'Sárshembi', 'Piyshembi', 'Juma', 'Shembi')"
+      },
+      "hint": {
+        "ru": "Не забудьте запятую внутри (\"Суббота\",)!",
+        "uz": "(\"Shanba\",) ichidagi vergulni unutmang!",
+        "kaa": "(\"Shembi\",) ishindegi útirdi umıtpań!"
+      },
+      "explanation": {
+        "ru": "Вы научились расширять кортежи через + и одноэлементные кортежи.",
+        "uz": "Siz + va bitta elementli kortej orqali kortejni kengaytirishni o'rgandingiz.",
+        "kaa": "Siz + hám bir elementli kortej arqalı kortejdi keńeytiwdi úyrendińiz."
+      },
+      "code_snippet": "",
+      "options": {
+        "starter_code": {
+          "ru": "dni = (\"Понедельник\", \"Вторник\", \"Среда\")\n",
+          "uz": "kunlar = (\"Dushanba\", \"Seshanba\", \"Chorshanba\")\n",
+          "kaa": "kunler = (\"Dúyshembi\", \"Siyshembi\", \"Sárshembi\")\n"
+        }
+      },
+      "correct_answer": {
+        "by_lang": {
+          "ru": {
+            "expected_output": "('Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница')\nКоличество дней: 5\n('Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота')",
+            "required_patterns": [
+              "\\+",
+              "len\\("
+            ],
+            "test_code": "assert len(rabochie) == 5 and len(shest_dney) == 6"
+          },
+          "uz": {
+            "expected_output": "('Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma')\nKunlar soni: 5\n('Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba')",
+            "required_patterns": [
+              "\\+",
+              "len\\("
+            ],
+            "test_code": "assert len(ish_kunlari) == 5 and len(olti_kun) == 6"
+          },
+          "kaa": {
+            "expected_output": "('Dúyshembi', 'Siyshembi', 'Sárshembi', 'Piyshembi', 'Juma')\nKúnler sanı: 5\n('Dúyshembi', 'Siyshembi', 'Sárshembi', 'Piyshembi', 'Juma', 'Shembi')",
+            "required_patterns": [
+              "\\+",
+              "len\\("
+            ],
+            "test_code": "assert len(jumis_kunleri) == 5 and len(alti_kun) == 6"
+          }
+        }
+      }
+    },
+    {
+      "number": 5,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Домашнее задание №5 — «Дни недели»:\nДан кортеж dni из 7 дней недели. Прочитайте номер дня (1-7) через int(input()) (например, 3) и выведите 3 строки:\nВыбранный день: Среда\nРабочие дни: Понедельник, Вторник, Среда, Четверг, Пятница\nВыходные дни: Суббота, Воскресенье",
+        "uz": "5-uy vazifasi — «Hafta kunlari»:\n7 kunlik kunlar korteji berilgan. int(input()) orqali kun raqamini (1-7, masalan 3) o'qing va 3 qatorda chiqaring:\nTanlangan kun: Chorshanba\nIsh kunlari: Dushanba, Seshanba, Chorshanba, Payshanba, Juma\nDam olish kunlari: Shanba, Yakshanba",
+        "kaa": "5-úy tapsırması — «Hápte kúnleri»:\n7 kúnlik kunler korteji berilgen. int(input()) arqalı kún nomerin (1-7, mısalı 3) oqıń hám 3 qatarda shıǵarıń:\nTańlanǵan kún: Sárshembi\nJumıs kúnleri: Dúyshembi, Siyshembi, Sárshembi, Piyshembi, Juma\nDem alıs kúnleri: Shembi, Ekshembi"
+      },
+      "hint": {
+        "ru": "Используйте dni[nomer - 1], \", \".join(dni[:5]) и \", \".join(dni[5:]).",
+        "uz": "kunlar[raqam - 1], \", \".join(kunlar[:5]) va \", \".join(kunlar[5:]) dan foydalaning.",
+        "kaa": "kunler[nomer - 1], \", \".join(kunler[:5]) hám \", \".join(kunler[5:]) dan paydalanıń."
+      },
+      "explanation": {
+        "ru": "Вы объединили индексацию, срезы и join() для работы со справочником.",
+        "uz": "Siz ma'lumotnoma bilan ishlashda indekslash, kesim va join() ni birlashtirdingiz.",
+        "kaa": "Siz maǵlıwmatnama menen islesiwde indekslaw, kesim hám join() dı biriktirdińiz."
+      },
+      "code_snippet": "",
+      "options": {
+        "starter_code": {
+          "ru": "dni = (\"Понедельник\", \"Вторник\", \"Среда\", \"Четверг\", \"Пятница\", \"Суббота\", \"Воскресенье\")\nnomer = int(input())\n",
+          "uz": "kunlar = (\"Dushanba\", \"Seshanba\", \"Chorshanba\", \"Payshanba\", \"Juma\", \"Shanba\", \"Yakshanba\")\nraqam = int(input())\n",
+          "kaa": "kunler = (\"Dúyshembi\", \"Siyshembi\", \"Sárshembi\", \"Piyshembi\", \"Juma\", \"Shembi\", \"Ekshembi\")\nnomer = int(input())\n"
+        }
+      },
+      "correct_answer": {
+        "by_lang": {
+          "ru": {
+            "expected_output": "Выбранный день: Среда\nРабочие дни: Понедельник, Вторник, Среда, Четверг, Пятница\nВыходные дни: Суббота, Воскресенье",
+            "mock_inputs": [
+              "3"
+            ],
+            "required_patterns": [
+              "\\.join\\(",
+              "\\[:5\\]",
+              "\\[5:\\]"
+            ],
+            "test_code": "assert nomer == 3"
+          },
+          "uz": {
+            "expected_output": "Tanlangan kun: Chorshanba\nIsh kunlari: Dushanba, Seshanba, Chorshanba, Payshanba, Juma\nDam olish kunlari: Shanba, Yakshanba",
+            "mock_inputs": [
+              "3"
+            ],
+            "required_patterns": [
+              "\\.join\\(",
+              "\\[:5\\]",
+              "\\[5:\\]"
+            ],
+            "test_code": "assert raqam == 3"
+          },
+          "kaa": {
+            "expected_output": "Tańlanǵan kún: Sárshembi\nJumıs kúnleri: Dúyshembi, Siyshembi, Sárshembi, Piyshembi, Juma\nDem alıs kúnleri: Shembi, Ekshembi",
+            "mock_inputs": [
+              "3"
+            ],
+            "required_patterns": [
+              "\\.join\\(",
+              "\\[:5\\]",
+              "\\[5:\\]"
+            ],
+            "test_code": "assert nomer == 3"
+          }
+        }
+      }
+    }
+  ]
+}

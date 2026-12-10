@@ -1,0 +1,3903 @@
+{
+  "number": 7,
+  "is_published": true,
+  "title": {
+    "ru": "Словари (dict)",
+    "uz": "Lug'atlar (dict)",
+    "kaa": "Sózlikler (dict)"
+  },
+  "description": {
+    "ru": "Словари (dict) и пары ключ-значение, допустимые ключи (str, int, tuple), доступ через [] и безопасный get(), добавление и update(), удаление (pop, popitem, del, clear), методы keys/values/items, оператор in, len() и вложенные структуры (формат JSON).",
+    "uz": "Lug'atlar (dict) va kalit-qiymat juftliklari, ruxsat etilgan kalitlar (str, int, tuple), [] va xavfsiz get(), qo'shish va update(), o'chirish (pop, popitem, del, clear), keys/values/items metodlari, in operatori, len() hamda ichki tuzilmalar (JSON formati).",
+    "kaa": "Sózlikler (dict) hám gilt-mánis juplıqları, gilt túrleri (str, int, tuple), [] hám qáwipsiz get(), qosıw hám update(), óshiriw (pop, popitem, del, clear), keys/values/items metodları, in operatorı, len() hám ishki maǵlıwmat dúzilisleri (JSON formatı)."
+  },
+  "homework_intro": {
+    "ru": "Закрепите тему на 6 практических заданиях: профиль пользователя, словарь-переводчик, склад магазина, карточка ученика, конвертер валют и меню кафе.",
+    "uz": "Mavzuni 6 ta amaliy topshiriq bilan mustahkamlang: foydalanuvchi profili, tarjimon lug'at, do'kon ombori, o'quvchi kartasi, valyuta konvertori va kafe menyusi.",
+    "kaa": "Temanı 6 ámeliy tapsırma arqalı bekkemleń: meniń profilim, awdarmashı sózlik, dúkan skladı, oqıwshı kartası, valyuta konvertori hám kafe menyusı."
+  },
+  "stages": [
+    {
+      "number": 1,
+      "title": {
+        "ru": "Что такое словарь (dict) и способы его создания",
+        "uz": "Lug'at (dict) nima va uni yaratish usullari",
+        "kaa": "Sózlik (dict) ne ushın kerek hám onı jaratıw usılları"
+      },
+      "theory": {
+        "ru": "### Что это такое?\n**Словарь (`dict`)** — это изменяемая коллекция пар **`ключ: значение`** в фигурных скобках `{...}` (`{\"imya\": \"Айбек\", \"gorod\": \"Нукус\"}`).\n\n### Зачем это нужно в программировании?\nЕсли хранить данные ученика в списке `[\"Айбек\", 17, \"Нукус\"]`, через неделю вы забудете, что значит `spisok[2]`, а добавление элемента в начало собьёт все индексы! В словаре у каждого значения есть понятное имя — **ключ**. Именно в таком формате (JSON) общаются сайты, мобильные приложения и серверы.\n\n### Как это используется?\n- **Создание:** `d = {\"imya\": \"Айбек\", \"vozrast\": 17}`, пустой словарь `{}`, или `dict(imya=\"Айбек\", vozrast=17)`.\n- **Какие ключи разрешены:** только **неизменяемые** типы (`str`, `int`, `float`, `tuple`). Список `list` в качестве ключа вызовет `TypeError: unhashable type: 'list'`!\n- **Уникальность ключей:** в одном словаре не может быть двух одинаковых ключей — второе значение молча перезапишет первое.",
+        "uz": "### Bu nima?\n**Lug'at (`dict`)** — bu jingalak qavslar `{...}` ichidagi **`kalit: qiymat`** juftliklaridan iborat o'zgaruvchan kolleksiya (`{\"ism\": \"Oybek\", \"shahar\": \"Nukus\"}`).\n\n### Dasturlashda bu nima uchun kerak?\nO'quvchi ma'lumotini ro'yxatda `[\"Oybek\", 17, \"Nukus\"]` shaklida saqlasangiz, `royxat[2]` nima ekanini unutib qo'yasiz va indekslar siljishi mumkin. Lug'atda esa har bir qiymatning aniq nomi — **kaliti** bor. Sayt va mobil ilovalar (JSON formati) ma'lumotni aynan shunday almashadi.\n\n### Qanday ishlatiladi?\n- **Yaratish:** `d = {\"ism\": \"Oybek\", \"yosh\": 17}`, bo'sh lug'at `{}`, yoki `dict(ism=\"Oybek\", yosh=17)`.\n- **Ruxsat etilgan kalitlar:** faqat **o'zgarmas** turlar (`str`, `int`, `float`, `tuple`). Ro'yxatni (`list`) kalit qilish `TypeError` beradi!\n- **Kalitlar takrorlanmaydi:** bir xil kalit ikki marta yozilsa, keyingisi oldingisini ustidan yozib yuboradi.",
+        "kaa": "### Bul ne?\n**Sózlik (`dict`)** — bul figuralı qawsırmalar `{...}` ishindegi **`gilt: mánis`** juplıqlarınan turatuǵın ózgeretuǵın kollekciya (`{\"ati\": \"Aybek\", \"qala\": \"Nókis\"}`).\n\n### Programmalastırıwda bul ne ushın kerek?\nOqıwshı maǵlıwmatın dizimde `[\"Aybek\", 17, \"Nókis\"]` dep saqlasańız, keyin `dizim[2]` ne ekenin eslew qıyın boladı hám indeksler jılısıp ketedi. Sózlikte bolsa hár bir mánistiń óz atı — **gilti** bar. Sayt hám mobil qosımshalar (JSON formatı) maǵlıwmattı tap usılay almasadı.\n\n### Qalay qollanıladı?\n- **Jaratıw:** `d = {\"ati\": \"Aybek\", \"jasi\": 17}`, bos sózlik `{}`, yamasa `dict(ati=\"Aybek\", jasi=17)`.\n- **Gilt túrleri:** tek **ózgermeytuǵın** túrler (`str`, `int`, `float`, `tuple`). Dizim (`list`) gilt bolsa `TypeError` beredi!\n- **Giltler tákirarlanbaydı:** bir gilt eki ret jazılsa, keyingi mánis aldınǵısın basıp ketedi."
+      },
+      "code_examples": [
+        {
+          "title_ru": "Создание словаря и обращение по ключу",
+          "title_uz": "Lug'at yaratish va kalit orqali olish",
+          "title_kaa": "Sózlik jaratıw hám gilt arqalı alıw",
+          "code_ru": "uchenik = {\"imya\": \"Айбек\", \"vozrast\": 17, \"gorod\": \"Нукус\"}\nstudent = dict(imya=\"Жасур\", vozrast=19)\npustoy = {}\nprint(uchenik[\"gorod\"])\nprint(student)\nprint(pustoy, type(uchenik))",
+          "code_uz": "oquvchi = {\"ism\": \"Oybek\", \"yosh\": 17, \"shahar\": \"Nukus\"}\ntalaba = dict(ism=\"Jasur\", yosh=19)\nbosh_lugat = {}\nprint(oquvchi[\"shahar\"])\nprint(talaba)\nprint(bosh_lugat, type(oquvchi))",
+          "code_kaa": "oqiwshi = {\"ati\": \"Aybek\", \"jasi\": 17, \"qala\": \"Nókis\"}\nstudent = dict(ati=\"Jasur\", jasi=19)\nbos_sozlik = {}\nprint(oqiwshi[\"qala\"])\nprint(student)\nprint(bos_sozlik, type(oqiwshi))",
+          "output_ru": "Нукус\n{'imya': 'Жасур', 'vozrast': 19}\n{} <class 'dict'>",
+          "output_uz": "Nukus\n{'ism': 'Jasur', 'yosh': 19}\n{} <class 'dict'>",
+          "output_kaa": "Nókis\n{'ati': 'Jasur', 'jasi': 19}\n{} <class 'dict'>"
+        },
+        {
+          "title_ru": "Ключи int и tuple, а также перезапись дубликата",
+          "title_uz": "int va tuple kalitlar hamda takroriy kalit",
+          "title_kaa": "int hám tuple giltler hám bir gilt eki ret jazılsa",
+          "code_ru": "kabinety = {101: \"Айбек\", 102: \"Мадина\"}\ntochki = {(42.46, 59.61): \"Нукус\"}\ntsvet = {\"tsvet\": \"красный\", \"tsvet\": \"синий\"}\nprint(kabinety[102])\nprint(tochki[(42.46, 59.61)])\nprint(tsvet)",
+          "code_uz": "xonalar = {101: \"Oybek\", 102: \"Madina\"}\nnuqtalar = {(42.46, 59.61): \"Nukus\"}\nrang = {\"rang\": \"qizil\", \"rang\": \"ko'k\"}\nprint(xonalar[102])\nprint(nuqtalar[(42.46, 59.61)])\nprint(rang)",
+          "code_kaa": "xanalar = {101: \"Aybek\", 102: \"Madina\"}\nnoqatlar = {(42.46, 59.61): \"Nókis\"}\nren = {\"reń\": \"qızıl\", \"reń\": \"kók\"}\nprint(xanalar[102])\nprint(noqatlar[(42.46, 59.61)])\nprint(ren)",
+          "output_ru": "Мадина\nНукус\n{'tsvet': 'синий'}",
+          "output_uz": "Madina\nNukus\n{'rang': \"ko'k\"}",
+          "output_kaa": "Madina\nNókis\n{'reń': 'kók'}"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какой тип данных НЕЛЬЗЯ использовать как ключ словаря (dict)?",
+            "uz": "Qaysi ma'lumot turini lug'atda (dict) kalit sifatida ishlatib BO'LMAYDI?",
+            "kaa": "Qaysı maǵlıwmat túrin sózlikte (dict) gilt retinde qollanıp BOLMAYDI?"
+          },
+          "hint": {
+            "ru": "Ключ должен быть неизменяемым типом данных.",
+            "uz": "Kalit faqat o'zgarmas ma'lumot turi bo'lishi kerak.",
+            "kaa": "Gilt tek ózgermeytuǵın maǵlıwmat túri bolıwı kerek."
+          },
+          "explanation": {
+            "ru": "Список (list) изменяем, поэтому вызывает ошибку TypeError: unhashable type: 'list'.",
+            "uz": "Ro'yxat (list) o'zgaruvchan bo'lgani uchun kalit bo'la olmaydi (TypeError).",
+            "kaa": "Dizim (list) ózgeriwsheń bolǵanı ushın gilt bola almaydı (TypeError)."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "str",
+                  "uz": "str",
+                  "kaa": "str"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "int",
+                  "uz": "int",
+                  "kaa": "int"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "tuple",
+                  "uz": "tuple",
+                  "kaa": "tuple"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "list",
+                  "uz": "list",
+                  "kaa": "list"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "d"
+          }
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Что произойдёт, если в одном словаре написать одинаковый ключ дважды: {\"a\": 1, \"a\": 2}?",
+            "uz": "Bitta lug'atda bir xil kalit ikki marta yozilsa nima bo'ladi: {\"a\": 1, \"a\": 2}?",
+            "kaa": "Bir sózlikte bir gilt eki ret jazılsa ne boladı: {\"a\": 1, \"a\": 2}?"
+          },
+          "hint": {
+            "ru": "В словаре ключи не повторяются.",
+            "uz": "Lug'atda kalitlar takrorlanmaydi.",
+            "kaa": "Sózlikte giltler tákirarlanbaydı."
+          },
+          "explanation": {
+            "ru": "Последнее значение (2) перезапишет первое (1) -> {\"a\": 2}.",
+            "uz": "Keyingi qiymat (2) oldingisini (1) bosib ketadi -> {\"a\": 2}.",
+            "kaa": "Keyingi mánis (2) aldınǵısın (1) basıp ketedi -> {\"a\": 2}."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "Будут оба значения",
+                  "uz": "Ikkala qiymat ham qoladi",
+                  "kaa": "Eki mánis te qaladı"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "Второе значение перезапишет первое -> {\"a\": 2}",
+                  "uz": "Ikkinchisi birinchisini ustidan yozadi -> {\"a\": 2}",
+                  "kaa": "Ekinshisi birinshisin basıp ketedi -> {\"a\": 2}"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "Возникнет ошибка",
+                  "uz": "Xato chiqadi",
+                  "kaa": "Qátelik shıǵadı"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "Словарь станет пустым",
+                  "uz": "Lug'at bo'shab qoladi",
+                  "kaa": "Sózlik bosap qaladı"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Что создаёт запись pustoy = {}?",
+            "uz": "bosh = {} yozuvi nimani yaratadi?",
+            "kaa": "bos = {} jazıwı neni jaratadı?"
+          },
+          "hint": {
+            "ru": "Фигурные скобки без элементов в Python — это dict.",
+            "uz": "Python da bo'sh jingalak qavslar dict hisoblanadi.",
+            "kaa": "Pythonda bos figuralı qawsırmalar dict esaplanadı."
+          },
+          "explanation": {
+            "ru": "{} создаёт пустой словарь (dict).",
+            "uz": "{} bo'sh lug'at (dict) yaratadi.",
+            "kaa": "{} bos sózlik (dict) jaratadı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "Пустой список (list)",
+                  "uz": "Bo'sh ro'yxat (list)",
+                  "kaa": "Bos dizim (list)"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "Пустой словарь (dict)",
+                  "uz": "Bo'sh lug'at (dict)",
+                  "kaa": "Bos sózlik (dict)"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "Пустой кортеж (tuple)",
+                  "uz": "Bo'sh kortej (tuple)",
+                  "kaa": "Bos kortej (tuple)"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "Пустое множество (set)",
+                  "uz": "Bo'sh to'plam (set)",
+                  "kaa": "Bos toplam (set)"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Через dict(...) можно создать словарь, а ключ \"x\" перезаписывается.",
+            "uz": "dict(...) lug'at yaratadi, \"x\" kaliti esa qayta yoziladi.",
+            "kaa": "dict(...) sózlik jaratadı, \"x\" gilti bolsa qayta jazıladı."
+          },
+          "explanation": {
+            "ru": "Выведется <class 'dict'> и {'x': 20}.",
+            "uz": "<class 'dict'> va {'x': 20} chiqadi.",
+            "kaa": "<class 'dict'> hám {'x': 20} shıǵadı."
+          },
+          "code_snippet": "d = dict(a=1, b=2)\nprint(type(d))\nprint({\"x\": 10, \"x\": 20})",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "<class 'dict'>\n{'x': 20}"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет эта программа?",
+            "uz": "Ushbu dastur nimani chiqaradi?",
+            "kaa": "Bul baǵdarlama neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Обращаемся по числовому ключу 101.",
+            "uz": "101 raqamli kalit orqali murojaat qilamiz.",
+            "kaa": "101 sanlı gilt arqalı múrájat etemiz."
+          },
+          "explanation": {
+            "ru": "По ключу 101 хранится \"Али\" / \"Ali\".",
+            "uz": "101 kalitida \"Ali\" saqlangan.",
+            "kaa": "101 giltinde \"Ali\" saqlanǵan."
+          },
+          "code_snippet": {
+            "ru": "kabinety = {101: \"Али\", 102: \"Мадина\"}\nprint(kabinety[101])",
+            "uz": "xonalar = {101: \"Ali\", 102: \"Madina\"}\nprint(xonalar[101])",
+            "kaa": "xanalar = {101: \"Ali\", 102: \"Madina\"}\nprint(xanalar[101])"
+          },
+          "options": {},
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "accepted": [
+                  "Али"
+                ]
+              },
+              "uz": {
+                "accepted": [
+                  "Ali"
+                ]
+              },
+              "kaa": {
+                "accepted": [
+                  "Ali"
+                ]
+              }
+            },
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 6,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Вставьте функцию для создания словаря из именованных аргументов.",
+            "uz": "Nomlangan argumentlardan lug'at yaratadigan funksiyani yozing.",
+            "kaa": "Atalǵan argumentlerden sózlik jaratatuǵın funkciyanı jazıń."
+          },
+          "hint": {
+            "ru": "Название совпадает с типом словаря.",
+            "uz": "Nomi lug'at turi bilan bir xil.",
+            "kaa": "Ataması sózlik túri menen birdey."
+          },
+          "explanation": {
+            "ru": "dict(a=1, b=2) создаёт {'a': 1, 'b': 2}.",
+            "uz": "dict(a=1, b=2) natijasi {'a': 1, 'b': 2}.",
+            "kaa": "dict(a=1, b=2) nátiyjesi {'a': 1, 'b': 2}."
+          },
+          "code_snippet": "s = ____(a=1, b=2)",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "dict"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните ключ, чтобы вывести город из словаря uchenik.",
+            "uz": "oquvchi lug'atidan shaharni chiqarish uchun kalitni yozing.",
+            "kaa": "oqiwshi sózliginen qalanı shıǵarıw ushın giltti jazıń."
+          },
+          "hint": {
+            "ru": "Ключ строки передаётся в кавычках.",
+            "uz": "Matnli kalit qo'shtirnoq ichida beriladi.",
+            "kaa": "Tekstli gilt tırnaqsha ishinde beriledi."
+          },
+          "explanation": {
+            "ru": "Обращение по ключу \"gorod\" / \"shahar\" / \"qala\" возвращает значение.",
+            "uz": "Kalit orqali murojaat qiymatni qaytaradi.",
+            "kaa": "Gilt arqalı múrájat mánisti qaytaradı."
+          },
+          "code_snippet": {
+            "ru": "uchenik = {\"imya\": \"Айбек\", \"gorod\": \"Нукус\"}\nprint(uchenik[____])",
+            "uz": "oquvchi = {\"ism\": \"Oybek\", \"shahar\": \"Nukus\"}\nprint(oquvchi[____])",
+            "kaa": "oqiwshi = {\"ati\": \"Aybek\", \"qala\": \"Nókis\"}\nprint(oqiwshi[____])"
+          },
+          "options": {},
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "accepted": [
+                  "\"gorod\"",
+                  "'gorod'"
+                ]
+              },
+              "uz": {
+                "accepted": [
+                  "\"shahar\"",
+                  "'shahar'"
+                ]
+              },
+              "kaa": {
+                "accepted": [
+                  "\"qala\"",
+                  "'qala'"
+                ]
+              }
+            },
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 8,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Создайте словарь ya с 3 ключами о себе (\"imya\": \"Айбек\", \"vozrast\": 17, \"gorod\": \"Нукус\") и выведите в 2 строках имя и город по ключам.",
+            "uz": "O'zingiz haqingizda 3 ta kalitli men lug'atini yarating (\"ism\": \"Oybek\", \"yosh\": 17, \"shahar\": \"Nukus\") va 2 qatorda ism hamda shaharni kalit orqali chiqaring.",
+            "kaa": "Ózińiz haqqında 3 giltli men sózligin jaratıń (\"ati\": \"Aybek\", \"jasi\": 17, \"qala\": \"Nókis\") hám 2 qatarda at hám qalanı gilt arqalı shıǵarıń."
+          },
+          "hint": {
+            "ru": "Используйте ya[\"imya\"] и ya[\"gorod\"].",
+            "uz": "men[\"ism\"] va men[\"shahar\"] dan foydalaning.",
+            "kaa": "men[\"ati\"] hám men[\"qala\"] dan paydalanıń."
+          },
+          "explanation": {
+            "ru": "Вы создали свой первый словарь и прочитали поля по понятным ключам.",
+            "uz": "Siz birinchi lug'atingizni yaratdingiz va maydonlarni kalit orqali o'qidingiz.",
+            "kaa": "Siz birinshi sózligińizdi jarattıńız hám mánislerdi gilt arqalı oqıdıńız."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "ya = {\"imya\": \"Айбек\", \"vozrast\": 17, \"gorod\": \"Нукус\"}\n",
+              "uz": "men = {\"ism\": \"Oybek\", \"yosh\": 17, \"shahar\": \"Nukus\"}\n",
+              "kaa": "men = {\"ati\": \"Aybek\", \"jasi\": 17, \"qala\": \"Nókis\"}\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "Айбек\nНукус",
+                "required_patterns": [
+                  "ya\\[\"imya\"\\]|ya\\['imya'\\]",
+                  "ya\\[\"gorod\"\\]|ya\\['gorod'\\]"
+                ],
+                "test_code": "assert len(ya) == 3"
+              },
+              "uz": {
+                "expected_output": "Oybek\nNukus",
+                "required_patterns": [
+                  "men\\[\"ism\"\\]|men\\['ism'\\]",
+                  "men\\[\"shahar\"\\]|men\\['shahar'\\]"
+                ],
+                "test_code": "assert len(men) == 3"
+              },
+              "kaa": {
+                "expected_output": "Aybek\nNókis",
+                "required_patterns": [
+                  "men\\[\"ati\"\\]|men\\['ati'\\]",
+                  "men\\[\"qala\"\\]|men\\['qala'\\]"
+                ],
+                "test_code": "assert len(men) == 3"
+              }
+            }
+          }
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Создайте словарь tseny с помощью функции dict() так, чтобы ключу \"яблоко\" соответствовало 12000, а \"хлеб\" — 4000 (в UZ \"olma\"/\"non\", в KAA \"alma\"/\"nan\"), и выведите tseny.",
+            "uz": "dict() funksiyasi yordamida \"olma\": 12000 va \"non\": 4000 dan iborat narxlar lug'atini yarating hamda chiqaring.",
+            "kaa": "dict() funkciyası járdeminde \"alma\": 12000 hám \"nan\": 4000 den turatuǵın bahalar sózligin jaratıń hám shıǵarıń."
+          },
+          "hint": {
+            "ru": "Передайте именованные аргументы: dict(яблоко=12000, хлеб=4000).",
+            "uz": "Nomlangan argumentlar bering: dict(olma=12000, non=4000).",
+            "kaa": "Atalǵan argumentler beriń: dict(alma=12000, nan=4000)."
+          },
+          "explanation": {
+            "ru": "Вы создали словарь через dict().",
+            "uz": "Siz dict() orqali lug'at yaratdingiz.",
+            "kaa": "Siz dict() arqalı sózlik jarattıńız."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "tseny = \nprint(tseny)\n",
+              "uz": "narxlar = \nprint(narxlar)\n",
+              "kaa": "bahalar = \nprint(bahalar)\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "{'яблоко': 12000, 'хлеб': 4000}",
+                "required_patterns": [
+                  "dict\\("
+                ],
+                "test_code": "assert tseny == {'яблоко': 12000, 'хлеб': 4000}"
+              },
+              "uz": {
+                "expected_output": "{'olma': 12000, 'non': 4000}",
+                "required_patterns": [
+                  "dict\\("
+                ],
+                "test_code": "assert narxlar == {'olma': 12000, 'non': 4000}"
+              },
+              "kaa": {
+                "expected_output": "{'alma': 12000, 'nan': 4000}",
+                "required_patterns": [
+                  "dict\\("
+                ],
+                "test_code": "assert bahalar == {'alma': 12000, 'nan': 4000}"
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Создайте словарь mesta с ключом-кортежем (42.46, 59.61) и значением \"Нукус\" (в UZ \"Nukus\", в KAA \"Nókis\"), затем выведите значение по этому ключу.",
+            "uz": "Kaliti (42.46, 59.61) kortej, qiymati \"Nukus\" bo'lgan joylar lug'atini yarating va shu kalit bo'yicha qiymatini chiqaring.",
+            "kaa": "Gilti (42.46, 59.61) kortej, mánisi \"Nókis\" bolǵan orinlar sózligin jaratıń hám sol gilt boyınsha mánisin shıǵarıń."
+          },
+          "hint": {
+            "ru": "mesta = {(42.46, 59.61): \"Нукус\"}.",
+            "uz": "joylar = {(42.46, 59.61): \"Nukus\"}.",
+            "kaa": "orinlar = {(42.46, 59.61): \"Nókis\"}."
+          },
+          "explanation": {
+            "ru": "Кортеж неизменяем, поэтому работает как ключ словаря!",
+            "uz": "Kortej o'zgarmas bo'lgani uchun lug'at kaliti sifatida ishlaydi!",
+            "kaa": "Kortej ózgermeytuǵını ushın sózlik gilti retinde isleydi!"
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "mesta = \n",
+              "uz": "joylar = \n",
+              "kaa": "orinlar = \n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "Нукус",
+                "required_patterns": [
+                  "\\(42\\.46,\\s*59\\.61\\)"
+                ],
+                "test_code": "assert mesta[(42.46, 59.61)] == 'Нукус'"
+              },
+              "uz": {
+                "expected_output": "Nukus",
+                "required_patterns": [
+                  "\\(42\\.46,\\s*59\\.61\\)"
+                ],
+                "test_code": "assert joylar[(42.46, 59.61)] == 'Nukus'"
+              },
+              "kaa": {
+                "expected_output": "Nókis",
+                "required_patterns": [
+                  "\\(42\\.46,\\s*59\\.61\\)"
+                ],
+                "test_code": "assert orinlar[(42.46, 59.61)] == 'Nókis'"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": {
+        "ru": "Чтение значений: d[ключ] и безопасный метод .get()",
+        "uz": "Qiymatlarni o'qish: d[kalit] va xavfsiz .get() metodi",
+        "kaa": "Mániske múrájat: d[gilt] hám qáwipsiz .get() metodı"
+      },
+      "theory": {
+        "ru": "### Что это такое?\nЕсть два способа получить значение по ключу: квадратные скобки `d[\"ключ\"]` (вызывает `KeyError`, если ключа нет) и метод **`.get(\"ключ\", запасное)`**, который никогда не роняет программу.\n\n### Зачем это нужно в программировании?\nКогда пользователь ищет слово в переводчике или вводит код валюты, он может написать то, чего нет в словаре (`\"qalam\"` или `\"GBP\"`). При использовании `d[key]` программа мгновенно упадёт с `KeyError`. Метод `.get()` позволяет безопасно вернуть `None` или понятный текст `\"Не найдено\"`.\n\n### Как это используется?\n- `d[\"ключ\"]` — используйте, когда **уверены**, что ключ есть (иначе `KeyError`).\n- `d.get(\"ключ\")` — если ключа нет, вернёт **`None`**.\n- `d.get(\"ключ\", \"Не указано\")` — если ключа нет, вернёт переданное значение по умолчанию.",
+        "uz": "### Bu nima?\nKalit bo'yicha qiymat olishning ikki usuli bor: kvadrat qavslar `d[\"kalit\"]` (kalit bo'lmasa `KeyError` beradi) va dasturni to'xtatmaydigan **`.get(\"kalit\", zaxira)`** metodi.\n\n### Dasturlashda bu nima uchun kerak?\nFoydalanuvchi lug'atdan so'z yoki valyuta kursini qidirganda mavjud bo'lmagan qiymat kiritishi mumkin. `d[kalit]` dasturni `KeyError` bilan to'xtatib qo'yadi, `.get()` esa xatosiz `None` yoki `\"Topilmadi\"` degan tushunarli javob qaytaradi.\n\n### Qanday ishlatiladi?\n- `d[\"kalit\"]` — kalit borligiga **ishonchingiz komil** bo'lganda.\n- `d.get(\"kalit\")` — kalit topilmasa **`None`** qaytaradi.\n- `d.get(\"kalit\", \"Ko'rsatilmagan\")` — topilmasa zaxira qiymatni qaytaradi.",
+        "kaa": "### Bul ne?\nGilt boyınsha mánis alıwdıń eki jolı bar: kvadrat qawsırmalar `d[\"gilt\"]` (gilt bolmasa `KeyError` beredi) hám baǵdarlamanı toqtatpaytuǵın **`.get(\"gilt\", zapas)`** metodı.\n\n### Programmalastırıwda bul ne ushın kerek?\nPaydalanıwshı sózlikten sóz yamasa valyuta kursın izlegende sózlikte joq sózdi kirgiziwi múmkin. `d[gilt]` baǵdarlamanı `KeyError` menen toqtatıp taslaydı, al `.get()` qátesiz `None` yamasa `\"Kórsetilmegen\"` degen juwap qaytaradı.\n\n### Qalay qollanıladı?\n- `d[\"gilt\"]` — gilt bar ekenine **isenimińiz bolsa**.\n- `d.get(\"gilt\")` — gilt tabılmasa **`None`** qaytaradı.\n- `d.get(\"gilt\", \"Kórsetilmegen\")` — tabılmasa kórsetilgen mánisti qaytaradı."
+      },
+      "code_examples": [
+        {
+          "title_ru": "Безопасное чтение через get() с запасным значением",
+          "title_uz": "Zaxira qiymatli get() orqali xavfsiz o'qish",
+          "title_kaa": "Zapas mánisli get() arqalı qáwipsiz oqıw",
+          "code_ru": "student = {\"imya\": \"Айбек\", \"vozrast\": 17}\nprint(student.get(\"imya\"))\nprint(student.get(\"telefon\"))\nprint(student.get(\"telefon\", \"Не указан\"))",
+          "code_uz": "talaba = {\"ism\": \"Oybek\", \"yosh\": 17}\nprint(talaba.get(\"ism\"))\nprint(talaba.get(\"telefon\"))\nprint(talaba.get(\"telefon\", \"Ko'rsatilmagan\"))",
+          "code_kaa": "student = {\"ati\": \"Aybek\", \"jasi\": 17}\nprint(student.get(\"ati\"))\nprint(student.get(\"telefon\"))\nprint(student.get(\"telefon\", \"Kórsetilmegen\"))",
+          "output_ru": "Айбек\nNone\nНе указан",
+          "output_uz": "Oybek\nNone\nKo'rsatilmagan",
+          "output_kaa": "Aybek\nNone\nKórsetilmegen"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Что вернёт d.get(\"telefon\"), если ключа \"telefon\" нет в словаре d?",
+            "uz": "Agar \"telefon\" kaliti d lug'atida bo'lmasa, d.get(\"telefon\") nimani qaytaradi?",
+            "kaa": "Eger \"telefon\" gilti d sózliginde bolmasa, d.get(\"telefon\") neni qaytaradı?"
+          },
+          "hint": {
+            "ru": "Ошибки не будет, вернётся пустой результат Python.",
+            "uz": "Xatolik chiqmaydi, Python ning bo'sh qiymati qaytadi.",
+            "kaa": "Qátelik shıqpaydı, Pythonnıń bos mánisi qaytadı."
+          },
+          "explanation": {
+            "ru": "Без второго аргумента get() возвращает None.",
+            "uz": "Ikkinchi argumentsiz get() None qaytaradi.",
+            "kaa": "Ekinshi argumentsiz get() None qaytaradı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "KeyError",
+                  "uz": "KeyError",
+                  "kaa": "KeyError"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "None",
+                  "uz": "None",
+                  "kaa": "None"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "False",
+                  "uz": "False",
+                  "kaa": "False"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "0",
+                  "uz": "0",
+                  "kaa": "0"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какая ошибка возникнет при d[\"net_klucha\"], если такого ключа нет?",
+            "uz": "Mavjud bo'lmagan kalitga d[\"yoq_kalit\"] ko'rinishida murojaat qilganda qanday xato chiqadi?",
+            "kaa": "Joq giltke d[\"joq_gilt\"] túrinde múrájat etkende qanday qátelik shıǵadı?"
+          },
+          "hint": {
+            "ru": "Ошибка связана с отсутствием ключа (key).",
+            "uz": "Xatolik kalit (key) topilmasligi bilan bog'liq.",
+            "kaa": "Qátelik gilt (key) tabılmawı menen baylanıslı."
+          },
+          "explanation": {
+            "ru": "Python выдаст ошибку KeyError.",
+            "uz": "Python KeyError xatosini beradi.",
+            "kaa": "Python KeyError qáteligin beredi."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "IndexError",
+                  "uz": "IndexError",
+                  "kaa": "IndexError"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "KeyError",
+                  "uz": "KeyError",
+                  "kaa": "KeyError"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "ValueError",
+                  "uz": "ValueError",
+                  "kaa": "ValueError"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "None",
+                  "uz": "None",
+                  "kaa": "None"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Когда лучше использовать d.get(\"gilt\", 0) вместо d[\"gilt\"]?",
+            "uz": "Qachon d[\"kalit\"] o'rniga d.get(\"kalit\", 0) ishlatish ma'qul?",
+            "kaa": "Qashan d[\"gilt\"] ornına d.get(\"gilt\", 0) qollanǵan maqul?"
+          },
+          "hint": {
+            "ru": "Когда мы заранее не знаем, есть ли ключ в словаре.",
+            "uz": "Kalit lug'atda bor-yo'qligini oldindan bilmaganimizda.",
+            "kaa": "Gilt sózlikte bar-joqlıǵın aldın ala bilmegenimizde."
+          },
+          "explanation": {
+            "ru": "Если ключ может отсутствовать и нам нужно значение по умолчанию без падения программы.",
+            "uz": "Kalit bo'lmasligi mumkin bo'lganda va dasturni to'xtatmay standart qiymat olish kerak bo'lganda.",
+            "kaa": "Gilt bolmawı múmkin bolǵanda hám baǵdarlamanı toqtatpay standart mánis alıw kerek bolǵanda."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "Когда ключ может отсутствовать, чтобы программа не упала с ошибкой",
+                  "uz": "Kalit bo'lmasligi mumkin bo'lganda, dastur xato bilan to'xtamasligi uchun",
+                  "kaa": "Gilt bolmawı múmkin bolǵanda, baǵdarlama qáte menen toqtamawı ushın"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "Чтобы удалить ключ из словаря",
+                  "uz": "Kalitni lug'atdan o'chirish uchun",
+                  "kaa": "Giltti sózlikten óshiriw ushın"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "Только для чисел",
+                  "uz": "Faqat sonlar uchun",
+                  "kaa": "Tek sanlar ushın"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "get() работает только с list",
+                  "uz": "get() faqat list bilan ishlaydi",
+                  "kaa": "get() tek list penen isleydi"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "a"
+          }
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "\"a\" есть в словаре, а \"c\" нет.",
+            "uz": "\"a\" lug'atda bor, \"c\" esa yo'q.",
+            "kaa": "\"a\" sózlikte bar, \"c\" bolsa joq."
+          },
+          "explanation": {
+            "ru": "Первый get вернёт 10, второй get(\"c\") -> None, третий get(\"c\", 0) -> 0.",
+            "uz": "Birinchi get 10, ikkinchi get(\"c\") -> None, uchinchi get(\"c\", 0) -> 0.",
+            "kaa": "Birinshi get 10, ekinshi get(\"c\") -> None, úshinshi get(\"c\", 0) -> 0."
+          },
+          "code_snippet": "d = {\"a\": 10, \"b\": 20}\nprint(d.get(\"a\"))\nprint(d.get(\"c\"))\nprint(d.get(\"c\", 0))",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "10\nNone\n0"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет программа?",
+            "uz": "Ushbu dastur nimani chiqaradi?",
+            "kaa": "Bul baǵdarlama neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Ключ \"EUR\" найден, ключа \"GBP\" нет — сработает значение по умолчанию.",
+            "uz": "\"EUR\" kaliti topildi, \"GBP\" yo'q — zaxira qiymat ishlaydi.",
+            "kaa": "\"EUR\" gilti tabıldı, \"GBP\" joq — zapas mánis isleydi."
+          },
+          "explanation": {
+            "ru": "Выведется 13700 и 0.",
+            "uz": "13700 va 0 chiqadi.",
+            "kaa": "13700 hám 0 shıǵadı."
+          },
+          "code_snippet": "kursy = {\"USD\": 12650, \"EUR\": 13700}\nprint(kursy.get(\"EUR\", 0))\nprint(kursy.get(\"GBP\", 0))",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "13700\n0"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 6,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Вставьте безопасный метод чтения значения из словаря.",
+            "uz": "Lug'atdan qiymatni xavfsiz o'qiydigan metodni yozing.",
+            "kaa": "Sózlikten mánisti qáwipsiz oqıytuǵın metodtı jazıń."
+          },
+          "hint": {
+            "ru": "От английского get (получить).",
+            "uz": "Inglizcha get (olmoq) so'zidan.",
+            "kaa": "Inglis tilindegi get (alıw) sózinen."
+          },
+          "explanation": {
+            "ru": "menyu.get(\"shashlik\", 0) не вызовет KeyError.",
+            "uz": "menyu.get(\"shashlik\", 0) KeyError chiqarmaydi.",
+            "kaa": "menyu.get(\"shashlik\", 0) KeyError shıǵarmaydı."
+          },
+          "code_snippet": "print(menyu.____(\"shashlik\", 0))",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "get"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Допишите второй аргумент в get(), чтобы при отсутствии ключа выводилось \"Неизвестно\" (UZ \"Noma'lum\", KAA \"Belgisiz\").",
+            "uz": "Kalit topilmaganda \"Noma'lum\" chiqishi uchun get() ga ikkinchi argumentni yozing.",
+            "kaa": "Gilt tabılmaǵanda \"Belgisiz\" shıǵıwı ushın get() ke ekinshi argumentti jazıń."
+          },
+          "hint": {
+            "ru": "Передайте строку в кавычках.",
+            "uz": "Satrni qo'shtirnoq ichida yozing.",
+            "kaa": "Tekstti tırnaqsha ishinde jazıń."
+          },
+          "explanation": {
+            "ru": "Второй аргумент задаёт ответ по умолчанию.",
+            "uz": "Ikkinchi argument standart javobni belgilaydi.",
+            "kaa": "Ekinshi argument standart juwaptı belgileydi."
+          },
+          "code_snippet": {
+            "ru": "print(komanda.get(\"trener\", ____))",
+            "uz": "print(jamoa.get(\"murabbiy\", ____))",
+            "kaa": "print(komanda.get(\"trener\", ____))"
+          },
+          "options": {},
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "accepted": [
+                  "\"Неизвестно\"",
+                  "'Неизвестно'"
+                ]
+              },
+              "uz": {
+                "accepted": [
+                  "\"Noma'lum\"",
+                  "'Noma'lum'"
+                ]
+              },
+              "kaa": {
+                "accepted": [
+                  "\"Belgisiz\"",
+                  "'Belgisiz'"
+                ]
+              }
+            },
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 8,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дан словарь menyu = {\"плов\": 35000, \"самса\": 10000}. Выведите в 2 строках цену \"плов\" через [] и запрос \"шашлык\" через .get(..., \"Нет в меню\").",
+            "uz": "menyu = {\"palov\": 35000, \"somsa\": 10000} berilgan. 2 qatorda \"palov\" narxini [] bilan va \"shashlik\" ni .get(..., \"Menyuda yo'q\") bilan chiqaring.",
+            "kaa": "menyu = {\"palaw\": 35000, \"somsa\": 10000} berilgen. 2 qatarda \"palaw\" bahasın [] menen hám \"shashlik\" ti .get(..., \"Menyuda joq\") penen shıǵarıń."
+          },
+          "hint": {
+            "ru": "Используйте menyu[\"плов\"] и menyu.get(\"шашлык\", \"Нет в меню\").",
+            "uz": "menyu[\"palov\"] va menyu.get(\"shashlik\", \"Menyuda yo'q\") dan foydalaning.",
+            "kaa": "menyu[\"palaw\"] hám menyu.get(\"shashlik\", \"Menyuda joq\") tan paydalanıń."
+          },
+          "explanation": {
+            "ru": "Отсутствие шашлыка не вызвало ошибку благодаря get().",
+            "uz": "get() tufayli shashlik yo'qligi xato bermadi.",
+            "kaa": "get() sebepli shashlıqtıń joqlıǵı qátelik bermedi."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "menyu = {\"плов\": 35000, \"самса\": 10000}\n",
+              "uz": "menyu = {\"palov\": 35000, \"somsa\": 10000}\n",
+              "kaa": "menyu = {\"palaw\": 35000, \"somsa\": 10000}\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "35000\nНет в меню",
+                "required_patterns": [
+                  "menyu\\[\"плов\"\\]|menyu\\['плов'\\]",
+                  "\\.get\\("
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['35000', 'Нет в меню']"
+              },
+              "uz": {
+                "expected_output": "35000\nMenyuda yo'q",
+                "required_patterns": [
+                  "menyu\\[\"palov\"\\]|menyu\\['palov'\\]",
+                  "\\.get\\("
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['35000', \"Menyuda yo'q\"]"
+              },
+              "kaa": {
+                "expected_output": "35000\nMenyuda joq",
+                "required_patterns": [
+                  "menyu\\[\"palaw\"\\]|menyu\\['palaw'\\]",
+                  "\\.get\\("
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['35000', 'Menyuda joq']"
+              }
+            }
+          }
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Прочитайте код валюты через input().strip().upper() (\"usd\") и выведите курс из словаря kursy = {\"USD\": 12650, \"EUR\": 13700} с помощью .get(valyuta, 0).",
+            "uz": "input().strip().upper() orqali valyuta kodini o'qing (\"usd\") va kurslar = {\"USD\": 12650, \"EUR\": 13700} lug'atidan .get(valyuta, 0) bilan kursni chiqaring.",
+            "kaa": "input().strip().upper() arqalı valyuta kodın oqıń (\"usd\") hám kurslar = {\"USD\": 12650, \"EUR\": 13700} sózliginen .get(valyuta, 0) penen kurstı shıǵarıń."
+          },
+          "hint": {
+            "ru": "Используйте kursy.get(valyuta, 0).",
+            "uz": "kurslar.get(valyuta, 0) dan foydalaning.",
+            "kaa": "kurslar.get(valyuta, 0) dan paydalanıń."
+          },
+          "explanation": {
+            "ru": "После .upper() строчное \"usd\" превратилось в \"USD\" и нашлось в словаре.",
+            "uz": ".upper() dan keyin \"usd\" \"USD\" ga aylanib lug'atdan topildi.",
+            "kaa": ".upper() dan keyin \"usd\" \"USD\" ǵa aylanıp sózlikten tabıldı."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "kursy = {\"USD\": 12650, \"EUR\": 13700}\nvalyuta = input().strip().upper()\n",
+              "uz": "kurslar = {\"USD\": 12650, \"EUR\": 13700}\nvalyuta = input().strip().upper()\n",
+              "kaa": "kurslar = {\"USD\": 12650, \"EUR\": 13700}\nvalyuta = input().strip().upper()\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "12650",
+                "mock_inputs": [
+                  "usd"
+                ],
+                "required_patterns": [
+                  "\\.get\\("
+                ],
+                "test_code": "assert kursy.get('GBP', 0) == 0 and valyuta == 'USD'"
+              },
+              "uz": {
+                "expected_output": "12650",
+                "mock_inputs": [
+                  "usd"
+                ],
+                "required_patterns": [
+                  "\\.get\\("
+                ],
+                "test_code": "assert kurslar.get('GBP', 0) == 0 and valyuta == 'USD'"
+              },
+              "kaa": {
+                "expected_output": "12650",
+                "mock_inputs": [
+                  "usd"
+                ],
+                "required_patterns": [
+                  "\\.get\\("
+                ],
+                "test_code": "assert kurslar.get('GBP', 0) == 0 and valyuta == 'USD'"
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дан словарь komanda = {\"imya\": \"Арал\", \"ochki\": 21}. Прочитайте запрашиваемый ключ через input() (\"trener\") и выведите значение через .get(klyuch, \"Не указан\").",
+            "uz": "jamoa = {\"nom\": \"Aral\", \"ochko\": 21} berilgan. input() orqali kalitni o'qing (\"murabbiy\") va .get(kalit, \"Noma'lum\") yordamida qiymatini chiqaring.",
+            "kaa": "komanda = {\"ati\": \"Aral\", \"ochko\": 21} berilgen. input() arqalı giltti oqıń (\"trener\") hám .get(gilt, \"Belgisiz\") járdeminde mánisin shıǵarıń."
+          },
+          "hint": {
+            "ru": "Напишите print(komanda.get(klyuch, \"Не указан\")).",
+            "uz": "print(jamoa.get(kalit, \"Noma'lum\")) deb yozing.",
+            "kaa": "print(komanda.get(gilt, \"Belgisiz\")) dep jazıń."
+          },
+          "explanation": {
+            "ru": "get() безопасно обработал запрос отсутствующего ключа.",
+            "uz": "get() mavjud bo'lmagan kalit so'rovini xatosiz qaytardi.",
+            "kaa": "get() joq gilt sorawın qátesiz qaytardı."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "komanda = {\"imya\": \"Арал\", \"ochki\": 21}\nklyuch = input()\n",
+              "uz": "jamoa = {\"nom\": \"Aral\", \"ochko\": 21}\nkalit = input()\n",
+              "kaa": "komanda = {\"ati\": \"Aral\", \"ochko\": 21}\ngilt = input()\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "Не указан",
+                "mock_inputs": [
+                  "trener"
+                ],
+                "required_patterns": [
+                  "\\.get\\("
+                ],
+                "test_code": "assert __stdout__.strip() == 'Не указан'"
+              },
+              "uz": {
+                "expected_output": "Noma'lum",
+                "mock_inputs": [
+                  "murabbiy"
+                ],
+                "required_patterns": [
+                  "\\.get\\("
+                ],
+                "test_code": "assert __stdout__.strip() == \"Noma'lum\""
+              },
+              "kaa": {
+                "expected_output": "Belgisiz",
+                "mock_inputs": [
+                  "trener"
+                ],
+                "required_patterns": [
+                  "\\.get\\("
+                ],
+                "test_code": "assert __stdout__.strip() == 'Belgisiz'"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": {
+        "ru": "Добавление и обновление пар: d[ключ] = значение, update() и += / -=",
+        "uz": "Qo'shish va yangilash: d[kalit] = qiymat, update() hamda += / -=",
+        "kaa": "Qosıw hám ózgertiw: d[gilt] = mánis, update() hám += / -="
+      },
+      "theory": {
+        "ru": "### Что это такое?\nСинтаксис `d[k] = v` работает в обе стороны: если ключ `k` уже есть — обновляет его значение, если нет — добавляет новую пару. Метод **`.update({...})`** обновляет и добавляет сразу несколько пар.\n\n### Зачем это нужно в программировании?\nНа складе магазина продали 5 яблок (`sklad[\"яблоко\"] -= 5`) и завезли 20 буханок хлеба (`sklad[\"хлеб\"] += 20`), а в меню кафе одновременно изменили одну цену и добавили новое блюдо через `.update()`. Это ежедневные операции для учёта остатков, профилей и настроек.\n\n### Как это используется?\n- `student[\"vozrast\"] = 18` — ключ есть -> значение обновилось.\n- `student[\"gorod\"] = \"Нукус\"` — ключа нет -> добавилась новая пара.\n- `student.update({\"vozrast\": 19, \"klass\": 11})` — сразу обновляет и добавляет.\n- Если значение — число, работают краткие операторы `sklad[\"яблоко\"] -= 5` и `sklad[\"хлеб\"] += 20`.",
+        "uz": "### Bu nima?\n`d[k] = v` yozuvi ikki holatda ham ishlaydi: agar `k` kaliti bo'lsa — qiymatini yangilaydi, bo'lmasa — yangi juftlik qo'shadi. **`.update({...})`** esa bir nechta juftlikni birdan yangilaydi va qo'shadi.\n\n### Dasturlashda bu nima uchun kerak?\nOmborda 5 ta olma sotildi (`ombor[\"olma\"] -= 5`) va 20 ta non keldi (`ombor[\"non\"] += 20`), kafeda esa bitta narxni o'zgartirib, yangi taomni `.update()` bilan birga qo'shish mumkin.\n\n### Qanday ishlatiladi?\n- `talaba[\"yosh\"] = 18` — kalit bor -> qiymat yangilanadi.\n- `talaba[\"shahar\"] = \"Nukus\"` — kalit yo'q -> yangi juftlik qo'shiladi.\n- `talaba.update({\"yosh\": 19, \"sinf\": 11})` — birdaniga bir nechtasini o'zgartiradi.\n- Qiymat son bo'lsa, `ombor[\"olma\"] -= 5` va `ombor[\"non\"] += 20` ishlaydi.",
+        "kaa": "### Bul ne?\n`d[k] = v` jazıwı eki jaǵdayda da isleydi: eger `k` gilti bar bolsa — mánisin jańalaydı, joq bolsa — jańa juplıq qosadı. **`.update({...})`** bolsa bir neshe juplıqtı birden jańalaydı hám qosadı.\n\n### Programmalastırıwda bul ne ushın kerek?\nSkladta 5 alma satıldı (`sklad[\"alma\"] -= 5`) hám 20 nan keldi (`sklad[\"nan\"] += 20`), kafe menyusında bolsa bir bahadan tıs jańa taǵamdı `.update()` penen birden qosıwǵa boladı.\n\n### Qalay qollanıladı?\n- `student[\"jasi\"] = 18` — gilt bar -> mánis almastırıladı.\n- `student[\"qala\"] = \"Nókis\"` — gilt joq -> jańa juplıq qosıladı.\n- `student.update({\"jasi\": 19, \"klass\": 11})` — birden bir neshesin jańalaydı.\n- Mánis san bolsa, `sklad[\"alma\"] -= 5` hám `sklad[\"nan\"] += 20` isleydi."
+      },
+      "code_examples": [
+        {
+          "title_ru": "Обновление через [], update() и += / -=",
+          "title_uz": "[], update() va += / -= bilan yangilash",
+          "title_kaa": "[], update() hám += / -= penen jańalaw",
+          "code_ru": "student = {\"imya\": \"Айбек\", \"vozrast\": 17}\nstudent[\"vozrast\"] = 18\nstudent[\"gorod\"] = \"Нукус\"\nstudent.update({\"vozrast\": 19, \"klass\": 11})\nprint(student)\n\nsklad = {\"яблоко\": 50, \"хлеб\": 30}\nsklad[\"яблоко\"] -= 5\nsklad[\"хлеб\"] += 20\nprint(sklad)",
+          "code_uz": "talaba = {\"ism\": \"Oybek\", \"yosh\": 17}\ntalaba[\"yosh\"] = 18\ntalaba[\"shahar\"] = \"Nukus\"\ntalaba.update({\"yosh\": 19, \"sinf\": 11})\nprint(talaba)\n\nombor = {\"olma\": 50, \"non\": 30}\nombor[\"olma\"] -= 5\nombor[\"non\"] += 20\nprint(ombor)",
+          "code_kaa": "student = {\"ati\": \"Aybek\", \"jasi\": 17}\nstudent[\"jasi\"] = 18\nstudent[\"qala\"] = \"Nókis\"\nstudent.update({\"jasi\": 19, \"klass\": 11})\nprint(student)\n\nsklad = {\"alma\": 50, \"nan\": 30}\nsklad[\"alma\"] -= 5\nsklad[\"nan\"] += 20\nprint(sklad)",
+          "output_ru": "{'imya': 'Айбек', 'vozrast': 19, 'gorod': 'Нукус', 'klass': 11}\n{'яблоко': 45, 'хлеб': 50}",
+          "output_uz": "{'ism': 'Oybek', 'yosh': 19, 'shahar': 'Nukus', 'sinf': 11}\n{'olma': 45, 'non': 50}",
+          "output_kaa": "{'ati': 'Aybek', 'jasi': 19, 'qala': 'Nókis', 'klass': 11}\n{'alma': 45, 'nan': 50}"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Что произойдёт при выполнении d[\"novyy\"] = 100, если ключа \"novyy\" ещё нет в словаре d?",
+            "uz": "Agar \"yangi\" kaliti d lug'atida hali bo'lmasa, d[\"yangi\"] = 100 bajarilganda nima bo'ladi?",
+            "kaa": "Eger \"jana\" gilti d sózliginde ele bolmasa, d[\"jana\"] = 100 orınlanǵanda ne boladı?"
+          },
+          "hint": {
+            "ru": "Присваивание по новому ключу работает в Python без ошибок.",
+            "uz": "Yangi kalitga qiymat berish Python da xatosiz ishlaydi.",
+            "kaa": "Jańa giltke mánis beriw Pythonda qátesiz isleydi."
+          },
+          "explanation": {
+            "ru": "В словарь автоматически добавится новая пара \"novyy\": 100.",
+            "uz": "Lug'atga avtomatik ravishda yangi \"yangi\": 100 juftligi qo'shiladi.",
+            "kaa": "Sózlikke avtomatikalıq túrde jańa \"jana\": 100 juplıǵı qosıladı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "Ошибка KeyError",
+                  "uz": "KeyError xatosi",
+                  "kaa": "KeyError qáteligi"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "Добавится новая пара ключ-значение",
+                  "uz": "Yangi kalit-qiymat juftligi qo'shiladi",
+                  "kaa": "Jańa gilt-mánis juplıǵı qosıladı"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "Ничего не изменится",
+                  "uz": "Hech narsa o'zgarmaydi",
+                  "kaa": "Hesh nárse ózgermeydi"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "Словарь очистится",
+                  "uz": "Lug'at tozalanadi",
+                  "kaa": "Sózlik tazalanadı"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какой метод позволяет одним вызовом добавить новые пары и обновить существующие?",
+            "uz": "Qaysi metod bitta chaqiruv bilan yangi juftliklar qo'shish va mavjudlarini yangilash imkonini beradi?",
+            "kaa": "Qaysı metod bir shaqırıw menen jańa juplıqlar qosıw hám barların jańalaw múmkinshiligin beredi?"
+          },
+          "hint": {
+            "ru": "От английского update (обновить).",
+            "uz": "Inglizcha update (yangilamoq) so'zidan.",
+            "kaa": "Inglis tilindegi update (jańalaw) sózinen."
+          },
+          "explanation": {
+            "ru": "Метод .update({...}) обновляет словарь сразу набором пар.",
+            "uz": ".update({...}) metodi lug'atni birdaniga bir nechta juftlik bilan yangilaydi.",
+            "kaa": ".update({...}) metodı sózlikti birden bir neshe juplıq penen jańalaydı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "append()",
+                  "uz": "append()",
+                  "kaa": "append()"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "update()",
+                  "uz": "update()",
+                  "kaa": "update()"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "insert()",
+                  "uz": "insert()",
+                  "kaa": "insert()"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "get()",
+                  "uz": "get()",
+                  "kaa": "get()"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Как уменьшить числовое значение по ключу \"alma\" в словаре sklad на 5?",
+            "uz": "ombor lug'atidagi \"olma\" kalitining sonli qiymatini 5 taga qanday kamaytirish mumkin?",
+            "kaa": "sklad sózligindegi \"alma\" giltiniń sanlı mánisin 5 ke qalay kemeytiw múmkin?"
+          },
+          "hint": {
+            "ru": "Краткий оператор вычитания -= работает и для элементов словаря.",
+            "uz": "Qisqartirilgan -= ayirish operatori lug'at elementlari uchun ham ishlaydi.",
+            "kaa": "Qısqartılǵan -= alıw operatorı sózlik elementleri ushın da isleydi."
+          },
+          "explanation": {
+            "ru": "Запись sklad[\"alma\"] -= 5 вычитает 5 из текущего значения.",
+            "uz": "ombor[\"olma\"] -= 5 joriy qiymatdan 5 ni ayiradi.",
+            "kaa": "sklad[\"alma\"] -= 5 ámeldegi mánisten 5 ti aladı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "sklad.remove(\"alma\", 5)",
+                  "uz": "ombor.remove(\"olma\", 5)",
+                  "kaa": "sklad.remove(\"alma\", 5)"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "sklad[\"alma\"] -= 5",
+                  "uz": "ombor[\"olma\"] -= 5",
+                  "kaa": "sklad[\"alma\"] -= 5"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "sklad - 5",
+                  "uz": "ombor - 5",
+                  "kaa": "sklad - 5"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "sklad.pop(5)",
+                  "uz": "ombor.pop(5)",
+                  "kaa": "sklad.pop(5)"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "somsa увеличится на 2000, а manti добавится.",
+            "uz": "somsa 2000 ga oshadi, manti esa qo'shiladi.",
+            "kaa": "somsa 2000 ǵa artadı, manti bolsa qosıladı."
+          },
+          "explanation": {
+            "ru": "Получается {'somsa': 12000, 'choy': 6000, 'manti': 28000} (с учётом ключей языка).",
+            "uz": "{'somsa': 12000, 'choy': 6000, 'manti': 28000} chiqadi.",
+            "kaa": "{'somsa': 12000, 'shay': 6000, 'manti': 28000} shıǵadı."
+          },
+          "code_snippet": {
+            "ru": "d = {\"somsa\": 10000, \"chay\": 5000}\nd[\"somsa\"] += 2000\nd.update({\"chay\": 6000, \"manti\": 28000})\nprint(d)",
+            "uz": "d = {\"somsa\": 10000, \"choy\": 5000}\nd[\"somsa\"] += 2000\nd.update({\"choy\": 6000, \"manti\": 28000})\nprint(d)",
+            "kaa": "d = {\"somsa\": 10000, \"shay\": 5000}\nd[\"somsa\"] += 2000\nd.update({\"shay\": 6000, \"manti\": 28000})\nprint(d)"
+          },
+          "options": {},
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "accepted": [
+                  "{'somsa': 12000, 'chay': 6000, 'manti': 28000}"
+                ]
+              },
+              "uz": {
+                "accepted": [
+                  "{'somsa': 12000, 'choy': 6000, 'manti': 28000}"
+                ]
+              },
+              "kaa": {
+                "accepted": [
+                  "{'somsa': 12000, 'shay': 6000, 'manti': 28000}"
+                ]
+              }
+            },
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет программа?",
+            "uz": "Ushbu dastur nimani chiqaradi?",
+            "kaa": "Bul baǵdarlama neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Возраст увеличится на 1, добавится ключ \"b\".",
+            "uz": "a 1 ga oshadi, \"b\" kaliti qo'shiladi.",
+            "kaa": "a 1 ge artadı, \"b\" gilti qosıladı."
+          },
+          "explanation": {
+            "ru": "Итого: {'a': 6, 'b': 2}.",
+            "uz": "Natija: {'a': 6, 'b': 2}.",
+            "kaa": "Nátiyje: {'a': 6, 'b': 2}."
+          },
+          "code_snippet": "d = {\"a\": 5}\nd[\"a\"] += 1\nd[\"b\"] = 2\nprint(d)",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "{'a': 6, 'b': 2}"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 6,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Вставьте метод для одновременного обновления нескольких пар в словаре.",
+            "uz": "Lug'atdagi bir nechta juftlikni birdaniga yangilaydigan metodni yozing.",
+            "kaa": "Sózliktegi bir neshe juplıqtı birden jańalaytuǵın metodtı jazıń."
+          },
+          "hint": {
+            "ru": "Метод принимает словарь {...}.",
+            "uz": "Metod {...} lug'atini qabul qiladi.",
+            "kaa": "Metod {...} sózligin qabıl etedi."
+          },
+          "explanation": {
+            "ru": "d.update({...}) обновляет словарь на месте.",
+            "uz": "d.update({...}) lug'atni joyida yangilaydi.",
+            "kaa": "d.update({...}) sózlikti ornında jańalaydı."
+          },
+          "code_snippet": "d.____({\"a\": 10, \"b\": 20})",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "update"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните краткий оператор, чтобы увеличить остаток тетрадей на 30.",
+            "uz": "Daftarlar qoldig'ini 30 taga oshirish uchun qisqa operatorni yozing.",
+            "kaa": "Dápterler qaldıǵın 30 ǵa kóbeytiw ushın qısqa operatordı jazıń."
+          },
+          "hint": {
+            "ru": "Оператор +=.",
+            "uz": "+= operatori.",
+            "kaa": "+= operatorı."
+          },
+          "explanation": {
+            "ru": "sklad[\"tetrad\"] += 30 прибавляет 30 к остатку.",
+            "uz": "ombor[\"daftar\"] += 30 qoldiqqa 30 qo'shadi.",
+            "kaa": "sklad[\"dapter\"] += 30 qaldıqqa 30 qosadı."
+          },
+          "code_snippet": {
+            "ru": "sklad[\"tetrad\"] ____ 30",
+            "uz": "ombor[\"daftar\"] ____ 30",
+            "kaa": "sklad[\"dapter\"] ____ 30"
+          },
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "+="
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 8,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дан словарь menyu = {\"плов\": 35000, \"самса\": 10000, \"чай\": 5000}. Добавьте \"лагман\": 30000, поднимите цену \"самса\" на 2000 через += и выведите menyu.",
+            "uz": "menyu = {\"palov\": 35000, \"somsa\": 10000, \"choy\": 5000} berilgan. \"lag'mon\": 30000 qo'shing, \"somsa\" narxini += bilan 2000 ga oshiring va menyu ni chiqaring.",
+            "kaa": "menyu = {\"palaw\": 35000, \"somsa\": 10000, \"shay\": 5000} berilgen. \"lagman\": 30000 qosıń, \"somsa\" bahasın += penen 2000 ǵa kóbeytiń hám menyu dı shıǵarıń."
+          },
+          "hint": {
+            "ru": "Используйте menyu[\"лагман\"] = 30000 и menyu[\"самса\"] += 2000.",
+            "uz": "menyu[\"lag'mon\"] = 30000 va menyu[\"somsa\"] += 2000 dan foydalaning.",
+            "kaa": "menyu[\"lagman\"] = 30000 hám menyu[\"somsa\"] += 2000 dan paydalanıń."
+          },
+          "explanation": {
+            "ru": "Вы добавили новую позицию и увеличили существующую цену.",
+            "uz": "Siz yangi taom qo'shdingiz va mavjud narxni oshirdingiz.",
+            "kaa": "Siz jańa taǵam qostıńız hám bar bahanı kóbeyttińiz."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "menyu = {\"плов\": 35000, \"самса\": 10000, \"чай\": 5000}\n",
+              "uz": "menyu = {\"palov\": 35000, \"somsa\": 10000, \"choy\": 5000}\n",
+              "kaa": "menyu = {\"palaw\": 35000, \"somsa\": 10000, \"shay\": 5000}\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "{'плов': 35000, 'самса': 12000, 'чай': 5000, 'лагман': 30000}",
+                "required_patterns": [
+                  "\\+=",
+                  "30000"
+                ],
+                "test_code": "assert menyu == {'плов': 35000, 'самса': 12000, 'чай': 5000, 'лагман': 30000}"
+              },
+              "uz": {
+                "expected_output": "{'palov': 35000, 'somsa': 12000, 'choy': 5000, \"lag'mon\": 30000}",
+                "required_patterns": [
+                  "\\+=",
+                  "30000"
+                ],
+                "test_code": "assert menyu == {'palov': 35000, 'somsa': 12000, 'choy': 5000, \"lag'mon\": 30000}"
+              },
+              "kaa": {
+                "expected_output": "{'palaw': 35000, 'somsa': 12000, 'shay': 5000, 'lagman': 30000}",
+                "required_patterns": [
+                  "\\+=",
+                  "30000"
+                ],
+                "test_code": "assert menyu == {'palaw': 35000, 'somsa': 12000, 'shay': 5000, 'lagman': 30000}"
+              }
+            }
+          }
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дан словарь sklad = {\"ручка\": 40, \"тетрадь\": 25, \"карандаш\": 15}. Продали 12 ручек (-= 12), привезли 30 тетрадей (+= 30) и добавили \"ластик\": 20. Выведите обновлённый sklad.",
+            "uz": "ombor = {\"ruchka\": 40, \"daftar\": 25, \"qalam\": 15} berilgan. 12 ta ruchka sotildi (-= 12), 30 ta daftar keldi (+= 30) va \"o'chirg'ich\": 20 qo'shildi. Yangilangan ombor ni chiqaring.",
+            "kaa": "sklad = {\"ruchka\": 40, \"dápter\": 25, \"qálem\": 15} berilgen. 12 ruchka satıldı (-= 12), 30 dápter keldi (+= 30) hám \"óshirgish\": 20 qosıldı. Jańalanǵan sklad tı shıǵarıń."
+          },
+          "hint": {
+            "ru": "Используйте -= 12, += 30 и присваивание для нового ключа.",
+            "uz": "-= 12, += 30 va yangi kalitga qiymat berishdan foydalaning.",
+            "kaa": "-= 12, += 30 hám jańa giltke mánis beriwden paydalanıń."
+          },
+          "explanation": {
+            "ru": "Остатки пересчитались, а ластик добавлен в склад.",
+            "uz": "Qoldiqlar qayta hisoblandi va o'chirg'ich omborga qo'shildi.",
+            "kaa": "Qaldıqlar qayta esaplandı hám óshirgish skladqa qosıldı."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "sklad = {\"ручка\": 40, \"тетрадь\": 25, \"карандаш\": 15}\n",
+              "uz": "ombor = {\"ruchka\": 40, \"daftar\": 25, \"qalam\": 15}\n",
+              "kaa": "sklad = {\"ruchka\": 40, \"dápter\": 25, \"qálem\": 15}\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "{'ручка': 28, 'тетрадь': 55, 'карандаш': 15, 'ластик': 20}",
+                "required_patterns": [
+                  "-=\\s*12",
+                  "\\+=\\s*30"
+                ],
+                "test_code": "assert sklad == {'ручка': 28, 'тетрадь': 55, 'карандаш': 15, 'ластик': 20}"
+              },
+              "uz": {
+                "expected_output": "{'ruchka': 28, 'daftar': 55, 'qalam': 15, \"o'chirg'ich\": 20}",
+                "required_patterns": [
+                  "-=\\s*12",
+                  "\\+=\\s*30"
+                ],
+                "test_code": "assert ombor == {'ruchka': 28, 'daftar': 55, 'qalam': 15, \"o'chirg'ich\": 20}"
+              },
+              "kaa": {
+                "expected_output": "{'ruchka': 28, 'dápter': 55, 'qálem': 15, 'óshirgish': 20}",
+                "required_patterns": [
+                  "-=\\s*12",
+                  "\\+=\\s*30"
+                ],
+                "test_code": "assert sklad == {'ruchka': 28, 'dápter': 55, 'qálem': 15, 'óshirgish': 20}"
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дан словарь menyu = {\"чай\": 5000, \"самса\": 12000}. Одним вызовом .update() измените цену \"чай\" на 6000 и добавьте \"манты\": 28000, затем выведите menyu.",
+            "uz": "menyu = {\"choy\": 5000, \"somsa\": 12000} berilgan. Bitta .update() chaqiruvi bilan \"choy\" narxini 6000 ga o'zgartiring va \"manti\": 28000 qo'shing, so'ng menyu ni chiqaring.",
+            "kaa": "menyu = {\"shay\": 5000, \"somsa\": 12000} berilgen. Bir .update() shaqırıwı menen \"shay\" bahasın 6000 ǵa ózgertiń hám \"manti\": 28000 qosıń, soń menyu dı shıǵarıń."
+          },
+          "hint": {
+            "ru": "Передайте оба ключа в один словарь внутри .update({...}).",
+            "uz": "Ikkala kalitni ham .update({...}) ichidagi bitta lug'atga bering.",
+            "kaa": "Eki giltti de .update({...}) ishindegi bir sózlikke beriń."
+          },
+          "explanation": {
+            "ru": "Один вызов .update() и обновил чай, и добавил манты.",
+            "uz": "Bitta .update() choyni yangiladi hamda mantini qo'shdi.",
+            "kaa": "Bir .update() shaydı jańaladı hám mantını qostı."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "menyu = {\"чай\": 5000, \"самса\": 12000}\n",
+              "uz": "menyu = {\"choy\": 5000, \"somsa\": 12000}\n",
+              "kaa": "menyu = {\"shay\": 5000, \"somsa\": 12000}\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "{'чай': 6000, 'самса': 12000, 'манты': 28000}",
+                "required_patterns": [
+                  "\\.update\\("
+                ],
+                "test_code": "assert menyu == {'чай': 6000, 'самса': 12000, 'манты': 28000}"
+              },
+              "uz": {
+                "expected_output": "{'choy': 6000, 'somsa': 12000, 'manti': 28000}",
+                "required_patterns": [
+                  "\\.update\\("
+                ],
+                "test_code": "assert menyu == {'choy': 6000, 'somsa': 12000, 'manti': 28000}"
+              },
+              "kaa": {
+                "expected_output": "{'shay': 6000, 'somsa': 12000, 'manti': 28000}",
+                "required_patterns": [
+                  "\\.update\\("
+                ],
+                "test_code": "assert menyu == {'shay': 6000, 'somsa': 12000, 'manti': 28000}"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": {
+        "ru": "Удаление из словаря: pop(), popitem(), del и clear()",
+        "uz": "Lug'atdan o'chirish: pop(), popitem(), del va clear()",
+        "kaa": "Sózlikten óshiriw: pop(), popitem(), del hám clear()"
+      },
+      "theory": {
+        "ru": "### Что это такое?\nМетоды удаления убирают ненужные пары ключ-значение из словаря: `.pop(k)` (возвращает значение), `.popitem()` (удаляет последнюю пару и возвращает кортеж), `del d[k]` и `.clear()`.\n\n### Зачем это нужно в программировании?\nЕсли клиент отказался от напитка в заказе, мы убираем его из словаря через `.pop(\"кола\")` и показываем возвращаемую сумму. Если такого товара нет — `.pop(\"пицца\", \"Нет\")` не уронит программу с `KeyError`. А `.popitem()` удобно отменяет последнее добавленное действие.\n\n### Как это используется?\n- `d.pop(k)` — удаляет ключ `k` и возвращает его значение (`KeyError`, если нет).\n- `d.pop(k, \"Нет\")` — безопасно возвращает запасное значение без ошибки.\n- `d.popitem()` — удаляет последнюю добавленную пару и возвращает **кортеж `(ключ, значение)`**.\n- `del d[k]` — удаляет ключ без возврата; `d.clear()` — очищает весь словарь `{}`.",
+        "uz": "### Bu nima?\nO'chirish metodlari lug'atdan keraksiz kalit-qiymat juftliklarini olib tashlaydi: `.pop(k)` (qiymatni qaytaradi), `.popitem()` (oxirgi juftlikni o'chirib kortej qaytaradi), `del d[k]` va `.clear()`.\n\n### Dasturlashda bu nima uchun kerak?\nMijoz buyurtmadagi ichimlikdan voz kechsa, `.pop(\"kola\")` bilan uni o'chirib narxini ko'rsatamiz. Agar mahsulot bo'lmasa, `.pop(\"pitsa\", \"Yo'q\")` xato bermaydi. `.popitem()` esa eng oxirgi qo'shilgan juftlikni qaytarib o'chiradi.\n\n### Qanday ishlatiladi?\n- `d.pop(k)` — `k` kalitini o'chirib qiymatini qaytaradi (topilmasa `KeyError`).\n- `d.pop(k, \"Yo'q\")` — topilmasa xatosiz zaxira qiymatni qaytaradi.\n- `d.popitem()` — oxirgi juftlikni o'chirib, **`(kalit, qiymat)` kortejini** qaytaradi.\n- `del d[k]` — kalitni o'chiradi; `d.clear()` — butun lug'atni `{}` qilib tozalaydi.",
+        "kaa": "### Bul ne?\nÓshiriw metodları sózlikten kerek emes gilt-mánis juplıqların alıp taslaydı: `.pop(k)` (mánisin qaytaradı), `.popitem()` (aqırǵı juplıqtı óshirip kortej qaytaradı), `del d[k]` hám `.clear()`.\n\n### Programmalastırıwda bul ne ushın kerek?\nKlient buyırtpadaǵı ishimlikten bas tartsa, `.pop(\"kola\")` menen onı óshirip bahasın kórsetemiz. Eger ónim bolmasa, `.pop(\"pitsa\", \"Joq\")` qáte bermeydi. `.popitem()` bolsa eń aqırǵı qosılǵan juplıqtı óshirip qaytaradı.\n\n### Qalay qollanıladı?\n- `d.pop(k)` — `k` giltin óshirip mánisin qaytaradı (tabılmasa `KeyError`).\n- `d.pop(k, \"Joq\")` — tabılmasa qátesiz zapas mánisti qaytaradı.\n- `d.popitem()` — aqırǵı juplıqtı óshirip, **`(gilt, mánis)` kortejin** qaytaradı.\n- `del d[k]` — giltti óshiredi; `d.clear()` — sózlikti tolıq `{}` etip tazalaydı."
+      },
+      "code_examples": [
+        {
+          "title_ru": "Удаление через pop(), popitem() и del",
+          "title_uz": "pop(), popitem() va del bilan o'chirish",
+          "title_kaa": "pop(), popitem() hám del penen óshiriw",
+          "code_ru": "student = {\"imya\": \"Айбек\", \"vozrast\": 19, \"gorod\": \"Нукус\", \"klass\": 11}\ng = student.pop(\"gorod\")\nprint(\"Удалено:\", g)\nposledniy = student.popitem()\nprint(\"Последний:\", posledniy)\ndel student[\"vozrast\"]\nprint(student)",
+          "code_uz": "talaba = {\"ism\": \"Oybek\", \"yosh\": 19, \"shahar\": \"Nukus\", \"sinf\": 11}\nsh = talaba.pop(\"shahar\")\nprint(\"O'chirildi:\", sh)\noxirgi = talaba.popitem()\nprint(\"Oxirgi:\", oxirgi)\ndel talaba[\"yosh\"]\nprint(talaba)",
+          "code_kaa": "student = {\"ati\": \"Aybek\", \"jasi\": 19, \"qala\": \"Nókis\", \"klass\": 11}\nq = student.pop(\"qala\")\nprint(\"Óshirildi:\", q)\nsongi = student.popitem()\nprint(\"Aqırǵı:\", songi)\ndel student[\"jasi\"]\nprint(student)",
+          "output_ru": "Удалено: Нукус\nПоследний: ('klass', 11)\n{'imya': 'Айбек'}",
+          "output_uz": "O'chirildi: Nukus\nOxirgi: ('sinf', 11)\n{'ism': 'Oybek'}",
+          "output_kaa": "Óshirildi: Nókis\nAqırǵı: ('klass', 11)\n{'ati': 'Aybek'}"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Что возвращает метод .popitem() у словаря?",
+            "uz": "Lug'atning .popitem() metodi nimani qaytaradi?",
+            "kaa": "Sózliktiń .popitem() metodı neni qaytaradı?"
+          },
+          "hint": {
+            "ru": "Он удаляет последнюю пару и возвращает сразу и ключ, и значение.",
+            "uz": "U oxirgi juftlikni o'chirib, ham kalit, ham qiymatni qaytaradi.",
+            "kaa": "Ol aqırǵı juplıqtı óshirip, gilt penen mánisti birge qaytaradı."
+          },
+          "explanation": {
+            "ru": "popitem() возвращает кортеж вида (ключ, значение).",
+            "uz": "popitem() (kalit, qiymat) ko'rinishidagi kortejni qaytaradi.",
+            "kaa": "popitem() (gilt, mánis) túrindegi kortejdi qaytaradı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "Только ключ",
+                  "uz": "Faqat kalitni",
+                  "kaa": "Tek giltti"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "Кортеж (ключ, значение)",
+                  "uz": "(kalit, qiymat) kortejini",
+                  "kaa": "(gilt, mánis) kortejin"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "Список всех ключей",
+                  "uz": "Barcha kalitlar ro'yxatini",
+                  "kaa": "Barlıq giltler dizimin"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "None",
+                  "uz": "None",
+                  "kaa": "None"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Как удалить ключ \"pitsa\" через .pop(), чтобы при его отсутствии не возникла ошибка KeyError?",
+            "uz": "\"pitsa\" kalitini .pop() bilan o'chirganda, u yo'q bo'lsa KeyError chiqmasligi uchun qanday yoziladi?",
+            "kaa": "\"pitsa\" giltin .pop() penen óshirgende, ol joq bolsa KeyError shıqpawı ushın qalay jazıladı?"
+          },
+          "hint": {
+            "ru": "Передайте второй аргумент по умолчанию.",
+            "uz": "Ikkinchi standart argumentni bering.",
+            "kaa": "Ekinshi standart argumentti beriń."
+          },
+          "explanation": {
+            "ru": "d.pop(\"pitsa\", \"Нет\") при отсутствии ключа вернёт \"Нет\".",
+            "uz": "d.pop(\"pitsa\", \"Yo'q\") kalit topilmasa \"Yo'q\" qaytaradi.",
+            "kaa": "d.pop(\"pitsa\", \"Joq\") gilt tabılmasa \"Joq\" qaytaradı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "d.pop(\"pitsa\")",
+                  "uz": "d.pop(\"pitsa\")",
+                  "kaa": "d.pop(\"pitsa\")"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "d.pop(\"pitsa\", \"Нет\")",
+                  "uz": "d.pop(\"pitsa\", \"Yo'q\")",
+                  "kaa": "d.pop(\"pitsa\", \"Joq\")"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "del d[\"pitsa\"]",
+                  "uz": "del d[\"pitsa\"]",
+                  "kaa": "del d[\"pitsa\"]"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "d.clear(\"pitsa\")",
+                  "uz": "d.clear(\"pitsa\")",
+                  "kaa": "d.clear(\"pitsa\")"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Что останется в словаре после вызова d.clear()?",
+            "uz": "d.clear() chaqirilgandan keyin lug'atda nima qoladi?",
+            "kaa": "d.clear() shaqırılǵannan keyin sózlikte ne qaladı?"
+          },
+          "hint": {
+            "ru": "clear() удаляет все пары ключ-значение.",
+            "uz": "clear() barcha kalit-qiymat juftliklarini o'chiradi.",
+            "kaa": "clear() barlıq gilt-mánis juplıqların óshiredi."
+          },
+          "explanation": {
+            "ru": "Останется пустой словарь {}.",
+            "uz": "Bo'sh lug'at {} qoladi.",
+            "kaa": "Bos sózlik {} qaladı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "[]",
+                  "uz": "[]",
+                  "kaa": "[]"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "{}",
+                  "uz": "{}",
+                  "kaa": "{}"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "()",
+                  "uz": "()",
+                  "kaa": "()"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "None",
+                  "uz": "None",
+                  "kaa": "None"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "pop(\"b\") удаляет пару \"b\": 2 и возвращает 2.",
+            "uz": "pop(\"b\") \"b\": 2 ni o'chirib, 2 ni qaytaradi.",
+            "kaa": "pop(\"b\") \"b\": 2 ni óshirip, 2 ni qaytaradı."
+          },
+          "explanation": {
+            "ru": "Выводится 2 и оставшийся словарь {'a': 1, 'c': 3}.",
+            "uz": "2 va qolgan {'a': 1, 'c': 3} lug'ati chiqadi.",
+            "kaa": "2 hám qalǵan {'a': 1, 'c': 3} sózligi shıǵadı."
+          },
+          "code_snippet": "d = {\"a\": 1, \"b\": 2, \"c\": 3}\nx = d.pop(\"b\")\nprint(x)\nprint(d)",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "2\n{'a': 1, 'c': 3}"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет эта программа?",
+            "uz": "Ushbu dastur nimani chiqaradi?",
+            "kaa": "Bul baǵdarlama neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "popitem() удаляет последнюю пару (\"y\": 20), а clear() очищает остаток.",
+            "uz": "popitem() oxirgi juftlikni (\"y\": 20) o'chiradi, clear() qolganini tozalaydi.",
+            "kaa": "popitem() aqırǵı juplıqtı (\"y\": 20) óshiredi, clear() qalǵanın tazalaydı."
+          },
+          "explanation": {
+            "ru": "Получаем ('y', 20) и {}.",
+            "uz": "('y', 20) va {} chiqadi.",
+            "kaa": "('y', 20) hám {} shıǵadı."
+          },
+          "code_snippet": "d = {\"x\": 10, \"y\": 20}\nprint(d.popitem())\nd.clear()\nprint(d)",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "('y', 20)\n{}"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 6,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Вставьте метод, чтобы удалить последнюю добавленную пару из словаря.",
+            "uz": "Lug'atdan oxirgi qo'shilgan juftlikni o'chiradigan metodni yozing.",
+            "kaa": "Sózlikten eń aqırǵı qosılǵan juplıqtı óshiretuǵın metodtı jazıń."
+          },
+          "hint": {
+            "ru": "Сочетание слов pop и item.",
+            "uz": "pop va item so'zlaridan tuzilgan.",
+            "kaa": "pop hám item sózlerinen dúzilgen."
+          },
+          "explanation": {
+            "ru": "d.popitem() удаляет и возвращает последнюю пару.",
+            "uz": "d.popitem() oxirgi juftlikni o'chirib qaytaradi.",
+            "kaa": "d.popitem() aqırǵı juplıqtı óshirip qaytaradı."
+          },
+          "code_snippet": "poslednyaya = d.____()",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "popitem"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Вставьте ключевое слово, чтобы удалить ключ \"fri\" без возврата значения.",
+            "uz": "\"fri\" kalitini qiymat qaytarmasdan o'chiradigan kalit so'zni yozing.",
+            "kaa": "\"fri\" giltin mánis qaytarmastan óshiretuǵın gilt sózdi jazıń."
+          },
+          "hint": {
+            "ru": "Короткое слово из 3 букв (delete).",
+            "uz": "3 harfli qisqa so'z (delete).",
+            "kaa": "3 háripli qısqa sóz (delete)."
+          },
+          "explanation": {
+            "ru": "del zakaz[\"fri\"] сразу удаляет пару.",
+            "uz": "del buyurtma[\"fri\"] juftlikni darhol o'chiradi.",
+            "kaa": "del buyirtpa[\"fri\"] juplıqtı dárhal óshiredi."
+          },
+          "code_snippet": "____ zakaz[\"fri\"]",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "del"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 8,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дан словарь zakaz = {\"бургер\": 32000, \"фри\": 15000, \"кола\": 10000, \"соус\": 4000}. Удалите \"кола\" через .pop(\"кола\") в переменную tsena_kola, затем удалите \"фри\" через del и выведите tsena_kola и zakaz в 2 строках.",
+            "uz": "buyurtma = {\"burger\": 32000, \"fri\": 15000, \"kola\": 10000, \"sous\": 4000} berilgan. \"kola\" ni .pop(\"kola\") bilan narx_kola ga o'chiring, \"fri\" ni del bilan o'chiring va 2 qatorda narx_kola hamda buyurtma ni chiqaring.",
+            "kaa": "buyirtpa = {\"burger\": 32000, \"fri\": 15000, \"kola\": 10000, \"sous\": 4000} berilgen. \"kola\" nı .pop(\"kola\") penen baha_kola ǵa óshiriń, \"fri\" di del menen óshiriń hám 2 qatarda baha_kola hám buyirtpa nı shıǵarıń."
+          },
+          "hint": {
+            "ru": "tsena_kola = zakaz.pop(\"кола\"); del zakaz[\"фри\"].",
+            "uz": "narx_kola = buyurtma.pop(\"kola\"); del buyurtma[\"fri\"].",
+            "kaa": "baha_kola = buyirtpa.pop(\"kola\"); del buyirtpa[\"fri\"]."
+          },
+          "explanation": {
+            "ru": "Оба товара удалены, а цена колы сохранена.",
+            "uz": "Ikkala mahsulot o'chirildi va kolaning narxi saqlab qolindi.",
+            "kaa": "Eki ónim óshirildi hám kolanıń bahası saqlap qalındı."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "zakaz = {\"бургер\": 32000, \"фри\": 15000, \"кола\": 10000, \"соус\": 4000}\n",
+              "uz": "buyurtma = {\"burger\": 32000, \"fri\": 15000, \"kola\": 10000, \"sous\": 4000}\n",
+              "kaa": "buyirtpa = {\"burger\": 32000, \"fri\": 15000, \"kola\": 10000, \"sous\": 4000}\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "10000\n{'бургер': 32000, 'соус': 4000}",
+                "required_patterns": [
+                  "\\.pop\\(",
+                  "\\bdel\\b"
+                ],
+                "test_code": "assert tsena_kola == 10000 and zakaz == {'бургер': 32000, 'соус': 4000}"
+              },
+              "uz": {
+                "expected_output": "10000\n{'burger': 32000, 'sous': 4000}",
+                "required_patterns": [
+                  "\\.pop\\(",
+                  "\\bdel\\b"
+                ],
+                "test_code": "assert narx_kola == 10000 and buyurtma == {'burger': 32000, 'sous': 4000}"
+              },
+              "kaa": {
+                "expected_output": "10000\n{'burger': 32000, 'sous': 4000}",
+                "required_patterns": [
+                  "\\.pop\\(",
+                  "\\bdel\\b"
+                ],
+                "test_code": "assert baha_kola == 10000 and buyirtpa == {'burger': 32000, 'sous': 4000}"
+              }
+            }
+          }
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дан словарь d = {\"a\": 1, \"b\": 2}. Попробуйте удалить \"c\" с помощью d.pop(\"c\", \"Нет товара\") в переменную otvet, а затем удалите последнюю пару через .popitem() в переменную para и выведите обе в 2 строках.",
+            "uz": "d = {\"a\": 1, \"b\": 2} berilgan. d.pop(\"c\", \"Bunday mahsulot yo'q\") ni javob ga oling, so'ng oxirgi juftlikni .popitem() bilan juftlik ga o'chiring va ikkalasini 2 qatorda chiqaring.",
+            "kaa": "d = {\"a\": 1, \"b\": 2} berilgen. d.pop(\"c\", \"Bunday ónim joq\") dı jawap qa alıń, soń aqırǵı juplıqtı .popitem() penen jupliq qa óshiriń hám ekewin 2 qatarda shıǵarıń."
+          },
+          "hint": {
+            "ru": "otvet = d.pop(\"c\", \"Нет товара\"); para = d.popitem().",
+            "uz": "javob = d.pop(\"c\", \"Bunday mahsulot yo'q\"); juftlik = d.popitem().",
+            "kaa": "jawap = d.pop(\"c\", \"Bunday ónim joq\"); jupliq = d.popitem()."
+          },
+          "explanation": {
+            "ru": "pop() с запасным значением не дал ошибки, а popitem() вернул кортеж ('b', 2).",
+            "uz": "Zaxira qiymatli pop() xato bermadi, popitem() esa ('b', 2) kortejini qaytardi.",
+            "kaa": "Zapas mánisli pop() qáte bermedi, popitem() bolsa ('b', 2) kortejin qaytardı."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": "d = {\"a\": 1, \"b\": 2}\n"
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "Нет товара\n('b', 2)",
+                "required_patterns": [
+                  "\\.pop\\(",
+                  "\\.popitem\\("
+                ],
+                "test_code": "assert otvet == 'Нет товара' and para == ('b', 2) and d == {'a': 1}"
+              },
+              "uz": {
+                "expected_output": "Bunday mahsulot yo'q\n('b', 2)",
+                "required_patterns": [
+                  "\\.pop\\(",
+                  "\\.popitem\\("
+                ],
+                "test_code": "assert javob == \"Bunday mahsulot yo'q\" and juftlik == ('b', 2) and d == {'a': 1}"
+              },
+              "kaa": {
+                "expected_output": "Bunday ónim joq\n('b', 2)",
+                "required_patterns": [
+                  "\\.pop\\(",
+                  "\\.popitem\\("
+                ],
+                "test_code": "assert jawap == 'Bunday ónim joq' and jupliq == ('b', 2) and d == {'a': 1}"
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дан словарь korzina = {\"чай\": 1, \"хлеб\": 2}. Выведите его, затем полностью очистите с помощью .clear() и снова выведите korzina.",
+            "uz": "savat = {\"choy\": 1, \"non\": 2} berilgan. Uni chiqaring, keyin .clear() yordamida tozalang va yana chiqaring.",
+            "kaa": "sebet = {\"shay\": 1, \"nan\": 2} berilgen. Onı shıǵarıń, keyin .clear() járdeminde tazalań hám jáne shıǵarıń."
+          },
+          "hint": {
+            "ru": "print(korzina); korzina.clear(); print(korzina).",
+            "uz": "print(savat); savat.clear(); print(savat).",
+            "kaa": "print(sebet); sebet.clear(); print(sebet)."
+          },
+          "explanation": {
+            "ru": "После clear() словарь стал {}.",
+            "uz": "clear() dan keyin lug'at {} bo'ldi.",
+            "kaa": "clear() dan keyin sózlik {} boldı."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "korzina = {\"чай\": 1, \"хлеб\": 2}\n",
+              "uz": "savat = {\"choy\": 1, \"non\": 2}\n",
+              "kaa": "sebet = {\"shay\": 1, \"nan\": 2}\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "{'чай': 1, 'хлеб': 2}\n{}",
+                "required_patterns": [
+                  "\\.clear\\("
+                ],
+                "test_code": "assert korzina == {}"
+              },
+              "uz": {
+                "expected_output": "{'choy': 1, 'non': 2}\n{}",
+                "required_patterns": [
+                  "\\.clear\\("
+                ],
+                "test_code": "assert savat == {}"
+              },
+              "kaa": {
+                "expected_output": "{'shay': 1, 'nan': 2}\n{}",
+                "required_patterns": [
+                  "\\.clear\\("
+                ],
+                "test_code": "assert sebet == {}"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": {
+        "ru": "Методы keys(), values() и items()",
+        "uz": "keys(), values() va items() metodlari",
+        "kaa": "keys(), values() hám items() metodları"
+      },
+      "theory": {
+        "ru": "### Что это такое?\nТри метода позволяют получить отдельно все ключи (`.keys()`), отдельно все значения (`.values()`) и все пары сразу в виде кортежей (`.items()`).\n\n### Зачем это нужно в программировании?\nНа складе магазина часто нужно: 1) получить список названий товаров (`list(sklad.keys())`), 2) посчитать общее количество товаров или самый дорогой товар (`sum(sklad.values())`, `max(sklad.values())`), 3) увидеть все пары `(ключ, значение)`.\n\n### Как это используется?\n- `d.keys()` — возвращает представление `dict_keys([...])`, которое легко превратить в список через `list(d.keys())`.\n- `d.values()` — все значения (`dict_values([...])`), можно сразу передавать в **`sum()`** и **`max()`**!\n- `d.items()` — все пары в виде кортежей `(ключ, значение)`.",
+        "uz": "### Bu nima?\nUchta metod lug'atdan barcha kalitlarni (`.keys()`), barcha qiymatlarni (`.values()`) va barcha juftliklarni kortej ko'rinishida (`.items()`) olish imkonini beradi.\n\n### Dasturlashda bu nima uchun kerak?\nDo'kon omborida ko'pincha: 1) mahsulot nomlari ro'yxatini olish (`list(ombor.keys())`), 2) jami mahsulotlar sonini yoki eng qimmat taomni topish (`sum(ombor.values())`, `max(ombor.values())`) kerak bo'ladi.\n\n### Qanday ishlatiladi?\n- `d.keys()` — `dict_keys([...])` qaytaradi, uni `list(d.keys())` bilan oddiy ro'yxatga aylantirish mumkin.\n- `d.values()` — barcha qiymatlar; to'g'ridan-to'g'ri **`sum()`** va **`max()`** ga berish mumkin!\n- `d.items()` — `(kalit, qiymat)` kortejlari.",
+        "kaa": "### Bul ne?\nÚsh metod sózlikten barlıq giltlerdi (`.keys()`), barlıq mánislerdi (`.values()`) hám barlıq juplıqlardı kortej túrinde (`.items()`) alıwǵa múmkinshilik beredi.\n\n### Programmalastırıwda bul ne ushın kerek?\nDúkan skladında kóbinese: 1) ónim atları dizimin alıw (`list(sklad.keys())`), 2) jámi ónim sanın yamasa eń úlken qaldıqtı tabıw (`sum(sklad.values())`, `max(sklad.values())`) kerek boladı.\n\n### Qalay qollanıladı?\n- `d.keys()` — `dict_keys([...])` qaytaradı, onı `list(d.keys())` penen ápiwayı dizimge aylandırıw múmkin.\n- `d.values()` — barlıq mánisler; tikkeley **`sum()`** hám **`max()`** qa beriwge boladı!\n- `d.items()` — `(gilt, mánis)` kortejleri."
+      },
+      "code_examples": [
+        {
+          "title_ru": "keys(), values(), items() и статистика через sum/max",
+          "title_uz": "keys(), values(), items() va sum/max statistikasi",
+          "title_kaa": "keys(), values(), items() hám sum/max statistikası",
+          "code_ru": "sklad = {\"яблоко\": 50, \"хлеб\": 30, \"молоко\": 20}\ntovary = list(sklad.keys())\nprint(tovary)\nprint(list(sklad.items()))\nprint(\"Всего:\", sum(sklad.values()))\nprint(\"Максимум:\", max(sklad.values()))",
+          "code_uz": "ombor = {\"olma\": 50, \"non\": 30, \"sut\": 20}\nmahsulotlar = list(ombor.keys())\nprint(mahsulotlar)\nprint(list(ombor.items()))\nprint(\"Jami:\", sum(ombor.values()))\nprint(\"Eng ko'p:\", max(ombor.values()))",
+          "code_kaa": "sklad = {\"alma\": 50, \"nan\": 30, \"sút\": 20}\nonimler = list(sklad.keys())\nprint(onimler)\nprint(list(sklad.items()))\nprint(\"Jámi:\", sum(sklad.values()))\nprint(\"Eń kóp:\", max(sklad.values()))",
+          "output_ru": "['яблоко', 'хлеб', 'молоко']\n[('яблоко', 50), ('хлеб', 30), ('молоко', 20)]\nВсего: 100\nМаксимум: 50",
+          "output_uz": "['olma', 'non', 'sut']\n[('olma', 50), ('non', 30), ('sut', 20)]\nJami: 100\nEng ko'p: 50",
+          "output_kaa": "['alma', 'nan', 'sút']\n[('alma', 50), ('nan', 30), ('sút', 20)]\nJámi: 100\nEń kóp: 50"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Что возвращает метод d.values()?",
+            "uz": "d.values() metodi nimani qaytaradi?",
+            "kaa": "d.values() metodı neni qaytaradı?"
+          },
+          "hint": {
+            "ru": "От английского values (значения).",
+            "uz": "Inglizcha values (qiymatlar) so'zidan.",
+            "kaa": "Inglis tilindegi values (mánisler) sózinen."
+          },
+          "explanation": {
+            "ru": "d.values() возвращает все значения словаря.",
+            "uz": "d.values() lug'atning barcha qiymatlarini qaytaradi.",
+            "kaa": "d.values() sózliktiń barlıq mánislerin qaytaradı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "Все ключи",
+                  "uz": "Barcha kalitlarni",
+                  "kaa": "Barlıq giltlerdi"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "Все значения словаря",
+                  "uz": "Lug'atning barcha qiymatlarini",
+                  "kaa": "Sózliktiń barlıq mánislerin"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "Только первый ключ",
+                  "uz": "Faqat birinchi kalitni",
+                  "kaa": "Tek birinshi giltti"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "Длину словаря",
+                  "uz": "Lug'at uzunligini",
+                  "kaa": "Sózlik uzınlıǵın"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "В каком виде d.items() возвращает каждую пару словаря?",
+            "uz": "d.items() har bir juftlikni qanday ko'rinishda qaytaradi?",
+            "kaa": "d.items() hár bir juplıqtı qanday túrde qaytaradı?"
+          },
+          "hint": {
+            "ru": "Круглые скобки (ключ, значение).",
+            "uz": "Oddiy qavslar (kalit, qiymat).",
+            "kaa": "Ápiwayı qawsırmalar (gilt, mánis)."
+          },
+          "explanation": {
+            "ru": "Каждая пара представляется кортежем (ключ, значение).",
+            "uz": "Har bir juftlik (kalit, qiymat) korteji sifatida beriladi.",
+            "kaa": "Hár bir juplıq (gilt, mánis) korteji túrinde beriledi."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "Как кортеж (ключ, значение)",
+                  "uz": "(kalit, qiymat) korteji sifatida",
+                  "kaa": "(gilt, mánis) korteji túrinde"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "Только ключи",
+                  "uz": "Faqat kalitlar",
+                  "kaa": "Tek giltler"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "Одно число",
+                  "uz": "Bitta son",
+                  "kaa": "Bir san"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "Как строку с дефисом",
+                  "uz": "Defisli satr sifatida",
+                  "kaa": "Defisli tekst túrinde"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "a"
+          }
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Как превратить d.keys() в обычный список Python?",
+            "uz": "d.keys() ni oddiy Python ro'yxatiga qanday aylantirish mumkin?",
+            "kaa": "d.keys() ti ápiwayı Python dizimine qalay aylandırıw múmkin?"
+          },
+          "hint": {
+            "ru": "Оберните результат в list(...).",
+            "uz": "Natijani list(...) ichiga oling.",
+            "kaa": "Nátiyjeni list(...) ishine alıń."
+          },
+          "explanation": {
+            "ru": "list(d.keys()) даёт обычный список ключей.",
+            "uz": "list(d.keys()) oddiy kalitlar ro'yxatini beradi.",
+            "kaa": "list(d.keys()) ápiwayı giltler dizimin beredi."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "str(d.keys())",
+                  "uz": "str(d.keys())",
+                  "kaa": "str(d.keys())"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "list(d.keys())",
+                  "uz": "list(d.keys())",
+                  "kaa": "list(d.keys())"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "d.keys().list()",
+                  "uz": "d.keys().list()",
+                  "kaa": "d.keys().list()"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "sum(d.keys())",
+                  "uz": "sum(d.keys())",
+                  "kaa": "sum(d.keys())"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Ключи -> [\"a\", \"b\"], сумма значений -> 10 + 25 = 35.",
+            "uz": "Kalitlar -> [\"a\", \"b\"], qiymatlar yig'indisi -> 10 + 25 = 35.",
+            "kaa": "Giltler -> [\"a\", \"b\"], mánisler qosındısı -> 10 + 25 = 35."
+          },
+          "explanation": {
+            "ru": "Получаем ['a', 'b'] и 35.",
+            "uz": "['a', 'b'] va 35 chiqadi.",
+            "kaa": "['a', 'b'] hám 35 shıǵadı."
+          },
+          "code_snippet": "d = {\"a\": 10, \"b\": 25}\nprint(list(d.keys()))\nprint(sum(d.values()))",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "['a', 'b']\n35"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет эта программа?",
+            "uz": "Ushbu dastur nimani chiqaradi?",
+            "kaa": "Bul baǵdarlama neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "max(d.values()) находит наибольшее значение, а list(d.items()) — пары в кортежах.",
+            "uz": "max(d.values()) eng katta qiymatni, list(d.items()) esa juftliklar ro'yxatini beradi.",
+            "kaa": "max(d.values()) eń úlken mánisti, list(d.items()) bolsa juplıqlar dizimin beredi."
+          },
+          "explanation": {
+            "ru": "Выводится 5 и [('x', 3), ('y', 5)].",
+            "uz": "5 va [('x', 3), ('y', 5)] chiqadi.",
+            "kaa": "5 hám [('x', 3), ('y', 5)] shıǵadı."
+          },
+          "code_snippet": "d = {\"x\": 3, \"y\": 5}\nprint(max(d.values()))\nprint(list(d.items()))",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "5\n[('x', 3), ('y', 5)]"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 6,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Вставьте метод, чтобы получить все значения словаря и посчитать их сумму.",
+            "uz": "Lug'atning barcha qiymatlarini olib yig'indisini hisoblaydigan metodni yozing.",
+            "kaa": "Sózliktiń barlıq mánislerin alıp qosındısın esaplaytuǵın metodtı jazıń."
+          },
+          "hint": {
+            "ru": "Метод values.",
+            "uz": "values metodi.",
+            "kaa": "values metodı."
+          },
+          "explanation": {
+            "ru": "sum(sklad.values()) складывает все числа-значения.",
+            "uz": "sum(ombor.values()) barcha qiymatlarni qo'shadi.",
+            "kaa": "sum(sklad.values()) barlıq mánislerdi qosadı."
+          },
+          "code_snippet": {
+            "ru": "print(sum(sklad.____()))",
+            "uz": "print(sum(ombor.____()))",
+            "kaa": "print(sum(sklad.____()))"
+          },
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "values"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Вставьте метод, чтобы получить список всех ключей словаря.",
+            "uz": "Lug'atning barcha kalitlari ro'yxatini olish uchun metodni yozing.",
+            "kaa": "Sózliktiń barlıq giltleri dizimin alıw ushın metodtı jazıń."
+          },
+          "hint": {
+            "ru": "Метод keys.",
+            "uz": "keys metodi.",
+            "kaa": "keys metodı."
+          },
+          "explanation": {
+            "ru": "list(d.keys()) возвращает список ключей.",
+            "uz": "list(d.keys()) kalitlar ro'yxatini qaytaradi.",
+            "kaa": "list(d.keys()) giltler dizimin qaytaradı."
+          },
+          "code_snippet": "spisok = list(d.____())",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "keys"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 8,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дан словарь sklad = {\"яблоко\": 50, \"хлеб\": 30, \"молоко\": 20}. Выведите в 3 строках: список товаров (list(sklad.keys())), общее количество (sum(sklad.values())) и максимум (max(sklad.values())).",
+            "uz": "ombor = {\"olma\": 50, \"non\": 30, \"sut\": 20} berilgan. 3 qatorda: mahsulotlar ro'yxati (list(ombor.keys())), jami soni (sum(ombor.values())) va eng ko'p qoldiqni (max(ombor.values())) chiqaring.",
+            "kaa": "sklad = {\"alma\": 50, \"nan\": 30, \"sút\": 20} berilgen. 3 qatarda: ónimler dizimin (list(sklad.keys())), jámi sanın (sum(sklad.values())) hám eń kóp qaldıqtı (max(sklad.values())) shıǵarıń."
+          },
+          "hint": {
+            "ru": "Используйте list(sklad.keys()), sum(sklad.values()), max(sklad.values()).",
+            "uz": "list(ombor.keys()), sum(ombor.values()), max(ombor.values()) dan foydalaning.",
+            "kaa": "list(sklad.keys()), sum(sklad.values()), max(sklad.values()) dan paydalanıń."
+          },
+          "explanation": {
+            "ru": "Вы получили сводку склада за 3 строки кода.",
+            "uz": "Siz 3 qatorda ombor hisobotini oldingiz.",
+            "kaa": "Siz 3 qatarda sklad esabatın aldıńız."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "sklad = {\"яблоко\": 50, \"хлеб\": 30, \"молоко\": 20}\n",
+              "uz": "ombor = {\"olma\": 50, \"non\": 30, \"sut\": 20}\n",
+              "kaa": "sklad = {\"alma\": 50, \"nan\": 30, \"sút\": 20}\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "['яблоко', 'хлеб', 'молоко']\n100\n50",
+                "required_patterns": [
+                  "\\.keys\\(",
+                  "sum\\(",
+                  "max\\(",
+                  "\\.values\\("
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == [\"['яблоко', 'хлеб', 'молоко']\", '100', '50']"
+              },
+              "uz": {
+                "expected_output": "['olma', 'non', 'sut']\n100\n50",
+                "required_patterns": [
+                  "\\.keys\\(",
+                  "sum\\(",
+                  "max\\(",
+                  "\\.values\\("
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == [\"['olma', 'non', 'sut']\", '100', '50']"
+              },
+              "kaa": {
+                "expected_output": "['alma', 'nan', 'sút']\n100\n50",
+                "required_patterns": [
+                  "\\.keys\\(",
+                  "sum\\(",
+                  "max\\(",
+                  "\\.values\\("
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == [\"['alma', 'nan', 'sút']\", '100', '50']"
+              }
+            }
+          }
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дан словарь otsenki = {\"математика\": 5, \"физика\": 4, \"история\": 5}. Выведите среднюю оценку с 2 знаками после точки (:.2f), используя sum(otsenki.values()) / len(otsenki).",
+            "uz": "baholar = {\"matematika\": 5, \"fizika\": 4, \"tarix\": 5} berilgan. sum(baholar.values()) / len(baholar) yordamida o'rtacha bahoni :.2f formatida chiqaring.",
+            "kaa": "bahalar = {\"matematika\": 5, \"fizika\": 4, \"tariyx\": 5} berilgen. sum(bahalar.values()) / len(bahalar) járdeminde ortasha bahanı :.2f formatında shıǵarıń."
+          },
+          "hint": {
+            "ru": "Напишите f\"{sum(otsenki.values()) / len(otsenki):.2f}\".",
+            "uz": "f\"{sum(baholar.values()) / len(baholar):.2f}\" deb yozing.",
+            "kaa": "f\"{sum(bahalar.values()) / len(bahalar):.2f}\" dep jazıń."
+          },
+          "explanation": {
+            "ru": "(5 + 4 + 5) / 3 = 4.67.",
+            "uz": "(5 + 4 + 5) / 3 = 4.67.",
+            "kaa": "(5 + 4 + 5) / 3 = 4.67."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "otsenki = {\"математика\": 5, \"физика\": 4, \"история\": 5}\n",
+              "uz": "baholar = {\"matematika\": 5, \"fizika\": 4, \"tarix\": 5}\n",
+              "kaa": "bahalar = {\"matematika\": 5, \"fizika\": 4, \"tariyx\": 5}\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "4.67",
+                "required_patterns": [
+                  "\\.values\\(",
+                  "sum\\(",
+                  "len\\(",
+                  ":\\.2f"
+                ],
+                "test_code": "assert __stdout__.strip() == '4.67'"
+              },
+              "uz": {
+                "expected_output": "4.67",
+                "required_patterns": [
+                  "\\.values\\(",
+                  "sum\\(",
+                  "len\\(",
+                  ":\\.2f"
+                ],
+                "test_code": "assert __stdout__.strip() == '4.67'"
+              },
+              "kaa": {
+                "expected_output": "4.67",
+                "required_patterns": [
+                  "\\.values\\(",
+                  "sum\\(",
+                  "len\\(",
+                  ":\\.2f"
+                ],
+                "test_code": "assert __stdout__.strip() == '4.67'"
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дан словарь menyu = {\"плов\": 35000, \"манты\": 28000, \"чай\": 5000}. Выведите список всех пар через list(menyu.items()) и самую высокую цену через max(menyu.values()) в 2 строках.",
+            "uz": "menyu = {\"palov\": 35000, \"manti\": 28000, \"choy\": 5000} berilgan. 2 qatorda list(menyu.items()) va max(menyu.values()) ni chiqaring.",
+            "kaa": "menyu = {\"palaw\": 35000, \"manti\": 28000, \"shay\": 5000} berilgen. 2 qatarda list(menyu.items()) hám max(menyu.values()) dı shıǵarıń."
+          },
+          "hint": {
+            "ru": "Используйте list(menyu.items()) и max(menyu.values()).",
+            "uz": "list(menyu.items()) va max(menyu.values()) dan foydalaning.",
+            "kaa": "list(menyu.items()) hám max(menyu.values()) dan paydalanıń."
+          },
+          "explanation": {
+            "ru": "items() показал пары, а max(values()) нашёл самое дорогое блюдо.",
+            "uz": "items() juftliklarni ko'rsatdi, max(values()) esa eng qimmat taomni topdi.",
+            "kaa": "items() juplıqlardı kórsetti, max(values()) bolsa eń qımbat taǵamdı taptı."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "menyu = {\"плов\": 35000, \"манты\": 28000, \"чай\": 5000}\n",
+              "uz": "menyu = {\"palov\": 35000, \"manti\": 28000, \"choy\": 5000}\n",
+              "kaa": "menyu = {\"palaw\": 35000, \"manti\": 28000, \"shay\": 5000}\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "[('плов', 35000), ('манты', 28000), ('чай', 5000)]\n35000",
+                "required_patterns": [
+                  "\\.items\\(",
+                  "max\\(",
+                  "\\.values\\("
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == [\"[('плов', 35000), ('манты', 28000), ('чай', 5000)]\", '35000']"
+              },
+              "uz": {
+                "expected_output": "[('palov', 35000), ('manti', 28000), ('choy', 5000)]\n35000",
+                "required_patterns": [
+                  "\\.items\\(",
+                  "max\\(",
+                  "\\.values\\("
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == [\"[('palov', 35000), ('manti', 28000), ('choy', 5000)]\", '35000']"
+              },
+              "kaa": {
+                "expected_output": "[('palaw', 35000), ('manti', 28000), ('shay', 5000)]\n35000",
+                "required_patterns": [
+                  "\\.items\\(",
+                  "max\\(",
+                  "\\.values\\("
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == [\"[('palaw', 35000), ('manti', 28000), ('shay', 5000)]\", '35000']"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": {
+        "ru": "Оператор in (ключи против значений) и len() в словаре",
+        "uz": "Lug'atda in operatori (kalitlar va qiymatlar) hamda len()",
+        "kaa": "Sózlikte in operatorı (giltler hám mánisler) hám len()"
+      },
+      "theory": {
+        "ru": "### Что это такое?\nОператор **`in`** проверяет наличие элемента в словаре, но по умолчанию ищет **только среди ключей**! А функция **`len()`** показывает количество пар ключ-значение.\n\n### Зачем это нужно в программировании?\nЧастая ошибка: программист ищет `50 in sklad` для словаря `{\"яблоко\": 50}` и получает `False`, хотя число `50` там есть! Чтобы проверить именно **значение**, нужно явно указать `50 in sklad.values()`. Это важно при проверке остатков, оценок или цен.\n\n### Как это используется?\n- `\"яблоко\" in sklad` → **`True`** (проверяет ключи).\n- `50 in sklad` → **`False`** (`50` — не ключ).\n- `50 in sklad.values()` → **`True`** (ищет среди значений!).\n- `len(sklad)` → количество пар в словаре.",
+        "uz": "### Bu nima?\n**`in`** operatori lug'atda element bor-yo'qligini tekshiradi, lekin odatda **faqat kalitlar orasidan** qidiradi! **`len()`** funksiyasi esa juftliklar sonini ko'rsatadi.\n\n### Dasturlashda bu nima uchun kerak?\nKo'p uchraydigan xato: dasturchi `{\"olma\": 50}` uchun `50 in ombor` deb yozadi va `False` oladi. Aynan **qiymatni** tekshirish uchun `50 in ombor.values()` deb yozish shart.\n\n### Qanday ishlatiladi?\n- `\"olma\" in ombor` → **`True`** (kalitlarni tekshiradi).\n- `50 in ombor` → **`False`** (`50` — kalit emas).\n- `50 in ombor.values()` → **`True`** (qiymatlar ichidan qidiradi!).\n- `len(ombor)` → lug'atdagi juftliklar soni.",
+        "kaa": "### Bul ne?\n**`in`** operatorı sózlikte element bar-joqlıǵın tekseredi, biraq ádette **tek giltler arasınan** izleydi! **`len()`** funkciyası bolsa juplıqlar sanın kórsetedi.\n\n### Programmalastırıwda bul ne ushın kerek?\nKóp ushırasatuǵın qáte: programmist `{\"alma\": 50}` ushın `50 in sklad` dep jazadı hám `False` aladı. Dál **mánisti** tekseriw ushın `50 in sklad.values()` dep jazıw shárt.\n\n### Qalay qollanıladı?\n- `\"alma\" in sklad` → **`True`** (giltlerdi tekseredi).\n- `50 in sklad` → **`False`** (`50` — gilt emes).\n- `50 in sklad.values()` → **`True`** (mánisler ishinen izleydi!).\n- `len(sklad)` → sózliktegi juplıqlar sanı."
+      },
+      "code_examples": [
+        {
+          "title_ru": "Поиск ключей (in) и значений (in d.values())",
+          "title_uz": "Kalitlarni (in) va qiymatlarni (in d.values()) qidirish",
+          "title_kaa": "Giltlerdi (in) hám mánislerdi (in d.values()) izlew",
+          "code_ru": "sklad = {\"яблоко\": 50, \"хлеб\": 30, \"молоко\": 20}\nprint(\"яблоко\" in sklad)\nprint(50 in sklad)\nprint(50 in sklad.values())\nprint(len(sklad))",
+          "code_uz": "ombor = {\"olma\": 50, \"non\": 30, \"sut\": 20}\nprint(\"olma\" in ombor)\nprint(50 in ombor)\nprint(50 in ombor.values())\nprint(len(ombor))",
+          "code_kaa": "sklad = {\"alma\": 50, \"nan\": 30, \"sút\": 20}\nprint(\"alma\" in sklad)\nprint(50 in sklad)\nprint(50 in sklad.values())\nprint(len(sklad))",
+          "output_ru": "True\nFalse\nTrue\n3",
+          "output_uz": "True\nFalse\nTrue\n3",
+          "output_kaa": "True\nFalse\nTrue\n3"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Что проверяет выражение x in slovar по умолчанию?",
+            "uz": "x in lugat ifodasi odatiy holatda nimani tekshiradi?",
+            "kaa": "x in sozlik ańlatpası ádette neni tekseredi?"
+          },
+          "hint": {
+            "ru": "Без .values() поиск идёт только по первой части каждой пары.",
+            "uz": ".values() siz qidiruv faqat har bir juftlikning birinchi qismidan boradi.",
+            "kaa": ".values() siz izlew tek hár bir juplıqtıń birinshi bóleginen júredi."
+          },
+          "explanation": {
+            "ru": "Оператор in в словаре проверяет только ключи.",
+            "uz": "Lug'atda in operatori faqat kalitlarni tekshiradi.",
+            "kaa": "Sózlikte in operatorı tek giltlerdi tekseredi."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "Только ключи словаря",
+                  "uz": "Faqat lug'at kalitlarini",
+                  "kaa": "Tek sózlik giltlerin"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "Только значения словаря",
+                  "uz": "Faqat lug'at qiymatlarini",
+                  "kaa": "Tek sózlik mánislerin"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "И ключи, и значения",
+                  "uz": "Ham kalit, ham qiymatlarni",
+                  "kaa": "Giltlerdi de, mánislerdi de"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "Только числа",
+                  "uz": "Faqat sonlarni",
+                  "kaa": "Tek sanlardı"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "a"
+          }
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Как проверить, есть ли значение 50 внутри словаря d = {\"яблоко\": 50}?",
+            "uz": "d = {\"olma\": 50} lug'atida 50 qiymati bor-yo'qligini qanday tekshirish mumkin?",
+            "kaa": "d = {\"alma\": 50} sózliginde 50 mánisi bar-joqlıǵın qalay tekseriw múmkin?"
+          },
+          "hint": {
+            "ru": "Нужно явно обратиться к значениям словаря.",
+            "uz": "Lug'at qiymatlariga alohida murojaat qilish kerak.",
+            "kaa": "Sózlik mánislerine bólek múrájat etiw kerek."
+          },
+          "explanation": {
+            "ru": "50 in d.values() вернёт True.",
+            "uz": "50 in d.values() natijasi True bo'ladi.",
+            "kaa": "50 in d.values() nátiyjesi True boladı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "50 in d",
+                  "uz": "50 in d",
+                  "kaa": "50 in d"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "50 in d.values()",
+                  "uz": "50 in d.values()",
+                  "kaa": "50 in d.values()"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "50 in d.keys()",
+                  "uz": "50 in d.keys()",
+                  "kaa": "50 in d.keys()"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "d.in(50)",
+                  "uz": "d.in(50)",
+                  "kaa": "d.in(50)"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Что возвращает len({\"a\": 1, \"b\": 2, \"c\": 3})?",
+            "uz": "len({\"a\": 1, \"b\": 2, \"c\": 3}) nimani qaytaradi?",
+            "kaa": "len({\"a\": 1, \"b\": 2, \"c\": 3}) neni qaytaradı?"
+          },
+          "hint": {
+            "ru": "Считается количество пар ключ-значение.",
+            "uz": "Kalit-qiymat juftliklari soni sanaladi.",
+            "kaa": "Gilt-mánis juplıqları sanı sanaladı."
+          },
+          "explanation": {
+            "ru": "В словаре 3 пары -> ответ 3.",
+            "uz": "Lug'atda 3 ta juftlik bor -> javob 3.",
+            "kaa": "Sózlikte 3 juplıq bar -> juwap 3."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "6",
+                  "uz": "6",
+                  "kaa": "6"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "3",
+                  "uz": "3",
+                  "kaa": "3"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "2",
+                  "uz": "2",
+                  "kaa": "2"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "TypeError",
+                  "uz": "TypeError",
+                  "kaa": "TypeError"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "\"a\" — это ключ (True), 10 — это значение, а не ключ (False в d, True в d.values()).",
+            "uz": "\"a\" — kalit (True), 10 — qiymat, kalit emas (d da False, d.values() da True).",
+            "kaa": "\"a\" — gilt (True), 10 — mánis, gilt emes (d da False, d.values() ta True)."
+          },
+          "explanation": {
+            "ru": "Выводится True, False, True.",
+            "uz": "True, False, True chiqadi.",
+            "kaa": "True, False, True shıǵadı."
+          },
+          "code_snippet": "d = {\"a\": 10, \"b\": 20}\nprint(\"a\" in d)\nprint(10 in d)\nprint(10 in d.values())",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "True\nFalse\nTrue"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет программа?",
+            "uz": "Ushbu dastur nimani chiqaradi?",
+            "kaa": "Bul baǵdarlama neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Считаем пары (2) и проверяем отсутствие ключа \"c\" (not in).",
+            "uz": "Juftliklar sonini (2) va \"c\" kaliti yo'qligini (not in) tekshiramiz.",
+            "kaa": "Juplıqlar sanın (2) hám \"c\" giltiniń joqlıǵın (not in) tekseremiz."
+          },
+          "explanation": {
+            "ru": "Длина 2 и True (\"c\" действительно нет среди ключей).",
+            "uz": "Uzunligi 2 va True (\"c\" rostdan ham kalitlarda yo'q).",
+            "kaa": "Uzınlıǵı 2 hám True (\"c\" shınında da giltlerde joq)."
+          },
+          "code_snippet": "d = {\"a\": 1, \"b\": 2}\nprint(len(d))\nprint(\"c\" not in d)",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "2\nTrue"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 6,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Вставьте метод, чтобы проверить наличие числа 100 среди значений словаря.",
+            "uz": "100 soni lug'at qiymatlari orasida borligini tekshiradigan metodni yozing.",
+            "kaa": "100 sanı sózlik mánisleri ishinde bar ekenligin tekseriwshi metodtı jazıń."
+          },
+          "hint": {
+            "ru": "Ищем в .values().",
+            "uz": ".values() dan qidiramiz.",
+            "kaa": ".values() tan izleymiz."
+          },
+          "explanation": {
+            "ru": "100 in d.values() проверяет все значения.",
+            "uz": "100 in d.values() barcha qiymatlarni tekshiradi.",
+            "kaa": "100 in d.values() barlıq mánislerdi tekseredi."
+          },
+          "code_snippet": "print(100 in d.____())",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "values"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Вставьте функцию для подсчёта количества пар в словаре.",
+            "uz": "Lug'atdagi juftliklar sonini sanaydigan funksiyani yozing.",
+            "kaa": "Sózliktegi juplıqlar sanın sanaytuǵın funkciyanı jazıń."
+          },
+          "hint": {
+            "ru": "Функция из 3 букв.",
+            "uz": "3 harfli funksiya.",
+            "kaa": "3 háripli funkciya."
+          },
+          "explanation": {
+            "ru": "len(sklad) возвращает число пар.",
+            "uz": "len(ombor) juftliklar sonini qaytaradi.",
+            "kaa": "len(sklad) juplıqlar sanın qaytaradı."
+          },
+          "code_snippet": {
+            "ru": "print(____(sklad))",
+            "uz": "print(____(ombor))",
+            "kaa": "print(____(sklad))"
+          },
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "len"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 8,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дан словарь sklad = {\"яблоко\": 50, \"хлеб\": 30, \"молоко\": 20}. Выведите в 3 строках: есть ли ключ \"молоко\" (in), есть ли значение 30 (in sklad.values()) и количество товаров (len).",
+            "uz": "ombor = {\"olma\": 50, \"non\": 30, \"sut\": 20} berilgan. 3 qatorda: \"sut\" kaliti borligini (in), 30 qiymati borligini (in ombor.values()) va mahsulotlar sonini (len) chiqaring.",
+            "kaa": "sklad = {\"alma\": 50, \"nan\": 30, \"sút\": 20} berilgen. 3 qatarda: \"sút\" gilti bar ekenligin (in), 30 mánisi bar ekenligin (in sklad.values()) hám ónimler sanın (len) shıǵarıń."
+          },
+          "hint": {
+            "ru": "Используйте \"молоко\" in sklad, 30 in sklad.values() и len(sklad).",
+            "uz": "\"sut\" in ombor, 30 in ombor.values() va len(ombor) dan foydalaning.",
+            "kaa": "\"sút\" in sklad, 30 in sklad.values() hám len(sklad) tan paydalanıń."
+          },
+          "explanation": {
+            "ru": "Обе проверки дали True, а количество товаров 3.",
+            "uz": "Ikkala tekshiruv ham True berdi, mahsulotlar soni 3.",
+            "kaa": "Eki tekseriw de True berdi, ónimler sanı 3."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "sklad = {\"яблоко\": 50, \"хлеб\": 30, \"молоко\": 20}\n",
+              "uz": "ombor = {\"olma\": 50, \"non\": 30, \"sut\": 20}\n",
+              "kaa": "sklad = {\"alma\": 50, \"nan\": 30, \"sút\": 20}\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "True\nTrue\n3",
+                "required_patterns": [
+                  "\\bin\\b",
+                  "\\.values\\(",
+                  "len\\("
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['True', 'True', '3']"
+              },
+              "uz": {
+                "expected_output": "True\nTrue\n3",
+                "required_patterns": [
+                  "\\bin\\b",
+                  "\\.values\\(",
+                  "len\\("
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['True', 'True', '3']"
+              },
+              "kaa": {
+                "expected_output": "True\nTrue\n3",
+                "required_patterns": [
+                  "\\bin\\b",
+                  "\\.values\\(",
+                  "len\\("
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['True', 'True', '3']"
+              }
+            }
+          }
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дан словарь tseny = {\"кофе\": 18000, \"чай\": 5000}. Выведите в 2 строках: есть ли \"чай\" среди ключей и есть ли 10000 среди значений (.values()).",
+            "uz": "narxlar = {\"kofe\": 18000, \"choy\": 5000} berilgan. 2 qatorda: \"choy\" kalitlar orasida borligini va 10000 qiymatlar (.values()) orasida borligini chiqaring.",
+            "kaa": "bahalar = {\"kofe\": 18000, \"shay\": 5000} berilgen. 2 qatarda: \"shay\" giltler ishinde bar ekenligin hám 10000 mánisler (.values()) ishinde bar ekenligin shıǵarıń."
+          },
+          "hint": {
+            "ru": "Чай есть (True), а цены 10000 нет (False).",
+            "uz": "Choy bor (True), 10000 narx esa yo'q (False).",
+            "kaa": "Shay bar (True), 10000 baha bolsa joq (False)."
+          },
+          "explanation": {
+            "ru": "Мы чётко проверили ключ и значение по отдельности.",
+            "uz": "Biz kalit va qiymatni alohida-alohida tekshirdik.",
+            "kaa": "Biz gilt hám mánisti bólek-bólek tekserdik."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "tseny = {\"кофе\": 18000, \"чай\": 5000}\n",
+              "uz": "narxlar = {\"kofe\": 18000, \"choy\": 5000}\n",
+              "kaa": "bahalar = {\"kofe\": 18000, \"shay\": 5000}\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "True\nFalse",
+                "required_patterns": [
+                  "\\bin\\b",
+                  "\\.values\\("
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['True', 'False']"
+              },
+              "uz": {
+                "expected_output": "True\nFalse",
+                "required_patterns": [
+                  "\\bin\\b",
+                  "\\.values\\("
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['True', 'False']"
+              },
+              "kaa": {
+                "expected_output": "True\nFalse",
+                "required_patterns": [
+                  "\\bin\\b",
+                  "\\.values\\("
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['True', 'False']"
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Прочитайте слово через input() (\"яблоко\") и выведите результат проверки, есть ли оно среди ключей словаря perevod = {\"яблоко\": \"apple\", \"книга\": \"book\"}, а затем длину словаря.",
+            "uz": "input() orqali so'z o'qing (\"olma\") va u tarjima = {\"olma\": \"apple\", \"kitob\": \"book\"} kalitlari orasida borligini hamda lug'at uzunligini 2 qatorda chiqaring.",
+            "kaa": "input() arqalı sóz oqıń (\"alma\") hám ol awdarma = {\"alma\": \"apple\", \"kitap\": \"book\"} giltleri ishinde bar ekenligin hám sózlik uzınlıǵın 2 qatarda shıǵarıń."
+          },
+          "hint": {
+            "ru": "Используйте slovo in perevod и len(perevod).",
+            "uz": "soz in tarjima va len(tarjima) dan foydalaning.",
+            "kaa": "soz in awdarma hám len(awdarma) dan paydalanıń."
+          },
+          "explanation": {
+            "ru": "Проверка через in мгновенно отвечает на вопрос о наличии ключа.",
+            "uz": "in orqali tekshiruv kalit bor-yo'qligini bir zumda aytadi.",
+            "kaa": "in arqalı tekseriw gilt bar-joqlıǵın tez aytadı."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "perevod = {\"яблоко\": \"apple\", \"книга\": \"book\"}\nslovo = input()\n",
+              "uz": "tarjima = {\"olma\": \"apple\", \"kitob\": \"book\"}\nsoz = input()\n",
+              "kaa": "awdarma = {\"alma\": \"apple\", \"kitap\": \"book\"}\nsoz = input()\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "True\n2",
+                "mock_inputs": [
+                  "яблоко"
+                ],
+                "required_patterns": [
+                  "\\bin\\b",
+                  "len\\("
+                ],
+                "test_code": "assert slovo in perevod and len(perevod) == 2"
+              },
+              "uz": {
+                "expected_output": "True\n2",
+                "mock_inputs": [
+                  "olma"
+                ],
+                "required_patterns": [
+                  "\\bin\\b",
+                  "len\\("
+                ],
+                "test_code": "assert soz in tarjima and len(tarjima) == 2"
+              },
+              "kaa": {
+                "expected_output": "True\n2",
+                "mock_inputs": [
+                  "alma"
+                ],
+                "required_patterns": [
+                  "\\bin\\b",
+                  "len\\("
+                ],
+                "test_code": "assert soz in awdarma and len(awdarma) == 2"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": {
+        "ru": "Вложенные структуры: словарь в словаре и список словарей",
+        "uz": "Ichki tuzilmalar: lug'at ichida lug'at va lug'atlar ro'yxati",
+        "kaa": "Ishki maǵlıwmat dúzilisleri: sózlik ishinde sózlik hám dizim"
+      },
+      "theory": {
+        "ru": "### Что это такое?\nЗначением в словаре может быть **что угодно**: список (`[\"чтение\", \"шахматы\"]`) или другой словарь (`{\"математика\": 5}`). А список может хранить целые словари: `[{\"imya\": \"Айбек\", \"ball\": 85}, ...]`.\n\n### Зачем это нужно в программировании?\nТак устроены реальные проекты! Когда бэкенд отправляет данные в мобильное приложение в формате **JSON**, это почти всегда комбинация списков и словарей: у пользователя есть список хобби и словарь оценок, а таблица студентов — это список словарей.\n\n### Как это используется?\n- **Читаем слева направо:** `uchenik[\"otsenki\"][\"физика\"]` — сначала берём словарь оценок, затем ключ `\"физика\"`.\n- **Работа с внутренним списком:** `uchenik[\"hobbi\"].append(\"плавание\")`.\n- **Список словарей:** `ucheniki[1][\"imya\"]` (второй элемент списка, поле `\"imya\"`).",
+        "uz": "### Bu nima?\nLug'atdagi qiymat **har qanday tur** bo'lishi mumkin: ro'yxat (`[\"kitob o'qish\", \"shaxmat\"]`) yoki boshqa lug'at (`{\"matematika\": 5}`). Ro'yxat esa butun lug'atlarni saqlashi mumkin: `[{\"ism\": \"Oybek\", \"ball\": 85}, ...]`.\n\n### Dasturlashda bu nima uchun kerak?\nHaqiqiy loyihalar aynan shunday tuziladi! Sayt va mobil ilovalar **JSON** formatida ma'lumot almashganda, u deyarli doim ro'yxat va lug'atlar aralashmasi bo'ladi.\n\n### Qanday ishlatiladi?\n- **Chapdan o'ngga o'qish:** `oquvchi[\"baholar\"][\"fizika\"]` — avval baholar lug'ati, keyin `\"fizika\"` olinadi.\n- **Ichki ro'yxatga qo'shish:** `oquvchi[\"hobbilar\"].append(\"suzish\")`.\n- **Lug'atlar ro'yxati:** `oquvchilar[1][\"ism\"]` (2-o'quvchining ismi).",
+        "kaa": "### Bul ne?\nSózliktegi mánis **hár qanday túr** bola aladı: dizim (`[\"kitap oqıw\", \"shaxmat\"]`) yamasa basqa sózlik (`{\"matematika\": 5}`). Dizim bolsa pútin sózliklerdi saqlay aladı: `[{\"ati\": \"Aybek\", \"ball\": 85}, ...]`.\n\n### Programmalastırıwda bul ne ushın kerek?\nReal proektler tap usılay dúziledi! Sayt penen mobil qosımsha **JSON** formatında maǵlıwmat jibergende, ol derlik hár dayım dizim hám sózliklerdiń aralaspası boladı.\n\n### Qalay qollanıladı?\n- **Shepten ońǵa oqıw:** `oqiwshi[\"bahalar\"][\"fizika\"]` — dáslep bahalar sózligi, keyin `\"fizika\"` alınadı.\n- **Ishki dizimge qosıw:** `oqiwshi[\"hobbiler\"].append(\"júziw\")`.\n- **Sózlikler dizimi:** `oqiwshilar[1][\"ati\"]` (2-oqıwshınıń atı)."
+      },
+      "code_examples": [
+        {
+          "title_ru": "Словарь со списком и словарём + список словарей",
+          "title_uz": "Ichki ro'yxat va lug'at + lug'atlar ro'yxati",
+          "title_kaa": "Sózlik ishinde dizim hám sózlikler dizimi",
+          "code_ru": "uchenik = {\n    \"imya\": \"Мадина\",\n    \"hobbi\": [\"чтение\", \"шахматы\"],\n    \"otsenki\": {\"математика\": 5, \"физика\": 4}\n}\nprint(uchenik[\"hobbi\"][0])\nprint(uchenik[\"otsenki\"][\"физика\"])\nuchenik[\"hobbi\"].append(\"плавание\")\nprint(uchenik[\"hobbi\"])\n\nucheniki = [{\"imya\": \"Айбек\", \"ball\": 85}, {\"imya\": \"Мадина\", \"ball\": 92}]\nprint(ucheniki[1][\"imya\"])",
+          "code_uz": "oquvchi = {\n    \"ism\": \"Madina\",\n    \"hobbilar\": [\"kitob o'qish\", \"shaxmat\"],\n    \"baholar\": {\"matematika\": 5, \"fizika\": 4}\n}\nprint(oquvchi[\"hobbilar\"][0])\nprint(oquvchi[\"baholar\"][\"fizika\"])\noquvchi[\"hobbilar\"].append(\"suzish\")\nprint(oquvchi[\"hobbilar\"])\n\noquvchilar = [{\"ism\": \"Oybek\", \"ball\": 85}, {\"ism\": \"Madina\", \"ball\": 92}]\nprint(oquvchilar[1][\"ism\"])",
+          "code_kaa": "oqiwshi = {\n    \"ati\": \"Madina\",\n    \"hobbiler\": [\"kitap oqıw\", \"shaxmat\"],\n    \"bahalar\": {\"matematika\": 5, \"fizika\": 4}\n}\nprint(oqiwshi[\"hobbiler\"][0])\nprint(oqiwshi[\"bahalar\"][\"fizika\"])\noqiwshi[\"hobbiler\"].append(\"júziw\")\nprint(oqiwshi[\"hobbiler\"])\n\noqiwshilar = [{\"ati\": \"Aybek\", \"ball\": 85}, {\"ati\": \"Madina\", \"ball\": 92}]\nprint(oqiwshilar[1][\"ati\"])",
+          "output_ru": "чтение\n4\n['чтение', 'шахматы', 'плавание']\nМадина",
+          "output_uz": "kitob o'qish\n4\n[\"kitob o'qish\", 'shaxmat', 'suzish']\nMadina",
+          "output_kaa": "kitap oqıw\n4\n['kitap oqıw', 'shaxmat', 'júziw']\nMadina"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Как достать оценку по физике из uchenik = {\"otsenki\": {\"математика\": 5, \"физика\": 4}}?",
+            "uz": "oquvchi = {\"baholar\": {\"matematika\": 5, \"fizika\": 4}} dan fizika bahosini qanday olish mumkin?",
+            "kaa": "oqiwshi = {\"bahalar\": {\"matematika\": 5, \"fizika\": 4}} dan fizika bahasın qalay alıw múmkin?"
+          },
+          "hint": {
+            "ru": "Читаем слева направо: сначала внешний ключ, затем внутренний.",
+            "uz": "Chapdan o'ngga: avval tashqi kalit, keyin ichki kalit.",
+            "kaa": "Shepten ońǵa: dáslep sırtqı gilt, keyin ishki gilt."
+          },
+          "explanation": {
+            "ru": "uchenik[\"otsenki\"][\"физика\"] сначала открывает словарь оценок, а затем берёт \"физика\".",
+            "uz": "oquvchi[\"baholar\"][\"fizika\"] avval baholar lug'atini ochadi, keyin \"fizika\" ni oladi.",
+            "kaa": "oqiwshi[\"bahalar\"][\"fizika\"] dáslep bahalar sózligin ashadı, keyin \"fizika\" nı aladı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "uchenik[\"физика\"]",
+                  "uz": "oquvchi[\"fizika\"]",
+                  "kaa": "oqiwshi[\"fizika\"]"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "uchenik[\"otsenki\"][\"физика\"]",
+                  "uz": "oquvchi[\"baholar\"][\"fizika\"]",
+                  "kaa": "oqiwshi[\"bahalar\"][\"fizika\"]"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "uchenik[0][\"физика\"]",
+                  "uz": "oquvchi[0][\"fizika\"]",
+                  "kaa": "oqiwshi[0][\"fizika\"]"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "uchenik.otsenki.физика",
+                  "uz": "oquvchi.baholar.fizika",
+                  "kaa": "oqiwshi.bahalar.fizika"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какой тип значения может храниться внутри словаря (справа от двоеточия)?",
+            "uz": "Lug'at qiymati sifatida (ikki nuqtadan o'ngda) qaysi turdagi ma'lumotlar saqlanishi mumkin?",
+            "kaa": "Sózlik mánisi retinde (eki noqattan ońda) qaysı túrdegi maǵlıwmatlar saqlanıwı múmkin?"
+          },
+          "hint": {
+            "ru": "Ограничения распространяются только на ключи, а не на значения!",
+            "uz": "Cheklovlar faqat kalitlarga tegishli, qiymatlarga emas!",
+            "kaa": "Sheklewler tek giltlerge tiyisli, mánislerge emes!"
+          },
+          "explanation": {
+            "ru": "Значением может быть любой тип: число, строка, список, кортеж и даже другой словарь.",
+            "uz": "Qiymat har qanday tur bo'lishi mumkin: son, satr, ro'yxat, kortej va boshqa lug'at.",
+            "kaa": "Mánis hár qanday túr bola aladı: san, tekst, dizim, kortej hám basqa sózlik."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "Только числа и строки",
+                  "uz": "Faqat son va satrlar",
+                  "kaa": "Tek san hám tekstler"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "Абсолютно любой тип, включая list и dict",
+                  "uz": "Istalgan tur, shu jumladan list va dict",
+                  "kaa": "Qálegen túr, sonıń ishinde list hám dict"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "Только tuple",
+                  "uz": "Faqat tuple",
+                  "kaa": "Tek tuple"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "Только списки",
+                  "uz": "Faqat ro'yxatlar",
+                  "kaa": "Tek dizimler"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Как называется популярный текстовый формат обмена данными между сайтом и мобильным приложением, похожий на вложенные словари и списки?",
+            "uz": "Sayt va mobil ilova o'rtasida ma'lumot almashishda ishlatiladigan, ichki lug'at va ro'yxatlarga o'xshash format qanday ataladi?",
+            "kaa": "Sayt penen mobil qosımsha arasında maǵlıwmat almasıwda qollanılatuǵın, ishki sózlik hám dizimlerge uqsas format qalay ataladı?"
+          },
+          "hint": {
+            "ru": "Упомянут в конце 8-го раздела PDF.",
+            "uz": "PDF dagi 8-bo'lim oxirida keltirilgan.",
+            "kaa": "PDF taǵı 8-bólimniń aqırında keltirilgen."
+          },
+          "explanation": {
+            "ru": "Формат JSON устроен точно так же, как словари и списки Python.",
+            "uz": "JSON formati xuddi Python ning lug'at va ro'yxatlari kabi tuzilgan.",
+            "kaa": "JSON formatı tap Pythonnıń sózlik hám dizimleri sıyaqlı dúzilgen."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text": {
+                  "ru": "JSON",
+                  "uz": "JSON",
+                  "kaa": "JSON"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "ru": "PNG",
+                  "uz": "PNG",
+                  "kaa": "PNG"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "ru": "MP3",
+                  "uz": "MP3",
+                  "kaa": "MP3"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "ru": "PDF",
+                  "uz": "PDF",
+                  "kaa": "PDF"
+                }
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "a"
+          }
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "a[\"spisok\"] — это список [10, 20], и в него добавили 30.",
+            "uz": "a[\"royxat\"] — bu [10, 20] ro'yxati, unga 30 qo'shildi.",
+            "kaa": "a[\"dizim\"] — bul [10, 20] dizimi, oǵan 30 qosıldı."
+          },
+          "explanation": {
+            "ru": "a[\"spisok\"][1] равен 20, а затем выводится [10, 20, 30].",
+            "uz": "Avval 20, keyin [10, 20, 30] chiqadi.",
+            "kaa": "Dáslep 20, keyin [10, 20, 30] shıǵadı."
+          },
+          "code_snippet": "a = {\"spisok\": [10, 20]}\nprint(a[\"spisok\"][1])\na[\"spisok\"].append(30)\nprint(a[\"spisok\"])",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "20\n[10, 20, 30]"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет программа со списком словарей?",
+            "uz": "Lug'atlar ro'yxati bilan yozilgan dastur nimani chiqaradi?",
+            "kaa": "Sózlikler dizimi menen jazılǵan baǵdarlama neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "sp[0] — первый словарь, а len(sp) считает словари в списке.",
+            "uz": "sp[0] — birinchi lug'at, len(sp) esa ro'yxatdagi lug'atlar sonini sanaydi.",
+            "kaa": "sp[0] — birinshi sózlik, len(sp) bolsa dizimdegi sózlikler sanın sanaydı."
+          },
+          "explanation": {
+            "ru": "Выводится Ali и 2.",
+            "uz": "Ali va 2 chiqadi.",
+            "kaa": "Ali hám 2 shıǵadı."
+          },
+          "code_snippet": "sp = [{\"ati\": \"Ali\", \"ball\": 85}, {\"ati\": \"Madina\", \"ball\": 92}]\nprint(sp[0][\"ati\"])\nprint(len(sp))",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "Ali\n2"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 6,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните первый индекс, чтобы вывести имя второго ученика (\"Мадина\").",
+            "uz": "Ikkinchi o'quvchi (\"Madina\") ismini chiqarish uchun birinchi indeksni yozing.",
+            "kaa": "Ekinshi oqıwshınıń (\"Madina\") atın shıǵarıw ushın birinshi indeksti jazıń."
+          },
+          "hint": {
+            "ru": "Второй элемент списка имеет индекс 1.",
+            "uz": "Ro'yxatning ikkinchi elementi 1-indeksda.",
+            "kaa": "Dizimniń ekinshi elementi 1-indekste."
+          },
+          "explanation": {
+            "ru": "spisok[1][\"imya\"] берёт имя второго ученика.",
+            "uz": "royxat[1][\"ism\"] ikkinchi o'quvchining ismini oladi.",
+            "kaa": "dizim[1][\"ati\"] ekinshi oqıwshınıń atın aladı."
+          },
+          "code_snippet": {
+            "ru": "print(ucheniki[____][\"imya\"])",
+            "uz": "print(oquvchilar[____][\"ism\"])",
+            "kaa": "print(oqiwshilar[____][\"ati\"])"
+          },
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "1"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Вставьте метод списка, чтобы добавить новое хобби внутрь словаря profil.",
+            "uz": "profil lug'ati ichidagi ro'yxatga yangi hobbi qo'shish uchun metodni yozing.",
+            "kaa": "profil sózligi ishindegi dizimge jańa hobbi qosıw ushın metodtı jazıń."
+          },
+          "hint": {
+            "ru": "profil[\"hobbi\"] — это обычный list!",
+            "uz": "profil[\"hobbilar\"] — bu oddiy list!",
+            "kaa": "profil[\"hobbiler\"] — bul ápiwayı list!"
+          },
+          "explanation": {
+            "ru": "Мы вызываем .append() у списка внутри словаря.",
+            "uz": "Lug'at ichidagi ro'yxatga .append() chaqiramiz.",
+            "kaa": "Sózlik ishindegi dizimge .append() shaqıramız."
+          },
+          "code_snippet": {
+            "ru": "profil[\"hobbi\"].____(\"шахматы\")",
+            "uz": "profil[\"hobbilar\"].____(\"shaxmat\")",
+            "kaa": "profil[\"hobbiler\"].____(\"shaxmat\")"
+          },
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "append"
+            ],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 8,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дан вложенный словарь uchenik. Выведите его хобби под индексом 0 и оценку по физике, добавьте \"плавание\" в список hobbi и выведите обновлённый список hobbi (3 строки).",
+            "uz": "oquvchi ichki lug'ati berilgan. 0-indeksdagi hobbi va fizika bahosini chiqaring, hobbilar ga \"suzish\" qo'shing va yangilangan hobbilar ni chiqaring (3 qator).",
+            "kaa": "oqiwshi ishki sózligi berilgen. 0-indekstegi hobbi hám fizika bahasın shıǵarıń, hobbiler ge \"júziw\" qosıń hám jańalanǵan hobbiler di shıǵarıń (3 qatar)."
+          },
+          "hint": {
+            "ru": "Используйте uchenik[\"hobbi\"][0], uchenik[\"otsenki\"][\"физика\"] и uchenik[\"hobbi\"].append(...).",
+            "uz": "oquvchi[\"hobbilar\"][0], oquvchi[\"baholar\"][\"fizika\"] va oquvchi[\"hobbilar\"].append(...) dan foydalaning.",
+            "kaa": "oqiwshi[\"hobbiler\"][0], oqiwshi[\"bahalar\"][\"fizika\"] hám oqiwshi[\"hobbiler\"].append(...) ten paydalanıń."
+          },
+          "explanation": {
+            "ru": "Вы прочитали и вложенный список, и вложенный словарь.",
+            "uz": "Siz ichki ro'yxatni ham, ichki lug'atni ham boshqardingiz.",
+            "kaa": "Siz ishki dizimdi de, ishki sózlikti de basqardıńız."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "uchenik = {\n    \"imya\": \"Мадина\",\n    \"hobbi\": [\"чтение\", \"шахматы\"],\n    \"otsenki\": {\"математика\": 5, \"физика\": 4}\n}\n",
+              "uz": "oquvchi = {\n    \"ism\": \"Madina\",\n    \"hobbilar\": [\"kitob\", \"shaxmat\"],\n    \"baholar\": {\"matematika\": 5, \"fizika\": 4}\n}\n",
+              "kaa": "oqiwshi = {\n    \"ati\": \"Madina\",\n    \"hobbiler\": [\"kitap\", \"shaxmat\"],\n    \"bahalar\": {\"matematika\": 5, \"fizika\": 4}\n}\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "чтение\n4\n['чтение', 'шахматы', 'плавание']",
+                "required_patterns": [
+                  "\\[\"hobbi\"\\]\\[0\\]|\\['hobbi'\\]\\[0\\]",
+                  "\\[\"otsenki\"\\]\\[\"физика\"\\]|\\['otsenki'\\]\\['физика'\\]",
+                  "\\.append\\("
+                ],
+                "test_code": "assert uchenik['hobbi'] == ['чтение', 'шахматы', 'плавание']"
+              },
+              "uz": {
+                "expected_output": "kitob\n4\n['kitob', 'shaxmat', 'suzish']",
+                "required_patterns": [
+                  "\\[\"hobbilar\"\\]\\[0\\]|\\['hobbilar'\\]\\[0\\]",
+                  "\\[\"baholar\"\\]\\[\"fizika\"\\]|\\['baholar'\\]\\['fizika'\\]",
+                  "\\.append\\("
+                ],
+                "test_code": "assert oquvchi['hobbilar'] == ['kitob', 'shaxmat', 'suzish']"
+              },
+              "kaa": {
+                "expected_output": "kitap\n4\n['kitap', 'shaxmat', 'júziw']",
+                "required_patterns": [
+                  "\\[\"hobbiler\"\\]\\[0\\]|\\['hobbiler'\\]\\[0\\]",
+                  "\\[\"bahalar\"\\]\\[\"fizika\"\\]|\\['bahalar'\\]\\['fizika'\\]",
+                  "\\.append\\("
+                ],
+                "test_code": "assert oqiwshi['hobbiler'] == ['kitap', 'shaxmat', 'júziw']"
+              }
+            }
+          }
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Добавьте в словарь uchenik[\"otsenki\"] новый предмет \"химия\": 5, а затем выведите количество предметов и среднюю оценку (4.67) в 2 строках.",
+            "uz": "oquvchi[\"baholar\"] lug'atiga \"kimyo\": 5 fanini qo'shing, so'ng fanlar sonini va o'rtacha bahoni (4.67) 2 qatorda chiqaring.",
+            "kaa": "oqiwshi[\"bahalar\"] sózligine \"ximiya\": 5 pánin qosıń, soń pánler sanın hám ortasha bahanı (4.67) 2 qatarda shıǵarıń."
+          },
+          "hint": {
+            "ru": "uchenik[\"otsenki\"][\"химия\"] = 5, затем len(...) и sum(...values()) / len(...).",
+            "uz": "oquvchi[\"baholar\"][\"kimyo\"] = 5, keyin len(...) va sum(...values()) / len(...).",
+            "kaa": "oqiwshi[\"bahalar\"][\"ximiya\"] = 5, keyin len(...) hám sum(...values()) / len(...)."
+          },
+          "explanation": {
+            "ru": "Вы добавили предмет во вложенный словарь и посчитали статистику.",
+            "uz": "Siz ichki lug'atga fan qo'shdingiz va statistika hisobladingiz.",
+            "kaa": "Siz ishki sózlikke pán qostıńız hám statistika esapladıńız."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "uchenik = {\"imya\": \"Мадина\", \"otsenki\": {\"математика\": 5, \"физика\": 4}}\n",
+              "uz": "oquvchi = {\"ism\": \"Madina\", \"baholar\": {\"matematika\": 5, \"fizika\": 4}}\n",
+              "kaa": "oqiwshi = {\"ati\": \"Madina\", \"bahalar\": {\"matematika\": 5, \"fizika\": 4}}\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "3\n4.67",
+                "required_patterns": [
+                  "\\[\"otsenki\"\\]\\[\"химия\"\\]|\\['otsenki'\\]\\['химия'\\]",
+                  "sum\\(",
+                  "len\\("
+                ],
+                "test_code": "assert uchenik['otsenki']['химия'] == 5"
+              },
+              "uz": {
+                "expected_output": "3\n4.67",
+                "required_patterns": [
+                  "\\[\"baholar\"\\]\\[\"kimyo\"\\]|\\['baholar'\\]\\['kimyo'\\]",
+                  "sum\\(",
+                  "len\\("
+                ],
+                "test_code": "assert oquvchi['baholar']['kimyo'] == 5"
+              },
+              "kaa": {
+                "expected_output": "3\n4.67",
+                "required_patterns": [
+                  "\\[\"bahalar\"\\]\\[\"ximiya\"\\]|\\['bahalar'\\]\\['ximiya'\\]",
+                  "sum\\(",
+                  "len\\("
+                ],
+                "test_code": "assert oqiwshi['bahalar']['ximiya'] == 5"
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дан список словарей ucheniki. Выведите имя второго ученика (\"Мадина\"), добавьте через .append() словарь {\"imya\": \"Дилноза\", \"ball\": 88} и выведите последнего ученика [-1] и новую длину списка (3 строки).",
+            "uz": "oquvchilar lug'atlar ro'yxati berilgan. Ikkinchi o'quvchi ismini (\"Madina\") chiqaring, .append() bilan {\"ism\": \"Dilnoza\", \"ball\": 88} qo'shing va oxirgi o'quvchi [-1] hamda ro'yxat uzunligini chiqaring (3 qator).",
+            "kaa": "oqiwshilar sózlikler dizimi berilgen. Ekinshi oqıwshı atın (\"Madina\") shıǵarıń, .append() penen {\"ati\": \"Dilnoza\", \"ball\": 88} qosıń hám aqırǵı oqıwshı [-1] hám dizim uzınlıǵın shıǵarıń (3 qatar)."
+          },
+          "hint": {
+            "ru": "ucheniki[1][\"imya\"], ucheniki.append({...}), ucheniki[-1], len(ucheniki).",
+            "uz": "oquvchilar[1][\"ism\"], oquvchilar.append({...}), oquvchilar[-1], len(oquvchilar).",
+            "kaa": "oqiwshilar[1][\"ati\"], oqiwshilar.append({...}), oqiwshilar[-1], len(oqiwshilar)."
+          },
+          "explanation": {
+            "ru": "Именно так хранятся списки пользователей в базах и JSON API.",
+            "uz": "Ma'lumotlar bazasi va JSON API da foydalanuvchilar ro'yxati aynan shunday saqlanadi.",
+            "kaa": "Maǵlıwmatlar bazası hám JSON API da paydalanıwshılar dizimi tap usılay saqlanadı."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "ucheniki = [\n    {\"imya\": \"Айбек\", \"ball\": 85},\n    {\"imya\": \"Мадина\", \"ball\": 92}\n]\n",
+              "uz": "oquvchilar = [\n    {\"ism\": \"Oybek\", \"ball\": 85},\n    {\"ism\": \"Madina\", \"ball\": 92}\n]\n",
+              "kaa": "oqiwshilar = [\n    {\"ati\": \"Aybek\", \"ball\": 85},\n    {\"ati\": \"Madina\", \"ball\": 92}\n]\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "Мадина\n{'imya': 'Дилноза', 'ball': 88}\n3",
+                "required_patterns": [
+                  "\\[1\\]\\[\"imya\"\\]|\\[1\\]\\['imya'\\]",
+                  "\\.append\\(",
+                  "\\[-1\\]",
+                  "len\\("
+                ],
+                "test_code": "assert len(ucheniki) == 3 and ucheniki[-1] == {'imya': 'Дилноза', 'ball': 88}"
+              },
+              "uz": {
+                "expected_output": "Madina\n{'ism': 'Dilnoza', 'ball': 88}\n3",
+                "required_patterns": [
+                  "\\[1\\]\\[\"ism\"\\]|\\[1\\]\\['ism'\\]",
+                  "\\.append\\(",
+                  "\\[-1\\]",
+                  "len\\("
+                ],
+                "test_code": "assert len(oquvchilar) == 3 and oquvchilar[-1] == {'ism': 'Dilnoza', 'ball': 88}"
+              },
+              "kaa": {
+                "expected_output": "Madina\n{'ati': 'Dilnoza', 'ball': 88}\n3",
+                "required_patterns": [
+                  "\\[1\\]\\[\"ati\"\\]|\\[1\\]\\['ati'\\]",
+                  "\\.append\\(",
+                  "\\[-1\\]",
+                  "len\\("
+                ],
+                "test_code": "assert len(oqiwshilar) == 3 and oqiwshilar[-1] == {'ati': 'Dilnoza', 'ball': 88}"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "number": 1,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Домашнее задание №1 — «Мой профиль»:\n1. Создайте словарь profil с ключами \"imya\": \"Айбек\", \"vozrast\": 17, \"gorod\": \"Нукус\", \"hobbi\": [\"футбол\", \"чтение\"].\n2. Выведите имя, возраст и хобби в 3 строках.\n3. Увеличьте возраст на 1 (+= 1), добавьте \"дизайн\" в hobbi (.append).\n4. Добавьте ключ \"telefon\": \"+998901234567\" и удалите \"gorod\" через .pop().\n5. Выведите обновлённый profil и список ключей list(profil.keys()):\nИмя: Айбек\nВозраст: 17\nХобби: ['футбол', 'чтение']\nОбновлённый профиль: {'imya': 'Айбек', 'vozrast': 18, 'hobbi': ['футбол', 'чтение', 'дизайн'], 'telefon': '+998901234567'}\nКлючи: ['imya', 'vozrast', 'hobbi', 'telefon']",
+        "uz": "1-uy vazifasi — «Mening profilim»:\n1. profil lug'atini yarating: \"ism\": \"Oybek\", \"yosh\": 17, \"shahar\": \"Nukus\", \"hobbilar\": [\"futbol\", \"kitob o'qish\"].\n2. Ism, yosh va hobbilar ni 3 qatorda chiqaring.\n3. Yoshni += 1 bilan oshiring, hobbilar ga \"dizayn\" qo'shing (.append).\n4. \"telefon\": \"+998901234567\" qo'shing va \"shahar\" ni .pop() bilan o'chiring.\n5. Yangilangan profil va list(profil.keys()) ni chiqaring:\nIsm: Oybek\nYosh: 17\nHobbilar: ['futbol', \"kitob o'qish\"]\nYangilangan profil: {'ism': 'Oybek', 'yosh': 18, 'hobbilar': ['futbol', \"kitob o'qish\", 'dizayn'], 'telefon': '+998901234567'}\nKalitlar: ['ism', 'yosh', 'hobbilar', 'telefon']",
+        "kaa": "1-úy tapsırması — «Meniń profilim»:\n1. profil sózligin jaratıń: \"ati\": \"Aybek\", \"jasi\": 17, \"qala\": \"Nókis\", \"hobbiler\": [\"futbol\", \"kitap oqıw\"].\n2. At, jas hám hobbiler di 3 qatarda shıǵarıń.\n3. Jastı += 1 menen kóbeytiń, hobbiler ge \"dizayn\" qosıń (.append).\n4. \"telefon\": \"+998901234567\" qosıń hám \"qala\" giltin .pop() penen óshiriń.\n5. Jańalanǵan profil hám list(profil.keys()) dı shıǵarıń:\nAtı: Aybek\nJası: 17\nHobbileri: ['futbol', 'kitap oqıw']\nJańalanǵan profil: {'ati': 'Aybek', 'jasi': 18, 'hobbiler': ['futbol', 'kitap oqıw', 'dizayn'], 'telefon': '+998901234567'}\nGiltler: ['ati', 'jasi', 'hobbiler', 'telefon']"
+      },
+      "hint": {
+        "ru": "Сначала выведите начальные данные, затем изменяйте словарь и вложенный список.",
+        "uz": "Avval boshlang'ich ma'lumotlarni chiqaring, keyin lug'at va ichki ro'yxatni yangilang.",
+        "kaa": "Dáslep baslanǵısh maǵlıwmattı shıǵarıń, keyin sózlik hám ishki dizimdi jańalań."
+      },
+      "explanation": {
+        "ru": "Вы объединили работу со словарём, вложенным списком, +=, append(), pop() и keys().",
+        "uz": "Siz lug'at, ichki ro'yxat, +=, append(), pop() va keys() ni birgalikda qo'lladingiz.",
+        "kaa": "Siz sózlik, ishki dizim, +=, append(), pop() hám keys() tı birgelikte qollandıńız."
+      },
+      "code_snippet": "",
+      "options": {
+        "starter_code": {
+          "ru": "profil = {\n    \"imya\": \"Айбек\",\n    \"vozrast\": 17,\n    \"gorod\": \"Нукус\",\n    \"hobbi\": [\"футбол\", \"чтение\"]\n}\n",
+          "uz": "profil = {\n    \"ism\": \"Oybek\",\n    \"yosh\": 17,\n    \"shahar\": \"Nukus\",\n    \"hobbilar\": [\"futbol\", \"kitob o'qish\"]\n}\n",
+          "kaa": "profil = {\n    \"ati\": \"Aybek\",\n    \"jasi\": 17,\n    \"qala\": \"Nókis\",\n    \"hobbiler\": [\"futbol\", \"kitap oqıw\"]\n}\n"
+        }
+      },
+      "correct_answer": {
+        "by_lang": {
+          "ru": {
+            "expected_output": "Имя: Айбек\nВозраст: 17\nХобби: ['футбол', 'чтение']\nОбновлённый профиль: {'imya': 'Айбек', 'vozrast': 18, 'hobbi': ['футбол', 'чтение', 'дизайн'], 'telefon': '+998901234567'}\nКлючи: ['imya', 'vozrast', 'hobbi', 'telefon']",
+            "required_patterns": [
+              "\\+=\\s*1",
+              "\\.append\\(",
+              "\\.pop\\(",
+              "\\.keys\\("
+            ],
+            "test_code": "assert profil['vozrast'] == 18 and 'gorod' not in profil and profil['telefon'] == '+998901234567'"
+          },
+          "uz": {
+            "expected_output": "Ism: Oybek\nYosh: 17\nHobbilar: ['futbol', \"kitob o'qish\"]\nYangilangan profil: {'ism': 'Oybek', 'yosh': 18, 'hobbilar': ['futbol', \"kitob o'qish\", 'dizayn'], 'telefon': '+998901234567'}\nKalitlar: ['ism', 'yosh', 'hobbilar', 'telefon']",
+            "required_patterns": [
+              "\\+=\\s*1",
+              "\\.append\\(",
+              "\\.pop\\(",
+              "\\.keys\\("
+            ],
+            "test_code": "assert profil['yosh'] == 18 and 'shahar' not in profil and profil['telefon'] == '+998901234567'"
+          },
+          "kaa": {
+            "expected_output": "Atı: Aybek\nJası: 17\nHobbileri: ['futbol', 'kitap oqıw']\nJańalanǵan profil: {'ati': 'Aybek', 'jasi': 18, 'hobbiler': ['futbol', 'kitap oqıw', 'dizayn'], 'telefon': '+998901234567'}\nGiltler: ['ati', 'jasi', 'hobbiler', 'telefon']",
+            "required_patterns": [
+              "\\+=\\s*1",
+              "\\.append\\(",
+              "\\.pop\\(",
+              "\\.keys\\("
+            ],
+            "test_code": "assert profil['jasi'] == 18 and 'qala' not in profil and profil['telefon'] == '+998901234567'"
+          }
+        }
+      }
+    },
+    {
+      "number": 2,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Домашнее задание №2 — «Словарь-переводчик»:\nДан словарь perevod из 5 слов (в том числе \"книга\": \"book\"). Прочитайте слово через input().strip().lower() и выведите перевод с помощью .get(slovo, \"Этого слова нет в словаре\") в формате:\nПеревод: book",
+        "uz": "2-uy vazifasi — «Tarjimon lug'at»:\n5 ta so'zdan iborat tarjima lug'ati berilgan (jumladan \"kitob\": \"book\"). input().strip().lower() orqali so'z o'qing va .get(soz, \"Bu so'z lug'atda yo'q\") yordamida tarjimasini chiqaring:\nTarjimasi: book",
+        "kaa": "2-úy tapsırması — «Awdarmashı sózlik»:\n5 sózden turatuǵın awdarma sózligi berilgen (sonıń ishinde \"kitap\": \"book\"). input().strip().lower() arqalı sóz oqıń hám .get(soz, \"Bul sóz sózlikte joq\") járdeminde awdarmasın shıǵarıń:\nAwdarması: book"
+      },
+      "hint": {
+        "ru": "Используйте perevod.get(slovo, \"Этого слова нет в словаре\").",
+        "uz": "tarjima.get(soz, \"Bu so'z lug'atda yo'q\") dan foydalaning.",
+        "kaa": "awdarma.get(soz, \"Bul sóz sózlikte joq\") tan paydalanıń."
+      },
+      "explanation": {
+        "ru": "Безопасный метод get() обрабатывает как найденные, так и неизвестные слова.",
+        "uz": "Xavfsiz get() topilgan hamda noma'lum so'zlarni ham muammosiz qaytaradi.",
+        "kaa": "Qáwipsiz get() tabılǵan hám belgisiz sózlerdi de qátesiz qaytaradı."
+      },
+      "code_snippet": "",
+      "options": {
+        "starter_code": {
+          "ru": "perevod = {\"яблоко\": \"apple\", \"книга\": \"book\", \"дом\": \"house\", \"вода\": \"water\", \"школа\": \"school\"}\nslovo = input().strip().lower()\n",
+          "uz": "tarjima = {\"olma\": \"apple\", \"kitob\": \"book\", \"uy\": \"house\", \"suv\": \"water\", \"maktab\": \"school\"}\nsoz = input().strip().lower()\n",
+          "kaa": "awdarma = {\"alma\": \"apple\", \"kitap\": \"book\", \"úy\": \"house\", \"suw\": \"water\", \"mektep\": \"school\"}\nsoz = input().strip().lower()\n"
+        }
+      },
+      "correct_answer": {
+        "by_lang": {
+          "ru": {
+            "expected_output": "Перевод: book",
+            "mock_inputs": [
+              "  Книга  "
+            ],
+            "required_patterns": [
+              "\\.get\\("
+            ],
+            "test_code": "assert len(perevod) >= 5 and perevod.get('книга') == 'book'"
+          },
+          "uz": {
+            "expected_output": "Tarjimasi: book",
+            "mock_inputs": [
+              "  Kitob  "
+            ],
+            "required_patterns": [
+              "\\.get\\("
+            ],
+            "test_code": "assert len(tarjima) >= 5 and tarjima.get('kitob') == 'book'"
+          },
+          "kaa": {
+            "expected_output": "Awdarması: book",
+            "mock_inputs": [
+              "  Kitap  "
+            ],
+            "required_patterns": [
+              "\\.get\\("
+            ],
+            "test_code": "assert len(awdarma) >= 5 and awdarma.get('kitap') == 'book'"
+          }
+        }
+      }
+    },
+    {
+      "number": 3,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Домашнее задание №3 — «Склад магазина»:\n1. Создайте словарь sklad = {\"яблоко\": 50, \"хлеб\": 30, \"молоко\": 20} и выведите его.\n2. Продали 5 яблок (-= 5), молоко закончилось (удалите через del), добавили \"чай\": 15.\n3. Выведите обновлённый sklad, количество видов товаров (3), общее количество (90) и список товаров (list(sklad.keys())):\nНачальный склад: {'яблоко': 50, 'хлеб': 30, 'молоко': 20}\nОбновлённый склад: {'яблоко': 45, 'хлеб': 30, 'чай': 15}\nВидов товаров: 3\nВсего товаров: 90\nТовары: ['яблоко', 'хлеб', 'чай']",
+        "uz": "3-uy vazifasi — «Do'kon ombori»:\n1. ombor = {\"olma\": 50, \"non\": 30, \"sut\": 20} lug'atini yarating va chiqaring.\n2. 5 ta olma sotildi (-= 5), sut tugadi (del bilan o'chiring), \"choy\": 15 qo'shing.\n3. Yangilangan ombor, mahsulot turlari (3), jami soni (90) va ro'yxatini chiqaring:\nDastlabki ombor: {'olma': 50, 'non': 30, 'sut': 20}\nYangilangan ombor: {'olma': 45, 'non': 30, 'choy': 15}\nMahsulot turlari: 3\nJami mahsulot: 90\nMahsulotlar: ['olma', 'non', 'choy']",
+        "kaa": "3-úy tapsırması — «Dúkan skladı»:\n1. sklad = {\"alma\": 50, \"nan\": 30, \"sút\": 20} sózligin jaratıp shıǵarıń.\n2. 5 alma satıldı (-= 5), sút tawsıldı (del menen óshiriń), \"shay\": 15 qosıń.\n3. Jańalanǵan sklad, ónim túrleri (3), jámi sanı (90) hám ónimler dizimin shıǵarıń:\nDáslepki sklad: {'alma': 50, 'nan': 30, 'sút': 20}\nJańalanǵan sklad: {'alma': 45, 'nan': 30, 'shay': 15}\nÓnim túrleri: 3\nJámi ónim sanı: 90\nÓnimler: ['alma', 'nan', 'shay']"
+      },
+      "hint": {
+        "ru": "Используйте -= 5, del, len(), sum(...values()) и list(...keys()).",
+        "uz": "-= 5, del, len(), sum(...values()) va list(...keys()) dan foydalaning.",
+        "kaa": "-= 5, del, len(), sum(...values()) hám list(...keys()) ten paydalanıń."
+      },
+      "explanation": {
+        "ru": "Вы управляли складскими остатками всеми ключевыми методами словаря.",
+        "uz": "Siz lug'atning barcha asosiy metodlari bilan ombor hisobini yuritdingiz.",
+        "kaa": "Siz sózliktiń barlıq tiykarǵı metodları menen sklad esabın júrgizdińiz."
+      },
+      "code_snippet": "",
+      "options": {
+        "starter_code": {
+          "ru": "sklad = {\"яблоко\": 50, \"хлеб\": 30, \"молоко\": 20}\nprint(\"Начальный склад:\", sklad)\n",
+          "uz": "ombor = {\"olma\": 50, \"non\": 30, \"sut\": 20}\nprint(\"Dastlabki ombor:\", ombor)\n",
+          "kaa": "sklad = {\"alma\": 50, \"nan\": 30, \"sút\": 20}\nprint(\"Dáslepki sklad:\", sklad)\n"
+        }
+      },
+      "correct_answer": {
+        "by_lang": {
+          "ru": {
+            "expected_output": "Начальный склад: {'яблоко': 50, 'хлеб': 30, 'молоко': 20}\nОбновлённый склад: {'яблоко': 45, 'хлеб': 30, 'чай': 15}\nВидов товаров: 3\nВсего товаров: 90\nТовары: ['яблоко', 'хлеб', 'чай']",
+            "required_patterns": [
+              "-=\\s*5",
+              "\\bdel\\b",
+              "len\\(",
+              "sum\\(",
+              "\\.values\\(",
+              "\\.keys\\("
+            ],
+            "test_code": "assert sklad == {'яблоко': 45, 'хлеб': 30, 'чай': 15}"
+          },
+          "uz": {
+            "expected_output": "Dastlabki ombor: {'olma': 50, 'non': 30, 'sut': 20}\nYangilangan ombor: {'olma': 45, 'non': 30, 'choy': 15}\nMahsulot turlari: 3\nJami mahsulot: 90\nMahsulotlar: ['olma', 'non', 'choy']",
+            "required_patterns": [
+              "-=\\s*5",
+              "\\bdel\\b",
+              "len\\(",
+              "sum\\(",
+              "\\.values\\(",
+              "\\.keys\\("
+            ],
+            "test_code": "assert ombor == {'olma': 45, 'non': 30, 'choy': 15}"
+          },
+          "kaa": {
+            "expected_output": "Dáslepki sklad: {'alma': 50, 'nan': 30, 'sút': 20}\nJańalanǵan sklad: {'alma': 45, 'nan': 30, 'shay': 15}\nÓnim túrleri: 3\nJámi ónim sanı: 90\nÓnimler: ['alma', 'nan', 'shay']",
+            "required_patterns": [
+              "-=\\s*5",
+              "\\bdel\\b",
+              "len\\(",
+              "sum\\(",
+              "\\.values\\(",
+              "\\.keys\\("
+            ],
+            "test_code": "assert sklad == {'alma': 45, 'nan': 30, 'shay': 15}"
+          }
+        }
+      }
+    },
+    {
+      "number": 4,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Домашнее задание №4 — «Карточка ученика»:\nДан вложенный словарь uchenik (Расул, 9 класс, оценки). Выведите имя и класс, оценку по физике, добавьте \"информатика\": 5, а затем выведите количество предметов (5), средний балл (4.40) и список предметов:\nУченик: Расул (9-класс)\nОценка по физике: 4\nПредметов: 5\nСредний балл: 4.40\nПредметы: ['математика', 'физика', 'родной язык', 'английский', 'информатика']",
+        "uz": "4-uy vazifasi — «O'quvchi kartasi»:\noquvchi ichki lug'ati berilgan (Rasul, 9-sinf). Ism va sinfni, fizika bahosini chiqaring, \"informatika\": 5 qo'shing, so'ng fanlar soni (5), o'rtacha baho (4.40) va fanlar ro'yxatini chiqaring:\nO'quvchi: Rasul (9-sinf)\nFizika bahosi: 4\nFanlar soni: 5\nO'rtacha baho: 4.40\nFanlar: ['matematika', 'fizika', 'ona tili', 'ingliz tili', 'informatika']",
+        "kaa": "4-úy tapsırması — «Oqıwshı kartası»:\noqiwshi ishki sózligi berilgen (Rasul, 9-klass). At hám klassın, fizika bahasın shıǵarıń, \"informatika\": 5 qosıń, soń pánler sanı (5), ortasha baha (4.40) hám pánler dizimin shıǵarıń:\nOqıwshı: Rasul (9-klass)\nFizika bahası: 4\nPánler sanı: 5\nOrtasha baha: 4.40\nPánler: ['matematika', 'fizika', 'ana tili', 'ingliz tili', 'informatika']"
+      },
+      "hint": {
+        "ru": "Для среднего балла используйте sum(uchenik[\"otsenki\"].values()) / len(uchenik[\"otsenki\"]).",
+        "uz": "O'rtacha uchun sum(oquvchi[\"baholar\"].values()) / len(oquvchi[\"baholar\"]) dan foydalaning.",
+        "kaa": "Ortasha ushın sum(oqiwshi[\"bahalar\"].values()) / len(oqiwshi[\"bahalar\"]) dan paydalanıń."
+      },
+      "explanation": {
+        "ru": "Вы уверенно работаете с вложенными словарями и статистикой.",
+        "uz": "Siz ichki lug'atlar va statistika bilan ishonchli ishlayapsiz.",
+        "kaa": "Siz ishki sózlikler hám statistika menen isenimli islep atırsız."
+      },
+      "code_snippet": "",
+      "options": {
+        "starter_code": {
+          "ru": "uchenik = {\n    \"imya\": \"Расул\",\n    \"klass\": 9,\n    \"otsenki\": {\"математика\": 5, \"физика\": 4, \"родной язык\": 5, \"английский\": 3}\n}\n",
+          "uz": "oquvchi = {\n    \"ism\": \"Rasul\",\n    \"sinf\": 9,\n    \"baholar\": {\"matematika\": 5, \"fizika\": 4, \"ona tili\": 5, \"ingliz tili\": 3}\n}\n",
+          "kaa": "oqiwshi = {\n    \"ati\": \"Rasul\",\n    \"klass\": 9,\n    \"bahalar\": {\"matematika\": 5, \"fizika\": 4, \"ana tili\": 5, \"ingliz tili\": 3}\n}\n"
+        }
+      },
+      "correct_answer": {
+        "by_lang": {
+          "ru": {
+            "expected_output": "Ученик: Расул (9-класс)\nОценка по физике: 4\nПредметов: 5\nСредний балл: 4.40\nПредметы: ['математика', 'физика', 'родной язык', 'английский', 'информатика']",
+            "required_patterns": [
+              "sum\\(",
+              "len\\(",
+              "\\.values\\(",
+              "\\.keys\\(",
+              ":\\.2f"
+            ],
+            "test_code": "assert uchenik['otsenki']['информатика'] == 5"
+          },
+          "uz": {
+            "expected_output": "O'quvchi: Rasul (9-sinf)\nFizika bahosi: 4\nFanlar soni: 5\nO'rtacha baho: 4.40\nFanlar: ['matematika', 'fizika', 'ona tili', 'ingliz tili', 'informatika']",
+            "required_patterns": [
+              "sum\\(",
+              "len\\(",
+              "\\.values\\(",
+              "\\.keys\\(",
+              ":\\.2f"
+            ],
+            "test_code": "assert oquvchi['baholar']['informatika'] == 5"
+          },
+          "kaa": {
+            "expected_output": "Oqıwshı: Rasul (9-klass)\nFizika bahası: 4\nPánler sanı: 5\nOrtasha baha: 4.40\nPánler: ['matematika', 'fizika', 'ana tili', 'ingliz tili', 'informatika']",
+            "required_patterns": [
+              "sum\\(",
+              "len\\(",
+              "\\.values\\(",
+              "\\.keys\\(",
+              ":\\.2f"
+            ],
+            "test_code": "assert oqiwshi['bahalar']['informatika'] == 5"
+          }
+        }
+      }
+    },
+    {
+      "number": 5,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Домашнее задание №5 — «Конвертер валют»:\nДан словарь kursy = {\"USD\": 12650, \"EUR\": 13700, \"RUB\": 155}. Прочитайте через input() валюту (.strip().upper()) и сумму (float), найдите курс через .get(valyuta, 0), посчитайте результат и выведите 3 строки:\n-------------------------\nКурс: 1 USD = 12,650 сум\nРезультат: 1,265,000.00 сум",
+        "uz": "5-uy vazifasi — «Valyuta konvertori»:\nkurslar = {\"USD\": 12650, \"EUR\": 13700, \"RUB\": 155} berilgan. input() orqali valyutani (.strip().upper()) va summani (float) o'qing, .get(valyuta, 0) bilan kursni toping va 3 qatorda chiqaring:\n-------------------------\nKurs: 1 USD = 12,650 so'm\nNatija: 1,265,000.00 so'm",
+        "kaa": "5-úy tapsırması — «Valyuta konvertori»:\nkurslar = {\"USD\": 12650, \"EUR\": 13700, \"RUB\": 155} berilgen. input() arqalı valyutanı (.strip().upper()) hám summanı (float) oqıń, .get(valyuta, 0) penen kurstı tabıń hám 3 qatarda shıǵarıń:\n-------------------------\nKurs: 1 USD = 12,650 som\nNátiyje: 1,265,000.00 som"
+      },
+      "hint": {
+        "ru": "Для разделителей тысяч используйте :, и :,.2f.",
+        "uz": "Minglik ajratish uchun :, va :,.2f dan foydalaning.",
+        "kaa": "Mıńlıq ajıratıw ushın :, hám :,.2f ten paydalanıń."
+      },
+      "explanation": {
+        "ru": "get() защищает конвертер от неизвестных валют.",
+        "uz": "get() konvertorni noma'lum valyutalardan himoya qiladi.",
+        "kaa": "get() konvertordı belgisiz valyutalardan qorǵaydı."
+      },
+      "code_snippet": "",
+      "options": {
+        "starter_code": {
+          "ru": "kursy = {\"USD\": 12650, \"EUR\": 13700, \"RUB\": 155}\nvalyuta = input().strip().upper()\nsumma = float(input())\n",
+          "uz": "kurslar = {\"USD\": 12650, \"EUR\": 13700, \"RUB\": 155}\nvalyuta = input().strip().upper()\nsumma = float(input())\n",
+          "kaa": "kurslar = {\"USD\": 12650, \"EUR\": 13700, \"RUB\": 155}\nvalyuta = input().strip().upper()\nsumma = float(input())\n"
+        }
+      },
+      "correct_answer": {
+        "by_lang": {
+          "ru": {
+            "expected_output": "-------------------------\nКурс: 1 USD = 12,650 сум\nРезультат: 1,265,000.00 сум",
+            "mock_inputs": [
+              "usd",
+              "100"
+            ],
+            "required_patterns": [
+              "\\.get\\(",
+              ":,",
+              ":,.2f"
+            ],
+            "test_code": "assert valyuta == 'USD' and summa == 100.0"
+          },
+          "uz": {
+            "expected_output": "-------------------------\nKurs: 1 USD = 12,650 so'm\nNatija: 1,265,000.00 so'm",
+            "mock_inputs": [
+              "usd",
+              "100"
+            ],
+            "required_patterns": [
+              "\\.get\\(",
+              ":,",
+              ":,.2f"
+            ],
+            "test_code": "assert valyuta == 'USD' and summa == 100.0"
+          },
+          "kaa": {
+            "expected_output": "-------------------------\nKurs: 1 USD = 12,650 som\nNátiyje: 1,265,000.00 som",
+            "mock_inputs": [
+              "usd",
+              "100"
+            ],
+            "required_patterns": [
+              "\\.get\\(",
+              ":,",
+              ":,.2f"
+            ],
+            "test_code": "assert valyuta == 'USD' and summa == 100.0"
+          }
+        }
+      }
+    },
+    {
+      "number": 6,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Домашнее задание №6 — «Меню кафе»:\nДан словарь menyu = {\"плов\": 35000, \"лагман\": 30000, \"шашлык\": 25000, \"чай\": 5000}.\n1. Посчитайте стоимость 1 плова + 2 чая (формат :,).\n2. Одним вызовом .update() обновите \"лагман\": 32000 и добавьте \"манты\": 28000.\n3. Шашлык закончился — удалите через .pop(\"шашлык\") и выведите цену.\n4. Выведите самое дорогое блюдо (max), список блюд (list(menyu.keys())) и их количество (len):\nСумма заказа: 45,000 сум\nШашлык удалён, цена: 25,000 сум\nСамое дорогое блюдо: 35,000 сум\nМеню: ['плов', 'лагман', 'чай', 'манты']\nБлюд: 4",
+        "uz": "6-uy vazifasi — «Kafe menyusi»:\nmenyu = {\"palov\": 35000, \"lag'mon\": 30000, \"shashlik\": 25000, \"choy\": 5000} berilgan.\n1. 1 palov + 2 choy narxini hisoblang (:, formati).\n2. Bitta .update() bilan \"lag'mon\": 32000 ni yangilang va \"manti\": 28000 qo'shing.\n3. Shashlik tugadi — .pop(\"shashlik\") bilan o'chiring va narxini chiqaring.\n4. Eng qimmat taom (max), taomlar ro'yxati (list(menyu.keys())) va sonini (len) chiqaring:\nBuyurtma summasi: 45,000 so'm\nShashlik olib tashlandi, narxi: 25,000 so'm\nEng qimmat taom: 35,000 so'm\nMenyu: ['palov', \"lag'mon\", 'choy', 'manti']\nTaomlar soni: 4",
+        "kaa": "6-úy tapsırması — «Kafe menyu»:\nmenyu = {\"palaw\": 35000, \"lagman\": 30000, \"shashlik\": 25000, \"shay\": 5000} berilgen.\n1. 1 palaw + 2 shay bahasın esaplań (:, formatı).\n2. Bir .update() penen \"lagman\": 32000 dı jańalań hám \"manti\": 28000 qosıń.\n3. Shashlıq tawsıldı — .pop(\"shashlik\") penen óshiriń hám bahasın shıǵarıń.\n4. Eń qımbat taǵam (max), taǵamlar dizimi (list(menyu.keys())) hám sanın (len) shıǵarıń:\nBuyırtpa summası: 45,000 som\nShashlıq alındı, bahası: 25,000 som\nEń qımbat taǵam: 35,000 som\nMenyu: ['palaw', 'lagman', 'shay', 'manti']\nTaǵamlar sanı: 4"
+      },
+      "hint": {
+        "ru": "Используйте .update({...}), .pop(\"шашлык\"), max(menyu.values()), list(menyu.keys()) и len(menyu).",
+        "uz": ".update({...}), .pop(\"shashlik\"), max(menyu.values()), list(menyu.keys()) va len(menyu) dan foydalaning.",
+        "kaa": ".update({...}), .pop(\"shashlik\"), max(menyu.values()), list(menyu.keys()) hám len(menyu) dan paydalanıń."
+      },
+      "explanation": {
+        "ru": "Вы прошли полный цикл операций над словарём в реальном сценарии кафе!",
+        "uz": "Siz kafe misolida lug'at ustida barcha asosiy amallarni bajardingiz!",
+        "kaa": "Siz kafe mısalında sózlik ústinde barlıq tiykarǵı ámellerdi orınladıńız!"
+      },
+      "code_snippet": "",
+      "options": {
+        "starter_code": {
+          "ru": "menyu = {\"плов\": 35000, \"лагман\": 30000, \"шашлык\": 25000, \"чай\": 5000}\n",
+          "uz": "menyu = {\"palov\": 35000, \"lag'mon\": 30000, \"shashlik\": 25000, \"choy\": 5000}\n",
+          "kaa": "menyu = {\"palaw\": 35000, \"lagman\": 30000, \"shashlik\": 25000, \"shay\": 5000}\n"
+        }
+      },
+      "correct_answer": {
+        "by_lang": {
+          "ru": {
+            "expected_output": "Сумма заказа: 45,000 сум\nШашлык удалён, цена: 25,000 сум\nСамое дорогое блюдо: 35,000 сум\nМеню: ['плов', 'лагман', 'чай', 'манты']\nБлюд: 4",
+            "required_patterns": [
+              "\\.update\\(",
+              "\\.pop\\(",
+              "max\\(",
+              "\\.values\\(",
+              "\\.keys\\(",
+              "len\\("
+            ],
+            "test_code": "assert menyu == {'плов': 35000, 'лагман': 32000, 'чай': 5000, 'манты': 28000}"
+          },
+          "uz": {
+            "expected_output": "Buyurtma summasi: 45,000 so'm\nShashlik olib tashlandi, narxi: 25,000 so'm\nEng qimmat taom: 35,000 so'm\nMenyu: ['palov', \"lag'mon\", 'choy', 'manti']\nTaomlar soni: 4",
+            "required_patterns": [
+              "\\.update\\(",
+              "\\.pop\\(",
+              "max\\(",
+              "\\.values\\(",
+              "\\.keys\\(",
+              "len\\("
+            ],
+            "test_code": "assert menyu == {'palov': 35000, \"lag'mon\": 32000, 'choy': 5000, 'manti': 28000}"
+          },
+          "kaa": {
+            "expected_output": "Buyırtpa summası: 45,000 som\nShashlıq alındı, bahası: 25,000 som\nEń qımbat taǵam: 35,000 som\nMenyu: ['palaw', 'lagman', 'shay', 'manti']\nTaǵamlar sanı: 4",
+            "required_patterns": [
+              "\\.update\\(",
+              "\\.pop\\(",
+              "max\\(",
+              "\\.values\\(",
+              "\\.keys\\(",
+              "len\\("
+            ],
+            "test_code": "assert menyu == {'palaw': 35000, 'lagman': 32000, 'shay': 5000, 'manti': 28000}"
+          }
+        }
+      }
+    }
+  ]
+}
