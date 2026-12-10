@@ -1,0 +1,2201 @@
+{
+  "number": 3,
+  "is_published": true,
+  "title": {
+    "ru": "Преобразование типов и предотвращение потери данных",
+    "uz": "Tur o'zgartirish va ma'lumot yo'qolishining oldini olish",
+    "kaa": "Túr ózgertiw hám maǵlıwmat joǵalıwınıń aldın alıw"
+  },
+  "description": {
+    "ru": "Преобразование типов через int(), float(), str(), ошибки ValueError и TypeError, точность дробных чисел, банковское округление round(), форматирование f-string и точные расчёты с Decimal.",
+    "uz": "int(), float(), str() orqali tur o'zgartirish, ValueError va TypeError xatolari, kasr sonlar aniqligi, round() bank yaxlitlashi, f-string formatlash va Decimal bilan aniq hisob-kitoblar.",
+    "kaa": "int(), float(), str() arqalı túr ózgertiw, ValueError hám TypeError qátelikleri, bólshek sanlardıń dálligi, round() bank dóńgeleklewi, f-string formatlaw hám Decimal menen dál esaplawlar."
+  },
+  "homework_intro": {
+    "ru": "Закрепите тему на 5 практических заданиях: калькулятор двух чисел с форматированием, чек магазина, исправление ошибки ввода и типов, калькулятор среднего балла и точный финансовый расчёт через Decimal.",
+    "uz": "Mavzuni 5 ta amaliy topshiriq bilan mustahkamlang: formatlangan ikki son kalkulyatori, do'kon cheki, kiritish va tur xatosini tuzatish, o'rtacha ball kalkulyatori hamda Decimal bilan aniq moliyaviy hisob.",
+    "kaa": "Temanı 5 ámeliy tapsırma arqalı bekkemleń: formatlanǵan eki san kalkulyatorı, dúkan chegi, kirgiziw hám túr qátesin dúzetiw, ortasha ball kalkulyatorı hám Decimal menen dál finanslıq esap."
+  },
+  "stages": [
+    {
+      "number": 1,
+      "title": {
+        "ru": "Что такое преобразование типов и как работает int(input())",
+        "uz": "Tur o'zgartirish nima va int(input()) qanday ishlaydi",
+        "kaa": "Túr ózgertiw degen ne hám int(input()) qalay isleydi"
+      },
+      "theory": {
+        "ru": "### Что такое преобразование типов?\n**Преобразование типов (Type conversion)** — это перевод значения из одного типа данных в другой с помощью встроенных функций Python:\n- `int(...)` — превращает в целое число (`int(\"25\")` → `25`)\n- `float(...)` — превращает в дробное число (`float(\"3.5\")` → `3.5`)\n- `str(...)` — превращает в текст (`str(25)` → `\"25\"`)\n\n### Зачем преобразование типов нужно в программировании?\nФункция `input()` **всегда** возвращает строку (`str`), даже если пользователь ввёл цифры! Если сложить две строки `\"5\" + \"3\"`, Python просто склеит их и выведет `\"53\"` вместо `8`. Чтобы считать цены, возраст, оценки и любые числа с клавиатуры, строку нужно сначала превратить в число — например, `int(input(...))`. Python выполняет вложенные функции **изнутри наружу**: сначала срабатывает `input()`, затем `int()`.",
+        "uz": "### Tur o'zgartirish (Type conversion) nima?\n**Tur o'zgartirish** — bu qiymatni Python'ning o'rnatilgan funksiyalari yordamida bir ma'lumot turidan boshqasiga aylantirishdir:\n- `int(...)` — butun songa aylantiradi (`int(\"25\")` → `25`)\n- `float(...)` — kasr songa aylantiradi (`float(\"3.5\")` → `3.5`)\n- `str(...)` — matnga aylantiradi (`str(25)` → `\"25\"`)\n\n### Dasturlashda tur o'zgartirish nima uchun kerak?\n`input()` funksiyasi foydalanuvchi raqam kiritgan taqdirda ham **har doim** matn (`str`) qaytaradi! Agar `\"5\" + \"3\"` matnlari qo'shilsa, Python ularni shunchaki birlashtiradi va `8` o'rniga `\"53\"` chiqaradi. Narx, yosh yoki baholarni hisoblash uchun kiritilgan matnni avval songa o'tkazish kerak — masalan, `int(input(...))`. Python ichma-ich funksiyalarni **ichkaridan tashqariga** bajaradi: avval `input()`, keyin `int()`.",
+        "kaa": "### Túr ózgertiw (Type conversion) degen ne?\n**Túr ózgertiw** — bul mánisti Pythonnıń ornatılǵan funkciyaları járdeminde bir maǵlıwmat túrinen ekinshisine aylandırıw:\n- `int(...)` — pútin sanǵa ózgertedi (`int(\"25\")` → `25`)\n- `float(...)` — bólshek sanǵa ózgertedi (`float(\"3.5\")` → `3.5`)\n- `str(...)` — tekstke ózgertedi (`str(25)` → `\"25\"`)\n\n### Programmalastırıwda túr ózgertiw ne ushın kerek?\n`input()` funkciyası paydalanıwshı cifr kirgizse de **hár dayım** tekst (`str`) qaytaradı! Eger `\"5\" + \"3\"` tekstleri qosılsa, Python olardı tek bir-birine jabıstıradı hám `8` ornına `\"53\"` shıǵaradı. Baha, jas yamasa ballardı esaplaw ushın kirgizilgen tekstti dáslep sanǵa ózgertiw kerek — mısalı, `int(input(...))`. Python ishine qoyılǵan funkciyalardı **ishinen sırtqa qaray** orınlaydı: dáslep `input()`, keyin `int()`."
+      },
+      "code_examples": [
+        {
+          "title_ru": "Разница между input() и int(input())",
+          "title_uz": "input() va int(input()) orasidagi farq",
+          "title_kaa": "input() hám int(input()) arasındaǵı parıq",
+          "code_ru": "# Без преобразования строки склеиваются:\nstroka_1 = \"5\"\nstroka_2 = \"3\"\nprint(stroka_1 + stroka_2)\n\n# С преобразованием int() числа складываются:\nchislo_1 = int(stroka_1)\nchislo_2 = int(stroka_2)\nprint(chislo_1 + chislo_2)",
+          "code_uz": "# Tur o'zgartirishsiz matnlar birlashadi:\nmatn_1 = \"5\"\nmatn_2 = \"3\"\nprint(matn_1 + matn_2)\n\n# int() bilan esa sonlar qo'shiladi:\nson_1 = int(matn_1)\nson_2 = int(matn_2)\nprint(son_1 + son_2)",
+          "code_kaa": "# Túr ózgertiwssiz tekstler jabısadı:\ntekst_1 = \"5\"\ntekst_2 = \"3\"\nprint(tekst_1 + tekst_2)\n\n# int() penen bolsa sanlar qosıladı:\nsan_1 = int(tekst_1)\nsan_2 = int(tekst_2)\nprint(san_1 + san_2)",
+          "output_ru": "53\n8",
+          "output_uz": "53\n8",
+          "output_kaa": "53\n8"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какой тип данных всегда возвращает функция input()?",
+            "uz": "input() funksiyasi har doim qaysi ma'lumot turini qaytaradi?",
+            "kaa": "input() funkciyası hár dayım qaysı maǵlıwmat túrin qaytaradı?"
+          },
+          "hint": {
+            "ru": "Даже если пользователь ввёл 25, input() вернёт это как текст.",
+            "uz": "Foydalanuvchi 25 kiritsa ham, input() uni matn ko'rinishida qaytaradi.",
+            "kaa": "Paydalanıwshı 25 kirgizse de, input() onı tekst túrinde qaytaradı."
+          },
+          "explanation": {
+            "ru": "input() всегда возвращает строку (str).",
+            "uz": "input() har doim satr (str) turini qaytaradi.",
+            "kaa": "input() hár dayım qatar (str) túrin qaytaradı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "int", "uz": "int", "kaa": "int"}},
+              {"id": "b", "text": {"ru": "float", "uz": "float", "kaa": "float"}},
+              {"id": "c", "text": {"ru": "str", "uz": "str", "kaa": "str"}},
+              {"id": "d", "text": {"ru": "bool", "uz": "bool", "kaa": "bool"}}
+            ]
+          },
+          "correct_answer": {"option_id": "c"}
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "В каком порядке Python выполняет выражение int(input(\"Число: \"))?",
+            "uz": "Python int(input(\"Son: \")) ifodasini qaysi tartibda bajaradi?",
+            "kaa": "Python int(input(\"San: \")) ańlatpasın qaysı tártipte orınlaydı?"
+          },
+          "hint": {
+            "ru": "Вложенные функции выполняются изнутри наружу.",
+            "uz": "Ichma-ich funksiyalar ichkaridan tashqariga qarab bajariladi.",
+            "kaa": "Ishine qoyılǵan funkciyalar ishinen sırtqa qaray orınlanadı."
+          },
+          "explanation": {
+            "ru": "Сначала срабатывает внутренняя input(), а затем int() преобразует полученную строку в целое число.",
+            "uz": "Avval ichki input() ishlaydi, keyin int() olingan matnni butun songa aylantiradi.",
+            "kaa": "Dáslep ishki input() isleydi, keyin int() alınǵan tekstti pútin sanǵa aylandıradı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "Сначала int(), потом input()", "uz": "Avval int(), keyin input()", "kaa": "Dáslep int(), keyin input()"}},
+              {"id": "b", "text": {"ru": "Сначала input(), потом int()", "uz": "Avval input(), keyin int()", "kaa": "Dáslep input(), keyin int()"}},
+              {"id": "c", "text": {"ru": "Они не зависят друг от друга", "uz": "Ular bir-biriga bog'liq emas", "kaa": "Olar bir-birine baylanıslı emes"}},
+              {"id": "d", "text": {"ru": "Обе вызывают ошибку", "uz": "Ikkalasi ham xato beradi", "kaa": "Ekewi de qáte beredi"}}
+            ]
+          },
+          "correct_answer": {"option_id": "b"}
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какая функция преобразует число 25 в строку \"25\"?",
+            "uz": "Qaysi funksiya 25 sonini \"25\" matniga aylantiradi?",
+            "kaa": "Qaysı funkciya 25 sanın \"25\" tekstine aylandıradı?"
+          },
+          "hint": {
+            "ru": "Название совпадает со строковым типом данных.",
+            "uz": "Nomi matnli ma'lumot turi nomi bilan bir xil.",
+            "kaa": "Ataması tekstli maǵlıwmat túriniń atı menen birdey."
+          },
+          "explanation": {
+            "ru": "Функция str(25) возвращает \"25\".",
+            "uz": "str(25) funksiyasi \"25\" qaytaradi.",
+            "kaa": "str(25) funkciyası \"25\" qaytaradı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "int()", "uz": "int()", "kaa": "int()"}},
+              {"id": "b", "text": {"ru": "float()", "uz": "float()", "kaa": "float()"}},
+              {"id": "c", "text": {"ru": "str()", "uz": "str()", "kaa": "str()"}},
+              {"id": "d", "text": {"ru": "text()", "uz": "text()", "kaa": "text()"}}
+            ]
+          },
+          "correct_answer": {"option_id": "c"}
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Пользователь ввёл 5 и 3, но программист забыл int(). Что выведет программа?",
+            "uz": "Foydalanuvchi 5 va 3 kiritdi, lekin dasturchi int() ni unutdi. Dastur nimani chiqaradi?",
+            "kaa": "Paydalanıwshı 5 hám 3 kirgizdi, biraq programmist int() tı umıttı. Baǵdarlama neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Две строки \"5\" и \"3\" просто склеятся рядом.",
+            "uz": "\"5\" va \"3\" matnlari yonma-yon birlashadi.",
+            "kaa": "\"5\" hám \"3\" tekstleri qatar jabısıp qaladı."
+          },
+          "explanation": {
+            "ru": "Сложение двух строк \"5\" + \"3\" даёт \"53\", а не 8.",
+            "uz": "\"5\" + \"3\" matnlarini qo'shish 8 emas, \"53\" beradi.",
+            "kaa": "\"5\" + \"3\" tekstlerin qosıw 8 emes, \"53\" beredi."
+          },
+          "code_snippet": {
+            "ru": "a = \"5\"\nb = \"3\"\nprint(a + b)",
+            "uz": "a = \"5\"\nb = \"3\"\nprint(a + b)",
+            "kaa": "a = \"5\"\nb = \"3\"\nprint(a + b)"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["53"]}
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Теперь обе строки преобразованы через int() и float().",
+            "uz": "Endi ikkala matn int() va float() orqali songa aylantirilgan.",
+            "kaa": "Endi eki tekst te int() hám float() arqalı sanǵa ózgertilgen."
+          },
+          "explanation": {
+            "ru": "int(\"25\") + 5 == 30, а float(\"3.5\") == 3.5.",
+            "uz": "int(\"25\") + 5 == 30, float(\"3.5\") == 3.5.",
+            "kaa": "int(\"25\") + 5 == 30, float(\"3.5\") == 3.5."
+          },
+          "code_snippet": {
+            "ru": "print(int(\"25\") + 5)\nprint(float(\"3.5\"))",
+            "uz": "print(int(\"25\") + 5)\nprint(float(\"3.5\"))",
+            "kaa": "print(int(\"25\") + 5)\nprint(float(\"3.5\"))"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["30\n3.5"]}
+        },
+        {
+          "number": 6,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что покажет type(rezultat)?",
+            "uz": "type(natija) nimani ko'rsatadi?",
+            "kaa": "type(natije) neni kórsetedi?"
+          },
+          "hint": {
+            "ru": "str() превращает число в строку.",
+            "uz": "str() sonni matnga aylantiradi.",
+            "kaa": "str() sandı tekstke aylandıradı."
+          },
+          "explanation": {
+            "ru": "str(100) имеет тип <class 'str'>.",
+            "uz": "str(100) ning turi <class 'str'>.",
+            "kaa": "str(100) tıń túri <class 'str'>."
+          },
+          "code_snippet": {
+            "ru": "rezultat = str(100)\nprint(type(rezultat))",
+            "uz": "natija = str(100)\nprint(type(natija))",
+            "kaa": "natije = str(100)\nprint(type(natije))"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["<class 'str'>"]}
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните пропуск функцией, которая превратит ввод пользователя в целое число.",
+            "uz": "Foydalanuvchi kiritishini butun songa aylantiradigan funksiya bilan bo'shliqni to'ldiring.",
+            "kaa": "Paydalanıwshı kirgizgen mánisin pútin sanǵa ózgertetuǵın funkciya menen bos orındı toltırıń."
+          },
+          "hint": {
+            "ru": "Используйте int.",
+            "uz": "int dan foydalaning.",
+            "kaa": "int ten paydalanıń."
+          },
+          "explanation": {
+            "ru": "int(input(...)) считывает строку и сразу переводит её в целое число.",
+            "uz": "int(input(...)) matnni o'qiydi va darhol butun songa aylantiradi.",
+            "kaa": "int(input(...)) tekstti oqıydı hám dárriw pútin sanǵa ózgertedi."
+          },
+          "code_snippet": {
+            "ru": "vozrast = ___(input(\"Возраст: \"))",
+            "uz": "yosh = ___(input(\"Yosh: \"))",
+            "kaa": "jas = ___(input(\"Jas: \"))"
+          },
+          "options": {"blanks_count": 1},
+          "correct_answer": {"blanks": ["int"]}
+        },
+        {
+          "number": 8,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните два пропуска: превратите \"4.5\" в дробное число и 25 в строку.",
+            "uz": "Ikkita bo'shliqni to'ldiring: \"4.5\" ni kasr songa va 25 ni matnga aylantiring.",
+            "kaa": "Eki bos orındı toltırıń: \"4.5\" tı bólshek sanǵa hám 25 ti tekstke aylandırıń."
+          },
+          "hint": {
+            "ru": "Сначала float, затем str.",
+            "uz": "Avval float, keyin str.",
+            "kaa": "Dáslep float, keyin str."
+          },
+          "explanation": {
+            "ru": "float(\"4.5\") даёт 4.5, а str(25) даёт \"25\".",
+            "uz": "float(\"4.5\") -> 4.5, str(25) -> \"25\" beradi.",
+            "kaa": "float(\"4.5\") -> 4.5, str(25) -> \"25\" beredi."
+          },
+          "code_snippet": {
+            "ru": "drob = ___(\"4.5\")\ntekst = ___(25)",
+            "uz": "kasr = ___(\"4.5\")\nmatn = ___(25)",
+            "kaa": "bolshek = ___(\"4.5\")\ntekst = ___(25)"
+          },
+          "options": {"blanks_count": 2},
+          "correct_answer": {"blanks": ["float", "str"]}
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Исправьте код: преобразуйте переменные a = \"12\" и b = \"8\" в целые числа и выведите их сумму (20).",
+            "uz": "Kodni tuzating: a = \"12\" va b = \"8\" o'zgaruvchilarini butun sonlarga aylantiring va ularning yig'indisini (20) chiqaring.",
+            "kaa": "Kodtı dúzetiń: a = \"12\" hám b = \"8\" ózgeriwshilerin pútin sanlarǵa ózgertiń hám olardıń qosındısın (20) shıǵarıń."
+          },
+          "hint": {
+            "ru": "Оберните a и b в int(...).",
+            "uz": "a va b ni int(...) ichiga oling.",
+            "kaa": "a hám b nı int(...) ishine alıń."
+          },
+          "explanation": {
+            "ru": "int(\"12\") + int(\"8\") == 20.",
+            "uz": "int(\"12\") + int(\"8\") == 20.",
+            "kaa": "int(\"12\") + int(\"8\") == 20."
+          },
+          "options": {
+            "starter_code": {
+              "ru": "a = \"12\"\nb = \"8\"\nprint(a + b)\n",
+              "uz": "a = \"12\"\nb = \"8\"\nprint(a + b)\n",
+              "kaa": "a = \"12\"\nb = \"8\"\nprint(a + b)\n"
+            }
+          },
+          "correct_answer": {
+            "expected_output": "20",
+            "required_patterns": ["int\\("]
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Считайте два целых числа через int(input()) в переменные pervoe и vtoroe и выведите их сумму (для тестового ввода 5 и 3 выведется 8).",
+            "uz": "int(input()) orqali ikkita butun sonni birinchi va ikkinchi o'zgaruvchilariga o'qing va yig'indisini chiqaring (5 va 3 uchun 8 chiqadi).",
+            "kaa": "int(input()) arqalı eki pútin sandı birinshi hám ekinshi ózgeriwshilerine oqıń hám qosındısın shıǵarıń (5 hám 3 ushın 8 shıǵadı)."
+          },
+          "hint": {
+            "ru": "Используйте int(input(...)) для обеих переменных и print(pervoe + vtoroe).",
+            "uz": "Ikkala o'zgaruvchi uchun int(input(...)) va print(birinchi + ikkinchi) yozing.",
+            "kaa": "Ekewi ushın da int(input(...)) hám print(birinshi + ekinshi) jazıń."
+          },
+          "explanation": {
+            "ru": "Отлично! Теперь вы умеете получать числа от пользователя и складывать их правильно.",
+            "uz": "Ajoyib! Endi foydalanuvchidan sonlarni olib, to'g'ri qo'shishni bilasiz.",
+            "kaa": "Ájayıp! Endi paydalanıwshıdan sanlardı alıp, durıs qosıwdı bilesiz."
+          },
+          "options": {
+            "starter_code": {
+              "ru": "",
+              "uz": "",
+              "kaa": ""
+            }
+          },
+          "correct_answer": {
+            "mock_inputs": ["5", "3"],
+            "expected_output": "8",
+            "required_patterns": ["int\\s*\\(\\s*input"],
+            "by_lang": {
+              "ru": {
+                "mock_inputs": ["5", "3"],
+                "expected_output": "8",
+                "test_code": "assert __input_calls__ >= 2 and pervoe == 5 and vtoroe == 3"
+              },
+              "uz": {
+                "mock_inputs": ["5", "3"],
+                "expected_output": "8",
+                "test_code": "assert __input_calls__ >= 2 and birinchi == 5 and ikkinchi == 3"
+              },
+              "kaa": {
+                "mock_inputs": ["5", "3"],
+                "expected_output": "8",
+                "test_code": "assert __input_calls__ >= 2 and birinshi == 5 and ekinshi == 3"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": {
+        "ru": "Функция int() и её ловушки (ValueError и отбрасывание дроби)",
+        "uz": "int() funksiyasi va uning tuzoqlari (ValueError va kasrni kesish)",
+        "kaa": "int() funkciyası hám onıń qátelik jaǵdayları (ValueError hám bólshekti kesip taslaw)"
+      },
+      "theory": {
+        "ru": "### Как работает функция int()?\n`int()` умеет превращать в целое число строку (`int(\"150\") == 150`), дробное число (`int(7.9) == 7`, `int(-7.9) == -7`) и логический флаг (`int(True) == 1`, `int(False) == 0`).\n\n### Почему важно знать особенности и ошибки int()?\nИменно с `int()` чаще всего **теряются данные** или падает программа:\n1. **`int()` НЕ округляет**, а просто **отрезает дробную часть**: `int(7.9)` вернёт `7`, а не `8`!\n2. **`ValueError` при неверном тексте:** `int(\"abc\")`, `int(\"\")` (пустая строка) и даже `int(\"3.5\")` (строка с точкой напрямую!) вызывают ошибку `ValueError`.\n3. **Решение для строки с точкой:** сначала переведите её в `float`, а потом в `int`: `int(float(\"3.5\")) == 3`.",
+        "uz": "### int() funksiyasi qanday ishlaydi?\n`int()` butun songa matnni (`int(\"150\") == 150`), kasr sonni (`int(7.9) == 7`, `int(-7.9) == -7`) va mantiqiy qiymatni (`int(True) == 1`, `int(False) == 0`) aylantira oladi.\n\n### Nima uchun int() ning xususiyatlari va xatolarini bilish kerak?\nKo'pincha aynan `int()` da **ma'lumot yo'qoladi** yoki dastur to'xtab qoladi:\n1. **`int()` yaxlitlamaydi**, shunchaki **kasr qismini kesib tashlaydi**: `int(7.9)` `8` emas, `7` qaytaradi!\n2. **Noto'g'ri matnda `ValueError`:** `int(\"abc\")`, `int(\"\")` (bo'sh matn) va hatto `int(\"3.5\")` (nuqtali matnni to'g'ridan-to'g'ri) `ValueError` xatosini beradi.\n3. **Nuqtali matn uchun yechim:** avval `float()`, keyin `int()` qo'llang: `int(float(\"3.5\")) == 3`.",
+        "kaa": "### int() funkciyası qalay isleydi?\n`int()` pútin sanǵa tekstti (`int(\"150\") == 150`), bólshek sandı (`int(7.9) == 7`, `int(-7.9) == -7`) hám logikalıq belgini (`int(True) == 1`, `int(False) == 0`) aylandıra aladı.\n\n### Ne ushın int() tıń ózgeshelikleri hám qáteliklerin biliw kerek?\nKóbinese dál `int()` da **maǵlıwmat joǵaladı** yamasa programma toqtap qaladı:\n1. **`int()` dóńgelekemeydi**, tek **bólshek bólimin kesip taslaydı**: `int(7.9)` nátiyjesi `8` emes, `7` boladı!\n2. **Qáte tekstte `ValueError`:** `int(\"abc\")`, `int(\"\")` (bos tekst) hám hátte `int(\"3.5\")` (noqatı bar tekst tuwrıdan-tuwrı) `ValueError` qátesin beredi.\n3. **Noqatlı tekst ushın sheshim:** dáslep `float()`, keyin `int()` arqalı ózgertiń: `int(float(\"3.5\")) == 3`."
+      },
+      "code_examples": [
+        {
+          "title_ru": "Преобразования int() и решение для \"3.5\"",
+          "title_uz": "int() o'zgartirishlari va \"3.5\" uchun yechim",
+          "title_kaa": "int() ózgertiwleri hám \"3.5\" ushın sheshim",
+          "code_ru": "print(int(\"150\"))\nprint(int(7.9))\nprint(int(-7.9))\nprint(int(True))\nprint(int(float(\"3.5\")))",
+          "code_uz": "print(int(\"150\"))\nprint(int(7.9))\nprint(int(-7.9))\nprint(int(True))\nprint(int(float(\"3.5\")))",
+          "code_kaa": "print(int(\"150\"))\nprint(int(7.9))\nprint(int(-7.9))\nprint(int(True))\nprint(int(float(\"3.5\")))",
+          "output_ru": "150\n7\n-7\n1\n3",
+          "output_uz": "150\n7\n-7\n1\n3",
+          "output_kaa": "150\n7\n-7\n1\n3"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какую ошибку вызовет вызов int(\"abc\") или int(\"3.5\")?",
+            "uz": "int(\"abc\") yoki int(\"3.5\") chaqiruvi qanday xato keltirib chiqaradi?",
+            "kaa": "int(\"abc\") yamasa int(\"3.5\") shaqırıwı qanday qáte keltirip shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Переводится как «ошибка значения» (ValueError).",
+            "uz": "«Qiymat xatosi» (ValueError) deb tarjima qilinadi.",
+            "kaa": "«Mánis qátesi» (ValueError) dep awdarıladı."
+          },
+          "explanation": {
+            "ru": "Неподходящая строка внутри int() вызывает ValueError.",
+            "uz": "int() ichidagi mos kelmaydigan matn ValueError beradi.",
+            "kaa": "int() ishindegi sáykes kelmeytuǵın tekst ValueError beredi."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "TypeError", "uz": "TypeError", "kaa": "TypeError"}},
+              {"id": "b", "text": {"ru": "ValueError", "uz": "ValueError", "kaa": "ValueError"}},
+              {"id": "c", "text": {"ru": "SyntaxError", "uz": "SyntaxError", "kaa": "SyntaxError"}},
+              {"id": "d", "text": {"ru": "ZeroDivisionError", "uz": "ZeroDivisionError", "kaa": "ZeroDivisionError"}}
+            ]
+          },
+          "correct_answer": {"option_id": "b"}
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Почему int(7.9) возвращает 7, а не 8?",
+            "uz": "Nima uchun int(7.9) 8 emas, 7 qaytaradi?",
+            "kaa": "Ne ushın int(7.9) 8 emes, 7 qaytaradı?"
+          },
+          "hint": {
+            "ru": "int() не умеет округлять числа.",
+            "uz": "int() sonlarni yaxlitlamaydi.",
+            "kaa": "int() sanlardı dóńgelekemeydi."
+          },
+          "explanation": {
+            "ru": "int() просто отбрасывает (обрезает) дробную часть после точки.",
+            "uz": "int() nuqtadan keyingi kasr qismini shunchaki kesib tashlaydi.",
+            "kaa": "int() noqattan keyingi bólshek bólimin tek kesip taslaydı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "Он всегда уменьшает число на 1", "uz": "U har doim sonni 1 ga kamaytiradi", "kaa": "Ol hár dayım sandı 1 ge kemeytedi"}},
+              {"id": "b", "text": {"ru": "Он не округляет, а обрезает дробную часть", "uz": "U yaxlitlamaydi, balki kasr qismini kesib tashlaydi", "kaa": "Ol dóńgelekemeydi, tek bólshek bólimin kesip taslaydı"}},
+              {"id": "c", "text": {"ru": "Из-за запятой", "uz": "Vergul tufayli", "kaa": "Útir sebepli"}},
+              {"id": "d", "text": {"ru": "Это ошибка в Python", "uz": "Bu Python xatosi", "kaa": "Bul Python qátesi"}}
+            ]
+          },
+          "correct_answer": {"option_id": "b"}
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Как правильно превратить строку \"3.5\" в целое число 3 без ошибки?",
+            "uz": "\"3.5\" matnini xatosiz 3 butun soniga qanday aylantirish mumkin?",
+            "kaa": "\"3.5\" tekstin qátesiz 3 pútin sanına qalay aylandırıw múmkin?"
+          },
+          "hint": {
+            "ru": "Нужно двухэтапное преобразование: сначала через float().",
+            "uz": "Ikki bosqichli o'zgartirish kerak: avval float() orqali.",
+            "kaa": "Eki basqıshlı ózgertiw kerek: dáslep float() arqalı."
+          },
+          "explanation": {
+            "ru": "int(float(\"3.5\")) сначала делает 3.5, затем отбрасывает .5 и даёт 3.",
+            "uz": "int(float(\"3.5\")) avval 3.5 qiladi, so'ng .5 ni kesib 3 beradi.",
+            "kaa": "int(float(\"3.5\")) dáslep 3.5 etedi, keyin .5 ti kesip 3 beredi."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "int(\"3.5\")", "uz": "int(\"3.5\")", "kaa": "int(\"3.5\")"}},
+              {"id": "b", "text": {"ru": "int(float(\"3.5\"))", "uz": "int(float(\"3.5\"))", "kaa": "int(float(\"3.5\"))"}},
+              {"id": "c", "text": {"ru": "float(int(\"3.5\"))", "uz": "float(int(\"3.5\"))", "kaa": "float(int(\"3.5\"))"}},
+              {"id": "d", "text": {"ru": "str(\"3.5\")", "uz": "str(\"3.5\")", "kaa": "str(\"3.5\")"}}
+            ]
+          },
+          "correct_answer": {"option_id": "b"}
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "int() убирает всё после точки даже у отрицательных чисел.",
+            "uz": "int() manfiy sonlarda ham nuqtadan keyingi qismni olib tashlaydi.",
+            "kaa": "int() teris sanlarda da noqattan keyingi bólimdi alıp taslaydı."
+          },
+          "explanation": {
+            "ru": "int(9.99) == 9, а int(-7.9) == -7.",
+            "uz": "int(9.99) == 9, int(-7.9) == -7.",
+            "kaa": "int(9.99) == 9, int(-7.9) == -7."
+          },
+          "code_snippet": {
+            "ru": "print(int(9.99))\nprint(int(-7.9))",
+            "uz": "print(int(9.99))\nprint(int(-7.9))",
+            "kaa": "print(int(9.99))\nprint(int(-7.9))"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["9\n-7"]}
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет программа для логических значений?",
+            "uz": "Mantiqiy qiymatlar uchun dastur nimani chiqaradi?",
+            "kaa": "Logikalıq mánisler ushın programma neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "True соответствует 1, а False — 0.",
+            "uz": "True -> 1 ga, False -> 0 ga mos keladi.",
+            "kaa": "True -> 1 ge, False -> 0 ge sáykes keledi."
+          },
+          "explanation": {
+            "ru": "int(True) равен 1, а int(False) равен 0.",
+            "uz": "int(True) 1 ga, int(False) esa 0 ga teng.",
+            "kaa": "int(True) 1 ge, int(False) bolsa 0 ge teń."
+          },
+          "code_snippet": {
+            "ru": "print(int(True), int(False))",
+            "uz": "print(int(True), int(False))",
+            "kaa": "print(int(True), int(False))"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["1 0"]}
+        },
+        {
+          "number": 6,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что появится на экране?",
+            "uz": "Ekranda nima chiqadi?",
+            "kaa": "Ekranda ne shıǵadı?"
+          },
+          "hint": {
+            "ru": "Сначала float(\"42.8\") даст 42.8, затем int() отрежет .8.",
+            "uz": "Avval float(\"42.8\") -> 42.8 beradi, keyin int() .8 ni kesadi.",
+            "kaa": "Dáslep float(\"42.8\") -> 42.8 beredi, keyin int() .8 di kesedi."
+          },
+          "explanation": {
+            "ru": "int(float(\"42.8\")) возвращает 42.",
+            "uz": "int(float(\"42.8\")) 42 qaytaradi.",
+            "kaa": "int(float(\"42.8\")) 42 qaytaradı."
+          },
+          "code_snippet": {
+            "ru": "tekst = \"42.8\"\nprint(int(float(tekst)))",
+            "uz": "matn = \"42.8\"\nprint(int(float(matn)))",
+            "kaa": "tekst = \"42.8\"\nprint(int(float(tekst)))"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["42"]}
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните пропуск так, чтобы преобразовать строку \"18.9\" без ValueError и получить 18.",
+            "uz": "\"18.9\" matnini ValueError siz o'zgartirib 18 olish uchun bo'shliqni to'ldiring.",
+            "kaa": "\"18.9\" tekstin ValueError sız ózgertip 18 alıw ushın bos orındı toltırıń."
+          },
+          "hint": {
+            "ru": "Внутри int() нужно сначала вызвать float.",
+            "uz": "int() ichida avval float chaqirish kerak.",
+            "kaa": "int() ishinde dáslep float shaqırıw kerek."
+          },
+          "explanation": {
+            "ru": "int(float(\"18.9\")) безопасно возвращает 18.",
+            "uz": "int(float(\"18.9\")) xatosiz 18 qaytaradi.",
+            "kaa": "int(float(\"18.9\")) qátesiz 18 qaytaradı."
+          },
+          "code_snippet": {
+            "ru": "print(int(___(\"18.9\")))",
+            "uz": "print(int(___(\"18.9\")))",
+            "kaa": "print(int(___(\"18.9\")))"
+          },
+          "options": {"blanks_count": 1},
+          "correct_answer": {"blanks": ["float"]}
+        },
+        {
+          "number": 8,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните два пропуска, чтобы вывести int(15.7) + int(True) (итог 16).",
+            "uz": "int(15.7) + int(True) (natija 16) chiqarish uchun ikkita bo'shliqni to'ldiring.",
+            "kaa": "int(15.7) + int(True) (nátiyje 16) shıǵarıw ushın eki bos orındı toltırıń."
+          },
+          "hint": {
+            "ru": "Оба преобразования выполняются функцией int.",
+            "uz": "Ikkala o'zgartirish ham int funksiyasi bilan bajariladi.",
+            "kaa": "Eki ózgertiw de int funkciyası menen orınlanadı."
+          },
+          "explanation": {
+            "ru": "15 + 1 = 16.",
+            "uz": "15 + 1 = 16.",
+            "kaa": "15 + 1 = 16."
+          },
+          "code_snippet": {
+            "ru": "print(___(15.7) + ___(True))",
+            "uz": "print(___(15.7) + ___(True))",
+            "kaa": "print(___(15.7) + ___(True))"
+          },
+          "options": {"blanks_count": 2},
+          "correct_answer": {"blanks": ["int", "int"]}
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "В стартовом коде строка tsena = \"7.95\" передана напрямую в int(), что вызывает ValueError. Исправьте преобразование через int(float(tsena)) и выведите результат (7).",
+            "uz": "Boshlang'ich kodda narx = \"7.95\" matni to'g'ridan-to'g'ri int() ga berilgan va ValueError chiqaradi. Uni int(float(narx)) bilan tuzating va natijani (7) chiqaring.",
+            "kaa": "Baslanǵısh kodta baha = \"7.95\" teksti tuwrıdan-tuwrı int() qa berilgen hám ValueError shıǵaradı. Onı int(float(baha)) menen dúzetiń hám nátiyjeni (7) shıǵarıń."
+          },
+          "hint": {
+            "ru": "Замените int(tsena) на int(float(tsena)).",
+            "uz": "int(narx) ni int(float(narx)) ga almashtiring.",
+            "kaa": "int(baha) nı int(float(baha)) qa almastırıń."
+          },
+          "explanation": {
+            "ru": "Преобразование через float() убрало ValueError, а int() взял целую часть 7.",
+            "uz": "float() orqali o'zgartirish ValueError ni bartaraf etdi, int() esa butun qism 7 ni oldi.",
+            "kaa": "float() arqalı ózgertiw ValueError dı joq etti, int() bolsa pútin bólim 7 ni aldı."
+          },
+          "options": {
+            "starter_code": {
+              "ru": "tsena = \"7.95\"\nceloe = int(tsena)\nprint(celoe)\n",
+              "uz": "narx = \"7.95\"\nbutun = int(narx)\nprint(butun)\n",
+              "kaa": "baha = \"7.95\"\nputin = int(baha)\nprint(putin)\n"
+            }
+          },
+          "correct_answer": {
+            "expected_output": "7",
+            "by_lang": {
+              "ru": {
+                "expected_output": "7",
+                "test_code": "assert celoe == 7",
+                "required_patterns": ["int\\(\\s*float\\(tsena\\)\\s*\\)"]
+              },
+              "uz": {
+                "expected_output": "7",
+                "test_code": "assert butun == 7",
+                "required_patterns": ["int\\(\\s*float\\(narx\\)\\s*\\)"]
+              },
+              "kaa": {
+                "expected_output": "7",
+                "test_code": "assert putin == 7",
+                "required_patterns": ["int\\(\\s*float\\(baha\\)\\s*\\)"]
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дано d = -3.8 и flag = True. Выведите на двух строках int(d) и int(flag).",
+            "uz": "d = -3.8 va bayroq = True berilgan. Ikki qatorda int(d) va int(bayroq) ni chiqaring.",
+            "kaa": "d = -3.8 hám belgi = True berilgen. Eki qatarda int(d) hám int(belgi) ni shıǵarıń."
+          },
+          "hint": {
+            "ru": "Выведите print(int(d)) и print(int(...)).",
+            "uz": "print(int(d)) va print(int(...)) ni chiqaring.",
+            "kaa": "print(int(d)) hám print(int(...)) ni shıǵarıń."
+          },
+          "explanation": {
+            "ru": "int(-3.8) даёт -3, а int(True) даёт 1.",
+            "uz": "int(-3.8) -> -3, int(True) -> 1 beradi.",
+            "kaa": "int(-3.8) -> -3, int(True) -> 1 beredi."
+          },
+          "options": {
+            "starter_code": {
+              "ru": "d = -3.8\nflag = True\n",
+              "uz": "d = -3.8\nbayroq = True\n",
+              "kaa": "d = -3.8\nbelgi = True\n"
+            }
+          },
+          "correct_answer": {
+            "expected_output": "-3\n1",
+            "required_patterns": ["int\\("]
+          }
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": {
+        "ru": "Функции float() и str()",
+        "uz": "float() va str() funksiyalari",
+        "kaa": "float() hám str() funkciyaları"
+      },
+      "theory": {
+        "ru": "### Что делают float() и str()?\n- **`float(x)`** превращает целые числа (`float(10) == 10.0`) и строки (`float(\"3.14\") == 3.14`) в числа с плавающей точкой. Причём пробелы по краям строки игнорируются: `float(\"  2.5  \") == 2.5`.\n- **`str(x)`** превращает любое число или значение в текст (`str(17) == \"17\"`).\n\n### Зачем они нужны в программировании?\n1. **Безопасный ввод дробных чисел (`float(input())`):** если пользователь вводит цену товара, вес или рост (где может быть точка вроде `12.5` или `2500.5`), используйте **`float()`**, а не `int()`, иначе при вводе с точкой программа упадёт с `ValueError`.\n2. **Склейка текста с числами без `TypeError`:** выражение `\"Мне \" + 17` вызывает `TypeError: can only concatenate str (not \"int\") to str`. Чтобы склеить строку и число через `+`, нужно `\"Мне \" + str(vozrast)` — хотя на практике ещё удобнее использовать `f\"Мне {vozrast}\"`.",
+        "uz": "### float() va str() nima qiladi?\n- **`float(x)`** butun sonlarni (`float(10) == 10.0`) va matnlarni (`float(\"3.14\") == 3.14`) kasr songa aylantiradi. Bunda matnning ikki chetidagi bo'sh joylar e'tiborga olinmaydi: `float(\"  2.5  \") == 2.5`.\n- **`str(x)`** har qanday son yoki qiymatni matnga aylantiradi (`str(17) == \"17\"`).\n\n### Dasturlashda ular nima uchun kerak?\n1. **Kasr sonlarni xavfsiz o'qish (`float(input())`):** agar foydalanuvchi narx, vazn yoki bo'y kiritishi mumkin bo'lsa (`12.5` yoki `2500.5`), `int()` emas, **`float()`** ishlating — aks holda nuqtali son kiritilganda `ValueError` chiqadi.\n2. **Matn va sonni `TypeError` siz birlashtirish:** `\"Mening yoshim \" + 17` yozuvi `TypeError` xatosini beradi. `+` bilan qo'shish uchun `\"Mening yoshim \" + str(yosh)` yozish kerak — garchi amalda `f\"Mening yoshim {yosh}\"` yanada qulay bo'lsa ham.",
+        "kaa": "### float() hám str() ne qıladı?\n- **`float(x)`** pútin sanlardı (`float(10) == 10.0`) hám tekstlerdi (`float(\"3.14\") == 3.14`) haqıyqıy bólshek sanǵa aylandıradı. Teksttiń eki tárepindegi bos orınlar esapqa alınbaydı: `float(\"  2.5  \") == 2.5`.\n- **`str(x)`** hár qanday san yamasa mánisti tekstke aylandıradı (`str(17) == \"17\"`).\n\n### Programmalastırıwda olar ne ushın kerek?\n1. **Bólshek sanlardı qáwipsiz oqıw (`float(input())`):** eger paydalanıwshı baha, salmaq yamasa boy kiritiwi múmkin bolsa (`12.5` yamasa `2500.5`), `int()` emes, **`float()`** qollanıń — bolmasa `ValueError` shıǵadı.\n2. **Tekst hám sandı `TypeError` sız birlestiriw:** `\"Meniń jasım \" + 17` jazıwı `TypeError` qátesin beredi. `+` penen qosıw ushın `\"Meniń jasım \" + str(jas)` jazıw kerek — biraq ámeliyatta `f\"Meniń jasım {jas}\"` qolaylıraq."
+      },
+      "code_examples": [
+        {
+          "title_ru": "Преобразование в float и исправление TypeError через str()",
+          "title_uz": "float ga o'tkazish va str() bilan TypeError ni tuzatish",
+          "title_kaa": "float qa ózgertiw hám str() penen TypeError dı dúzetiw",
+          "code_ru": "print(float(10))\nprint(float(\"  2.5  \"))\nvozrast = 17\nprint(\"Мне \" + str(vozrast))\nprint(f\"Мне {vozrast}\")",
+          "code_uz": "print(float(10))\nprint(float(\"  2.5  \"))\nyosh = 17\nprint(\"Mening yoshim \" + str(yosh))\nprint(f\"Mening yoshim {yosh}\")",
+          "code_kaa": "print(float(10))\nprint(float(\"  2.5  \"))\njas = 17\nprint(\"Meniń jasım \" + str(jas))\nprint(f\"Meniń jasım {jas}\")",
+          "output_ru": "10.0\n2.5\nМне 17\nМне 17",
+          "output_uz": "10.0\n2.5\nMening yoshim 17\nMening yoshim 17",
+          "output_kaa": "10.0\n2.5\nMeniń jasım 17\nMeniń jasım 17"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Пользователь может ввести цену товара с копейками (например, 15.5). Какую функцию лучше использовать для ввода?",
+            "uz": "Foydalanuvchi mahsulot narxini kasr qismi bilan kiritishi mumkin (masalan, 15.5). Kiritish uchun qaysi funksiya afzal?",
+            "kaa": "Paydalanıwshı ónim bahasın bólshek penen kirgiziwi múmkin (mısalı, 15.5). Kirgiziw ushın qaysı funkciya jaqsı?"
+          },
+          "hint": {
+            "ru": "int(input()) сломается, если в числе будет точка.",
+            "uz": "Sonda nuqta bo'lsa, int(input()) xato beradi.",
+            "kaa": "Sanda noqat bolsa, int(input()) qáte beredi."
+          },
+          "explanation": {
+            "ru": "float(input()) принимает как целые, так и дробные числа без ValueError.",
+            "uz": "float(input()) ham butun, ham kasr sonlarni ValueError siz qabul qiladi.",
+            "kaa": "float(input()) pútin de, bólshek te sanlardı ValueError sız qabıl etedi."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "int(input())", "uz": "int(input())", "kaa": "int(input())"}},
+              {"id": "b", "text": {"ru": "float(input())", "uz": "float(input())", "kaa": "float(input())"}},
+              {"id": "c", "text": {"ru": "str(input())", "uz": "str(input())", "kaa": "str(input())"}},
+              {"id": "d", "text": {"ru": "bool(input())", "uz": "bool(input())", "kaa": "bool(input())"}}
+            ]
+          },
+          "correct_answer": {"option_id": "b"}
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какую ошибку вызовет строка print(\"Балл: \" + 95)?",
+            "uz": "print(\"Ball: \" + 95) qatori qanday xatoga olib keladi?",
+            "kaa": "print(\"Ball: \" + 95) qatarı qanday qátege alıp keledi?"
+          },
+          "hint": {
+            "ru": "Нельзя складывать строку и число оператором +.",
+            "uz": "Matn va sonni + operatori bilan qo'shib bo'lmaydi.",
+            "kaa": "Tekst hám sandı + operatorı menen qosıp bolmaydı."
+          },
+          "explanation": {
+            "ru": "Смешивание str и int в операции + вызывает TypeError.",
+            "uz": "+ amalida str va int ni aralashtirish TypeError beradi.",
+            "kaa": "+ ámelinde str hám int tı aralastırıw TypeError beredi."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "ValueError", "uz": "ValueError", "kaa": "ValueError"}},
+              {"id": "b", "text": {"ru": "TypeError", "uz": "TypeError", "kaa": "TypeError"}},
+              {"id": "c", "text": {"ru": "NameError", "uz": "NameError", "kaa": "NameError"}},
+              {"id": "d", "text": {"ru": "Выведет Балл: 95", "uz": "Ball: 95 chiqaradi", "kaa": "Ball: 95 shıǵaradı"}}
+            ]
+          },
+          "correct_answer": {"option_id": "b"}
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Что произойдёт при вызове float(\"  2.5  \") с пробелами по краям?",
+            "uz": "Ikki chetida bo'sh joylari bor float(\"  2.5  \") chaqirilganda nima bo'ladi?",
+            "kaa": "Eki tárepinde bos orınları bar float(\"  2.5  \") shaqırılǵanda ne boladı?"
+          },
+          "hint": {
+            "ru": "Внешние пробелы в строке не мешают float().",
+            "uz": "Matn chetidagi bo'sh joylar float() ga xalaqit bermaydi.",
+            "kaa": "Tekst shetindegi bos orınlar float() qa kesent bermeydi."
+          },
+          "explanation": {
+            "ru": "Python автоматически игнорирует пробелы по краям и возвращает 2.5.",
+            "uz": "Python chetidagi bo'sh joylarni o'zi olib tashlaydi va 2.5 qaytaradi.",
+            "kaa": "Python shetindegi bos orınlardı ózi alıp taslaydı hám 2.5 qaytaradı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "Ошибка ValueError", "uz": "ValueError xatosi", "kaa": "ValueError qátesi"}},
+              {"id": "b", "text": {"ru": "Вернёт число 2.5 (float)", "uz": "2.5 (float) sonini qaytaradi", "kaa": "2.5 (float) sanın qaytaradı"}},
+              {"id": "c", "text": {"ru": "Вернёт строку \"2.5\"", "uz": "\"2.5\" matnini qaytaradi", "kaa": "\"2.5\" tekstin qaytaradı"}},
+              {"id": "d", "text": {"ru": "Вернёт 2", "uz": "2 qaytaradi", "kaa": "2 qaytaradı"}}
+            ]
+          },
+          "correct_answer": {"option_id": "b"}
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "float(10) добавляет .0 в конце.",
+            "uz": "float(10) oxiriga .0 qo'shadi.",
+            "kaa": "float(10) aqırına .0 qosadı."
+          },
+          "explanation": {
+            "ru": "float(10) == 10.0, а float(\"7\") == 7.0.",
+            "uz": "float(10) == 10.0, float(\"7\") == 7.0.",
+            "kaa": "float(10) == 10.0, float(\"7\") == 7.0."
+          },
+          "code_snippet": {
+            "ru": "print(float(10))\nprint(float(\"7\"))",
+            "uz": "print(float(10))\nprint(float(\"7\"))",
+            "kaa": "print(float(10))\nprint(float(\"7\"))"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["10.0\n7.0"]}
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что появится на экране?",
+            "uz": "Ekranda nima chiqadi?",
+            "kaa": "Ekranda ne shıǵadı?"
+          },
+          "hint": {
+            "ru": "Оба слагаемых стали строками и склеятся без пробела? Нет, пробел внутри первой строки есть!",
+            "uz": "Birinchi matn oxirida bo'sh joy bor.",
+            "kaa": "Birinshi tekst aqırında bos orın bar."
+          },
+          "explanation": {
+            "ru": "str(vozrast) превращает 17 в строку и склеивает фразу.",
+            "uz": "str(yosh) 17 ni matnga aylantiradi va gapni birlashtiradi.",
+            "kaa": "str(jas) 17 ni tekstke aylandıradı hám gápti birlestiredi."
+          },
+          "code_snippet": {
+            "ru": "vozrast = 17\nprint(\"Мне \" + str(vozrast))",
+            "uz": "yosh = 17\nprint(\"Yoshim \" + str(yosh))",
+            "kaa": "jas = 17\nprint(\"Jasım \" + str(jas))"
+          },
+          "options": {},
+          "correct_answer": {
+            "by_lang": {
+              "ru": {"accepted": ["Мне 17"]},
+              "uz": {"accepted": ["Yoshim 17"]},
+              "kaa": {"accepted": ["Jasım 17"]}
+            }
+          }
+        },
+        {
+          "number": 6,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет эта программа?",
+            "uz": "Ushbu dastur nimani chiqaradi?",
+            "kaa": "Bul programma neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Пробелы по краям \"  4.5  \" игнорируются, а float(4) равно 4.0.",
+            "uz": "\"  4.5  \" chetidagi bo'sh joylar tashlab yuboriladi, float(4) esa 4.0 ga teng.",
+            "kaa": "\"  4.5  \" shetindegi bos orınlar taslap jiberiledi, float(4) bolsa 4.0 ge teń."
+          },
+          "explanation": {
+            "ru": "4.5 + 4.0 == 8.5.",
+            "uz": "4.5 + 4.0 == 8.5.",
+            "kaa": "4.5 + 4.0 == 8.5."
+          },
+          "code_snippet": {
+            "ru": "print(float(\"  4.5  \") + float(4))",
+            "uz": "print(float(\"  4.5  \") + float(4))",
+            "kaa": "print(float(\"  4.5  \") + float(4))"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["8.5"]}
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Исправьте ошибку TypeError, вставив нужную функцию преобразования в строку.",
+            "uz": "Matnga aylantirish funksiyasini qo'yib, TypeError xatosini tuzating.",
+            "kaa": "Tekstke aylandırıw funkciyasın qoyıp, TypeError qátesin dúzetiń."
+          },
+          "hint": {
+            "ru": "Используйте str.",
+            "uz": "str dan foydalaning.",
+            "kaa": "str den paydalanıń."
+          },
+          "explanation": {
+            "ru": "str(god) позволяет соединить число со строкой через +.",
+            "uz": "str(yil) sonni matn bilan + orqali qo'shishga imkon beradi.",
+            "kaa": "str(jil) sandı tekst penen + arqalı qosıwǵa múmkinshilik beredi."
+          },
+          "code_snippet": {
+            "ru": "god = 2026\nprint(\"Год: \" + ___(god))",
+            "uz": "yil = 2026\nprint(\"Yil: \" + ___(yil))",
+            "kaa": "jil = 2026\nprint(\"Jıl: \" + ___(jil))"
+          },
+          "options": {"blanks_count": 1},
+          "correct_answer": {"blanks": ["str"]}
+        },
+        {
+          "number": 8,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните два пропуска, чтобы получить вес как дробное число и вывести его с текстом через +.",
+            "uz": "Vaznni kasr son sifatida olish va uni matn bilan + orqali chiqarish uchun ikkita bo'shliqni to'ldiring.",
+            "kaa": "Salmaqtı bólshek san sıpatında alıw hám onı tekst penen + arqalı shıǵarıw ushın eki bos orındı toltırıń."
+          },
+          "hint": {
+            "ru": "Сначала float, затем str.",
+            "uz": "Avval float, keyin str.",
+            "kaa": "Dáslep float, keyin str."
+          },
+          "explanation": {
+            "ru": "float() превращает строку в дробь, а str() обратно в текст для конкатенации.",
+            "uz": "float() matnni kasrga, str() esa qo'shish uchun matnga aylantiradi.",
+            "kaa": "float() tekstti bólshekke, str() bolsa qosıw ushın tekstke aylandıradı."
+          },
+          "code_snippet": {
+            "ru": "ves = ___(\"65.4\")\nprint(\"Вес: \" + ___(ves))",
+            "uz": "vazn = ___(\"65.4\")\nprint(\"Vazn: \" + ___(vazn))",
+            "kaa": "salmaq = ___(\"65.4\")\nprint(\"Salmaq: \" + ___(salmaq))"
+          },
+          "options": {"blanks_count": 2},
+          "correct_answer": {"blanks": ["float", "str"]}
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Исправьте ошибку TypeError в стартовом коде с помощью str() так, чтобы вывелось `Возраст: 17`.",
+            "uz": "Boshlang'ich koddagi TypeError xatosini str() yordamida `Yosh: 17` chiqadigan qilib tuzating.",
+            "kaa": "Baslanǵısh kodtaǵı TypeError qátesin str() járdeminde `Jas: 17` shıǵatuǵın etip dúzetiń."
+          },
+          "hint": {
+            "ru": "Замените vozrast на str(vozrast) внутри print.",
+            "uz": "print ichida yosh ni str(yosh) ga o'zgartiring.",
+            "kaa": "print ishinde jas tı str(jas) qa ózgertiń."
+          },
+          "explanation": {
+            "ru": "Функция str() превратила число в строку и убрала TypeError.",
+            "uz": "str() funksiyasi sonni matnga aylantirib, TypeError ni bartaraf etdi.",
+            "kaa": "str() funkciyası sandı tekstke aylandırıp, TypeError dı joq etti."
+          },
+          "options": {
+            "starter_code": {
+              "ru": "vozrast = 17\nprint(\"Возраст: \" + vozrast)\n",
+              "uz": "yosh = 17\nprint(\"Yosh: \" + yosh)\n",
+              "kaa": "jas = 17\nprint(\"Jas: \" + jas)\n"
+            }
+          },
+          "correct_answer": {
+            "required_patterns": ["str\\("],
+            "by_lang": {
+              "ru": {
+                "expected_output": "Возраст: 17",
+                "test_code": "assert vozrast == 17"
+              },
+              "uz": {
+                "expected_output": "Yosh: 17",
+                "test_code": "assert yosh == 17"
+              },
+              "kaa": {
+                "expected_output": "Jas: 17",
+                "test_code": "assert jas == 17"
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Считайте рост пользователя (в метрах) через float(input()) в переменную rost, увеличьте его на 0.05 и выведите результат (для ввода 1.75 выведется 1.8).",
+            "uz": "float(input()) orqali foydalanuvchi bo'yini (metrda) boy o'zgaruvchisiga o'qing, unga 0.05 qo'shing va chiqaring (1.75 uchun 1.8 chiqadi).",
+            "kaa": "float(input()) arqalı paydalanıwshınıń boyın (metrde) boy ózgeriwshisine oqıń, oǵan 0.05 qosıń hám shıǵarıń (1.75 ushın 1.8 shıǵadı)."
+          },
+          "hint": {
+            "ru": "Используйте float(input(...)) и print(rost + 0.05).",
+            "uz": "float(input(...)) va print(boy + 0.05) yozing.",
+            "kaa": "float(input(...)) hám print(boy + 0.05) jazıń."
+          },
+          "explanation": {
+            "ru": "float(input()) корректно принял 1.75 и прибавил 0.05.",
+            "uz": "float(input()) 1.75 ni to'g'ri qabul qildi va 0.05 qo'shdi.",
+            "kaa": "float(input()) 1.75 ti durıs qabıl etti hám 0.05 qostı."
+          },
+          "options": {
+            "starter_code": {
+              "ru": "",
+              "uz": "",
+              "kaa": ""
+            }
+          },
+          "correct_answer": {
+            "mock_inputs": ["1.75"],
+            "expected_output": "1.8",
+            "required_patterns": ["float\\s*\\(\\s*input"],
+            "by_lang": {
+              "ru": {
+                "mock_inputs": ["1.75"],
+                "expected_output": "1.8",
+                "test_code": "assert __input_calls__ >= 1 and abs(rost - 1.75) < 1e-9"
+              },
+              "uz": {
+                "mock_inputs": ["1.75"],
+                "expected_output": "1.8",
+                "test_code": "assert __input_calls__ >= 1 and abs(boy - 1.75) < 1e-9"
+              },
+              "kaa": {
+                "mock_inputs": ["1.75"],
+                "expected_output": "1.8",
+                "test_code": "assert __input_calls__ >= 1 and abs(boy - 1.75) < 1e-9"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": {
+        "ru": "Точность float, банковское округление round() и отличие от int()",
+        "uz": "float aniqligi, round() bank yaxlitlashi va int() dan farqi",
+        "kaa": "float dálligi, round() bank dóńgeleklewi hám int() tan parqı"
+      },
+      "theory": {
+        "ru": "### Почему 0.1 + 0.2 не равно 0.3?\nКомпьютер хранит числа в двоичной системе (`0` и `1`). Некоторые десятичные дроби вроде `0.1` нельзя записать абсолютно точно в двоичном виде (как `1/3 = 0.3333...`), поэтому возникает крошечная погрешность: `0.1 + 0.2 == 0.30000000000000004`, а `0.1 + 0.2 == 0.3` вернёт `False`! Это особенность всех языков (C++, Java, JS, Python).\n\n### Зачем нужно знать round() и банковское округление?\nЧтобы сравнивать дробные числа и находить ближайшее целое, не теряя данные, применяют `round()`:\n- **Безопасное сравнение:** `round(0.1 + 0.2, 2) == round(0.3, 2)` → `True`.\n- **Банковское округление:** `.5` функция `round()` округляет не всегда вверх, а к **ближайшему чётному** числу (`round(2.5) == 2`, `round(3.5) == 4`, `round(4.5) == 4`).\n- **Отличие от `int()`:** если нужно ближайшее целое — берите `round(7.9) → 8`, `round(-7.9) → -8`; если нужна только целая часть — берите `int(7.9) → 7`.",
+        "uz": "### Nima uchun 0.1 + 0.2 0.3 ga teng emas?\nKompyuter sonlarni ikkilik sanoq sistemasida (`0` va `1`) saqlaydi. `0.1` kabi ba'zi kasrlarni ikkilikda mutlaqo aniq yozib bo'lmaydi (`1/3 = 0.3333...` kabi), shuning uchun kichik xatolik yuzaga keladi: `0.1 + 0.2 == 0.30000000000000004`, va `0.1 + 0.2 == 0.3` `False` qaytaradi! Bu barcha tillarda (C++, Java, JS, Python) shunday.\n\n### round() va bank yaxlitlashini bilish nima uchun kerak?\nKasr sonlarni to'g'ri solishtirish va eng yaqin butun sonni topish uchun `round()` ishlatiladi:\n- **Xavfsiz solishtirish:** `round(0.1 + 0.2, 2) == round(0.3, 2)` → `True`.\n- **Bank yaxlitlashi (Banker's rounding):** `.5` qiymatini `round()` har doim ham yuqoriga emas, **eng yaqin juft songa** yaxlitlaydi (`round(2.5) == 2`, `round(3.5) == 4`, `round(4.5) == 4`).\n- **`int()` dan farqi:** eng yaqin butun son kerak bo'lsa — `round(7.9) → 8`, `round(-7.9) → -8`; faqat butun qism kerak bo'lsa — `int(7.9) → 7`.",
+        "kaa": "### Ne ushın 0.1 + 0.2 0.3 ke teń emes?\nKompyuter sanlardı ekilik sistemada (`0` hám `1`) saqlaydı. `0.1` sıyaqlı ayırım bólsheklerdi ekilik sistemada dál jazıp bolmaydı (`1/3 = 0.3333...` sıyaqlı), sonlıqtan kishkene qátelik payda boladı: `0.1 + 0.2 == 0.30000000000000004`, al `0.1 + 0.2 == 0.3` `False` qaytaradı! Bul barlıq tillerde (C++, Java, JS, Python) tap usınday.\n\n### round() hám bank dóńgeleklewin biliw ne ushın kerek?\nBólshek sanlardı salıstırıw hám eń jaqın pútin sandı joǵaltpay tabıw ushın `round()` qollanıladı:\n- **Qáwipsiz salıstırıw:** `round(0.1 + 0.2, 2) == round(0.3, 2)` → `True`.\n- **Bank dóńgeleklewi (Banker's rounding):** `.5` ti `round()` hár dayım joqarıǵa emes, **eń jaqın jup sanǵa** dóńgelekeydi (`round(2.5) == 2`, `round(3.5) == 4`, `round(4.5) == 4`).\n- **`int()` tan parqı:** eń jaqın pútin san kerek bolsa — `round(7.9) → 8`, `round(-7.9) → -8`; tek pútin bólimi kerek bolsa — `int(7.9) → 7`."
+      },
+      "code_examples": [
+        {
+          "title_ru": "Погрешность 0.1 + 0.2 и банковское округление round()",
+          "title_uz": "0.1 + 0.2 xatoligi va round() bank yaxlitlashi",
+          "title_kaa": "0.1 + 0.2 qáteligi hám round() bank dóńgeleklewi",
+          "code_ru": "print(0.1 + 0.2 == 0.3)\nprint(round(0.1 + 0.2, 2) == round(0.3, 2))\nprint(round(2.5), round(3.5), round(4.5))\nprint(int(7.9), round(7.9))",
+          "code_uz": "print(0.1 + 0.2 == 0.3)\nprint(round(0.1 + 0.2, 2) == round(0.3, 2))\nprint(round(2.5), round(3.5), round(4.5))\nprint(int(7.9), round(7.9))",
+          "code_kaa": "print(0.1 + 0.2 == 0.3)\nprint(round(0.1 + 0.2, 2) == round(0.3, 2))\nprint(round(2.5), round(3.5), round(4.5))\nprint(int(7.9), round(7.9))",
+          "output_ru": "False\nTrue\n2 4 4\n7 8",
+          "output_uz": "False\nTrue\n2 4 4\n7 8",
+          "output_kaa": "False\nTrue\n2 4 4\n7 8"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Почему выражение 0.1 + 0.2 == 0.3 возвращает False?",
+            "uz": "Nima uchun 0.1 + 0.2 == 0.3 ifodasi False qaytaradi?",
+            "kaa": "Ne ushın 0.1 + 0.2 == 0.3 ańlatpası False qaytaradı?"
+          },
+          "hint": {
+            "ru": "Вспомните, в какой системе компьютер хранит числа.",
+            "uz": "Kompyuter sonlarni qaysi sanoq sistemasida saqlashini eslang.",
+            "kaa": "Kompyuter sanlardı qaysı sistemada saqlawın esleń."
+          },
+          "explanation": {
+            "ru": "Некоторые десятичные дроби (как 0.1) не представимы точно в двоичной системе (0 и 1).",
+            "uz": "Ba'zi o'nli kasrlar (0.1 kabi) ikkilik sistemada (0 va 1) mutlaqo aniq saqlanmaydi.",
+            "kaa": "Ayırım onlıq bólshekler (0.1 sıyaqlı) ekilik sistemada (0 hám 1) dál jazılmaydı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "Из-за погрешности двоичного представления дробей", "uz": "Kasrlarning ikkilik ko'rinishidagi kichik xatolik tufayli", "kaa": "Bólsheklerdiń ekilik kórinisindegi kishi qátelik sebepli"}},
+              {"id": "b", "text": {"ru": "В Python нельзя складывать дробные числа", "uz": "Python'da kasr sonlarni qo'shib bo'lmaydi", "kaa": "Pythonda bólshek sanlardı qosıp bolmaydı"}},
+              {"id": "c", "text": {"ru": "Оператор == работает только со строками", "uz": "== operatori faqat matnlar bilan ishlaydi", "kaa": "== operatorı tek tekstler menen isleydi"}},
+              {"id": "d", "text": {"ru": "Это баг только в Python 3", "uz": "Bu faqat Python 3 dagi xato", "kaa": "Bul tek Python 3 te bar qáte"}}
+            ]
+          },
+          "correct_answer": {"option_id": "a"}
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Как работает банковское округление round() в Python для чисел, заканчивающихся на .5 (например, 2.5 и 4.5)?",
+            "uz": "Python'da .5 bilan tugaydigan sonlar (masalan, 2.5 va 4.5) uchun round() bank yaxlitlashi qanday ishlaydi?",
+            "kaa": "Pythonda .5 penen pitetuǵın sanlar (mısalı, 2.5 hám 4.5) ushın round() bank dóńgeleklewi qalay isleydi?"
+          },
+          "hint": {
+            "ru": "Сравните, чётные ли 2 и 4.",
+            "uz": "2 va 4 ning juft son ekanligini eslang.",
+            "kaa": "2 hám 4 tiń jup san ekenligin esleń."
+          },
+          "explanation": {
+            "ru": "В Python 3 round() округляет .5 к ближайшему чётному числу.",
+            "uz": "Python 3 da round() .5 ni eng yaqin juft songa yaxlitlaydi.",
+            "kaa": "Python 3 te round() .5 ti eń jaqın jup sanǵa dóńgelekeydi."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "Всегда округляет вверх", "uz": "Har doim yuqoriga yaxlitlaydi", "kaa": "Hár dayım joqarıǵa dóńgelekeydi"}},
+              {"id": "b", "text": {"ru": "Округляет к ближайшему чётному числу", "uz": "Eng yaqin juft songa yaxlitlaydi", "kaa": "Eń jaqın jup sanǵa dóńgelekeydi"}},
+              {"id": "c", "text": {"ru": "Всегда округляет вниз", "uz": "Har doim pastga yaxlitlaydi", "kaa": "Hár dayım tómenge dóńgelekeydi"}},
+              {"id": "d", "text": {"ru": "Вызывает ValueError", "uz": "ValueError beradi", "kaa": "ValueError beredi"}}
+            ]
+          },
+          "correct_answer": {"option_id": "b"}
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Как правильно сравнивать два числа float `a` и `b` на равенство (с точностью до 2 знаков)?",
+            "uz": "Ikkita float `a` va `b` sonlarini (2 xona aniqlikda) qanday to'g'ri solishtirish kerak?",
+            "kaa": "Eki float `a` hám `b` sanların (2 belgi dállik penen) qalay durıs salıstırıw kerek?"
+          },
+          "hint": {
+            "ru": "Сначала округлите оба числа до 2 знаков.",
+            "uz": "Avval har ikkala sonni 2 xonagacha yaxlitlang.",
+            "kaa": "Dáslep eki sandı da 2 belgige shekem dóńgelekep alıń."
+          },
+          "explanation": {
+            "ru": "round(a, 2) == round(b, 2) избавляет от мелкой двоичной погрешности.",
+            "uz": "round(a, 2) == round(b, 2) kichik ikkilik xatoligini yo'qotadi.",
+            "kaa": "round(a, 2) == round(b, 2) kishi ekilik qáteligin joq etedi."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "int(a) == int(b)", "uz": "int(a) == int(b)", "kaa": "int(a) == int(b)"}},
+              {"id": "b", "text": {"ru": "a == b", "uz": "a == b", "kaa": "a == b"}},
+              {"id": "c", "text": {"ru": "round(a, 2) == round(b, 2)", "uz": "round(a, 2) == round(b, 2)", "kaa": "round(a, 2) == round(b, 2)"}},
+              {"id": "d", "text": {"ru": "str(a) == b", "uz": "str(a) == b", "kaa": "str(a) == b"}}
+            ]
+          },
+          "correct_answer": {"option_id": "c"}
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код с банковским округлением?",
+            "uz": "Bank yaxlitlashi bor ushbu kod nimani chiqaradi?",
+            "kaa": "Bank dóńgeleklewi bar bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Ближайшие чётные для 2.5, 3.5 и 4.5 — это 2, 4 и 4.",
+            "uz": "2.5, 3.5 va 4.5 uchun eng yaqin juft sonlar — 2, 4 va 4.",
+            "kaa": "2.5, 3.5 hám 4.5 ushın eń jaqın jup sanlar — 2, 4 hám 4."
+          },
+          "explanation": {
+            "ru": "2.5 -> 2, 3.5 -> 4, 4.5 -> 4.",
+            "uz": "2.5 -> 2, 3.5 -> 4, 4.5 -> 4.",
+            "kaa": "2.5 -> 2, 3.5 -> 4, 4.5 -> 4."
+          },
+          "code_snippet": {
+            "ru": "print(round(2.5))\nprint(round(3.5))\nprint(round(4.5))",
+            "uz": "print(round(2.5))\nprint(round(3.5))\nprint(round(4.5))",
+            "kaa": "print(round(2.5))\nprint(round(3.5))\nprint(round(4.5))"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["2\n4\n4"]}
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что покажет программа для -7.9?",
+            "uz": "-7.9 uchun dastur nimani ko'rsatadi?",
+            "kaa": "-7.9 ushın programma neni kórsetedi?"
+          },
+          "hint": {
+            "ru": "int(-7.9) отрезает .9, а round(-7.9) ищет ближайшее целое.",
+            "uz": "int(-7.9) .9 ni kesadi, round(-7.9) esa eng yaqin butun sonni topadi.",
+            "kaa": "int(-7.9) .9 dı kesedi, round(-7.9) bolsa eń jaqın pútin sandı tabadı."
+          },
+          "explanation": {
+            "ru": "int(-7.9) == -7, а round(-7.9) == -8.",
+            "uz": "int(-7.9) == -7, round(-7.9) == -8.",
+            "kaa": "int(-7.9) == -7, round(-7.9) == -8."
+          },
+          "code_snippet": {
+            "ru": "print(int(-7.9))\nprint(round(-7.9))",
+            "uz": "print(int(-7.9))\nprint(round(-7.9))",
+            "kaa": "print(int(-7.9))\nprint(round(-7.9))"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["-7\n-8"]}
+        },
+        {
+          "number": 6,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "round(..., 2) оставляет 2 знака после точки.",
+            "uz": "round(..., 2) nuqtadan keyin 2 ta xona qoldiradi.",
+            "kaa": "round(..., 2) noqattan keyin 2 belgi qaldıradı."
+          },
+          "explanation": {
+            "ru": "round(12345.6789, 2) == 12345.68, а round(12345.6789) == 12346.",
+            "uz": "round(12345.6789, 2) == 12345.68, round(12345.6789) == 12346.",
+            "kaa": "round(12345.6789, 2) == 12345.68, round(12345.6789) == 12346."
+          },
+          "code_snippet": {
+            "ru": "tsena = 12345.6789\nprint(round(tsena, 2))\nprint(round(tsena))",
+            "uz": "narx = 12345.6789\nprint(round(narx, 2))\nprint(round(narx))",
+            "kaa": "baha = 12345.6789\nprint(round(baha, 2))\nprint(round(baha))"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["12345.68\n12346"]}
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните пропуск так, чтобы безопасно сравнить a + b с 0.3.",
+            "uz": "a + b ni 0.3 bilan xavfsiz solishtirish uchun bo'shliqni to'ldiring.",
+            "kaa": "a + b nı 0.3 penen qáwipsiz salıstırıw ushın bos orındı toltırıń."
+          },
+          "hint": {
+            "ru": "Используйте round.",
+            "uz": "round dan foydalaning.",
+            "kaa": "round tan paydalanıń."
+          },
+          "explanation": {
+            "ru": "round(0.1 + 0.2, 2) == 0.3 вернёт True.",
+            "uz": "round(0.1 + 0.2, 2) == 0.3 True qaytaradi.",
+            "kaa": "round(0.1 + 0.2, 2) == 0.3 True qaytaradı."
+          },
+          "code_snippet": {
+            "ru": "print(___(0.1 + 0.2, 2) == 0.3)",
+            "uz": "print(___(0.1 + 0.2, 2) == 0.3)",
+            "kaa": "print(___(0.1 + 0.2, 2) == 0.3)"
+          },
+          "options": {"blanks_count": 1},
+          "correct_answer": {"blanks": ["round"]}
+        },
+        {
+          "number": 8,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните два пропуска: сначала получите целую часть 7 (без округления), затем округлите до ближайшего целого 8.",
+            "uz": "Ikkita bo'shliqni to'ldiring: avval 7 butun qismini (yaxlitlamasdan), keyin eng yaqin butun 8 ni oling.",
+            "kaa": "Eki bos orındı toltırıń: dáslep 7 pútin bólimin (dóńgeleklemesiz), keyin eń jaqın pútin 8 di alıń."
+          },
+          "hint": {
+            "ru": "Сначала int, затем round.",
+            "uz": "Avval int, keyin round.",
+            "kaa": "Dáslep int, keyin round."
+          },
+          "explanation": {
+            "ru": "int(7.9) == 7, а round(7.9) == 8.",
+            "uz": "int(7.9) == 7, round(7.9) == 8.",
+            "kaa": "int(7.9) == 7, round(7.9) == 8."
+          },
+          "code_snippet": {
+            "ru": "print(___(7.9), ___(7.9))",
+            "uz": "print(___(7.9), ___(7.9))",
+            "kaa": "print(___(7.9), ___(7.9))"
+          },
+          "options": {"blanks_count": 2},
+          "correct_answer": {"blanks": ["int", "round"]}
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Вычислите itog = 0.1 + 0.2, затем с помощью round() округлите его до 2 знаков и сравните с round(0.3, 2) — выведите округлившееся значение и True на двух строках.",
+            "uz": "natija = 0.1 + 0.2 ni hisoblang, so'ngra round() bilan 2 xonagacha yaxlitlab, round(0.3, 2) bilan solishtiring — yaxlitlangan qiymat va True ni ikki qatorda chiqaring.",
+            "kaa": "natije = 0.1 + 0.2 ti esaplań, keyin round() penen 2 belgige shekem dóńgelekep, round(0.3, 2) penen salıstırıń — dóńgelekengen mánis hám True nı eki qatarda shıǵarıń."
+          },
+          "hint": {
+            "ru": "Выведите round(itog, 2) и round(itog, 2) == round(0.3, 2).",
+            "uz": "round(natija, 2) va round(natija, 2) == round(0.3, 2) ni chiqaring.",
+            "kaa": "round(natije, 2) hám round(natije, 2) == round(0.3, 2) ni shıǵarıń."
+          },
+          "explanation": {
+            "ru": "Вы вывели точное 0.3 и безопасное сравнение True.",
+            "uz": "Siz aniq 0.3 va xavfsiz True solishtirishini chiqardingiz.",
+            "kaa": "Siz dál 0.3 hám qáwipsiz True salıstırıwın shıǵardıńız."
+          },
+          "options": {
+            "starter_code": {
+              "ru": "itog = 0.1 + 0.2\n",
+              "uz": "natija = 0.1 + 0.2\n",
+              "kaa": "natije = 0.1 + 0.2\n"
+            }
+          },
+          "correct_answer": {
+            "expected_output": "0.3\nTrue",
+            "required_patterns": ["round\\("],
+            "by_lang": {
+              "ru": {
+                "expected_output": "0.3\nTrue",
+                "test_code": "assert abs(itog - 0.3) < 1e-9"
+              },
+              "uz": {
+                "expected_output": "0.3\nTrue",
+                "test_code": "assert abs(natija - 0.3) < 1e-9"
+              },
+              "kaa": {
+                "expected_output": "0.3\nTrue",
+                "test_code": "assert abs(natije - 0.3) < 1e-9"
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Для числа chislo = 7.6 выведите на отдельных строках int(chislo) и round(chislo).",
+            "uz": "son = 7.6 soni uchun alohida qatorlarda int(son) va round(son) ni chiqaring.",
+            "kaa": "san = 7.6 sanı ushın bólek qatarlarda int(san) hám round(san) dı shıǵarıń."
+          },
+          "hint": {
+            "ru": "Два вызова print().",
+            "uz": "Ikkita print() chaqiruvi.",
+            "kaa": "Eki print() shaqırıwı."
+          },
+          "explanation": {
+            "ru": "int(7.6) отбросил дробь (7), а round(7.6) округлил до ближайшего целого (8).",
+            "uz": "int(7.6) kasrni kesdi (7), round(7.6) esa eng yaqin butun songa yaxlitladi (8).",
+            "kaa": "int(7.6) bólshekti kesti (7), al round(7.6) eń jaqın pútin sanǵa dóńgelekedi (8)."
+          },
+          "options": {
+            "starter_code": {
+              "ru": "chislo = 7.6\n",
+              "uz": "son = 7.6\n",
+              "kaa": "san = 7.6\n"
+            }
+          },
+          "correct_answer": {
+            "expected_output": "7\n8",
+            "required_patterns": ["int\\(", "round\\("]
+          }
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": {
+        "ru": "Красивый вывод чисел через f-string (:.2f, :,, :,.2f)",
+        "uz": "f-string orqali sonlarni chiroyli chiqarish (:.2f, :,, :,.2f)",
+        "kaa": "f-string arqalı sanlardı shıraylı shıǵarıw (:.2f, :,, :,.2f)"
+      },
+      "theory": {
+        "ru": "### Что такое спецификаторы формата в f-string?\nПосле двоеточия внутри фигурных скобок `{...}` можно задать, как именно число отобразится на экране:\n- `{x:.2f}` — показывает ровно **2 знака** после точки (`15499.5` → `15499.50`)\n- `{x:.1f}` — округляет отображение до **1 знака** (`87.666666` → `87.7`)\n- `{x:,}` — разделяет тысячи запятыми (`5500000` → `5,500,000`)\n- `{x:,.2f}` — **оба вместе**: тысячи запятыми и 2 знака после точки (`1234567.891` → `1,234,567.89`)\n\n### Зачем использовать форматирование f-string вместо изменения переменной?\n`round()` меняет само значение для дальнейших расчётов, а форматирование `{x:.2f}` **не меняет значение переменной** — оно делает красивым только вывод в чеках, отчётах и на карточках (например, `15499.50` вместо `15499.5`, или `30,006.00`). Внутри программы число остаётся точным!",
+        "uz": "### f-string formatlash belgilari nima?\nFigurali qavslar `{...}` ichidagi ikki nuqtadan keyin son ekranda qanday ko'rinishini belgilash mumkin:\n- `{x:.2f}` — nuqtadan keyin aniq **2 ta xona** ko'rsatadi (`15499.5` → `15499.50`)\n- `{x:.1f}` — ko'rinishni **1 ta xonagacha** yaxlitlaydi (`87.666666` → `87.7`)\n- `{x:,}` — minglik xonalarini vergul bilan ajratadi (`5500000` → `5,500,000`)\n- `{x:,.2f}` — **ikkalasi birga**: mingliklar va 2 ta xona (`1234567.891` → `1,234,567.89`)\n\n### Nima uchun o'zgaruvchini o'zgartirish o'rniga f-string formatlash kerak?\n`round()` keyingi hisoblar uchun qiymatning o'zini o'zgartiradi, `{x:.2f}` esa **o'zgaruvchi qiymatini o'zgartirmaydi** — faqat chek, hisobot va ekran ko'rinishini chiroyli qiladi (masalan, `15499.5` o'rniga `15499.50` yoki `30,006.00`). Dastur ichida son aniq holda saqlanaveradi!",
+        "kaa": "### f-string formatlaw belgileri degen ne?\nFiguralı qawsırmalar `{...}` ishindegi qos noqattan keyin san ekranda qalay kórinisi kerekligin belgilew múmkin:\n- `{x:.2f}` — noqattan keyin dál **2 xana** kórsetedi (`15499.5` → `15499.50`)\n- `{x:.1f}` — kóriniwdi **1 xanaǵa shekem** dóńgelekeydi (`87.666666` → `87.7`)\n- `{x:,}` — mıń xanaların útir menen ajıratadı (`5500000` → `5,500,000`)\n- `{x:,.2f}` — **ekewi birge**: mıń xanaları hám 2 xana (`1234567.891` → `1,234,567.89`)\n\n### Ne ushın ózgeriwshini ózgertiw ornına f-string formatlaw kerek?\n`round()` kelesi esaplar ushın mánistiń ózin ózgertedi, al `{x:.2f}` **ózgeriwshiniń mánisin ózgertpeydi** — tek chek, esabat hám ekranda kórsetiliwin shıraylı etedi (mısalı, `15499.5` ornına `15499.50` yamasa `30,006.00`). Programma ishinde san dál saqlana beredi!"
+      },
+      "code_examples": [
+        {
+          "title_ru": "Форматирование цен, среднего балла и крупных сумм",
+          "title_uz": "Narxlar, o'rtacha ball va katta summalarni formatlash",
+          "title_kaa": "Bahalar, ortasha ball hám úlken summalardı formatlaw",
+          "code_ru": "tsena = 15499.5\nsredniy = 87.666666\nzarplata = 5500000\nsumma = 1234567.891\nprint(f\"Цена: {tsena:.2f} сум\")\nprint(f\"Средний балл: {sredniy:.1f}\")\nprint(f\"Зарплата: {zarplata:,} сум\")\nprint(f\"Сумма: {summa:,.2f}\")",
+          "code_uz": "narx = 15499.5\nortacha = 87.666666\noylik = 5500000\nsumma = 1234567.891\nprint(f\"Narx: {narx:.2f} so'm\")\nprint(f\"O'rtacha ball: {ortacha:.1f}\")\nprint(f\"Oylik: {oylik:,} so'm\")\nprint(f\"Summa: {summa:,.2f}\")",
+          "code_kaa": "baha = 15499.5\nortasha = 87.666666\nayliq = 5500000\nsumma = 1234567.891\nprint(f\"Bahası: {baha:.2f} som\")\nprint(f\"Ortasha ball: {ortasha:.1f}\")\nprint(f\"Aylıq: {ayliq:,} som\")\nprint(f\"Summa: {summa:,.2f}\")",
+          "output_ru": "Цена: 15499.50 сум\nСредний балл: 87.7\nЗарплата: 5,500,000 сум\nСумма: 1,234,567.89",
+          "output_uz": "Narx: 15499.50 so'm\nO'rtacha ball: 87.7\nOylik: 5,500,000 so'm\nSumma: 1,234,567.89",
+          "output_kaa": "Bahası: 15499.50 som\nOrtasha ball: 87.7\nAylıq: 5,500,000 som\nSumma: 1,234,567.89"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какой спецификатор f-string выведет ровно 2 знака после точки (например, 15.50)?",
+            "uz": "Qaysi f-string formatlash belgisi nuqtadan keyin aniq 2 ta xona (masalan, 15.50) chiqaradi?",
+            "kaa": "Qaysı f-string formatlaw belgisi noqattan keyin dál 2 xana (mısalı, 15.50) shıǵaradı?"
+          },
+          "hint": {
+            "ru": ".2 означает 2 знака после точки, f — float.",
+            "uz": ".2 nuqtadan keyingi 2 xonani, f esa float ni bildiradi.",
+            "kaa": ".2 noqattan keyingi 2 xananı, f bolsa float tı bildiredi."
+          },
+          "explanation": {
+            "ru": ":.2f форматирует число ровно с двумя знаками после точки.",
+            "uz": ":.2f sonni nuqtadan keyin aniq ikki xona bilan formatlaydi.",
+            "kaa": ":.2f sandı noqattan keyin dál eki xana menen formatlaydı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "{x:.2f}", "uz": "{x:.2f}", "kaa": "{x:.2f}"}},
+              {"id": "b", "text": {"ru": "{x:2}", "uz": "{x:2}", "kaa": "{x:2}"}},
+              {"id": "c", "text": {"ru": "{x:,}", "uz": "{x:,}", "kaa": "{x:,}"}},
+              {"id": "d", "text": {"ru": "{x:.1f}", "uz": "{x:.1f}", "kaa": "{x:.1f}"}}
+            ]
+          },
+          "correct_answer": {"option_id": "a"}
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Меняет ли запись print(f\"{tsena:.2f}\") значение самой переменной tsena в памяти?",
+            "uz": "print(f\"{narx:.2f}\") yozuvi xotiradagi narx o'zgaruvchisining qiymatini o'zgartiradimi?",
+            "kaa": "print(f\"{baha:.2f}\") jazıwı yadtaǵı baha ózgeriwshisiniń mánisin ózgertedi me?"
+          },
+          "hint": {
+            "ru": "Форматирование влияет только на отображение строки.",
+            "uz": "Formatlash faqat matnning ekrandagi ko'rinishiga ta'sir qiladi.",
+            "kaa": "Formatlaw tek teksttiń ekrandaǵı kóriniwine tásir etedi."
+          },
+          "explanation": {
+            "ru": "Нет, f-string меняет только вывод на экран; исходная переменная остаётся неизменной.",
+            "uz": "Yo'q, f-string faqat ekranga chiqarishni o'zgartiradi; asl o'zgaruvchi o'zgarmay qoladi.",
+            "kaa": "Yaq, f-string tek ekranǵa shıǵarıwdı ózgertedi; túpki ózgeriwshi ózgermey qaladı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "Да, перезаписывает переменную", "uz": "Ha, o'zgaruvchini qayta yozadi", "kaa": "Awa, ózgeriwshini qayta jazadı"}},
+              {"id": "b", "text": {"ru": "Нет, меняет только отображение на экране", "uz": "Yo'q, faqat ekrandagi ko'rinishni o'zgartiradi", "kaa": "Yaq, tek ekranda kórsetiliwin ózgertedi"}},
+              {"id": "c", "text": {"ru": "Превращает переменную в str", "uz": "O'zgaruvchini str ga aylantiradi", "kaa": "Ózgeriwshini str ge aylandıradı"}},
+              {"id": "d", "text": {"ru": "Округляет вверх до целого", "uz": "Yuqoriga butun songacha yaxlitlaydi", "kaa": "Joqarıǵa pútin sanǵa shekem dóńgelekeydi"}}
+            ]
+          },
+          "correct_answer": {"option_id": "b"}
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какой формат объединяет разделитель тысяч И ровно 2 знака после точки?",
+            "uz": "Minglik ajratuvchisini VA nuqtadan keyingi 2 xonani qaysi format birlashtiradi?",
+            "kaa": "Mıń xana ajıratıwshısın HÁM noqattan keyingi 2 xananı qaysı format birlestiredi?"
+          },
+          "hint": {
+            "ru": "Запятая идёт перед точкой.",
+            "uz": "Vergul nuqtadan oldin keladi.",
+            "kaa": "Útir noqattan aldın keledi."
+          },
+          "explanation": {
+            "ru": ":,.2f выводит тысячи через запятую и 2 знака после точки.",
+            "uz": ":,.2f mingliklarni vergul bilan va nuqtadan keyin 2 xona chiqaradi.",
+            "kaa": ":,.2f mıń xanaların útir menen hám noqattan keyin 2 xana shıǵaradı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "{x:.2f,}", "uz": "{x:.2f,}", "kaa": "{x:.2f,}"}},
+              {"id": "b", "text": {"ru": "{x:,.2f}", "uz": "{x:,.2f}", "kaa": "{x:,.2f}"}},
+              {"id": "c", "text": {"ru": "{x:,2f}", "uz": "{x:,2f}", "kaa": "{x:,2f}"}},
+              {"id": "d", "text": {"ru": "{x::2f}", "uz": "{x::2f}", "kaa": "{x::2f}"}}
+            ]
+          },
+          "correct_answer": {"option_id": "b"}
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет эта программа?",
+            "uz": "Ushbu dastur nimani chiqaradi?",
+            "kaa": "Bul programma neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": ":.2f допишет нуль в конце 15.5, а :.1f округлит отображение 87.666 до 1 знака.",
+            "uz": ":.2f oxiriga nol qo'shadi, :.1f esa ko'rinishni 1 xonagacha yaxlitlaydi.",
+            "kaa": ":.2f aqırına nol qosadı, :.1f bolsa kóriniwdi 1 xanaǵa shekem dóńgelekeydi."
+          },
+          "explanation": {
+            "ru": "Выведется 15499.50 и 87.7 на двух строках.",
+            "uz": "Ikki qatorda 15499.50 va 87.7 chiqadi.",
+            "kaa": "Eki qatarda 15499.50 hám 87.7 shıǵadı."
+          },
+          "code_snippet": {
+            "ru": "tsena = 15499.5\nsredniy = 87.666\nprint(f\"{tsena:.2f}\")\nprint(f\"{sredniy:.1f}\")",
+            "uz": "narx = 15499.5\nortacha = 87.666\nprint(f\"{narx:.2f}\")\nprint(f\"{ortacha:.1f}\")",
+            "kaa": "baha = 15499.5\nortasha = 87.666\nprint(f\"{baha:.2f}\")\nprint(f\"{ortasha:.1f}\")"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["15499.50\n87.7"]}
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что появится на экране?",
+            "uz": "Ekranda nima chiqadi?",
+            "kaa": "Ekranda ne shıǵadı?"
+          },
+          "hint": {
+            "ru": ":, ставит запятые, а :,.2f ещё оставляет 2 знака после точки.",
+            "uz": ":, vergul qo'yadi, :,.2f esa yana nuqtadan keyin 2 xona qoldiradi.",
+            "kaa": ":, útir qoyadı, :,.2f bolsa jáne noqattan keyin 2 xana qaldıradı."
+          },
+          "explanation": {
+            "ru": "5500000 превратится в 5,500,000, а 1234567.891 в 1,234,567.89.",
+            "uz": "5500000 -> 5,500,000 ga, 1234567.891 esa 1,234,567.89 ga aylanadi.",
+            "kaa": "5500000 -> 5,500,000 ǵa, 1234567.891 bolsa 1,234,567.89 ǵa aylanadı."
+          },
+          "code_snippet": {
+            "ru": "print(f\"{5500000:,}\")\nprint(f\"{1234567.891:,.2f}\")",
+            "uz": "print(f\"{5500000:,}\")\nprint(f\"{1234567.891:,.2f}\")",
+            "kaa": "print(f\"{5500000:,}\")\nprint(f\"{1234567.891:,.2f}\")"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["5,500,000\n1,234,567.89"]}
+        },
+        {
+          "number": 6,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": ":.2f отобразит .45, но сама переменная x остаётся прежней.",
+            "uz": ":.2f ko'rinishni o'zgartiradi, lekin x o'zgaruvchisi o'zgarmaydi.",
+            "kaa": ":.2f kóriniwdi ózgertedi, biraq x ózgeriwshisi ózgermeydi."
+          },
+          "explanation": {
+            "ru": "Первая строка выведет 12.35, а вторая — исходное 12.3456.",
+            "uz": "Birinchi qator 12.35 ni, ikkinchisi esa asl 12.3456 ni chiqaradi.",
+            "kaa": "Birinshi qatar 12.35 ti, ekinshisi bolsa túpki 12.3456 nı shıǵaradı."
+          },
+          "code_snippet": {
+            "ru": "x = 12.3456\nprint(f\"{x:.2f}\")\nprint(x)",
+            "uz": "x = 12.3456\nprint(f\"{x:.2f}\")\nprint(x)",
+            "kaa": "x = 12.3456\nprint(f\"{x:.2f}\")\nprint(x)"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["12.35\n12.3456"]}
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Дополните f-string, чтобы число вывелось как 49.90.",
+            "uz": "Son 49.90 ko'rinishida chiqishi uchun f-string ni to'ldiring.",
+            "kaa": "San 49.90 kórinisinde shıǵıwı ushın f-string ti toltırıń."
+          },
+          "hint": {
+            "ru": "После двоеточия напишите .2f.",
+            "uz": "Ikki nuqtadan keyin .2f yozing.",
+            "kaa": "Qos noqattan keyin .2f jazıń."
+          },
+          "explanation": {
+            "ru": "{tsena:.2f} выведет 49.90.",
+            "uz": "{narx:.2f} 49.90 chiqaradi.",
+            "kaa": "{baha:.2f} 49.90 shıǵaradı."
+          },
+          "code_snippet": {
+            "ru": "tsena = 49.9\nprint(f\"{tsena:___}\")",
+            "uz": "narx = 49.9\nprint(f\"{narx:___}\")",
+            "kaa": "baha = 49.9\nprint(f\"{baha:___}\")"
+          },
+          "options": {"blanks_count": 1},
+          "correct_answer": {"blanks": [".2f"]}
+        },
+        {
+          "number": 8,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните два пропуска, чтобы вывести тысячи через запятую и общую сумму с 2 знаками (12,500.00).",
+            "uz": "Mingliklarni vergul bilan va summani 2 xona bilan (12,500.00) chiqarish uchun ikkita bo'shliqni to'ldiring.",
+            "kaa": "Mıń xanaların útir menen hám summanı 2 xana menen (12,500.00) shıǵarıw ushın eki bos orındı toltırıń."
+          },
+          "hint": {
+            "ru": "Сначала ,, затем .2f.",
+            "uz": "Avval ,, keyin .2f.",
+            "kaa": "Dáslep ,, keyin .2f."
+          },
+          "explanation": {
+            "ru": "Комбинация :,.2f форматирует разряды и 2 знака после точки.",
+            "uz": ":,.2f birikmasi xonalarni va nuqtadan keyingi 2 xonani formatlaydi.",
+            "kaa": ":,.2f kombinaciyası xanalardı hám noqattan keyingi 2 xananı formatlaydı."
+          },
+          "code_snippet": {
+            "ru": "summa = 12500\nprint(f\"{summa:___}\")\nprint(f\"{summa:,___}\")",
+            "uz": "summa = 12500\nprint(f\"{summa:___}\")\nprint(f\"{summa:,___}\")",
+            "kaa": "summa = 12500\nprint(f\"{summa:___}\")\nprint(f\"{summa:,___}\")"
+          },
+          "options": {"blanks_count": 2},
+          "correct_answer": {"blanks": [",", ".2f"]}
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Для sredniy = 85.83333 выведите две строки через f-string: сначала `85.8` (`.1f`), затем `85.83` (`.2f`).",
+            "uz": "ortacha = 85.83333 uchun f-string orqali ikki qator chiqaring: avval `85.8` (`.1f`), keyin `85.83` (`.2f`).",
+            "kaa": "ortasha = 85.83333 ushın f-string arqalı eki qatar shıǵarıń: dáslep `85.8` (`.1f`), keyin `85.83` (`.2f`)."
+          },
+          "hint": {
+            "ru": "Используйте {sredniy:.1f} и {sredniy:.2f}.",
+            "uz": "{ortacha:.1f} va {ortacha:.2f} dan foydalaning.",
+            "kaa": "{ortasha:.1f} hám {ortasha:.2f} nan paydalanıń."
+          },
+          "explanation": {
+            "ru": "Вы аккуратно отформатировали среднее значение с разной точностью.",
+            "uz": "O'rtacha qiymatni turli aniqlikda chiroyli formatladingiz.",
+            "kaa": "Ortasha mánisti túrli dállikte shıraylı formatladıńız."
+          },
+          "options": {
+            "starter_code": {
+              "ru": "sredniy = 85.83333\n",
+              "uz": "ortacha = 85.83333\n",
+              "kaa": "ortasha = 85.83333\n"
+            }
+          },
+          "correct_answer": {
+            "expected_output": "85.8\n85.83",
+            "required_patterns": [":\\.1f", ":\\.2f"]
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дана сумма zarplata = 1234567.891. Выведите её в формате `Итого: 1,234,567.89` используя спецификатор :,.2f.",
+            "uz": "oylik = 1234567.891 berilgan. Uni :,.2f formatida `Jami: 1,234,567.89` ko'rinishida chiqaring.",
+            "kaa": "ayliq = 1234567.891 berilgen. Onı :,.2f formatında `Jámi: 1,234,567.89` kórinisinde shıǵarıń."
+          },
+          "hint": {
+            "ru": "Используйте f\"Итого: {zarplata:,.2f}\".",
+            "uz": "f\"Jami: {oylik:,.2f}\" dan foydalaning.",
+            "kaa": "f\"Jámi: {ayliq:,.2f}\" nan paydalanıń."
+          },
+          "explanation": {
+            "ru": "Спецификатор :,.2f сразу разделил тысячи и оставил 2 знака после точки.",
+            "uz": ":,.2f belgisi mingliklarni ajratdi va nuqtadan keyin 2 xona qoldirdi.",
+            "kaa": ":,.2f belgisi mıń xanaların ajırattı hám noqattan keyin 2 xana qaldırdı."
+          },
+          "options": {
+            "starter_code": {
+              "ru": "zarplata = 1234567.891\n",
+              "uz": "oylik = 1234567.891\n",
+              "kaa": "ayliq = 1234567.891\n"
+            }
+          },
+          "correct_answer": {
+            "required_patterns": [":,\\.2f"],
+            "by_lang": {
+              "ru": {
+                "expected_output": "Итого: 1,234,567.89",
+                "test_code": "assert abs(zarplata - 1234567.891) < 1e-9"
+              },
+              "uz": {
+                "expected_output": "Jami: 1,234,567.89",
+                "test_code": "assert abs(oylik - 1234567.891) < 1e-9"
+              },
+              "kaa": {
+                "expected_output": "Jámi: 1,234,567.89",
+                "test_code": "assert abs(ayliq - 1234567.891) < 1e-9"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": {
+        "ru": "Точные финансовые расчёты: целые копейки/тийины и модуль Decimal",
+        "uz": "Aniq moliyaviy hisoblar: tiyinlarda butun son va Decimal moduli",
+        "kaa": "Dál finanslıq esaplawlar: tiyinlerde pútin san hám Decimal modulı"
+      },
+      "theory": {
+        "ru": "### Что это за подходы?\nДля расчётов, где нельзя терять даже сотую долю копейки или тийина, в Python используют два надёжных способа:\n1. **Хранить деньги в минимальной целой единице (`int`):** 1 сум = 100 тийинов (`0.1` * `3` в float даёт `0.30000000000000004`, а `10 * 3 / 100` даёт точные `0.3`).\n2. **Модуль `decimal` (`from decimal import Decimal`):** специальный тип для абсолютно точной десятичной арифметики:\n   - `Decimal(\"0.1\") + Decimal(\"0.2\")` → `Decimal('0.3')`, а сравнение с `Decimal(\"0.3\")` → `True`.\n   - Важно передавать число в `Decimal` **строкой**: `Decimal(\"0.1\")`, а НЕ `Decimal(0.1)` (иначе погрешность `float` попадёт внутрь!).\n\n### Зачем это нужно в программировании?\nВ банковских системах, интернет-магазинах и бухгалтерии погрешность `float` со временем даёт недостачу или лишние копейки. Поэтому используйте 5 правил защиты от потери данных:\n1. Возможна дробь при вводе → `float(input())`, а не `int(input())`.\n2. Нужен ближайший результат → `round()`, а не `int()`.\n3. Красивый вид на экране → `f\"{x:.2f}\"`, а не изменение переменной.\n4. Деньги → целые тийины/копейки или `Decimal(\"...\")`.\n5. Сравнение `float` → `round(a, 2) == round(b, 2)`.",
+        "uz": "### Bu usullar nima?\nBir tiyinning ham yo'qolishiga yo'l qo'ymaydigan hisoblar uchun Python'da ikkita ishonchli usul bor:\n1. **Pulni eng kichik butun birlikda (`int`, tiyinda) saqlash:** `0.1 * 3` float da `0.30000000000000004` beradi, `10 * 3 / 100` esa aniq `0.3` beradi.\n2. **`decimal` moduli (`from decimal import Decimal`):** mutlaqo aniq o'nli hisoblar uchun maxsus tur:\n   - `Decimal(\"0.1\") + Decimal(\"0.2\")` → `Decimal('0.3')`, `Decimal(\"0.3\")` bilan tengligi esa `True`.\n   - `Decimal` ga qiymatni **matn sifatida** bering: `Decimal(\"0.1\")`, aksincha `Decimal(0.1)` yozsangiz float xatoligi ham kirib ketadi!\n\n### Dasturlashda bu nima uchun kerak?\nBank, do'kon va buxgalteriya dasturlarida float xatoligi pul farqini keltirib chiqarishi mumkin. Ma'lumot yo'qolishining oldini olishning 5 qoidasi:\n1. Kasr kiritilishi mumkin → `float(input())`, `int(input())` emas.\n2. Eng yaqin butun son → `round()`, `int()` emas.\n3. Ekranda chiroyli ko'rinish → `f\"{x:.2f}\"`, o'zgaruvchini o'zgartirmaslik.\n4. Pul hisoblari → tiyinda `int` yoki `Decimal(\"...\")`.\n5. Ikkita float ni solishtirish → `round(a, 2) == round(b, 2)`.",
+        "kaa": "### Bul usıllar ne?\nBir tiyınnıń da joǵalıwına jol qoymaytuǵın esaplar ushın Pythonda eki isenimli usıl bar:\n1. **Puldı eń kishi pútin birlikte (`int`, tiyinde) saqlaw:** `0.1 * 3` float ta `0.30000000000000004` beredi, al `10 * 3 / 100` dál `0.3` beredi.\n2. **`decimal` modulı (`from decimal import Decimal`):** júdá dál onlıq esaplawlar ushın arnawlı túr:\n   - `Decimal(\"0.1\") + Decimal(\"0.2\")` → `Decimal('0.3')`, `Decimal(\"0.3\")` penen teńligi `True`.\n   - `Decimal` ǵa mánisti **tekst sıpatında** beriń: `Decimal(\"0.1\")`, bolmasa `Decimal(0.1)` dep jazsańız float qáteligi birge ótip ketedi!\n\n### Programmalastırıwda bul ne ushın kerek?\nBank, dúkan hám buxgalteriya programmalarında float qáteligi úlken mashqala tuwdırıwı múmkin. Maǵlıwmat joǵalıwınıń aldın alıwdıń 5 qaǵıydası:\n1. Bólshek kirgiziliwi múmkin → `float(input())`, `int(input())` emes.\n2. Eń jaqın pútin san → `round()`, `int()` emes.\n3. Ekranda shıraylı kórsetiw → `f\"{x:.2f}\"`, mánisti ózgertpew.\n4. Pul esaplawları → tiyinde `int` yamasa `Decimal(\"...\")`.\n5. Eki float tı salıstırıw → `round(a, 2) == round(b, 2)`."
+      },
+      "code_examples": [
+        {
+          "title_ru": "Хранение в тийинах и точный Decimal",
+          "title_uz": "Tiyinda saqlash va aniq Decimal",
+          "title_kaa": "Tiyinde saqlaw hám dál Decimal",
+          "code_ru": "from decimal import Decimal\n\n# 1. В копейках / тийинах (int):\ntsena_tiyin = 10\nitogo_tiyin = tsena_tiyin * 3\nprint(itogo_tiyin / 100)\n\n# 2. Через Decimal со строкой:\na = Decimal(\"0.1\")\nb = Decimal(\"0.2\")\nprint(a + b)\nprint(a + b == Decimal(\"0.3\"))",
+          "code_uz": "from decimal import Decimal\n\n# 1. Tiyinda (int):\nnarx_tiyin = 10\njami_tiyin = narx_tiyin * 3\nprint(jami_tiyin / 100)\n\n# 2. Matnli Decimal orqali:\na = Decimal(\"0.1\")\nb = Decimal(\"0.2\")\nprint(a + b)\nprint(a + b == Decimal(\"0.3\"))",
+          "code_kaa": "from decimal import Decimal\n\n# 1. Tiyinde (int):\nbaha_tiyin = 10\njami_tiyin = baha_tiyin * 3\nprint(jami_tiyin / 100)\n\n# 2. Tekstli Decimal arqalı:\na = Decimal(\"0.1\")\nb = Decimal(\"0.2\")\nprint(a + b)\nprint(a + b == Decimal(\"0.3\"))",
+          "output_ru": "0.3\n0.3\nTrue",
+          "output_uz": "0.3\n0.3\nTrue",
+          "output_kaa": "0.3\n0.3\nTrue"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Почему деньги в программах часто хранят в целых копейках или тийинах (int)?",
+            "uz": "Nima uchun dasturlarda pul ko'pincha tiyinda butun son (int) sifatida saqlanadi?",
+            "kaa": "Ne ushın programmalarda pul kóbinese tiyinde pútin san (int) sıpatında saqlanadı?"
+          },
+          "hint": {
+            "ru": "У целых чисел (int) нет погрешности двоичной дроби.",
+            "uz": "Butun sonlarda (int) ikkilik kasr xatoligi bo'lmaydi.",
+            "kaa": "Pútin sanlarda (int) ekilik bólshek qáteligi bolmaydı."
+          },
+          "explanation": {
+            "ru": "Целые числа складываются и вычитаются абсолютно точно без погрешности float.",
+            "uz": "Butun sonlar float xatoligisiz mutlaqo aniq qo'shiladi va ayriladi.",
+            "kaa": "Pútin sanlar float qáteligisiz júdá dál qosıladı hám alınadı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "Чтобы избежать погрешности float при расчётах", "uz": "Hisoblashlarda float xatoligining oldini olish uchun", "kaa": "Esaplawlarda float qáteliginiń aldın alıw ushın"}},
+              {"id": "b", "text": {"ru": "Потому что float не работает с +", "uz": "Chunki float + bilan ishlamaydi", "kaa": "Sebebi float + penen islemeydi"}},
+              {"id": "c", "text": {"ru": "Чтобы деньги отображались текстом", "uz": "Pul matn sifatida chiqishi uchun", "kaa": "Pul tekst bolıp shıǵıwı ushın"}},
+              {"id": "d", "text": {"ru": "Так требует input()", "uz": "input() shuni talab qiladi", "kaa": "input() sonı talap etedi"}}
+            ]
+          },
+          "correct_answer": {"option_id": "a"}
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Как правильно создавать Decimal для точных вычислений с дробью 0.1?",
+            "uz": "0.1 kasri bilan aniq hisoblar uchun Decimal ni qanday yaratish to'g'ri?",
+            "kaa": "0.1 bólshegi menen dál esaplawlar ushın Decimal dı qalay jaratıw durıs?"
+          },
+          "hint": {
+            "ru": "Передавайте значение в кавычках как строку.",
+            "uz": "Qiymatni qo'shtirnoq ichida matn sifatida bering.",
+            "kaa": "Mánisti tırnaqsha ishinde tekst sıpatında beriń."
+          },
+          "explanation": {
+            "ru": "Decimal(\"0.1\") передаёт точную строку, а Decimal(0.1) уже содержит неточность float.",
+            "uz": "Decimal(\"0.1\") aniq matnni uzatadi, Decimal(0.1) ga esa float xatoligi o'tib ketadi.",
+            "kaa": "Decimal(\"0.1\") dál tekstti beredi, Decimal(0.1) ge bolsa float qáteligi ótip ketedi."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "Decimal(0.1)", "uz": "Decimal(0.1)", "kaa": "Decimal(0.1)"}},
+              {"id": "b", "text": {"ru": "Decimal(\"0.1\")", "uz": "Decimal(\"0.1\")", "kaa": "Decimal(\"0.1\")"}},
+              {"id": "c", "text": {"ru": "int(0.1)", "uz": "int(0.1)", "kaa": "int(0.1)"}},
+              {"id": "d", "text": {"ru": "float(\"0.1\")", "uz": "float(\"0.1\")", "kaa": "float(\"0.1\")"}}
+            ]
+          },
+          "correct_answer": {"option_id": "b"}
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Из какого модуля импортируется класс Decimal?",
+            "uz": "Decimal klassi qaysi moduldan import qilinadi?",
+            "kaa": "Decimal klassı qaysı moduldan import etiledi?"
+          },
+          "hint": {
+            "ru": "Имя модуля пишется строчными буквами.",
+            "uz": "Modul nomi kichik harflar bilan yoziladi.",
+            "kaa": "Modul atı kishi háripler menen jazıladı."
+          },
+          "explanation": {
+            "ru": "from decimal import Decimal импортирует класс Decimal из модуля decimal.",
+            "uz": "from decimal import Decimal decimal modulidan Decimal ni yuklaydi.",
+            "kaa": "from decimal import Decimal decimal modulınan Decimal dı qosadı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "math", "uz": "math", "kaa": "math"}},
+              {"id": "b", "text": {"ru": "decimal", "uz": "decimal", "kaa": "decimal"}},
+              {"id": "c", "text": {"ru": "money", "uz": "money", "kaa": "money"}},
+              {"id": "d", "text": {"ru": "float", "uz": "float", "kaa": "float"}}
+            ]
+          },
+          "correct_answer": {"option_id": "b"}
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Decimal работает точно без двоичной погрешности.",
+            "uz": "Decimal ikkilik xatoliksiz aniq ishlaydi.",
+            "kaa": "Decimal ekilik qáteliksiz dál isleydi."
+          },
+          "explanation": {
+            "ru": "Decimal(\"0.1\") + Decimal(\"0.2\") точно равно Decimal(\"0.3\").",
+            "uz": "Decimal(\"0.1\") + Decimal(\"0.2\") aniq Decimal(\"0.3\") ga teng.",
+            "kaa": "Decimal(\"0.1\") + Decimal(\"0.2\") dál Decimal(\"0.3\") ke teń."
+          },
+          "code_snippet": {
+            "ru": "from decimal import Decimal\nprint(Decimal(\"0.1\") + Decimal(\"0.2\"))\nprint(Decimal(\"0.1\") + Decimal(\"0.2\") == Decimal(\"0.3\"))",
+            "uz": "from decimal import Decimal\nprint(Decimal(\"0.1\") + Decimal(\"0.2\"))\nprint(Decimal(\"0.1\") + Decimal(\"0.2\") == Decimal(\"0.3\"))",
+            "kaa": "from decimal import Decimal\nprint(Decimal(\"0.1\") + Decimal(\"0.2\"))\nprint(Decimal(\"0.1\") + Decimal(\"0.2\") == Decimal(\"0.3\"))"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["0.3\nTrue"]}
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что покажет вычисление в тийинах?",
+            "uz": "Tiyindagi hisoblash nimani ko'rsatadi?",
+            "kaa": "Tiyindegi esaplaw neni kórsetedi?"
+          },
+          "hint": {
+            "ru": "15 * 4 = 60, затем 60 / 100.",
+            "uz": "15 * 4 = 60, keyin 60 / 100.",
+            "kaa": "15 * 4 = 60, keyin 60 / 100."
+          },
+          "explanation": {
+            "ru": "60 / 100 равно 0.6.",
+            "uz": "60 / 100 -> 0.6 ga teng.",
+            "kaa": "60 / 100 -> 0.6 ge teń."
+          },
+          "code_snippet": {
+            "ru": "tsena_tiyin = 15\nitogo_tiyin = tsena_tiyin * 4\nprint(itogo_tiyin / 100)",
+            "uz": "narx_tiyin = 15\njami_tiyin = narx_tiyin * 4\nprint(jami_tiyin / 100)",
+            "kaa": "baha_tiyin = 15\njami_tiyin = baha_tiyin * 4\nprint(jami_tiyin / 100)"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["0.6"]}
+        },
+        {
+          "number": 6,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "19.95 * 2 = 39.90 точно в Decimal.",
+            "uz": "Decimal da 19.95 * 2 aniq 39.90 bo'ladi.",
+            "kaa": "Decimal da 19.95 * 2 dál 39.90 boladı."
+          },
+          "explanation": {
+            "ru": "Decimal сохраняет два знака: 39.90.",
+            "uz": "Decimal ikkita xonani saqlaydi: 39.90.",
+            "kaa": "Decimal eki xananı saqlaydı: 39.90."
+          },
+          "code_snippet": {
+            "ru": "from decimal import Decimal\nprint(Decimal(\"19.95\") * 2)",
+            "uz": "from decimal import Decimal\nprint(Decimal(\"19.95\") * 2)",
+            "kaa": "from decimal import Decimal\nprint(Decimal(\"19.95\") * 2)"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["39.90"]}
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните пропуск, чтобы импортировать класс Decimal из модуля decimal.",
+            "uz": "decimal modulidan Decimal klassini import qilish uchun bo'shliqni to'ldiring.",
+            "kaa": "decimal modulınan Decimal klassın import etiw ushın bos orındı toltırıń."
+          },
+          "hint": {
+            "ru": "Модуль называется decimal.",
+            "uz": "Modul decimal deb nomlanadi.",
+            "kaa": "Modul decimal dep ataladı."
+          },
+          "explanation": {
+            "ru": "from decimal import Decimal — стандартный импорт точной арифметики.",
+            "uz": "from decimal import Decimal — aniq arifmetikaning standart importi.",
+            "kaa": "from decimal import Decimal — dál arifmetikanıń standart importı."
+          },
+          "code_snippet": {
+            "ru": "from ___ import Decimal\nprint(Decimal(\"1.5\") + Decimal(\"2.5\"))",
+            "uz": "from ___ import Decimal\nprint(Decimal(\"1.5\") + Decimal(\"2.5\"))",
+            "kaa": "from ___ import Decimal\nprint(Decimal(\"1.5\") + Decimal(\"2.5\"))"
+          },
+          "options": {"blanks_count": 1},
+          "correct_answer": {"blanks": ["decimal"]}
+        },
+        {
+          "number": 8,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните два пропуска строками так, чтобы Decimal(\"0.2\") + Decimal(\"0.3\") дало ровно 0.5.",
+            "uz": "Decimal(\"0.2\") + Decimal(\"0.3\") aniq 0.5 chiqishi uchun ikkita bo'shliqni matn bilan to'ldiring.",
+            "kaa": "Decimal(\"0.2\") + Decimal(\"0.3\") dál 0.5 shıǵıwı ushın eki bos orındı tekst penen toltırıń."
+          },
+          "hint": {
+            "ru": "Передайте значения в кавычках: \"0.2\" и \"0.3\".",
+            "uz": "Qiymatlarni qo'shtirnoq ichida bering: \"0.2\" va \"0.3\".",
+            "kaa": "Mánislerdi tırnaqsha ishinde beriń: \"0.2\" hám \"0.3\"."
+          },
+          "explanation": {
+            "ru": "Строковые аргументы в Decimal гарантируют отсутствие float-погрешности.",
+            "uz": "Decimal dagi matnli argumentlar float xatoligi bo'lmasligini kafolatlaydi.",
+            "kaa": "Decimal daǵı tekstli argumentler float qáteligi bolmawın kepilleydi."
+          },
+          "code_snippet": {
+            "ru": "from decimal import Decimal\nprint(Decimal(___) + Decimal(___))",
+            "uz": "from decimal import Decimal\nprint(Decimal(___) + Decimal(___))",
+            "kaa": "from decimal import Decimal\nprint(Decimal(___) + Decimal(___))"
+          },
+          "options": {"blanks_count": 2},
+          "correct_answer": {
+            "blanks": [
+              ["\"0.2\"", "'0.2'"],
+              ["\"0.3\"", "'0.3'"]
+            ]
+          }
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Переведите расчёт из стартового кода в тийины (tsena_tiyin = 10, itogo_tiyin = tsena_tiyin * 3), выведите itogo_tiyin / 100 без погрешности float (0.3).",
+            "uz": "Boshlang'ich koddagi hisobni tiyinlarga o'tkazing (narx_tiyin = 10, jami_tiyin = narx_tiyin * 3), xatolarsiz jami_tiyin / 100 (0.3) ni chiqaring.",
+            "kaa": "Baslanǵısh kodtaǵı esaplawdı tiyinlerge ótkeriń (baha_tiyin = 10, jami_tiyin = baha_tiyin * 3), qáteliksiz jami_tiyin / 100 (0.3) dı shıǵarıń."
+          },
+          "hint": {
+            "ru": "Храните цену как целое число 10 и делите итог на 100 при выводе.",
+            "uz": "Narxni 10 butun son sifatida saqlang va chiqarishda 100 ga bo'ling.",
+            "kaa": "Bahanı 10 pútin san sıpatında saqlań hám shıǵarıwda 100 ge bóliń."
+          },
+          "explanation": {
+            "ru": "Расчёт в тийинах дал точные 0.3 вместо 0.30000000000000004.",
+            "uz": "Tiyinda hisoblash 0.30000000000000004 o'rniga aniq 0.3 berdi.",
+            "kaa": "Tiyinde esaplaw 0.30000000000000004 ornına dál 0.3 berdi."
+          },
+          "options": {
+            "starter_code": {
+              "ru": "tsena_tiyin = 10\n",
+              "uz": "narx_tiyin = 10\n",
+              "kaa": "baha_tiyin = 10\n"
+            }
+          },
+          "correct_answer": {
+            "expected_output": "0.3",
+            "by_lang": {
+              "ru": {
+                "expected_output": "0.3",
+                "test_code": "assert tsena_tiyin == 10 and itogo_tiyin == 30",
+                "required_patterns": ["itogo_tiyin\\s*=", "/\\s*100"]
+              },
+              "uz": {
+                "expected_output": "0.3",
+                "test_code": "assert narx_tiyin == 10 and jami_tiyin == 30",
+                "required_patterns": ["jami_tiyin\\s*=", "/\\s*100"]
+              },
+              "kaa": {
+                "expected_output": "0.3",
+                "test_code": "assert baha_tiyin == 10 and jami_tiyin == 30",
+                "required_patterns": ["jami_tiyin\\s*=", "/\\s*100"]
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "С помощью from decimal import Decimal создайте a = Decimal(\"0.1\") и b = Decimal(\"0.2\"). Выведите a + b и результат проверки a + b == Decimal(\"0.3\") на двух строках.",
+            "uz": "from decimal import Decimal yordamida a = Decimal(\"0.1\") va b = Decimal(\"0.2\") yarating. Ikki qatorda a + b va a + b == Decimal(\"0.3\") tekshiruvini chiqaring.",
+            "kaa": "from decimal import Decimal járdeminde a = Decimal(\"0.1\") hám b = Decimal(\"0.2\") jaratıń. Eki qatarda a + b hám a + b == Decimal(\"0.3\") tekseriwin shıǵarıń."
+          },
+          "hint": {
+            "ru": "Передавайте числа в Decimal в виде строк в кавычках.",
+            "uz": "Sonlarni Decimal ga qo'shtirnoq ichida matn ko'rinishida bering.",
+            "kaa": "Sanlardı Decimal ǵa tırnaqsha ishinde tekst túrinde beriń."
+          },
+          "explanation": {
+            "ru": "Браво! Вы освоили точные расчёты с Decimal.",
+            "uz": "Barakalla! Siz Decimal bilan aniq hisob-kitoblarni o'zlashtirdingiz.",
+            "kaa": "Bárekella! Siz Decimal menen dál esaplawlardı ózlestirdińiz."
+          },
+          "options": {
+            "starter_code": {
+              "ru": "from decimal import Decimal\n",
+              "uz": "from decimal import Decimal\n",
+              "kaa": "from decimal import Decimal\n"
+            }
+          },
+          "correct_answer": {
+            "expected_output": "0.3\nTrue",
+            "test_code": "assert isinstance(a, Decimal) and isinstance(b, Decimal) and a + b == Decimal('0.3')",
+            "required_patterns": ["from\\s+decimal\\s+import\\s+Decimal", "Decimal\\(\\s*[\"']0\\.1[\"']\\s*\\)", "Decimal\\(\\s*[\"']0\\.2[\"']\\s*\\)"]
+          }
+        }
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "number": 1,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Задание 1 из урока — «Калькулятор двух чисел»: запросите через input() два числа (могут быть дробными — используйте float(input())). Выведите их сумму, разность, произведение и частное (частное выведите с 2 знаками через :.2f). Для ввода 7.5 и 2:\nСумма: 9.5\nРазность: 5.5\nПроизведение: 15.0\nЧастное: 3.75",
+        "uz": "Darsdagi 1-topshiriq — «Ikki son kalkulyatori»: input() orqali ikkita son so'rang (kasr bo'lishi mumkin — float(input()) ishlating). Ularning yig'indisi, ayirmasi, ko'paytmasi va bo'linmasini (bo'linmani :.2f bilan 2 xona) chiqaring. 7.5 va 2 uchun:\nYig'indi: 9.5\nAyirma: 5.5\nKo'paytma: 15.0\nBo'linma: 3.75",
+        "kaa": "Sabaqtaǵı 1-tapsırma — «Eki san kalkulyatorı»: input() arqalı eki san sorań (bólshek bolıwı múmkin — float(input()) qollanıń). Olardıń qosındısın, ayırmasın, kóbeymesin hám bólindisin (bólindini :.2f penen 2 xana) shıǵarıń. 7.5 hám 2 ushın:\nQosındı: 9.5\nAyırma: 5.5\nKóbeyme: 15.0\nBólindi: 3.75"
+      },
+      "hint": {
+        "ru": "Считайте a = float(input(...)), b = float(input(...)) и используйте f\"Частное: {a / b:.2f}\".",
+        "uz": "a = float(input(...)), b = float(input(...)) deb o'qing va f\"Bo'linma: {a / b:.2f}\" dan foydalaning.",
+        "kaa": "a = float(input(...)), b = float(input(...)) dep oqıń hám f\"Bólindi: {a / b:.2f}\" nan paydalanıń."
+      },
+      "explanation": {
+        "ru": "Отлично! float(input()) и форматирование :.2f сработали точно.",
+        "uz": "Ajoyib! float(input()) va :.2f formatlash aniq ishladi.",
+        "kaa": "Ájayıp! float(input()) hám :.2f formatlaw dál isledi."
+      },
+      "options": {
+        "starter_code": {
+          "ru": "a = float(input(\"Первое число: \"))\nb = float(input(\"Второе число: \"))\n",
+          "uz": "a = float(input(\"Birinchi son: \"))\nb = float(input(\"Ikkinchi son: \"))\n",
+          "kaa": "a = float(input(\"Birinshi san: \"))\nb = float(input(\"Ekinshi san: \"))\n"
+        }
+      },
+      "correct_answer": {
+        "required_patterns": ["float\\s*\\(\\s*input", ":\\.2f"],
+        "by_lang": {
+          "ru": {
+            "mock_inputs": ["7.5", "2"],
+            "expected_output": "Сумма: 9.5\nРазность: 5.5\nПроизведение: 15.0\nЧастное: 3.75",
+            "test_code": "assert __input_calls__ >= 2 and abs(a - 7.5) < 1e-9 and abs(b - 2.0) < 1e-9"
+          },
+          "uz": {
+            "mock_inputs": ["7.5", "2"],
+            "expected_output": "Yig'indi: 9.5\nAyirma: 5.5\nKo'paytma: 15.0\nBo'linma: 3.75",
+            "test_code": "assert __input_calls__ >= 2 and abs(a - 7.5) < 1e-9 and abs(b - 2.0) < 1e-9"
+          },
+          "kaa": {
+            "mock_inputs": ["7.5", "2"],
+            "expected_output": "Qosındı: 9.5\nAyırma: 5.5\nKóbeyme: 15.0\nBólindi: 3.75",
+            "test_code": "assert __input_calls__ >= 2 and abs(a - 7.5) < 1e-9 and abs(b - 2.0) < 1e-9"
+          }
+        }
+      }
+    },
+    {
+      "number": 2,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Задание 2 из урока — «Чек магазина»: запросите название товара (nazvanie), цену (tsena, float) и количество (kolichestvo, int). Вычислите itogo = tsena * kolichestvo, выведите линию \"-\" * 25, товар и итог с разделителем тысяч и 2 знаками (:,.2f). Для ввода Ручка, 2500.5, 12:\n-------------------------\nТовар: Ручка\nИтого: 30,006.00 сум",
+        "uz": "Darsdagi 2-topshiriq — «Do'kon cheki»: mahsulot nomi (nomi), narxi (narxi, float) va sonini (soni, int) so'rang. jami = narxi * soni ni hisoblang, \"-\" * 25 chizig'i, mahsulot va jami summani mingliklar va 2 xona (:,.2f) bilan chiqaring. Qalam, 2500.5, 12 uchun:\n-------------------------\nMahsulot: Qalam\nJami: 30,006.00 so'm",
+        "kaa": "Sabaqtaǵı 2-tapsırma — «Dúkan chegi»: ónimniń atın (ati), bahasın (bahasi, float) hám sanın (sani, int) sorań. jami = bahasi * sani nı esaplań, \"-\" * 25 sızıǵı, ónim hám jámi summanı mıń xanaları hám 2 xana (:,.2f) menen shıǵarıń. Qalam, 2500.5, 12 ushın:\n-------------------------\nÓnim: Qalam\nJámi: 30,006.00 som"
+      },
+      "hint": {
+        "ru": "Используйте float(input()) для цены, int(input()) для количества и f\"Итого: {itogo:,.2f} сум\".",
+        "uz": "Narx uchun float(input()), soni uchun int(input()) va f\"Jami: {jami:,.2f} so'm\" yozing.",
+        "kaa": "Baha ushın float(input()), sanı ushın int(input()) hám f\"Jámi: {jami:,.2f} som\" jazıń."
+      },
+      "explanation": {
+        "ru": "Браво! Чек магазина оформлен точно по формату :,.2f.",
+        "uz": "Barakalla! Do'kon cheki :,.2f formatida aniq chiqarildi.",
+        "kaa": "Bárekella! Dúkan chegi :,.2f formatında dál shıǵarıldı."
+      },
+      "options": {
+        "starter_code": {
+          "ru": "nazvanie = input(\"Название товара: \")\ntsena = float(input(\"Цена: \"))\nkolichestvo = int(input(\"Количество: \"))\n",
+          "uz": "nomi = input(\"Mahsulot nomi: \")\nnarxi = float(input(\"Narxi: \"))\nsoni = int(input(\"Soni: \"))\n",
+          "kaa": "ati = input(\"Ónim atı: \")\nbahasi = float(input(\"Bahası: \"))\nsani = int(input(\"Sanı: \"))\n"
+        }
+      },
+      "correct_answer": {
+        "required_patterns": ["float\\s*\\(\\s*input", "int\\s*\\(\\s*input", ":,\\.2f"],
+        "by_lang": {
+          "ru": {
+            "mock_inputs": ["Ручка", "2500.5", "12"],
+            "expected_output": "-------------------------\nТовар: Ручка\nИтого: 30,006.00 сум",
+            "test_code": "assert __input_calls__ >= 3 and nazvanie == 'Ручка' and abs(itogo - 30006.0) < 1e-6"
+          },
+          "uz": {
+            "mock_inputs": ["Qalam", "2500.5", "12"],
+            "expected_output": "-------------------------\nMahsulot: Qalam\nJami: 30,006.00 so'm",
+            "test_code": "assert __input_calls__ >= 3 and nomi == 'Qalam' and abs(jami - 30006.0) < 1e-6"
+          },
+          "kaa": {
+            "mock_inputs": ["Qalam", "2500.5", "12"],
+            "expected_output": "-------------------------\nÓnim: Qalam\nJámi: 30,006.00 som",
+            "test_code": "assert __input_calls__ >= 3 and ati == 'Qalam' and abs(jami - 30006.0) < 1e-6"
+          }
+        }
+      }
+    },
+    {
+      "number": 3,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Задание 3 из урока — «Найди ошибку»: стартовый код не работает из-за неверных типов. Объясните причину ошибки в комментарии #, преобразуйте ввод через float(input()), вычислите ploshchad = dlina * shirina и выведите для ввода 4.5 и 3.2 ровно: `Площадь: 14.40 м2`.",
+        "uz": "Darsdagi 3-topshiriq — «Xatoni top»: boshlang'ich kod noto'g'ri turlar tufayli ishlamaydi. Xato sababini # izohida tushuntiring, kiritishni float(input()) ga o'zgartiring, maydon = uzunlik * eni ni hisoblang va 4.5 hamda 3.2 uchun chiqaring: `Maydoni: 14.40 m2`.",
+        "kaa": "Sabaqtaǵı 3-tapsırma — «Qáteni tap»: baslanǵısh kod qáte túrler sebepli islemeydi. Qáte sebebin # kommentariyasında túsindiriń, kirgiziwdi float(input()) qa ózgertiń, maydan = uzinliq * eni ni esaplań hám 4.5 penen 3.2 ushın shıǵarıń: `Maydanı: 14.40 m2`."
+      },
+      "hint": {
+        "ru": "Обе переменные из input() были строками (str), поэтому их нельзя умножать друг на друга и нельзя прибавлять число через +. Используйте float(input()) и f\"Площадь: {ploshchad:.2f} м2\".",
+        "uz": "input() dan kelgan ikkala o'zgaruvchi matn (str) edi, shuning uchun ko'paytirib va + bilan qo'shib bo'lmasdi. float(input()) va f\"Maydoni: {maydon:.2f} m2\" ishlating.",
+        "kaa": "input() tan kelgen eki ózgeriwshi de tekst (str) edi, sonlıqtan kóbeytip hám + penen qosıp bolmastı. float(input()) hám f\"Maydanı: {maydan:.2f} m2\" qollanıń."
+      },
+      "explanation": {
+        "ru": "Вы нашли и исправили ошибки str*str и str+float, применив float(input()) и f-string.",
+        "uz": "Siz str*str va str+float xatolarini topib, float(input()) hamda f-string bilan tuzatdingiz.",
+        "kaa": "Siz str*str hám str+float qátelerin tawıp, float(input()) hám f-string penen dúzettińiz."
+      },
+      "options": {
+        "starter_code": {
+          "ru": "# Объясните ошибку здесь:\ndlina = input(\"Длина комнаты (м): \")\nshirina = input(\"Ширина комнаты (м): \")\nploshchad = dlina * shirina\nprint(\"Площадь: \" + ploshchad + \" м2\")\n",
+          "uz": "# Xato sababini shu yerga yozing:\nuzunlik = input(\"Xona uzunligi (m): \")\neni = input(\"Xona eni (m): \")\nmaydon = uzunlik * eni\nprint(\"Maydoni: \" + maydon + \" m2\")\n",
+          "kaa": "# Qáte sebebin usı jerge jazıń:\nuzinliq = input(\"Bólmeniń uzınlıǵı (m): \")\neni = input(\"Bólmeniń eni (m): \")\nmaydan = uzinliq * eni\nprint(\"Maydanı: \" + maydan + \" m2\")\n"
+        }
+      },
+      "correct_answer": {
+        "required_patterns": ["#", "float\\s*\\(\\s*input", ":\\.2f"],
+        "by_lang": {
+          "ru": {
+            "mock_inputs": ["4.5", "3.2"],
+            "expected_output": "Площадь: 14.40 м2",
+            "test_code": "assert __input_calls__ >= 2 and abs(ploshchad - 14.4) < 1e-6"
+          },
+          "uz": {
+            "mock_inputs": ["4.5", "3.2"],
+            "expected_output": "Maydoni: 14.40 m2",
+            "test_code": "assert __input_calls__ >= 2 and abs(maydon - 14.4) < 1e-6"
+          },
+          "kaa": {
+            "mock_inputs": ["4.5", "3.2"],
+            "expected_output": "Maydanı: 14.40 m2",
+            "test_code": "assert __input_calls__ >= 2 and abs(maydan - 14.4) < 1e-6"
+          }
+        }
+      }
+    },
+    {
+      "number": 4,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Задание 4 — «Калькулятор среднего балла»: запросите имя (imya) и три оценки (ball_1, ball_2, ball_3 через float(input())). Вычислите sredniy = (ball_1 + ball_2 + ball_3) / 3 и выведите для ввода `Айбек`, `87`, `92.5`, `78`:\n-------------------------\nУченик: Айбек\nСредний балл: 85.83\nОкруглённый: 86",
+        "uz": "4-topshiriq — «O'rtacha ball kalkulyatori»: ism (ism) va uchta bahoni (ball_1, ball_2, ball_3 ni float(input()) bilan) so'rang. ortacha = (ball_1 + ball_2 + ball_3) / 3 ni hisoblang va `Oybek`, `87`, `92.5`, `78` uchun chiqaring:\n-------------------------\nO'quvchi: Oybek\nO'rtacha ball: 85.83\nYaxlitlangan: 86",
+        "kaa": "4-tapsırma — «Ortasha ball kalkulyatorı»: atıńızdı (ati) hám úsh balldı (ball_1, ball_2, ball_3 tı float(input()) penen) sorań. ortasha = (ball_1 + ball_2 + ball_3) / 3 tı esaplań hám `Aybek`, `87`, `92.5`, `78` ushın shıǵarıń:\n-------------------------\nOqıwshı: Aybek\nOrtasha ball: 85.83\nDóńgelekengen: 86"
+      },
+      "hint": {
+        "ru": "Для 85.83 используйте :.2f, а для 86 — round(sredniy).",
+        "uz": "85.83 uchun :.2f, 86 uchun esa round(ortacha) ishlating.",
+        "kaa": "85.83 ushın :.2f, 86 ushın bolsa round(ortasha) qollanıń."
+      },
+      "explanation": {
+        "ru": "Вы соединили float(input()), :.2f и round() в одном мини-проекте!",
+        "uz": "Siz float(input()), :.2f va round() ni bitta kichik loyihada birlashtirdingiz!",
+        "kaa": "Siz float(input()), :.2f hám round() tı bir kishi joybarda birlestirdińiz!"
+      },
+      "options": {
+        "starter_code": {
+          "ru": "imya = input(\"Имя: \")\nball_1 = float(input(\"Математика: \"))\nball_2 = float(input(\"Физика: \"))\nball_3 = float(input(\"Информатика: \"))\n",
+          "uz": "ism = input(\"Ismingiz: \")\nball_1 = float(input(\"Matematika: \"))\nball_2 = float(input(\"Fizika: \"))\nball_3 = float(input(\"Informatika: \"))\n",
+          "kaa": "ati = input(\"Atıńız: \")\nball_1 = float(input(\"Matematika: \"))\nball_2 = float(input(\"Fizika: \"))\nball_3 = float(input(\"Informatika: \"))\n"
+        }
+      },
+      "correct_answer": {
+        "required_patterns": ["float\\s*\\(\\s*input", ":\\.2f", "round\\("],
+        "by_lang": {
+          "ru": {
+            "mock_inputs": ["Айбек", "87", "92.5", "78"],
+            "expected_output": "-------------------------\nУченик: Айбек\nСредний балл: 85.83\nОкруглённый: 86",
+            "test_code": "assert __input_calls__ >= 4 and abs(sredniy - 85.83333333333333) < 1e-6"
+          },
+          "uz": {
+            "mock_inputs": ["Oybek", "87", "92.5", "78"],
+            "expected_output": "-------------------------\nO'quvchi: Oybek\nO'rtacha ball: 85.83\nYaxlitlangan: 86",
+            "test_code": "assert __input_calls__ >= 4 and abs(ortacha - 85.83333333333333) < 1e-6"
+          },
+          "kaa": {
+            "mock_inputs": ["Aybek", "87", "92.5", "78"],
+            "expected_output": "-------------------------\nOqıwshı: Aybek\nOrtasha ball: 85.83\nDóńgelekengen: 86",
+            "test_code": "assert __input_calls__ >= 4 and abs(ortasha - 85.83333333333333) < 1e-6"
+          }
+        }
+      }
+    },
+    {
+      "number": 5,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Задание 5 — «Точный финансовый расчёт с Decimal»: импортируйте Decimal из decimal, создайте a = Decimal(\"0.1\"), b = Decimal(\"0.2\"), tsena = Decimal(\"19.99\") и выведите в 3 строках: 1) a + b, 2) результат сравнения a + b == Decimal(\"0.3\"), 3) tsena * 3.",
+        "uz": "5-topshiriq — «Decimal bilan aniq moliyaviy hisob»: decimal dan Decimal ni import qiling, a = Decimal(\"0.1\"), b = Decimal(\"0.2\"), narx = Decimal(\"19.99\") yarating va 3 qatorda chiqaring: 1) a + b, 2) a + b == Decimal(\"0.3\"), 3) narx * 3.",
+        "kaa": "5-tapsırma — «Decimal menen dál finanslıq esap»: decimal dan Decimal dı import etiń, a = Decimal(\"0.1\"), b = Decimal(\"0.2\"), baha = Decimal(\"19.99\") jaratıń hám 3 qatarda shıǵarıń: 1) a + b, 2) a + b == Decimal(\"0.3\"), 3) baha * 3."
+      },
+      "hint": {
+        "ru": "Не забудьте передавать числа в Decimal в виде строк в кавычках.",
+        "uz": "Sonlarni Decimal ga qo'shtirnoq ichida matn sifatida berishni unutmang.",
+        "kaa": "Sanlardı Decimal ǵa tırnaqsha ishinde tekst sıpatında beriwdi umıtpań."
+      },
+      "explanation": {
+        "ru": "Поздравляем! Вы полностью прошли Тему №3 и умеете избегать потери данных в Python!",
+        "uz": "Tabriklaymiz! Siz 3-mavzuni to'liq yakunladingiz va Python'da ma'lumot yo'qolishining oldini olishni o'rgandingiz!",
+        "kaa": "Qutlıqlaymız! Siz 3-temani tolıq juwmaqladıńız hám Pythonda maǵlıwmat joǵalıwınıń aldın alıwdı úyrendińiz!"
+      },
+      "options": {
+        "starter_code": {
+          "ru": "from decimal import Decimal\na = \nb = \ntsena = \n",
+          "uz": "from decimal import Decimal\na = \nb = \nnarx = \n",
+          "kaa": "from decimal import Decimal\na = \nb = \nbaha = \n"
+        }
+      },
+      "correct_answer": {
+        "expected_output": "0.3\nTrue\n59.97",
+        "required_patterns": ["from\\s+decimal\\s+import\\s+Decimal", "Decimal\\(\\s*[\"']0\\.1[\"']\\s*\\)", "Decimal\\(\\s*[\"']0\\.2[\"']\\s*\\)", "Decimal\\(\\s*[\"']19\\.99[\"']\\s*\\)"],
+        "by_lang": {
+          "ru": {
+            "expected_output": "0.3\nTrue\n59.97",
+            "test_code": "assert isinstance(a, Decimal) and isinstance(b, Decimal) and isinstance(tsena, Decimal) and tsena * 3 == Decimal('59.97')"
+          },
+          "uz": {
+            "expected_output": "0.3\nTrue\n59.97",
+            "test_code": "assert isinstance(a, Decimal) and isinstance(b, Decimal) and isinstance(narx, Decimal) and narx * 3 == Decimal('59.97')"
+          },
+          "kaa": {
+            "expected_output": "0.3\nTrue\n59.97",
+            "test_code": "assert isinstance(a, Decimal) and isinstance(b, Decimal) and isinstance(baha, Decimal) and baha * 3 == Decimal('59.97')"
+          }
+        }
+      }
+    }
+  ]
+}

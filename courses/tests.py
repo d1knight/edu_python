@@ -569,3 +569,54 @@ class CoursePlatformTests(TestCase):
             _normalize_ignore_spaces('45 67'),
             _normalize_ignore_spaces('456 7'),
         )
+
+    def test_load_topic_03_and_localized_variables(self):
+        topic2_path = Path(settings.BASE_DIR) / 'data' / 'topics' / 'topic_02.json'
+        topic3_path = Path(settings.BASE_DIR) / 'data' / 'topics' / 'topic_03.json'
+        call_command('load_topic', str(topic2_path))
+        call_command('load_topic', str(topic3_path))
+
+        t1 = Topic.objects.get(number=1)
+        t2 = Topic.objects.get(number=2)
+        t3 = Topic.objects.get(number=3)
+        self.assertEqual(t1.stages.count(), 7)
+        self.assertEqual(t2.stages.count(), 6)
+        self.assertEqual(t3.title_ru, 'Преобразование типов и предотвращение потери данных')
+        self.assertEqual(t3.title_uz, "Tur o'zgartirish va ma'lumot yo'qolishining oldini olish")
+        self.assertEqual(t3.title_kaa, 'Túr ózgertiw hám maǵlıwmat joǵalıwınıń aldın alıw')
+        self.assertEqual(t3.stages.count(), 6)
+        self.assertEqual(StageTask.objects.filter(stage__topic=t3).count(), 60)
+        self.assertEqual(t3.homework_tasks.count(), 5)
+
+        self.student.has_full_access = True
+        self.student.save()
+        for t in (t1, t2):
+            for task in StageTask.objects.filter(stage__topic=t):
+                UserStageTaskProgress.objects.create(user=self.student, task=task, is_completed=True, attempts=1)
+            for hw in HomeworkTask.objects.filter(topic=t):
+                UserHomeworkTaskProgress.objects.create(user=self.student, task=hw, is_completed=True, attempts=1)
+
+        # Unlock Topic 3 Stage 5 by completing Stages 1..4 of Topic 3
+        for st_num in range(1, 5):
+            for task in t3.stages.get(number=st_num).tasks.all():
+                UserStageTaskProgress.objects.create(user=self.student, task=task, is_completed=True, attempts=1)
+
+        set_lang_url = reverse('set_language')
+        stage5_url = reverse('courses:stage_detail', args=[3, 5])
+
+        self.client.post(set_lang_url, {'lang': 'ru', 'next': stage5_url})
+        resp_ru = self.client.get(stage5_url)
+        self.assertEqual(resp_ru.status_code, 200)
+        self.assertContains(resp_ru, 'zarplata = 1234567.891')
+        self.assertNotContains(resp_ru, 'ortasha')
+
+        self.client.post(set_lang_url, {'lang': 'uz', 'next': stage5_url})
+        resp_uz = self.client.get(stage5_url)
+        self.assertEqual(resp_uz.status_code, 200)
+        self.assertContains(resp_uz, 'oylik = 1234567.891')
+        self.assertNotContains(resp_uz, 'ortasha')
+
+        self.client.post(set_lang_url, {'lang': 'kaa', 'next': stage5_url})
+        resp_kaa = self.client.get(stage5_url)
+        self.assertEqual(resp_kaa.status_code, 200)
+        self.assertContains(resp_kaa, 'ayliq = 1234567.891')
