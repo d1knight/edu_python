@@ -247,8 +247,9 @@ class UserAdmin(BaseUserAdmin):
         else:
             return JsonResponse({'ok': False, 'error': 'Unknown mode'}, status=400)
 
+        approved_now = 0
         if granted:
-            AccessRequest.objects.filter(
+            approved_now = AccessRequest.objects.filter(
                 user=user,
                 status=AccessRequest.STATUS_PENDING,
             ).update(
@@ -265,6 +266,7 @@ class UserAdmin(BaseUserAdmin):
             'allowed_topic_ids': allowed_ids,
             'summary_text': summary_text,
             'badge_class': badge_class,
+            'request_approved': approved_now > 0 or bool(granted),
         })
 
     @admin.display(description='ФИО')
@@ -540,7 +542,7 @@ class AccessRequestAdmin(admin.ModelAdmin):
     def message_display(self, obj: AccessRequest) -> str:
         return obj.message or format_html('<span class="text-muted">—</span>')
 
-    @admin.display(description='Решение')
+    @admin.display(description='Доступ и решение')
     def quick_actions_display(self, obj: AccessRequest) -> str:
         topics = getattr(self, '_cached_topics', None)
         if topics is None:
@@ -564,34 +566,52 @@ class AccessRequestAdmin(admin.ModelAdmin):
                 f'<script id="topic-access-catalog" type="application/json">{catalog_json}</script>'
             )
 
+        summary_text, badge_class, allowed_ids = UserAdmin._summarize_user_access(obj.user, topics)
+        toggle_url = reverse('admin:accounts_user_toggle_access', args=[obj.user_id])
+
+        reject_btn = ''
         if obj.status == AccessRequest.STATUS_PENDING:
             decide_url = reverse('admin:accounts_accessrequest_decide', args=[obj.pk])
-            _, _, allowed_ids = UserAdmin._summarize_user_access(obj.user, topics)
-            return format_html(
-                '{}'
-                '<div class="ar-actions-wrap" data-request-id="{}">'
-                '<button type="button" class="ar-decide-btn ar-btn-approve" data-decision="approve_full" data-decide-url="{}">✓ Полный доступ</button>'
-                '<button type="button" class="ar-open-selective-btn ar-btn-range" '
-                'data-request-id="{}" '
-                'data-user-name="{}" '
-                'data-user-phone="{}" '
-                'data-decide-url="{}" '
-                'data-allowed-ids="{}">✓ Выборочный</button>'
-                '<button type="button" class="ar-decide-btn ar-btn-reject" data-decision="reject" data-decide-url="{}">✕ Отказать</button>'
-                '</div>',
-                catalog_html,
-                obj.pk,
-                decide_url,
-                obj.pk,
-                obj.user.get_full_name(),
-                obj.user.phone,
-                decide_url,
-                json.dumps(allowed_ids),
+            reject_btn = format_html(
+                '<button type="button" class="ar-decide-btn ar-btn-reject" '
+                'data-decision="reject" data-decide-url="{}">✕ Отказать</button>',
                 decide_url,
             )
-        reviewer = obj.reviewed_by.get_full_name() if obj.reviewed_by else 'Админ'
-        comment_part = f' • {obj.admin_comment}' if obj.admin_comment else ''
-        return format_html('{}<span class="text-muted small">{}{}</span>', catalog_html, reviewer, comment_part)
+
+        comment_html = ''
+        if obj.status == AccessRequest.STATUS_REJECTED and obj.admin_comment:
+            comment_html = format_html(
+                '<div class="text-muted small" style="margin-top:0.2rem;">{}</div>',
+                obj.admin_comment,
+            )
+
+        return format_html(
+            '{}'
+            '<div class="topic-access-cell ar-actions-wrap" data-user-id="{}" data-request-id="{}">'
+            '<span class="topic-access-badge {}">{}</span>'
+            '<button type="button" class="topic-access-open-btn" '
+            'data-user-id="{}" '
+            'data-user-name="{}" '
+            'data-user-phone="{}" '
+            'data-toggle-url="{}" '
+            'data-has-full="{}" '
+            'data-allowed-ids="{}">Настроить</button>'
+            '{}'
+            '</div>{}',
+            catalog_html,
+            obj.user_id,
+            obj.pk,
+            badge_class,
+            summary_text,
+            obj.user_id,
+            obj.user.get_full_name(),
+            obj.user.phone,
+            toggle_url,
+            '1' if obj.user.has_full_access else '0',
+            json.dumps(allowed_ids),
+            reject_btn,
+            comment_html,
+        )
 
     @admin.action(description='Одобрить (Полный доступ)')
     def approve_full_access(self, request, queryset):

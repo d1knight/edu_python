@@ -211,6 +211,17 @@
       badge.classList.remove('is-full', 'is-partial', 'is-none');
       if (data.badge_class) badge.classList.add(data.badge_class);
     }
+    if (data.request_approved && cell) {
+      const row = cell.closest('tr');
+      const statusBadge = row ? row.querySelector('.ar-status-badge') : null;
+      if (statusBadge && statusBadge.classList.contains('is-pending')) {
+        statusBadge.textContent = 'Одобрена';
+        statusBadge.classList.remove('is-pending', 'is-rejected');
+        statusBadge.classList.add('is-approved');
+      }
+      const rejectBtn = cell.querySelector('.ar-btn-reject');
+      if (rejectBtn) rejectBtn.remove();
+    }
   }
 
   async function sendToggle(payload) {
@@ -317,221 +328,12 @@
       return;
     }
 
-    const selectiveBtn = event.target.closest('.ar-open-selective-btn');
-    if (selectiveBtn) {
-      event.preventDefault();
-      openSelectiveModal(selectiveBtn);
-      return;
-    }
-
     const decideBtn = event.target.closest('.ar-decide-btn');
     if (decideBtn && arWrap) {
       event.preventDefault();
       handleAccessRequestDecision(arWrap, decideBtn);
     }
   });
-
-  let selectiveModalEl = null;
-  let activeSelectiveBtn = null;
-
-  function ensureSelectiveModal() {
-    if (selectiveModalEl) return selectiveModalEl;
-
-    const backdrop = document.createElement('div');
-    backdrop.id = 'ar-selective-modal';
-    backdrop.className = 'ta-modal-backdrop';
-    backdrop.hidden = true;
-    backdrop.innerHTML = [
-      '<div class="ta-modal" role="dialog" aria-modal="true" aria-labelledby="ar-sel-title">',
-      '  <div class="ta-modal-header">',
-      '    <div>',
-      '      <h4 id="ar-sel-title" class="ta-title"></h4>',
-      '      <div class="ta-subtitle"></div>',
-      '    </div>',
-      '    <button type="button" class="ta-close-x" aria-label="Закрыть">&times;</button>',
-      '  </div>',
-      '  <div class="ta-controls">',
-      '    <div class="ta-range-row">',
-      '      <span class="ta-range-label">Отметить темы 1 –</span>',
-      '      <input type="number" min="1" class="ta-range-input ar-sel-range-input" placeholder="N">',
-      '      <button type="button" class="ta-btn ta-btn-primary ar-sel-mark-range">Отметить</button>',
-      '      <button type="button" class="ta-btn ta-btn-danger ar-sel-clear">Снять все</button>',
-      '    </div>',
-      '    <input type="search" class="ta-search ar-sel-search" placeholder="Поиск темы по номеру или названию...">',
-      '  </div>',
-      '  <div class="ta-topic-list ar-sel-topic-list"></div>',
-      '  <div class="ta-modal-footer">',
-      '    <span class="ta-counter ar-sel-counter"></span>',
-      '    <span class="ta-status ar-sel-status" aria-live="polite"></span>',
-      '    <button type="button" class="ta-btn ta-btn-danger ar-sel-cancel">Отмена</button>',
-      '    <button type="button" class="ta-btn ar-btn-approve ar-sel-confirm">✓ Выдать доступ и одобрить</button>',
-      '  </div>',
-      '</div>',
-    ].join('');
-
-    document.body.appendChild(backdrop);
-
-    function updateCounter() {
-      const total = backdrop.querySelectorAll('.ar-sel-checkbox').length;
-      const checked = backdrop.querySelectorAll('.ar-sel-checkbox:checked').length;
-      backdrop.querySelector('.ar-sel-counter').textContent = `Выбрано: ${checked} / ${total}`;
-    }
-
-    function setModalError(msg) {
-      const st = backdrop.querySelector('.ar-sel-status');
-      if (!st) return;
-      st.textContent = msg;
-      st.classList.remove('is-ok', 'is-err', 'is-visible');
-      if (msg) {
-        st.classList.add('is-err', 'is-visible');
-      }
-    }
-
-    backdrop.addEventListener('click', (event) => {
-      if (event.target === backdrop) closeSelectiveModal();
-    });
-    backdrop.querySelector('.ta-close-x').addEventListener('click', closeSelectiveModal);
-    backdrop.querySelector('.ar-sel-cancel').addEventListener('click', closeSelectiveModal);
-
-    backdrop.querySelector('.ar-sel-search').addEventListener('input', (event) => {
-      const q = (event.target.value || '').trim().toLowerCase();
-      backdrop.querySelectorAll('.ar-sel-topic-list .ta-topic-item').forEach((item) => {
-        const hay = (item.dataset.searchText || '').toLowerCase();
-        item.style.display = !q || hay.includes(q) ? 'flex' : 'none';
-      });
-    });
-
-    backdrop.querySelector('.ar-sel-topic-list').addEventListener('change', () => {
-      setModalError('');
-      updateCounter();
-    });
-
-    backdrop.querySelector('.ar-sel-mark-range').addEventListener('click', () => {
-      const input = backdrop.querySelector('.ar-sel-range-input');
-      const upto = parseInt(input.value, 10);
-      if (!upto || upto < 1) {
-        input.focus();
-        setModalError('Укажите номер ≥ 1');
-        return;
-      }
-      backdrop.querySelectorAll('.ar-sel-checkbox').forEach((cb) => {
-        cb.checked = Number(cb.dataset.topicNumber) <= upto;
-      });
-      setModalError('');
-      updateCounter();
-    });
-
-    backdrop.querySelector('.ar-sel-clear').addEventListener('click', () => {
-      backdrop.querySelectorAll('.ar-sel-checkbox').forEach((cb) => {
-        cb.checked = false;
-      });
-      setModalError('');
-      updateCounter();
-    });
-
-    backdrop.querySelector('.ar-sel-confirm').addEventListener('click', async () => {
-      if (!activeSelectiveBtn) return;
-      const selectedIds = Array.from(backdrop.querySelectorAll('.ar-sel-checkbox:checked'))
-        .map((cb) => Number(cb.dataset.topicId));
-      if (!selectedIds.length) {
-        setModalError('Выберите хотя бы 1 тему');
-        return;
-      }
-
-      const confirmBtn = backdrop.querySelector('.ar-sel-confirm');
-      confirmBtn.disabled = true;
-      try {
-        const response = await fetch(activeSelectiveBtn.dataset.decideUrl, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'X-CSRFToken': getCsrfToken(),
-          },
-          body: JSON.stringify({ decision: 'approve_selected', topic_ids: selectedIds }),
-        });
-        const data = await response.json();
-        if (!response.ok || !data.ok) {
-          throw new Error(data.error || 'Ошибка сохранения');
-        }
-        applyDecisionToRow(activeSelectiveBtn.closest('.ar-actions-wrap'), data);
-        confirmBtn.disabled = false;
-        closeSelectiveModal();
-      } catch (err) {
-        confirmBtn.disabled = false;
-        setModalError(err.message || 'Ошибка!');
-      }
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && selectiveModalEl && !selectiveModalEl.hidden) {
-        closeSelectiveModal();
-      }
-    });
-
-    selectiveModalEl = backdrop;
-    selectiveModalEl._updateCounter = updateCounter;
-    selectiveModalEl._setModalError = setModalError;
-    return selectiveModalEl;
-  }
-
-  function openSelectiveModal(btn) {
-    activeSelectiveBtn = btn;
-    const modal = ensureSelectiveModal();
-    const topics = getCatalog();
-
-    modal.querySelector('.ta-title').textContent = btn.dataset.userName || 'Студент';
-    modal.querySelector('.ta-subtitle').textContent = btn.dataset.userPhone || '';
-    const rangeInput = modal.querySelector('.ar-sel-range-input');
-    rangeInput.max = topics.length || '';
-    rangeInput.value = '';
-    modal.querySelector('.ar-sel-search').value = '';
-    modal._setModalError('');
-
-    let preselected = [];
-    try {
-      preselected = JSON.parse(btn.dataset.allowedIds || '[]').map(Number);
-    } catch (_e) {
-      preselected = [];
-    }
-    const preSet = new Set(preselected);
-
-    const listEl = modal.querySelector('.ar-sel-topic-list');
-    listEl.innerHTML = '';
-    if (!topics.length) {
-      listEl.innerHTML = '<div class="ta-empty">Темы курса ещё не загружены.</div>';
-    } else {
-      topics.forEach((topic) => {
-        const label = document.createElement('label');
-        label.className = 'ta-topic-item';
-        label.dataset.searchText = `${topic.number} ${topic.title}`;
-
-        const cb = document.createElement('input');
-        cb.type = 'checkbox';
-        cb.className = 'ta-topic-checkbox ar-sel-checkbox';
-        cb.dataset.topicId = String(topic.id);
-        cb.dataset.topicNumber = String(topic.number);
-        cb.checked = preSet.has(Number(topic.id));
-
-        const span = document.createElement('span');
-        span.textContent = topic.title;
-
-        label.appendChild(cb);
-        label.appendChild(span);
-        listEl.appendChild(label);
-      });
-    }
-
-    modal._updateCounter();
-    modal.hidden = false;
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeSelectiveModal() {
-    if (!selectiveModalEl) return;
-    selectiveModalEl.hidden = true;
-    document.body.style.overflow = '';
-    activeSelectiveBtn = null;
-  }
 
   function applyDecisionToRow(wrap, data) {
     if (!wrap) return;
@@ -543,10 +345,9 @@
       if (data.badge_class) badge.classList.add(data.badge_class);
     }
 
-    const noteEl = document.createElement('span');
-    noteEl.className = 'text-muted small font-weight-bold';
-    noteEl.textContent = data.summary_note || 'Готово';
-    wrap.replaceWith(noteEl);
+    const rejectBtn = wrap.querySelector('.ar-btn-reject');
+    if (rejectBtn) rejectBtn.remove();
+
     if (window.refreshAccessRequestNotifications) {
       window.refreshAccessRequestNotifications();
     }
@@ -564,11 +365,7 @@
       payload.admin_comment = reason;
     }
 
-    const buttons = wrap.querySelectorAll('button, input');
-    buttons.forEach((el) => {
-      el.disabled = true;
-    });
-
+    btn.disabled = true;
     try {
       const response = await fetch(url, {
         method: 'POST',
@@ -584,9 +381,7 @@
       }
       applyDecisionToRow(wrap, data);
     } catch (_err) {
-      buttons.forEach((el) => {
-        el.disabled = false;
-      });
+      btn.disabled = false;
       window.alert('Не удалось сохранить решение по заявке.');
     }
   }

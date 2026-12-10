@@ -257,7 +257,9 @@ class AccountsTests(TestCase):
         ar_list_resp = admin_client.get(reverse('admin:accounts_accessrequest_changelist'))
         self.assertEqual(ar_list_resp.status_code, 200)
         self.assertContains(ar_list_resp, 'Kamol Umarov')
-        self.assertContains(ar_list_resp, 'ar-open-selective-btn')
+        self.assertContains(ar_list_resp, 'topic-access-open-btn')
+        self.assertContains(ar_list_resp, 'topic-access-badge')
+        self.assertContains(ar_list_resp, 'ar-btn-reject')
         self.assertContains(ar_list_resp, 'topic-access-catalog')
 
         # Non-staff student cannot call decide endpoint
@@ -311,11 +313,12 @@ class AccountsTests(TestCase):
             {'message': 'Откройте остальные темы', 'next': '/topics/2/'},
         )
         self.assertEqual(admin_client.get(summary_url).json()['count'], 1)
-        admin_client.post(
+        toggle_resp = admin_client.post(
             reverse('admin:accounts_user_toggle_access', args=[student.pk]),
             data=json.dumps({'mode': 'full', 'topic_id': None, 'enabled': True}),
             content_type='application/json',
         )
+        self.assertTrue(toggle_resp.json()['request_approved'])
         student.refresh_from_db()
         self.assertTrue(student.has_full_access)
         self.assertEqual(admin_client.get(summary_url).json()['count'], 0)
