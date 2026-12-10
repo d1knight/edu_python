@@ -135,6 +135,7 @@ def dashboard_view(request):
     """Display all topics with localized numbers, titles, and lock statuses."""
     lang = getattr(request, 'lang', DEFAULT_LANGUAGE)
     topics_data = get_dashboard_topics(request.user)
+    latest_request = request.user.access_requests.first()
     return render(
         request,
         'courses/dashboard.html',
@@ -142,6 +143,7 @@ def dashboard_view(request):
             'topics_data': topics_data,
             'has_any_access': request.user.has_any_access(),
             'access_summary': request.user.get_access_summary(lang),
+            'latest_access_request': latest_request,
         },
     )
 
@@ -178,6 +180,7 @@ def topic_detail_view(request, topic_number: int):
                 'topic': topic,
                 'lock_message': _format_lock_reason(access, lang),
                 'access_info': access,
+                'latest_access_request': request.user.access_requests.first(),
             },
             status=403,
         )
@@ -218,6 +221,7 @@ def stage_detail_view(request, topic_number: int, stage_number: int):
                 'stage': stage,
                 'lock_message': _format_lock_reason(access, lang),
                 'access_info': access,
+                'latest_access_request': request.user.access_requests.first(),
             },
             status=403,
         )
@@ -287,6 +291,7 @@ def homework_detail_view(request, topic_number: int):
                 'topic': topic,
                 'lock_message': _format_lock_reason(access, lang),
                 'access_info': access,
+                'latest_access_request': request.user.access_requests.first(),
             },
             status=403,
         )

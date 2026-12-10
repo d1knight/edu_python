@@ -12,7 +12,36 @@
       <span class="topic-num-pill">{% topic_display_title topic lang %}</span>
     </div>
   {% endif %}
-  <p style="color:var(--text-muted); margin-bottom:1.5rem; font-size:1rem;">{{ lock_message }}</p>
+  <p style="color:var(--text-muted); margin-bottom:1.25rem; font-size:1rem;">{{ lock_message }}</p>
+
+  {% if access_info.status == 'locked_no_access' or access_info.status == 'locked_admin_range' %}
+    {% if latest_access_request and latest_access_request.status == 'pending' %}
+      <div class="alert alert-info" style="text-align:left; margin-bottom:1.25rem;">
+        <strong>⏳ {{ t.request_access_pending_title }}</strong><br>
+        <span>{{ t.request_access_pending_body }}</span>
+      </div>
+    {% else %}
+      {% if latest_access_request and latest_access_request.status == 'rejected' %}
+        <div class="alert alert-danger" style="text-align:left; margin-bottom:1rem;">
+          <strong>✕ {{ t.request_access_rejected_title }}</strong><br>
+          <span>{{ t.request_access_rejected_body }}</span>
+          {% if latest_access_request.admin_comment %}
+            <div style="margin-top:0.35rem; font-size:0.88rem;">
+              <strong>{{ t.request_access_admin_reason }}:</strong> {{ latest_access_request.admin_comment }}
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+      <form method="post" action="{% url 'accounts:request_access' %}" style="margin-bottom:1.35rem; display:flex; gap:0.55rem; flex-wrap:wrap; justify-content:center;">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.path }}">
+        <input type="text" name="message" class="form-input" style="max-width:340px; flex:1;" placeholder="{{ t.request_access_placeholder }}" maxlength="500">
+        <button type="submit" class="btn btn-primary">
+          {% if latest_access_request and latest_access_request.status == 'rejected' %}{{ t.request_access_again_btn }}{% else %}{{ t.request_access_btn }}{% endif %}
+        </button>
+      </form>
+    {% endif %}
+  {% endif %}
 
   <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
     <a href="{% url 'courses:dashboard' %}" class="btn btn-primary">{{ t.back_to_course_btn }}</a>

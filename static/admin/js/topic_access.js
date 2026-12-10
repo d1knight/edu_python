@@ -302,10 +302,81 @@
       // Prevent Django/Jazzmin changelist row click from toggling row selection checkbox
       event.stopPropagation();
     }
+    const arWrap = event.target.closest('.ar-actions-wrap');
+    if (arWrap) {
+      event.stopPropagation();
+    }
+
     const openBtn = event.target.closest('.topic-access-open-btn');
     if (openBtn) {
       event.preventDefault();
       openModal(openBtn);
+      return;
+    }
+
+    const decideBtn = event.target.closest('.ar-decide-btn');
+    if (decideBtn && arWrap) {
+      event.preventDefault();
+      handleAccessRequestDecision(arWrap, decideBtn);
     }
   });
+
+  async function handleAccessRequestDecision(wrap, btn) {
+    const url = btn.dataset.decideUrl;
+    const decision = btn.dataset.decision;
+    if (!url || !decision) return;
+
+    const payload = { decision };
+    if (decision === 'approve_range') {
+      const rangeInput = wrap.querySelector('.ar-range-input');
+      const upto = parseInt(rangeInput ? rangeInput.value : '1', 10);
+      if (!upto || upto < 1) {
+        if (rangeInput) rangeInput.focus();
+        return;
+      }
+      payload.upto = upto;
+    } else if (decision === 'reject') {
+      const reason = window.prompt('Причина отказа (необязательно):', '');
+      if (reason === null) return;
+      payload.admin_comment = reason;
+    }
+
+    const buttons = wrap.querySelectorAll('button, input');
+    buttons.forEach((el) => {
+      el.disabled = true;
+    });
+
+    try {
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': getCsrfToken(),
+        },
+        body: JSON.stringify(payload),
+      });
+      const data = await response.json();
+      if (!response.ok || !data.ok) {
+        throw new Error(data.error || 'Ошибка');
+      }
+
+      const row = wrap.closest('tr');
+      const badge = row ? row.querySelector('.ar-status-badge') : null;
+      if (badge) {
+        badge.textContent = data.status_label || '';
+        badge.classList.remove('is-pending', 'is-approved', 'is-rejected');
+        if (data.badge_class) badge.classList.add(data.badge_class);
+      }
+
+      const noteEl = document.createElement('span');
+      noteEl.className = 'text-muted small font-weight-bold';
+      noteEl.textContent = data.summary_note || 'Готово';
+      wrap.replaceWith(noteEl);
+    } catch (_err) {
+      buttons.forEach((el) => {
+        el.disabled = false;
+      });
+      window.alert('Не удалось сохранить решение по заявке.');
+    }
+  }
 })();

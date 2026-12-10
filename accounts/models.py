@@ -205,3 +205,50 @@ class User(AbstractBaseUser, PermissionsMixin):
             end = self.access_to_topic if self.access_to_topic is not None else '∞'
             return t['access_summary_range'].format(from_topic=start, to_topic=end)
         return t['access_summary_none']
+
+
+class AccessRequest(models.Model):
+    """Student request for course access, reviewed by admin (approve or reject)."""
+
+    STATUS_PENDING = 'pending'
+    STATUS_APPROVED = 'approved'
+    STATUS_REJECTED = 'rejected'
+    STATUS_CHOICES = [
+        (STATUS_PENDING, 'На рассмотрении'),
+        (STATUS_APPROVED, 'Одобрена'),
+        (STATUS_REJECTED, 'Отклонена'),
+    ]
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='access_requests',
+        verbose_name='Студент',
+    )
+    status = models.CharField(
+        'Статус',
+        max_length=16,
+        choices=STATUS_CHOICES,
+        default=STATUS_PENDING,
+        db_index=True,
+    )
+    message = models.TextField('Сообщение студента', blank=True)
+    admin_comment = models.TextField('Комментарий администратора', blank=True)
+    created_at = models.DateTimeField('Дата заявки', auto_now_add=True)
+    reviewed_at = models.DateTimeField('Дата решения', null=True, blank=True)
+    reviewed_by = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='reviewed_access_requests',
+        verbose_name='Рассмотрел',
+    )
+
+    class Meta:
+        verbose_name = 'Заявка на доступ'
+        verbose_name_plural = 'Заявки на доступ'
+        ordering = ['-created_at']
+
+    def __str__(self) -> str:
+        return f'{self.user.get_full_name()} ({self.get_status_display()})'

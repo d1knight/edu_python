@@ -14,11 +14,41 @@
   </div>
 </div>
 
-{% if not has_any_access %}
-  <div class="alert alert-warning">
-    <strong>{{ t.access_waiting_title }}</strong><br>
-    <span>{{ t.access_waiting_body }}</span>
-  </div>
+{% if not has_any_access or latest_access_request and not request.user.has_full_access and latest_access_request.status != 'approved' %}
+  {% if latest_access_request and latest_access_request.status == 'pending' %}
+    <div class="alert alert-info" style="margin-bottom:1.25rem;">
+      <strong>⏳ {{ t.request_access_pending_title }}</strong><br>
+      <span>{{ t.request_access_pending_body }}</span>
+      {% if latest_access_request.message %}
+        <div style="margin-top:0.4rem; font-size:0.88rem; opacity:0.9;">«{{ latest_access_request.message }}»</div>
+      {% endif %}
+    </div>
+  {% elif latest_access_request and latest_access_request.status == 'rejected' %}
+    <div class="alert alert-danger" style="margin-bottom:1.25rem;">
+      <strong>✕ {{ t.request_access_rejected_title }}</strong><br>
+      <span>{{ t.request_access_rejected_body }}</span>
+      {% if latest_access_request.admin_comment %}
+        <div style="margin-top:0.45rem; font-size:0.9rem;">
+          <strong>{{ t.request_access_admin_reason }}:</strong> {{ latest_access_request.admin_comment }}
+        </div>
+      {% endif %}
+      <form method="post" action="{% url 'accounts:request_access' %}" style="margin-top:0.85rem; display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
+        {% csrf_token %}
+        <input type="text" name="message" class="form-input" style="max-width:420px; flex:1; background:#fff;" placeholder="{{ t.request_access_placeholder }}" maxlength="500">
+        <button type="submit" class="btn btn-primary">{{ t.request_access_again_btn }}</button>
+      </form>
+    </div>
+  {% elif not has_any_access %}
+    <div class="alert alert-warning" style="margin-bottom:1.25rem;">
+      <strong>{{ t.access_waiting_title }}</strong><br>
+      <span>{{ t.access_waiting_body }}</span>
+      <form method="post" action="{% url 'accounts:request_access' %}" style="margin-top:0.85rem; display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
+        {% csrf_token %}
+        <input type="text" name="message" class="form-input" style="max-width:420px; flex:1; background:#fff;" placeholder="{{ t.request_access_placeholder }}" maxlength="500">
+        <button type="submit" class="btn btn-primary">{{ t.request_access_btn }}</button>
+      </form>
+    </div>
+  {% endif %}
 {% endif %}
 
 {% if topics_data %}

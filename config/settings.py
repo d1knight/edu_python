@@ -168,6 +168,7 @@ JAZZMIN_SETTINGS = {
     'user_avatar': 'avatar',
     'topmenu_links': [
         {'name': 'Открыть сайт', 'url': 'courses:dashboard', 'new_window': False},
+        {'name': 'Заявки на доступ', 'url': 'admin:accounts_accessrequest_changelist'},
         {'name': 'Темы курса', 'url': 'admin:courses_topic_changelist'},
         {'name': 'Студенты', 'url': 'admin:accounts_user_changelist'},
     ],
@@ -178,6 +179,7 @@ JAZZMIN_SETTINGS = {
     'order_with_respect_to': [
         'accounts',
         'accounts.User',
+        'accounts.AccessRequest',
         'courses',
         'courses.Topic',
         'courses.Stage',
@@ -191,6 +193,7 @@ JAZZMIN_SETTINGS = {
         'auth.Group': 'fas fa-users',
         'accounts': 'fas fa-user-shield',
         'accounts.User': 'fas fa-user-graduate',
+        'accounts.AccessRequest': 'fas fa-inbox',
         'courses': 'fas fa-graduation-cap',
         'courses.Topic': 'fas fa-book-open',
         'courses.Stage': 'fas fa-layer-group',

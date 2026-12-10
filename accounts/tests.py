@@ -7,7 +7,7 @@ from django.core.exceptions import ValidationError
 from django.test import Client, TestCase
 from django.urls import reverse
 
-from accounts.models import normalize_phone
+from accounts.models import AccessRequest, normalize_phone
 from courses.models import Topic
 
 User = get_user_model()
@@ -195,3 +195,114 @@ class AccountsTests(TestCase):
             content_type='application/json',
         )
         self.assertIn(forbidden.status_code, (302, 403))
+
+    def test_access_request_submission_approve_and_reject_flow(self):
+        Topic.objects.create(number=1, title_ru='Тема 1', title_uz='1-mavzu', title_kaa='1-tema')
+        Topic.objects.create(number=2, title_ru='Тема 2', title_uz='2-mavzu', title_kaa='2-tema')
+        Topic.objects.create(number=3, title_ru='Тема 3', title_uz='3-mavzu', title_kaa='3-tema')
+
+        admin_user = User.objects.create_superuser(
+            phone='+998900000101',
+            first_name='Admin',
+            last_name='Boss',
+            password='AdminPass123!',
+        )
+        student = User.objects.create_user(
+            phone='+998900000102',
+            first_name='Kamol',
+            last_name='Umarov',
+            password='StudentPass123!',
+        )
+
+        # Student sees request button on dashboard and locked page
+        client = Client()
+        client.force_login(student)
+        dash = client.get(reverse('courses:dashboard'))
+        self.assertEqual(dash.status_code, 200)
+        self.assertContains(dash, reverse('accounts:request_access'))
+
+        # Student submits access request
+        post_resp = client.post(
+            reverse('accounts:request_access'),
+            {'message': 'Группа Python-1, откройте пожалуйста'},
+            follow=True,
+        )
+        self.assertEqual(post_resp.status_code, 200)
+        self.assertEqual(AccessRequest.objects.filter(user=student, status=AccessRequest.STATUS_PENDING).count(), 1)
+        self.assertContains(post_resp, 'Заявка на доступ отправлена')
+
+        # Duplicate submit while pending does not create a second pending request
+        client.post(reverse('accounts:request_access'), {'message': 'Повторный запрос'})
+        self.assertEqual(AccessRequest.objects.filter(user=student).count(), 1)
+
+        req1 = AccessRequest.objects.get(user=student)
+
+        # Admin sees pending notice in UserAdmin and sees request in AccessRequestAdmin
+        admin_client = Client()
+        admin_client.force_login(admin_user)
+        user_list_resp = admin_client.get(reverse('admin:accounts_user_changelist'))
+        self.assertContains(user_list_resp, 'Новых заявок на доступ')
+        ar_list_resp = admin_client.get(reverse('admin:accounts_accessrequest_changelist'))
+        self.assertEqual(ar_list_resp.status_code, 200)
+        self.assertContains(ar_list_resp, 'Kamol Umarov')
+        self.assertContains(ar_list_resp, 'ar-decide-btn')
+
+        # Non-staff student cannot call decide endpoint
+        decide_url1 = reverse('admin:accounts_accessrequest_decide', args=[req1.pk])
+        forbidden = client.post(
+            decide_url1,
+            data=json.dumps({'decision': 'approve_full'}),
+            content_type='application/json',
+        )
+        self.assertIn(forbidden.status_code, (302, 403))
+
+        # Admin rejects request with comment
+        rej_resp = admin_client.post(
+            decide_url1,
+            data=json.dumps({'decision': 'reject', 'admin_comment': 'Укажите номер группы'}),
+            content_type='application/json',
+        )
+        self.assertEqual(rej_resp.status_code, 200)
+        self.assertEqual(rej_resp.json()['status'], AccessRequest.STATUS_REJECTED)
+        req1.refresh_from_db()
+        self.assertEqual(req1.status, AccessRequest.STATUS_REJECTED)
+        self.assertEqual(req1.reviewed_by, admin_user)
+
+        # Student sees rejection reason and can submit again
+        dash_rej = client.get(reverse('courses:dashboard'))
+        self.assertContains(dash_rej, 'Заявка на доступ отклонена')
+        self.assertContains(dash_rej, 'Укажите номер группы')
+
+        client.post(reverse('accounts:request_access'), {'message': 'Группа PB-12'})
+        req2 = AccessRequest.objects.filter(user=student, status=AccessRequest.STATUS_PENDING).first()
+        self.assertIsNotNone(req2)
+
+        # Admin approves range 1..2
+        decide_url2 = reverse('admin:accounts_accessrequest_decide', args=[req2.pk])
+        app_range = admin_client.post(
+            decide_url2,
+            data=json.dumps({'decision': 'approve_range', 'upto': 2}),
+            content_type='application/json',
+        )
+        self.assertEqual(app_range.status_code, 200)
+        self.assertEqual(app_range.json()['status'], AccessRequest.STATUS_APPROVED)
+        student.refresh_from_db()
+        self.assertTrue(student.has_admin_access_to_topic(1))
+        self.assertTrue(student.has_admin_access_to_topic(2))
+        self.assertFalse(student.has_admin_access_to_topic(3))
+
+        # Student requests expansion from locked Topic 3 page and admin approves full access
+        req3_resp = client.post(
+            reverse('accounts:request_access'),
+            {'message': 'Откройте остальные темы', 'next': '/topics/3/'},
+        )
+        self.assertRedirects(req3_resp, '/topics/3/', fetch_redirect_response=False)
+        req3 = AccessRequest.objects.filter(user=student, status=AccessRequest.STATUS_PENDING).first()
+        app_full = admin_client.post(
+            reverse('admin:accounts_accessrequest_decide', args=[req3.pk]),
+            data=json.dumps({'decision': 'approve_full'}),
+            content_type='application/json',
+        )
+        self.assertEqual(app_full.status_code, 200)
+        student.refresh_from_db()
+        self.assertTrue(student.has_full_access)

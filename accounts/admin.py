@@ -11,10 +11,11 @@ from django.contrib.auth.forms import ReadOnlyPasswordHashField
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404
 from django.urls import path, reverse
+from django.utils import timezone
 from django.utils.html import format_html
 from django.utils.safestring import mark_safe
 
-from accounts.models import User, is_valid_phone, normalize_phone
+from accounts.models import AccessRequest, User, is_valid_phone, normalize_phone
 from courses.models import Topic
 
 
@@ -147,6 +148,16 @@ class UserAdmin(BaseUserAdmin):
     def changelist_view(self, request, extra_context=None):
         self._cached_topics = list(Topic.objects.order_by('number'))
         self._catalog_emitted = False
+        pending_count = AccessRequest.objects.filter(status=AccessRequest.STATUS_PENDING).count()
+        if pending_count > 0:
+            messages.warning(
+                request,
+                format_html(
+                    'Новых заявок на доступ: <strong>{}</strong>. <a href="{}" style="text-decoration:underline;font-weight:700;">Открыть заявки →</a>',
+                    pending_count,
+                    reverse('admin:accounts_accessrequest_changelist'),
+                ),
+            )
         return super().changelist_view(request, extra_context=extra_context)
 
     @staticmethod
@@ -333,3 +344,188 @@ class UserAdmin(BaseUserAdmin):
             user.allowed_topics.clear()
         updated = queryset.update(has_full_access=False, access_from_topic=None, access_to_topic=None)
         self.message_user(request, f'Доступ закрыт пользователям: {updated}.', messages.WARNING)
+
+
+@admin.register(AccessRequest)
+class AccessRequestAdmin(admin.ModelAdmin):
+    """Admin queue for student access requests with 1-click Approve / Reject controls."""
+
+    list_display = ('user_display', 'status_badge', 'message_display', 'created_at', 'quick_actions_display')
+    list_filter = ('status', 'created_at')
+    search_fields = ('user__phone', 'user__first_name', 'user__last_name', 'message', 'admin_comment')
+    ordering = ('-created_at',)
+    readonly_fields = ('created_at', 'reviewed_at', 'reviewed_by')
+    actions = ('approve_full_access', 'approve_topic_1', 'reject_requests')
+
+    class Media:
+        js = ('admin/js/topic_access.js',)
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).select_related('user', 'reviewed_by')
+
+    def get_urls(self):
+        custom_urls = [
+            path(
+                '<int:request_id>/decide/',
+                self.admin_site.admin_view(self.decide_request_view),
+                name='accounts_accessrequest_decide',
+            ),
+        ]
+        return custom_urls + super().get_urls()
+
+    @staticmethod
+    def _status_badge_meta(status_val: str) -> tuple[str, str]:
+        if status_val == AccessRequest.STATUS_APPROVED:
+            return 'Одобрена', 'is-approved'
+        if status_val == AccessRequest.STATUS_REJECTED:
+            return 'Отклонена', 'is-rejected'
+        return 'На рассмотрении', 'is-pending'
+
+    def decide_request_view(self, request, request_id: int):
+        """Approve (full or topics 1..N) or reject an access request via AJAX POST."""
+        if request.method != 'POST':
+            return JsonResponse({'ok': False, 'error': 'Method not allowed'}, status=405)
+
+        req_obj = get_object_or_404(AccessRequest.objects.select_related('user'), pk=request_id)
+        if not self.has_change_permission(request, req_obj):
+            return JsonResponse({'ok': False, 'error': 'Permission denied'}, status=403)
+
+        try:
+            payload = json.loads(request.body.decode('utf-8') or '{}')
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            return JsonResponse({'ok': False, 'error': 'Invalid JSON'}, status=400)
+
+        decision = payload.get('decision')
+        student = req_obj.user
+        now = timezone.now()
+
+        if decision == 'approve_full':
+            student.has_full_access = True
+            student.access_from_topic = None
+            student.access_to_topic = None
+            student.save(update_fields=['has_full_access', 'access_from_topic', 'access_to_topic'])
+            req_obj.status = AccessRequest.STATUS_APPROVED
+            req_obj.reviewed_at = now
+            req_obj.reviewed_by = request.user
+            req_obj.save(update_fields=['status', 'reviewed_at', 'reviewed_by'])
+            note = 'Полный доступ выдан ✓'
+        elif decision == 'approve_range':
+            try:
+                upto = int(payload.get('upto', 1))
+            except (TypeError, ValueError):
+                return JsonResponse({'ok': False, 'error': 'Invalid topic number'}, status=400)
+            if upto < 1:
+                return JsonResponse({'ok': False, 'error': 'Topic number must be >= 1'}, status=400)
+            topics_qs = Topic.objects.filter(number__lte=upto)
+            student.allowed_topics.add(*topics_qs)
+            req_obj.status = AccessRequest.STATUS_APPROVED
+            req_obj.reviewed_at = now
+            req_obj.reviewed_by = request.user
+            req_obj.save(update_fields=['status', 'reviewed_at', 'reviewed_by'])
+            note = f'Открыты темы 1–{upto} ✓'
+        elif decision == 'reject':
+            admin_comment = str(payload.get('admin_comment', '')).strip()[:500]
+            req_obj.status = AccessRequest.STATUS_REJECTED
+            req_obj.admin_comment = admin_comment
+            req_obj.reviewed_at = now
+            req_obj.reviewed_by = request.user
+            req_obj.save(update_fields=['status', 'admin_comment', 'reviewed_at', 'reviewed_by'])
+            note = f'Отклонена ({admin_comment})' if admin_comment else 'Отклонена ✕'
+        else:
+            return JsonResponse({'ok': False, 'error': 'Unknown decision'}, status=400)
+
+        label, badge_class = self._status_badge_meta(req_obj.status)
+        return JsonResponse({
+            'ok': True,
+            'status': req_obj.status,
+            'status_label': label,
+            'badge_class': badge_class,
+            'summary_note': note,
+        })
+
+    @admin.display(description='Студент')
+    def user_display(self, obj: AccessRequest) -> str:
+        user_url = reverse('admin:accounts_user_change', args=[obj.user_id])
+        return format_html(
+            '<a href="{}" style="font-weight:700;">{}</a><br><small class="text-muted">{}</small>',
+            user_url,
+            obj.user.get_full_name(),
+            obj.user.phone,
+        )
+
+    @admin.display(description='Статус', ordering='status')
+    def status_badge(self, obj: AccessRequest) -> str:
+        label, badge_class = self._status_badge_meta(obj.status)
+        return format_html(
+            '<span class="ar-status-badge {}" data-request-id="{}">{}</span>',
+            badge_class,
+            obj.pk,
+            label,
+        )
+
+    @admin.display(description='Сообщение')
+    def message_display(self, obj: AccessRequest) -> str:
+        return obj.message or format_html('<span class="text-muted">—</span>')
+
+    @admin.display(description='Решение')
+    def quick_actions_display(self, obj: AccessRequest) -> str:
+        if obj.status == AccessRequest.STATUS_PENDING:
+            decide_url = reverse('admin:accounts_accessrequest_decide', args=[obj.pk])
+            return format_html(
+                '<div class="ar-actions-wrap" data-request-id="{}">'
+                '<button type="button" class="ar-decide-btn ar-btn-approve" data-decision="approve_full" data-decide-url="{}">✓ Полный</button>'
+                '<span class="ar-range-group">'
+                '<input type="number" min="1" value="1" class="ar-range-input" title="До какой темы открыть">'
+                '<button type="button" class="ar-decide-btn ar-btn-range" data-decision="approve_range" data-decide-url="{}">✓ Темы 1–N</button>'
+                '</span>'
+                '<button type="button" class="ar-decide-btn ar-btn-reject" data-decision="reject" data-decide-url="{}">✕ Отказать</button>'
+                '</div>',
+                obj.pk,
+                decide_url,
+                decide_url,
+                decide_url,
+            )
+        reviewer = obj.reviewed_by.get_full_name() if obj.reviewed_by else 'Админ'
+        comment_part = f' • {obj.admin_comment}' if obj.admin_comment else ''
+        return format_html('<span class="text-muted small">{}{}</span>', reviewer, comment_part)
+
+    @admin.action(description='Одобрить (Полный доступ)')
+    def approve_full_access(self, request, queryset):
+        now = timezone.now()
+        count = 0
+        for req_obj in queryset.select_related('user'):
+            student = req_obj.user
+            student.has_full_access = True
+            student.access_from_topic = None
+            student.access_to_topic = None
+            student.save(update_fields=['has_full_access', 'access_from_topic', 'access_to_topic'])
+            req_obj.status = AccessRequest.STATUS_APPROVED
+            req_obj.reviewed_at = now
+            req_obj.reviewed_by = request.user
+            req_obj.save(update_fields=['status', 'reviewed_at', 'reviewed_by'])
+            count += 1
+        self.message_user(request, f'Одобрено с полным доступом: {count}.', messages.SUCCESS)
+
+    @admin.action(description='Одобрить (Открыть Тему №1)')
+    def approve_topic_1(self, request, queryset):
+        now = timezone.now()
+        topic1 = Topic.objects.filter(number=1).first()
+        count = 0
+        for req_obj in queryset.select_related('user'):
+            if topic1:
+                req_obj.user.allowed_topics.add(topic1)
+            req_obj.status = AccessRequest.STATUS_APPROVED
+            req_obj.reviewed_at = now
+            req_obj.reviewed_by = request.user
+            req_obj.save(update_fields=['status', 'reviewed_at', 'reviewed_by'])
+            count += 1
+        self.message_user(request, f'Одобрено с открытием Темы №1: {count}.', messages.SUCCESS)
+
+    @admin.action(description='Отклонить выбранные заявки')
+    def reject_requests(self, request, queryset):
+        updated = queryset.update(
+            status=AccessRequest.STATUS_REJECTED,
+            reviewed_at=timezone.now(),
+            reviewed_by=request.user,
+        )
+        self.message_user(request, f'Отклонено заявок: {updated}.', messages.WARNING)

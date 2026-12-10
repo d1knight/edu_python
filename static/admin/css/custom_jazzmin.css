@@ -501,3 +501,92 @@ fieldset.lang-fieldset-kaa .card-header {
   font-weight: 500;
 }
 
+/* Access Requests queue badges & 1-click actions */
+.ar-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ar-status-badge.is-pending {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.ar-status-badge.is-approved {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.ar-status-badge.is-rejected {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.ar-actions-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.ar-range-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.ar-range-input {
+  width: 52px;
+  padding: 0.22rem 0.4rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.ar-decide-btn {
+  padding: 0.24rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.ar-btn-approve {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.ar-btn-approve:hover {
+  background: #15803d;
+}
+
+.ar-btn-range {
+  background: #4f46e5;
+  color: #ffffff;
+}
+
+.ar-btn-range:hover {
+  background: #4338ca;
+}
+
+.ar-btn-reject {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.ar-btn-reject:hover {
+  background: #fee2e2;
+}
+
