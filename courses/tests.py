@@ -620,3 +620,58 @@ class CoursePlatformTests(TestCase):
         resp_kaa = self.client.get(stage5_url)
         self.assertEqual(resp_kaa.status_code, 200)
         self.assertContains(resp_kaa, 'ayliq = 1234567.891')
+
+    def test_load_topic_04_and_localized_variables(self):
+        topic2_path = Path(settings.BASE_DIR) / 'data' / 'topics' / 'topic_02.json'
+        topic3_path = Path(settings.BASE_DIR) / 'data' / 'topics' / 'topic_03.json'
+        topic4_path = Path(settings.BASE_DIR) / 'data' / 'topics' / 'topic_04.json'
+        call_command('load_topic', str(topic2_path))
+        call_command('load_topic', str(topic3_path))
+        call_command('load_topic', str(topic4_path))
+
+        t1 = Topic.objects.get(number=1)
+        t2 = Topic.objects.get(number=2)
+        t3 = Topic.objects.get(number=3)
+        t4 = Topic.objects.get(number=4)
+        self.assertEqual(t1.stages.count(), 7)
+        self.assertEqual(t2.stages.count(), 6)
+        self.assertEqual(t3.stages.count(), 6)
+        self.assertEqual(t4.title_ru, 'Работа со строками (string)')
+        self.assertEqual(t4.title_uz, 'Matn (string) bilan ishlash')
+        self.assertEqual(t4.title_kaa, 'Tekst (string) penen islesiw')
+        self.assertEqual(t4.stages.count(), 8)
+        self.assertEqual(StageTask.objects.filter(stage__topic=t4).count(), 80)
+        self.assertEqual(t4.homework_tasks.count(), 5)
+
+        self.student.has_full_access = True
+        self.student.save()
+        for t in (t1, t2, t3):
+            for task in StageTask.objects.filter(stage__topic=t):
+                UserStageTaskProgress.objects.create(user=self.student, task=task, is_completed=True, attempts=1)
+            for hw in HomeworkTask.objects.filter(topic=t):
+                UserHomeworkTaskProgress.objects.create(user=self.student, task=hw, is_completed=True, attempts=1)
+
+        # Unlock Topic 4 Stage 3 by completing Stages 1..2 of Topic 4
+        for st_num in range(1, 3):
+            for task in t4.stages.get(number=st_num).tasks.all():
+                UserStageTaskProgress.objects.create(user=self.student, task=task, is_completed=True, attempts=1)
+
+        set_lang_url = reverse('set_language')
+        stage3_url = reverse('courses:stage_detail', args=[4, 3])
+
+        self.client.post(set_lang_url, {'lang': 'ru', 'next': stage3_url})
+        resp_ru = self.client.get(stage3_url)
+        self.assertEqual(resp_ru.status_code, 200)
+        self.assertContains(resp_ru, 'skrytyy = nomer[:6] + &quot;*****&quot; + nomer[-2:]')
+        self.assertNotContains(resp_ru, 'jasirin')
+
+        self.client.post(set_lang_url, {'lang': 'uz', 'next': stage3_url})
+        resp_uz = self.client.get(stage3_url)
+        self.assertEqual(resp_uz.status_code, 200)
+        self.assertContains(resp_uz, 'yashirin = raqam[:6] + &quot;*****&quot; + raqam[-2:]')
+        self.assertNotContains(resp_uz, 'jasirin')
+
+        self.client.post(set_lang_url, {'lang': 'kaa', 'next': stage3_url})
+        resp_kaa = self.client.get(stage3_url)
+        self.assertEqual(resp_kaa.status_code, 200)
+        self.assertContains(resp_kaa, 'jasirin = nomer[:6] + &quot;*****&quot; + nomer[-2:]')
