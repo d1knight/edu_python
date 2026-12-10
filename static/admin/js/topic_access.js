@@ -372,6 +372,9 @@
       noteEl.className = 'text-muted small font-weight-bold';
       noteEl.textContent = data.summary_note || 'Готово';
       wrap.replaceWith(noteEl);
+      if (window.refreshAccessRequestNotifications) {
+        window.refreshAccessRequestNotifications();
+      }
     } catch (_err) {
       buttons.forEach((el) => {
         el.disabled = false;

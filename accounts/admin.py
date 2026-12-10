@@ -148,16 +148,6 @@ class UserAdmin(BaseUserAdmin):
     def changelist_view(self, request, extra_context=None):
         self._cached_topics = list(Topic.objects.order_by('number'))
         self._catalog_emitted = False
-        pending_count = AccessRequest.objects.filter(status=AccessRequest.STATUS_PENDING).count()
-        if pending_count > 0:
-            messages.warning(
-                request,
-                format_html(
-                    'Новых заявок на доступ: <strong>{}</strong>. <a href="{}" style="text-decoration:underline;font-weight:700;">Открыть заявки →</a>',
-                    pending_count,
-                    reverse('admin:accounts_accessrequest_changelist'),
-                ),
-            )
         return super().changelist_view(request, extra_context=extra_context)
 
     @staticmethod
@@ -366,12 +356,39 @@ class AccessRequestAdmin(admin.ModelAdmin):
     def get_urls(self):
         custom_urls = [
             path(
+                'pending-summary/',
+                self.admin_site.admin_view(self.pending_summary_view),
+                name='accounts_accessrequest_pending_summary',
+            ),
+            path(
                 '<int:request_id>/decide/',
                 self.admin_site.admin_view(self.decide_request_view),
                 name='accounts_accessrequest_decide',
             ),
         ]
         return custom_urls + super().get_urls()
+
+    def pending_summary_view(self, request):
+        """Return count and preview of pending access requests for the global Jazzmin banner."""
+        pending_qs = AccessRequest.objects.filter(
+            status=AccessRequest.STATUS_PENDING
+        ).select_related('user')
+        count = pending_qs.count()
+        items = [
+            {
+                'id': r.pk,
+                'name': r.user.get_full_name(),
+                'phone': r.user.phone,
+                'message': (r.message or '')[:120],
+            }
+            for r in pending_qs[:5]
+        ]
+        return JsonResponse({
+            'ok': True,
+            'count': count,
+            'list_url': reverse('admin:accounts_accessrequest_changelist'),
+            'requests': items,
+        })
 
     @staticmethod
     def _status_badge_meta(status_val: str) -> tuple[str, str]:

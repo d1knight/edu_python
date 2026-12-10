@@ -237,11 +237,23 @@ class AccountsTests(TestCase):
 
         req1 = AccessRequest.objects.get(user=student)
 
-        # Admin sees pending notice in UserAdmin and sees request in AccessRequestAdmin
+        # Admin sees global notification script on /admin/ index and pending-summary JSON
         admin_client = Client()
         admin_client.force_login(admin_user)
-        user_list_resp = admin_client.get(reverse('admin:accounts_user_changelist'))
-        self.assertContains(user_list_resp, 'Новых заявок на доступ')
+        admin_idx_resp = admin_client.get(reverse('admin:index'))
+        self.assertEqual(admin_idx_resp.status_code, 200)
+        self.assertContains(admin_idx_resp, 'admin/js/admin_notifications.js')
+
+        summary_url = reverse('admin:accounts_accessrequest_pending_summary')
+        summary_resp = admin_client.get(summary_url)
+        self.assertEqual(summary_resp.status_code, 200)
+        summary_data = summary_resp.json()
+        self.assertEqual(summary_data['count'], 1)
+        self.assertEqual(summary_data['requests'][0]['name'], 'Kamol Umarov')
+
+        # Non-staff student cannot query admin pending-summary endpoint
+        self.assertIn(client.get(summary_url).status_code, (302, 403))
+
         ar_list_resp = admin_client.get(reverse('admin:accounts_accessrequest_changelist'))
         self.assertEqual(ar_list_resp.status_code, 200)
         self.assertContains(ar_list_resp, 'Kamol Umarov')
@@ -306,3 +318,4 @@ class AccountsTests(TestCase):
         self.assertEqual(app_full.status_code, 200)
         student.refresh_from_db()
         self.assertTrue(student.has_full_access)
+        self.assertEqual(admin_client.get(summary_url).json()['count'], 0)
