@@ -1,0 +1,17 @@
+<canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+
+<div id="celebration-backdrop" class="celebration-backdrop" role="dialog" aria-modal="true" aria-labelledby="celebration-title">
+  <div class="celebration-modal">
+    <div id="celebration-icon" class="celebration-icon">🎉</div>
+    <h2 id="celebration-title" class="celebration-title"></h2>
+    <p id="celebration-message" class="celebration-message"></p>
+    <div id="celebration-notice" class="alert alert-warning" style="display:none; text-align:left; font-size:0.9rem;"></div>
+    <div class="celebration-actions">
+      <button type="button" id="celebration-replay-voice" class="btn btn-outline" style="display:none;">
+        🔊 {{ t.replay_voice_btn }}
+      </button>
+      <a id="celebration-next-btn" href="#" class="btn btn-success" style="display:none;"></a>
+      <button type="button" id="celebration-close-btn" class="btn btn-primary">{{ t.celebration_close_btn }}</button>
+    </div>
+  </div>
+</div>

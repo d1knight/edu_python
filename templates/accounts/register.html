@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ t.register_title }}{% endblock %}
+
+{% block content %}
+<div class="card auth-card">
+  <h1 class="page-title" style="font-size:1.5rem;">{{ t.register_title }}</h1>
+  <p class="page-subtitle" style="margin-bottom:1.25rem;">{{ t.register_subtitle }}</p>
+
+  {% if form.non_field_errors %}
+    <div class="alert alert-danger">{{ form.non_field_errors|join:", " }}</div>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="form-field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}
+          <div class="field-error">{{ field.errors|join:", " }}</div>
+        {% endif %}
+      </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary" style="width:100%; margin-top:0.5rem;">{{ t.submit_register }}</button>
+  </form>
+
+  <p style="margin:1.25rem 0 0; text-align:center; color:var(--text-muted); font-size:0.92rem;">
+    {{ t.already_registered }} <a href="{% url 'accounts:login' %}"><strong>{{ t.nav_login }}</strong></a>
+  </p>
+</div>
+{% endblock %}

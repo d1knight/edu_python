@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load course_tags %}
+
+{% block title %}{{ t.homework_heading }} — {% topic_display_title topic lang %}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs">
+  <a href="{% url 'courses:dashboard' %}">{{ t.breadcrumbs_home }}</a>
+  <span>/</span>
+  <a href="{% url 'courses:topic_detail' topic.number %}">{% topic_display_title topic lang %}</a>
+  <span>/</span>
+  <span>{{ t.homework_label }}</span>
+</nav>
+
+<div class="card page-header" style="margin-bottom:1.5rem;">
+  <span class="topic-num-pill">{% topic_display_title topic lang %}</span>
+  <h1 class="page-title" style="margin-top:0.55rem;">{{ t.homework_heading }}</h1>
+  {% if homework_intro %}
+    <p class="page-subtitle">{{ homework_intro }}</p>
+  {% endif %}
+
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1rem; margin-top:1rem;">
+    <div>
+      <div style="display:flex; justify-content:space-between; font-size:0.86rem; margin-bottom:0.3rem;">
+        <strong>{{ t.topic_progress_label }}</strong>
+        <span id="topic-progress-text">{{ topic_progress.completed_units }} / {{ topic_progress.total_units }} ({{ topic_progress.percent }}%)</span>
+      </div>
+      <div class="progress-track sm">
+        <div id="topic-progress-fill" class="progress-fill" style="width: {{ topic_progress.percent }}%;"></div>
+      </div>
+    </div>
+
+    <div>
+      <div style="display:flex; justify-content:space-between; font-size:0.86rem; margin-bottom:0.3rem;">
+        <strong>{{ t.homework_progress_label }}</strong>
+        <span id="homework-progress-text">{{ hw_progress.completed }} / {{ hw_progress.total }} {{ t.tasks_unit }} ({{ hw_progress.percent }}%)</span>
+      </div>
+      <div class="progress-track sm">
+        <div id="homework-progress-fill" class="progress-fill" style="width: {{ hw_progress.percent }}%;"></div>
+      </div>
+    </div>
+  </div>
+  {% include 'courses/partials/topic_roadmap.html' with active_homework=True %}
+</div>
+
+<div class="tasks-stack">
+  {% for task in tasks_data %}
+    {% url 'courses:submit_homework_task' task.id as submit_endpoint %}
+    {% include 'courses/partials/task_card.html' with task=task submit_url=submit_endpoint %}
+  {% endfor %}
+</div>
+
+<div
+  id="homework-complete-banner"
+  class="alert alert-success"
+  style="margin-top:1.75rem; display:{% if topic_progress.is_completed %}flex{% else %}none{% endif %}; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;"
+>
+  <strong>{{ t.celebration_topic_title }}</strong>
+  <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+    <a href="{% url 'courses:dashboard' %}" class="btn btn-outline">{{ t.back_to_course_btn }}</a>
+    {% if next_topic_url %}
+      <a href="{{ next_topic_url }}" class="btn btn-success">{{ t.next_topic_btn }} →</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

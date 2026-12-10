@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load course_tags %}
+
+{% block title %}{% stage_display_title stage lang %} — {% topic_display_title topic lang %}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs">
+  <a href="{% url 'courses:dashboard' %}">{{ t.breadcrumbs_home }}</a>
+  <span>/</span>
+  <a href="{% url 'courses:topic_detail' topic.number %}">{% topic_display_title topic lang %}</a>
+  <span>/</span>
+  <span>{% stage_display_title stage lang %}</span>
+</nav>
+
+<div class="card page-header" style="margin-bottom:1.5rem;">
+  <span class="topic-num-pill">{% topic_display_title topic lang %}</span>
+  <h1 class="page-title" style="margin-top:0.55rem;">{% stage_display_title stage lang %}</h1>
+
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1rem; margin-top:1rem;">
+    <div>
+      <div style="display:flex; justify-content:space-between; font-size:0.86rem; margin-bottom:0.3rem;">
+        <strong>{{ t.topic_progress_label }}</strong>
+        <span id="topic-progress-text">{{ topic_progress.completed_units }} / {{ topic_progress.total_units }} ({{ topic_progress.percent }}%)</span>
+      </div>
+      <div class="progress-track sm">
+        <div id="topic-progress-fill" class="progress-fill" style="width: {{ topic_progress.percent }}%;"></div>
+      </div>
+    </div>
+
+    <div>
+      <div style="display:flex; justify-content:space-between; font-size:0.86rem; margin-bottom:0.3rem;">
+        <strong>{{ t.stage_progress_label }}</strong>
+        <span id="stage-progress-text">{{ stage_progress.completed }} / {{ stage_progress.total }} {{ t.tasks_unit }} ({{ stage_progress.percent }}%)</span>
+      </div>
+      <div class="progress-track sm">
+        <div id="stage-progress-fill" class="progress-fill" style="width: {{ stage_progress.percent }}%;"></div>
+      </div>
+    </div>
+  </div>
+  {% include 'courses/partials/topic_roadmap.html' with active_stage_number=stage.number %}
+</div>
+
+<section class="card theory-card">
+  <h2 style="margin-top:0; font-size:1.25rem;">{{ t.theory_heading }}</h2>
+  <div class="theory-body">
+    {% loc stage 'theory' lang as theory_text %}
+    {% render_theory theory_text lang %}
+  </div>
+
+  {% if code_examples %}
+    <h3 style="margin-top:1.5rem;">{{ t.code_examples_heading }}</h3>
+    {% for ex in code_examples %}
+      <div style="margin-bottom:1rem;">
+        {% if ex.title %}<div style="font-weight:600; font-size:0.95rem; margin-bottom:0.35rem;">{{ ex.title }}</div>{% endif %}
+        <div class="code-block-wrapper">
+          <div class="code-block-header">
+            <span class="code-lang-badge">python</span>
+            <button type="button" class="copy-code-btn" data-copy-code>{{ t.copy_code }}</button>
+          </div>
+          <pre><code class="language-python">{{ ex.code }}</code></pre>
+        </div>
+        {% if ex.output %}
+          <div class="console-box is-visible" style="margin-top:0.35rem;">{{ ex.output }}</div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  {% endif %}
+</section>
+
+<h2 style="margin:0 0 1rem; font-size:1.25rem;">{{ t.tasks_heading }} ({{ stage_progress.total }})</h2>
+
+<div class="tasks-stack">
+  {% for task in tasks_data %}
+    {% url 'courses:submit_stage_task' task.id as submit_endpoint %}
+    {% include 'courses/partials/task_card.html' with task=task submit_url=submit_endpoint %}
+  {% endfor %}
+</div>
+
+<div
+  id="stage-next-banner"
+  class="alert alert-success"
+  style="margin-top:1.75rem; display:{% if stage_progress.is_completed %}flex{% else %}none{% endif %}; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;"
+>
+  <strong>{{ t.celebration_stage_title }}</strong>
+  <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+    <a href="{% url 'courses:topic_detail' topic.number %}" class="btn btn-outline">{{ t.back_to_topic_btn }}</a>
+    <a href="{{ next_url }}" class="btn btn-success">
+      {% if next_label_key == 'next_stage_btn' %}{{ t.next_stage_btn }}{% else %}{{ t.go_to_homework_btn }}{% endif %} →
+    </a>
+  </div>
+</div>
+{% endblock %}

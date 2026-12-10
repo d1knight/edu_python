@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load course_tags %}
+
+{% block title %}{{ t.locked_page_title }}{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:620px; margin:2rem auto; text-align:center; padding:2.2rem 1.75rem;">
+  <div style="font-size:3rem; margin-bottom:0.6rem;">🔒</div>
+  <h1 class="page-title" style="font-size:1.5rem;">{{ t.locked_page_title }}</h1>
+  {% if topic %}
+    <div style="margin-bottom:0.75rem;">
+      <span class="topic-num-pill">{% topic_display_title topic lang %}</span>
+    </div>
+  {% endif %}
+  <p style="color:var(--text-muted); margin-bottom:1.5rem; font-size:1rem;">{{ lock_message }}</p>
+
+  <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
+    <a href="{% url 'courses:dashboard' %}" class="btn btn-primary">{{ t.back_to_course_btn }}</a>
+    {% if topic and access_info.status == 'locked_previous_stage' or access_info.status == 'locked_homework_stages' %}
+      <a href="{% url 'courses:topic_detail' topic.number %}" class="btn btn-outline">{{ t.back_to_topic_btn }}</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

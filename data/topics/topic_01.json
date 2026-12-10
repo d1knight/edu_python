@@ -1,0 +1,2626 @@
+{
+  "number": 1,
+  "is_published": true,
+  "title": {
+    "ru": "Переменные, комментарии и синтаксис языка",
+    "uz": "O'zgaruvchilar, izohlar va til sintaksisi",
+    "kaa": "Ózgeriwshiler, kommentariyalar hám til sintaksisi"
+  },
+  "description": {
+    "ru": "Изучите создание и именование переменных, типы данных, вывод через print(), форматирование f-string, ввод input(), комментарии и правила синтаксиса Python.",
+    "uz": "O'zgaruvchilarni yaratish va nomlash, ma'lumot turlari, print() orqali chiqarish, f-string formatlash, input() kiritish, izohlar va Python sintaksisi qoidalarini o'rganasiz.",
+    "kaa": "Ózgeriwshilerdi jaratıw hám ataw, maǵlıwmat túrleri, print() arqalı shıǵarıw, f-string formatlaw, input() kirgiziw, kommentariyalar hám Python sintaksisi qaǵıydaların úyrenesiz."
+  },
+  "homework_intro": {
+    "ru": "Вы освоили все 7 этапов первой темы! Выполните 5 практических заданий: 3 основных упражнения из урока и 2 итоговые задачи на закрепление переменных, print(), f-string, input() и комментариев.",
+    "uz": "Birinchi mavzuning barcha 7 bosqichini tugatdingiz! 5 ta amaliy topshiriqni bajaring: darsdagi 3 ta asosiy mashq va o'zgaruvchilar, print(), f-string, input() hamda izohlarni mustahkamlovchi 2 ta yakuniy masala.",
+    "kaa": "Birinshi temanıń barlıq 7 basqıshın tamamladıńız! 5 ámeliy tapsırmanı orınlań: sabaqtaǵı 3 tiykarǵı shınıǵıw hám ózgeriwshiler, print(), f-string, input() hám kommentariyalardı bekkemlewshi 2 juwmaqlawshı másele."
+  },
+  "stages": [
+    {
+      "number": 1,
+      "title": {
+        "ru": "Переменные и присваивание",
+        "uz": "O'zgaruvchilar va qiymat berish",
+        "kaa": "Ózgeriwshiler hám mánis beriw"
+      },
+      "theory": {
+        "ru": "### Что такое переменная?\n**Переменная** — это именованная «коробка» в памяти компьютера, в которую программа кладёт данные (текст, число или логическое значение), чтобы обращаться к ним по имени.\n\n### Зачем переменные нужны в программировании?\nБез переменных программа не могла бы «помнить» данные даже одну секунду. В реальных программах переменные нужны, чтобы:\n- хранить имя пользователя, возраст, баланс карты, счёт в игре или список товаров;\n- не переписывать одни и те же числа и тексты десятки раз вручную — достаточно поменять значение в одном месте;\n- обновлять данные во время работы программы (например, добавить баллы игроку или снизить цену по скидке).\n\n### Как создать переменную в Python?\nВ Python не нужно заранее указывать тип переменной. Достаточно дать ей имя и через оператор `=` (присваивания) записать значение:\n\n```python\n# Примеры основных типов данных:\nimya_studenta = \"Айбек\"   # Строка (string - str)\nvozrast_studenta = 12     # Целое число (integer - int)\nsredniy_ball = 4.5        # Дробное число (float)\neto_student = True        # Логическое значение (boolean - bool)\n```\n\n- **Строка (`str`)** пишется в кавычках `\"...\"` или `'...'`.\n- **Целое число (`int`)** и **дробное число (`float`)** пишутся без кавычек; целая и дробная части разделяются **точкой `.`**, а не запятой.\n- **Логический тип (`bool`)** принимает `True` (Истина) или `False` (Ложь).\n- Знак `=` означает команду: *«положи значение справа в переменную слева»*.\n\n### Обновление значения и множественное присваивание\nЗначение внутри переменной можно менять по ходу программы — старое значение стирается и заменяется новым:\n```python\n# Начальное значение и обновление\nball = 10\nball = 25\n\n# Несколько переменных в одной строке\nx, y, z = 5, 10, 15\nyabloko = granat = banan = \"Фрукт\"\n\n# Обмен значений за одну строку\na = 5\nb = 10\na, b = b, a\n```",
+        "uz": "### O'zgaruvchi nima?\n**O'zgaruvchi** — bu kompyuter xotirasidagi nomlangan «quticha» bo'lib, dastur uning ichida ma'lumotlarni (matn, son yoki mantiqiy qiymatni) saqlaydi va keyin nomi orqali topadi.\n\n### O'zgaruvchilar dasturlashda nima uchun kerak?\nO'zgaruvchilarsiz dastur hech qanday ma'lumotni eslab qola olmas edi. Haqiqiy dasturlarda o'zgaruvchilar quyidagilar uchun kerak:\n- foydalanuvchi ismi, yoshi, karta balansi, o'yindagi ochkolar yoki mahsulot narxini saqlash uchun;\n- bir xil matn yoki sonni o'nlab joyda qayta yozmaslik uchun (bitta o'zgaruvchini o'zgartirish kifoya);\n- dastur ishlashi davomida qiymatlarni yangilab borish (masalan, ball qo'shish yoki chegirma hisoblash) uchun.\n\n### Python'da o'zgaruvchi qanday yaratiladi?\nPython'da o'zgaruvchi turini oldindan ko'rsatish shart emas. Shunchaki nom berib, `=` (o'zlashtirish) belgisi orqali qiymat berish kifoya:\n\n```python\n# Asosiy ma'lumot turlariga misollar:\ntalaba_ismi = \"Oybek\"    # Matn (string - str)\ntalaba_yoshi = 12        # Butun son (integer - int)\nortacha_ball = 4.5       # Haqiqiy / kasr son (float)\noquvchimi = True         # Mantiqiy qiymat (boolean - bool)\n```\n\n- **Matn (`str`)** qo'shtirnoq `\"...\"` yoki `'...'` ichida yoziladi.\n- **Butun (`int`)** va **kasr (`float`)** sonlar qo'shtirnoqsiz yoziladi; butun va kasr qism vergul emas, **nuqta `.`** bilan ajratiladi.\n- **Mantiqiy tur (`bool`)** `True` (Rost) yoki `False` (Yolg'on) qiymatlarini oladi.\n- `=` belgisi *«o'ng tomondagi qiymatni chap tomondagi qutichaga joyla»* degan buyruqni bildiradi.\n\n### Qiymatni yangilash va bir qatorda bir nechta o'zgaruvchi\n```python\n# Dastlabki qiymat va yangilash\nball = 10\nball = 25\n\n# Bir qatorda bir nechta o'zgaruvchi\nx, y, z = 5, 10, 15\nolma = anor = banan = \"Meva\"\n\n# Ikki o'zgaruvchi qiymatini bir qatorda almashtirish\na = 5\nb = 10\na, b = b, a\n```",
+        "kaa": "### Ózgeriwshi ne?\n**Ózgeriwshi** — bul kompyuter yadındaǵı atalǵan «qutısha» bolıp, baǵdarlama onıń ishinde maǵlıwmatlardı (tekst, san yamasa logikalıq mánisti) saqlaydı hám keyin atı arqalı murájat etedi.\n\n### Ózgeriwshiler programmalastırıwda ne ushın kerek?\nÓzgeriwshilersiz baǵdarlama hesh qanday maǵlıwmattı eslep qala almas edi. Ámeliy baǵdarlamalarda ózgeriwshiler tómendegiler ushın kerek:\n- paydalanıwshı atın, jasın, karta balansın, oyındaǵı ballardı yamasa ónim bahasın saqlaw ushın;\n- birdey tekst yamasa sandı onlaǵan jerde qayta jaza bermew ushın (bir ózgeriwshini ózgertiw jetkilikli);\n- programma islew dawamında mánislerdi jańalap barıw (mısalı, ball qosıw yamasa shegirme esaplaw) ushın.\n\n### Python'da ózgeriwshi qalay jaratıladı?\nPython'da ózgeriwshi túrin aldın ala kórsetiw shárt emes. Tek ǵana atama berip, `=` (teńlik / ózlestiriw) belgisi arqalı mánis beriń:\n\n```python\n# Tiykarǵı maǵlıwmat túrlerine mısallar:\nstudent_ati = \"Aybek\"   # Tekst (string - str)\nstudent_jasi = 12       # Pútin san (integer - int)\nortasha_ball = 4.5      # Haqıyqıy / bólshek san (float)\noqiwshi_ma = True       # Logikalıq mánis (boolean - bool)\n```\n\n- **Tekst (`str`)** tırnaqsha `\"...\"` yamasa `'...'` ishinde jazıladı.\n- **Pútin (`int`)** hám **bólshek (`float`)** sanlar tırnaqshasız jazıladı; pútin hám bólshek bólim útir menen emes, **noqat `.`** penen ajıratıladı.\n- **Logikalıq túr (`bool`)** `True` (Durıs / Shın) yamasa `False` (Jalǵan) mánislerin aladı.\n- `=` belgisi *«oń táreptegi mánisti shep táreptegi qutıshaǵa sal»* degen buyrıqtı ańlatadı.\n\n### Mánisti jańalaw hám bir qatarda bir neshe ózgeriwshi\n```python\n# Dáslepki mánis hám jańalaw\nball = 10\nball = 25\n\n# Bir qatarda bir neshe ózgeriwshi\nx, y, z = 5, 10, 15\nalma = anar = banan = \"Miywe\"\n\n# Eki ózgeriwshiniń mánisin bir qatarda almastırıw\na = 5\nb = 10\na, b = b, a\n```"
+      },
+      "code_examples": [
+        {
+          "title_ru": "Четыре базовых типа данных",
+          "title_uz": "To'rtta asosiy ma'lumot turi",
+          "title_kaa": "Tórt tiykarǵı maǵlıwmat túri",
+          "code_ru": "# Примеры переменных разных типов\nimya_studenta = \"Айбек\"   # строка (str)\nvozrast_studenta = 12     # целое число (int)\nsredniy_ball = 4.5        # дробное число (float)\neto_student = True        # логическое значение (bool)",
+          "code_uz": "# Turli ma'lumot turlaridagi o'zgaruvchilar\ntalaba_ismi = \"Oybek\"    # matn (str)\ntalaba_yoshi = 12        # butun son (int)\nortacha_ball = 4.5       # kasr son (float)\noquvchimi = True         # mantiqiy qiymat (bool)",
+          "code_kaa": "# Túrli maǵlıwmat túrindegi ózgeriwshiler\nstudent_ati = \"Aybek\"   # tekst (str)\nstudent_jasi = 12       # pútin san (int)\nortasha_ball = 4.5      # bólshek san (float)\noqiwshi_ma = True       # logikalıq mánis (bool)",
+          "output": ""
+        },
+        {
+          "title_ru": "Обновление и множественное присваивание",
+          "title_uz": "Yangilash va bir qatorda qiymat berish",
+          "title_kaa": "Jańalaw hám bir qatarda mánis beriw",
+          "code_ru": "# Сначала ball равен 10, затем обновляется на 25\nball = 10\nball = 25\n\n# Несколько переменных в одной строке\nx, y, z = 5, 10, 15\nyabloko = granat = banan = \"Фрукт\"",
+          "code_uz": "# Avval ball 10 ga teng, keyin 25 ga yangilanadi\nball = 10\nball = 25\n\n# Bir qatorda bir nechta o'zgaruvchi\nx, y, z = 5, 10, 15\nolma = anor = banan = \"Meva\"",
+          "code_kaa": "# Aldın ball 10 ǵa teń, keyin 25 ke jańalanadı\nball = 10\nball = 25\n\n# Bir qatarda bir neshe ózgeriwshi\nx, y, z = 5, 10, 15\nalma = anar = banan = \"Miywe\"",
+          "output": ""
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какой оператор в Python записывает (присваивает) значение справа в переменную слева?",
+            "uz": "Python'da o'ngdagi qiymatni chapdagi o'zgaruvchiga yozadigan (o'zlashtiradigan) operator qaysi?",
+            "kaa": "Python'da oń jaqtaǵı mánisti shep jaqtaǵı ózgeriwshige jazatuǵın (ózlestiretuǵın) operator qaysı?"
+          },
+          "hint": {
+            "ru": "Этот символ выглядит как одинарный знак равенства.",
+            "uz": "Bu belgi bitta tenglik belgisiga o'xshaydi.",
+            "kaa": "Bul belgi bir teńlik belgisine uqsaydı."
+          },
+          "explanation": {
+            "ru": "Оператор `=` присваивает значение переменной. Двойное `==` служит для сравнения.",
+            "uz": "`=` operatori o'zgaruvchiga qiymat beradi. `==` esa taqqoslash uchun ishlatiladi.",
+            "kaa": "`=` operatorı ózgeriwshige mánis beredi. `==` bolsa salıstırıw ushın qollanıladı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              { "id": "a", "text_ru": "=", "text_uz": "=", "text_kaa": "=" },
+              { "id": "b", "text_ru": "==", "text_uz": "==", "text_kaa": "==" },
+              { "id": "c", "text_ru": "<-", "text_uz": "<-", "text_kaa": "<-" },
+              { "id": "d", "text_ru": "::", "text_uz": "::", "text_kaa": "::" }
+            ]
+          },
+          "correct_answer": { "option_id": "a" }
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какой тип данных хранится в переменной `sredniy_ball = 4.5`?",
+            "uz": "`ortacha_ball = 4.5` o'zgaruvchisida qanday ma'lumot turi saqlanadi?",
+            "kaa": "`ortasha_ball = 4.5` ózgeriwshisinde qanday maǵlıwmat túri saqlanadı?"
+          },
+          "hint": {
+            "ru": "Числа с дробной частью через точку относятся к вещественным числам.",
+            "uz": "Nuqta bilan yozilgan kasr sonlar haqiqiy son turiga kiradi.",
+            "kaa": "Noqat penen jazılǵan bólshek sanlar haqıyqıy san túrine kiredi."
+          },
+          "explanation": {
+            "ru": "`4.5` — это число с плавающей точкой (`float`).",
+            "uz": "`4.5` — bu kasr son (`float`) turidir.",
+            "kaa": "`4.5` — bul bólshek san (`float`) túri."
+          },
+          "code_snippet": {
+            "ru": "sredniy_ball = 4.5",
+            "uz": "ortacha_ball = 4.5",
+            "kaa": "ortasha_ball = 4.5"
+          },
+          "options": {
+            "choices": [
+              { "id": "a", "text_ru": "str (строка)", "text_uz": "str (matn)", "text_kaa": "str (tekst)" },
+              { "id": "b", "text_ru": "int (целое число)", "text_uz": "int (butun son)", "text_kaa": "int (pútin san)" },
+              { "id": "c", "text_ru": "float (дробное число)", "text_uz": "float (kasr son)", "text_kaa": "float (bólshek san)" },
+              { "id": "d", "text_ru": "bool (логический)", "text_uz": "bool (mantiqiy)", "text_kaa": "bool (logikalıq)" }
+            ]
+          },
+          "correct_answer": { "option_id": "c" }
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Как в Python правильно записать дробное число четыре целых пять десятых?",
+            "uz": "Python'da to'rt butun o'ndan besh kasr sonini qanday to'g'ri yozish kerak?",
+            "kaa": "Python'da tórt pútin onnan bes bólshek sanın qalay durıs jazıw kerek?"
+          },
+          "hint": {
+            "ru": "Целая и дробная части в Python разделяются точкой, а не запятой и без кавычек.",
+            "uz": "Python'da butun va kasr qism vergul bilan emas, nuqta bilan va qo'shtirnoqsiz ajratiladi.",
+            "kaa": "Python'da pútin hám bólshek bólim útir menen emes, noqat penen hám tırnaqshasız ajıratıladı."
+          },
+          "explanation": {
+            "ru": "`4.5` — правильный `float`. Запись `4,5` создаст кортеж, а `\"4.5\"` — строку.",
+            "uz": "`4.5` — to'g'ri `float`. `4,5` kortej yaratadi, `\"4.5\"` esa matn hisoblanadi.",
+            "kaa": "`4.5` — durıs `float`. `4,5` kortej jaratadı, al `\"4.5\"` bolsa tekst bolıp esaplanadı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              { "id": "a", "text_ru": "ball = 4,5", "text_uz": "ball = 4,5", "text_kaa": "ball = 4,5" },
+              { "id": "b", "text_ru": "ball = 4.5", "text_uz": "ball = 4.5", "text_kaa": "ball = 4.5" },
+              { "id": "c", "text_ru": "ball = \"4.5\"", "text_uz": "ball = \"4.5\"", "text_kaa": "ball = \"4.5\"" },
+              { "id": "d", "text_ru": "ball = 4;5", "text_uz": "ball = 4;5", "text_kaa": "ball = 4;5" }
+            ]
+          },
+          "correct_answer": { "option_id": "b" }
+        },
+        {
+          "number": 4,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните пропуск логическим значением «Истина» для переменной `eto_student`.",
+            "uz": "`oquvchimi` o'zgaruvchisiga «Rost» mantiqiy qiymatini berish uchun bo'sh joyni to'ldiring.",
+            "kaa": "`oqiwshi_ma` ózgeriwshisine «Shın / Durıs» logikalıq mánisin beriw ushın bos orındı toltırıń."
+          },
+          "hint": {
+            "ru": "В Python логическое значение пишется с заглавной буквы: `True`.",
+            "uz": "Python'da mantiqiy qiymat bosh harf bilan yoziladi: `True`.",
+            "kaa": "Python'da logikalıq mánis bas hárip penen jazıladı: `True`."
+          },
+          "explanation": {
+            "ru": "Логический тип `bool` использует значения `True` и `False` с заглавной буквы.",
+            "uz": "`bool` turi bosh harf bilan yoziladigan `True` va `False` qiymatlarini qabul qiladi.",
+            "kaa": "`bool` túri bas hárip penen jazılatuǵın `True` hám `False` mánislerin qabıl etedi."
+          },
+          "code_snippet": {
+            "ru": "eto_student = ____",
+            "uz": "oquvchimi = ____",
+            "kaa": "oqiwshi_ma = ____"
+          },
+          "options": {},
+          "correct_answer": { "accepted": ["True"], "case_sensitive": true }
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Какое значение останется в переменной `ball` после выполнения этих двух строк?",
+            "uz": "Ushbu ikki qator bajarilgandan keyin `ball` o'zgaruvchisida qanday qiymat qoladi?",
+            "kaa": "Bul eki qatar orınlanǵannan keyin `ball` ózgeriwshisinde qanday mánis qaladı?"
+          },
+          "hint": {
+            "ru": "При повторном присваивании старое значение стирается и заменяется новым.",
+            "uz": "Qayta qiymat berilganda eski qiymat o'chib, o'rniga yangisi yoziladi.",
+            "kaa": "Qayta mánis berilgende eski mánis óship, ornına jańası jazıladı."
+          },
+          "explanation": {
+            "ru": "Сначала `ball` был равен `10`, затем перезаписан на `25`.",
+            "uz": "Avval `ball` = `10` edi, keyin `25` ga yangilandi.",
+            "kaa": "Aldın `ball` = `10` edi, keyin `25` ke jańalandı."
+          },
+          "code_snippet": "ball = 10\nball = 25",
+          "options": {},
+          "correct_answer": { "accepted": ["25"], "case_sensitive": true }
+        },
+        {
+          "number": 6,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните оба пропуска, чтобы всем трём переменным присвоить одинаковую строку `\"Фрукт\"` в одной строке.",
+            "uz": "Barcha uchta o'zgaruvchiga bir qatorda bir xil `\"Meva\"` qiymatini berish uchun ikkala bo'sh joyni to'ldiring.",
+            "kaa": "Úsh ózgeriwshige bir qatarda birdey `\"Miywe\"` mánisin beriw ushın eki bos orındı da toltırıń."
+          },
+          "hint": {
+            "ru": "Между переменными ставится `=`, а справа — значение `\"Фрукт\"`.",
+            "uz": "O'zgaruvchilar orasiga `=`, o'ng tomonga esa `\"Meva\"` yoziladi.",
+            "kaa": "Ózgeriwshiler arasına `=`, oń tárepke bolsa `\"Miywe\"` jazıladı."
+          },
+          "explanation": {
+            "ru": "`yabloko = granat = banan = \"Фрукт\"` присваивает одну и ту же строку сразу трём переменным.",
+            "uz": "`olma = anor = banan = \"Meva\"` bir vaqtning o'zida uchta o'zgaruvchiga bitta qiymat beradi.",
+            "kaa": "`alma = anar = banan = \"Miywe\"` bir waqıtta úsh ózgeriwshige birdey mánis beredi."
+          },
+          "code_snippet": {
+            "ru": "yabloko ____ granat = banan = ____",
+            "uz": "olma ____ anor = banan = ____",
+            "kaa": "alma ____ anar = banan = ____"
+          },
+          "options": {},
+          "correct_answer": {
+            "case_sensitive": true,
+            "by_lang": {
+              "ru": { "blanks": [["="], ["\"Фрукт\"", "'Фрукт'"]] },
+              "uz": { "blanks": [["="], ["\"Meva\"", "'Meva'"]] },
+              "kaa": { "blanks": [["="], ["\"Miywe\"", "'Miywe'"]] }
+            }
+          }
+        },
+        {
+          "number": 7,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Чему будет равна переменная `y` после выполнения этого кода?",
+            "uz": "Ushbu kod bajarilgandan so'ng `y` o'zgaruvchisi nechaga teng bo'ladi?",
+            "kaa": "Bul kod orınlanǵannan soń `y` ózgeriwshisi neshege teń boladı?"
+          },
+          "hint": {
+            "ru": "Значения присваиваются по порядку: первое — в `x`, второе — в `y`, третье — в `z`.",
+            "uz": "Qiymatlar tartib bilan beriladi: birinchisi `x` ga, ikkinchisi `y` ga, uchinchisi `z` ga.",
+            "kaa": "Mánisler tártip penen beriledi: birinshisi `x` ke, ekinshisi `y` ge, úshinshisi `z` ke."
+          },
+          "explanation": {
+            "ru": "При распаковке `x = 5`, `y = 10`, `z = 15`.",
+            "uz": "Mos ravishda `x = 5`, `y = 10`, `z = 15` bo'ladi.",
+            "kaa": "Sáykes túrde `x = 5`, `y = 10`, `z = 15` boladı."
+          },
+          "code_snippet": "x, y, z = 5, 10, 15",
+          "options": {},
+          "correct_answer": { "accepted": ["10"], "case_sensitive": true }
+        },
+        {
+          "number": 8,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Создайте 4 переменные из примера урока: `imya_studenta = \"Айбек\"`, `vozrast_studenta = 12`, `sredniy_ball = 4.5` и `eto_student = True`.",
+            "uz": "Dars misolidagi 4 ta o'zgaruvchini yarating: `talaba_ismi = \"Oybek\"`, `talaba_yoshi = 12`, `ortacha_ball = 4.5` va `oquvchimi = True`.",
+            "kaa": "Sabaq mısalındaǵı 4 ózgeriwshini jaratıń: `student_ati = \"Aybek\"`, `student_jasi = 12`, `ortasha_ball = 4.5` hám `oqiwshi_ma = True`."
+          },
+          "hint": {
+            "ru": "Проверьте точные имена переменных и их типы (`str`, `int`, `float`, `bool`).",
+            "uz": "O'zgaruvchilar nomlari va turlarini (`str`, `int`, `float`, `bool`) aniq tekshiring.",
+            "kaa": "Ózgeriwshiler atamaların hám túrlerin (`str`, `int`, `float`, `bool`) anıq tekseriń."
+          },
+          "explanation": {
+            "ru": "Отлично! Вы создали переменные всех четырёх базовых типов.",
+            "uz": "Ajoyib! Siz barcha to'rtta asosiy turdagi o'zgaruvchilarni yaratdingiz.",
+            "kaa": "Ájayıp! Siz barlıq tórt tiykarǵı túrdegi ózgeriwshilerdi jarattıńız."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "imya_studenta = \nvozrast_studenta = \nsredniy_ball = \neto_student = \n",
+              "uz": "talaba_ismi = \ntalaba_yoshi = \nortacha_ball = \noquvchimi = \n",
+              "kaa": "student_ati = \nstudent_jasi = \nortasha_ball = \noqiwshi_ma = \n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "test_code": "assert imya_studenta == 'Айбек', 'imya_studenta должен быть \"Айбек\"'\nassert vozrast_studenta == 12 and type(vozrast_studenta) is int, 'vozrast_studenta должен быть 12 (int)'\nassert sredniy_ball == 4.5 and type(sredniy_ball) is float, 'sredniy_ball должен быть 4.5 (float)'\nassert eto_student is True, 'eto_student должен быть True'"
+              },
+              "uz": {
+                "test_code": "assert talaba_ismi == 'Oybek', 'talaba_ismi \"Oybek\" bo\\'lishi kerak'\nassert talaba_yoshi == 12 and type(talaba_yoshi) is int, 'talaba_yoshi 12 (int) bo\\'lishi kerak'\nassert ortacha_ball == 4.5 and type(ortacha_ball) is float, 'ortacha_ball 4.5 (float) bo\\'lishi kerak'\nassert oquvchimi is True, 'oquvchimi True bo\\'lishi kerak'"
+              },
+              "kaa": {
+                "test_code": "assert student_ati == 'Aybek', 'student_ati \"Aybek\" bolıwı kerek'\nassert student_jasi == 12 and type(student_jasi) is int, 'student_jasi 12 (int) bolıwı kerek'\nassert ortasha_ball == 4.5 and type(ortasha_ball) is float, 'ortasha_ball 4.5 (float) bolıwı kerek'\nassert oqiwshi_ma is True, 'oqiwshi_ma True bolıwı kerek'"
+              }
+            }
+          }
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "В одной строке задайте переменным `x`, `y`, `z` значения `5`, `10`, `15`, а в следующей строке присвойте переменным `yabloko`, `granat`, `banan` одинаковое значение `\"Фрукт\"`.",
+            "uz": "Bir qatorda `x`, `y`, `z` o'zgaruvchilariga `5`, `10`, `15` qiymatlarini bering, keyingi qatorda esa `olma`, `anor`, `banan` ga bir xil `\"Meva\"` qiymatini yozing.",
+            "kaa": "Bir qatarda `x`, `y`, `z` ózgeriwshilerine `5`, `10`, `15` mánislerin beriń, kelesi qatarda bolsa `alma`, `anar`, `banan` ǵa birdey `\"Miywe\"` mánisin jazıń."
+          },
+          "hint": {
+            "ru": "Используйте `x, y, z = 5, 10, 15` и `yabloko = granat = banan = \"Фрукт\"`.",
+            "uz": "`x, y, z = 5, 10, 15` va `olma = anor = banan = \"Meva\"` dan foydalaning.",
+            "kaa": "`x, y, z = 5, 10, 15` hám `alma = anar = banan = \"Miywe\"` dan paydalanıń."
+          },
+          "explanation": {
+            "ru": "Прекрасно! Вы освоили множественное и каскадное присваивание.",
+            "uz": "Zo'r! Bir qatorda bir nechta o'zgaruvchiga qiymat berishni o'zlashtirdingiz.",
+            "kaa": "Júdá jaqsı! Bir qatarda bir neshe ózgeriwshige mánis beriwdi ózlestirdińiz."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": ""
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "test_code": "assert (x, y, z) == (5, 10, 15), 'Ожидалось x=5, y=10, z=15'\nassert yabloko == 'Фрукт' and granat == 'Фрукт' and banan == 'Фрукт', 'Все 3 переменные должны равняться \"Фрукт\"'",
+                "required_patterns": ["yabloko\\s*=\\s*granat\\s*=\\s*banan"]
+              },
+              "uz": {
+                "test_code": "assert (x, y, z) == (5, 10, 15), 'x=5, y=10, z=15 kutilgan edi'\nassert olma == 'Meva' and anor == 'Meva' and banan == 'Meva', 'Barcha 3 o\\'zgaruvchi \"Meva\" bo\\'lishi kerak'",
+                "required_patterns": ["olma\\s*=\\s*anor\\s*=\\s*banan"]
+              },
+              "kaa": {
+                "test_code": "assert (x, y, z) == (5, 10, 15), 'x=5, y=10, z=15 kútilgen edi'\nassert alma == 'Miywe' and anar == 'Miywe' and banan == 'Miywe', 'Úsh ózgeriwshi de \"Miywe\" bolıwı kerek'",
+                "required_patterns": ["alma\\s*=\\s*anar\\s*=\\s*banan"]
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Даны `a = 5` и `b = 10`. Поменяйте их значения местами в одну строку без третьей переменной, чтобы `a` стало `10`, а `b` стало `5`.",
+            "uz": "`a = 5` va `b = 10` berilgan. Uchinchi o'zgaruvchisiz bir qatorda qiymatlarini almashtiring: `a` = `10`, `b` = `5` bo'lsin.",
+            "kaa": "`a = 5` hám `b = 10` berilgen. Úshinshi ózgeriwshisiz bir qatarda mánislerin almastırıń: `a` = `10`, `b` = `5` bolsın."
+          },
+          "hint": {
+            "ru": "В Python обмен за одну строку записывается так: `a, b = b, a`.",
+            "uz": "Python'da bir qatorda almashtirish: `a, b = b, a`.",
+            "kaa": "Python'da bir qatarda almastırıw: `a, b = b, a`."
+          },
+          "explanation": {
+            "ru": "Отлично! Запись `a, b = b, a` меняет значения за одну операцию.",
+            "uz": "Ajoyib! `a, b = b, a` qiymatlarni bir qatorda almashtiradi.",
+            "kaa": "Ájayıp! `a, b = b, a` mánislerdi bir qatarda almastıradı."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": "a = 5\nb = 10\n"
+          },
+          "correct_answer": {
+            "test_code": "assert a == 10 and b == 5, 'Ожидалось a == 10 и b == 5'",
+            "required_patterns": ["a\\s*,\\s*b\\s*=\\s*b\\s*,\\s*a"]
+          }
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": {
+        "ru": "Правила именования переменных",
+        "uz": "O'zgaruvchilarni nomlash qoidalari",
+        "kaa": "Ózgeriwshilerdi ataw qaǵıydaları"
+      },
+      "theory": {
+        "ru": "### Зачем нужны правила именования переменных?\nУ этих правил две важные цели в программировании:\n1. **Понятность для Python:** интерпретатор должен точно отличать имя переменной от чисел (`1_chislo`), вычитания (`user-name`) и команд самого языка (`True`, `False`, `None`), иначе он не сможет выполнить программу.\n2. **Понятность для людей:** в реальном проекте сотни переменных. Если написать `a = \"Айбек\"` и `x = 12`, через неделю вы сами забудете, что это. А имена `imya_studenta` и `vozrast_studenta` понятны с первого взгляда.\n\n### 7 правил именования в Python\n1. **Допустимые символы:** только латинские буквы (`a-z`, `A-Z`), цифры (`0-9`) и знак подчёркивания `_`. Символы `@`, `$`, `%`, `-` использовать нельзя.\n2. **Нельзя начинать с цифры:** `1_chislo = 50` вызовет ошибку (`SyntaxError`), а `chislo_1 = 50` — правильно.\n3. **Никаких пробелов:** вместо пробела используют:\n   - `snake_case` (стандарт Python): `vozrast_studenta`, `model_mashiny`, `nomer_telefona`.\n   - `camelCase`: `vozrastStudenta`, `modelMashiny`.\n4. **Запрещены ключевые слова (Keywords):** нельзя называть переменные словами `True`, `False`, `None`, `class`, `def`, `for`, `while`, `import`, `and`, `or`, `not`.\n5. **Осмысленные имена:** выбирайте понятные имена (`imya_studenta` вместо `a`).\n6. **Различие регистра (Case Sensitivity):** `vozrast`, `Vozrast` и `VOZRAST` — три разные переменные.\n7. **Не перезаписывайте встроенные функции:** `print`, `input`, `str` не являются ключевыми словами, но если написать `print = \"Привет\"`, функция `print()` сломается и перестанет печатать!",
+        "uz": "### O'zgaruvchilarni nomlash qoidalari nima uchun kerak?\nBu qoidalarning dasturlashda ikkita muhim maqsadi bor:\n1. **Python to'g'ri tushunishi uchun:** til o'zgaruvchi nomini sondan (`1_son`), ayirish belgisidan (`user-name`) va til buyruqlaridan (`True`, `False`, `None`) aniq ajrata olishi kerak, aks holda dastur ishlamaydi.\n2. **Insonlar oson o'qishi uchun:** haqiqiy loyihada yuzlab o'zgaruvchilar bo'ladi. `a = \"Oybek\"` deb yozsangiz, bir haftadan keyin uning ma'nosini unutasiz. `talaba_ismi` esa darhol tushunarli.\n\n### Nomlashning 7 ta qat'iy qoidasi\n1. **Ruxsat etilgan belgilar:** faqat lotin harflari (`a-z`, `A-Z`), raqamlar (`0-9`) va pastki chiziq `_`. `@`, `$`, `%`, `-` belgilarini ishlatib bo'lmaydi.\n2. **Raqam bilan boshlanmaydi:** `1_son = 50` xato (`SyntaxError`) beradi, `son_1 = 50` esa to'g'ri.\n3. **Bo'sh joy (probel) bo'lmaydi:** ko'p so'zli nomlar uchun ikki usul bor:\n   - `snake_case` (Python standarti): `talaba_yoshi`, `mashina_modeli`, `telefon_raqami`.\n   - `camelCase`: `talabaYoshi`, `mashinaModeli`.\n4. **Kalit so'zlar (Keywords) taqiqlanadi:** `True`, `False`, `None`, `class`, `def`, `for`, `while`, `import`, `and`, `or`, `not` so'zlarini nom sifatida ishlatib bo'lmaydi.\n5. **Ma'noli nomlar:** `a` o'rniga `talaba_ismi` kabi tushunarli nomlar tanlang.\n6. **Katta-kichik harflar farqlanadi:** `yosh`, `Yosh` va `YOSH` — uchta alohida o'zgaruvchi.\n7. **Ichki funksiya nomlarini ishlatmang:** `print`, `input`, `str` kalit so'z emas, lekin `print = \"Salom\"` deb yozsangiz, `print()` funksiyasi ishdan chiqadi!",
+        "kaa": "### Ózgeriwshilerdi ataw qaǵıydaları ne ushın kerek?\nBul qaǵıydalardıń programmalastırıwda eki áhmiyetli maqseti bar:\n1. **Python durıs túsiniwi ushın:** til ózgeriwshi atın sandan (`1_san`), alıw belgisinen (`user-name`) hám til buyrıqlarınan (`True`, `False`, `None`) anıq ajırata alıwı kerek, bolmasa programma islemey qaladı.\n2. **Adamlar ańsat oqıwı ushın:** haqıyqıy joybarda júzlegen ózgeriwshiler boladı. `a = \"Aybek\"` dep jazsańız, bir hápteden keyin onıń mánisin umıtasız. Al `student_ati` bir qaraǵanda-aq túsinikli.\n\n### Ózgeriwshilerdi atawdıń 7 qaǵıydası\n1. **Ruxsat etilgen belgiler:** tek ǵana latın háripleri (`a-z`, `A-Z`), sanlar (`0-9`) hám astıńǵı sızıqsha (`_`). `@`, `$`, `%`, `-` sıyaqlı belgilerdi qollanıwǵa bolmaydı.\n2. **San menen baslanbawı kerek:** `1_san = 50` qáte (`SyntaxError`) beredi, `san_1 = 50` bolsa durıs.\n3. **Bos orın (probel) bolmawı kerek:** bir neshe sózli atamalar ushın eki usıl bar:\n   - `snake_case` (Python standartı): `student_jasi`, `mashina_modeli`, `telefon_nomeri`.\n   - `camelCase`: `studentJasi`, `mashinaModeli`.\n4. **Arnawlı xızmetshi sózler (Keywords) bolmaydı:** `True`, `False`, `None`, `class`, `def`, `for`, `while`, `import`, `and`, `or`, `not` sózlerin atama etip bolmaydı.\n5. **Mánisli atamalar:** `a` ornına `student_ati` sıyaqlı túsinikli atamalar tańlań.\n6. **Úlken-kishi háripler parıqlanadı:** `jasi`, `Jasi` hám `JASI` — úsh túrli bólek ózgeriwshi.\n7. **`print`, `input`, `str` atların qollanbań:** bular xızmetshi sóz emes, biraq `print = \"Sálem\"` dep jazsańız, `print()` funkciyası islewden qaladı!"
+      },
+      "code_examples": [
+        {
+          "title_ru": "Правильные и ошибочные имена",
+          "title_uz": "To'g'ri va noto'g'ri nomlar",
+          "title_kaa": "Durıs hám qáte atamalar",
+          "code_ru": "# Правильные имена (snake_case):\nimya_studenta = \"Айбек\"\n_schetchik = 3\nuser_2 = \"Мадина\"\nimya_klassa = \"Python Basic\"\n\n# Ошибочные имена (нельзя писать):\n# 1_chislo = 50\n# user-2 = \"Y\"\n# user@ = \"Z\"\n# class = \"A\"",
+          "code_uz": "# To'g'ri nomlar (snake_case):\ntalaba_ismi = \"Oybek\"\n_sanoq = 3\nuser_2 = \"Madina\"\nsinf_nomi = \"Python Basic\"\n\n# Noto'g'ri nomlar (yozish mumkin emas):\n# 1_son = 50\n# user-2 = \"Y\"\n# user@ = \"Z\"\n# class = \"A\"",
+          "code_kaa": "# Durıs atamalar (snake_case):\nstudent_ati = \"Aybek\"\n_count = 3\nuser_2 = \"Madina\"\nclass_name = \"Python Basic\"\n\n# Qáte atamalar (jazıwǵa bolmaydı):\n# 1_san = 50\n# user-2 = \"Y\"\n# user@ = \"Z\"\n# class = \"A\"",
+          "output": ""
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какой стиль именования многословных переменных является стандартом в Python?",
+            "uz": "Ko'p so'zli o'zgaruvchilarni nomlashda Python standarti qaysi usul hisoblanadi?",
+            "kaa": "Bir neshe sózden turatuǵın ózgeriwshilerdi atawda Python standartı qaysı usıl esaplanadı?"
+          },
+          "hint": {
+            "ru": "Слова в нём соединяются нижним подчёркиванием, например `nomer_telefona`.",
+            "uz": "Unda so'zlar pastki chiziq bilan birlashtiriladi, masalan `telefon_raqami`.",
+            "kaa": "Onda sózler astıńǵı sızıqsha menen ajıratıladı, máselen `telefon_nomeri`."
+          },
+          "explanation": {
+            "ru": "Стандарт PEP 8 и курса для переменных в Python — `snake_case` (`nomer_telefona`).",
+            "uz": "Python'da o'zgaruvchilar uchun standart usul — `snake_case` (`telefon_raqami`).",
+            "kaa": "Python'da ózgeriwshiler ushın standart usıl — `snake_case` (`telefon_nomeri`)."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              { "id": "a", "text_ru": "snake_case (nomer_telefona)", "text_uz": "snake_case (telefon_raqami)", "text_kaa": "snake_case (telefon_nomeri)" },
+              { "id": "b", "text_ru": "kebab-case (nomer-telefona)", "text_uz": "kebab-case (telefon-raqami)", "text_kaa": "kebab-case (telefon-nomeri)" },
+              { "id": "c", "text_ru": "Пробел (nomer telefona)", "text_uz": "Bo'sh joy (telefon raqami)", "text_kaa": "Bos orın (telefon nomeri)" },
+              { "id": "d", "text_ru": "С цифры (1nomer_telefona)", "text_uz": "Raqam bilan (1telefon_raqami)", "text_kaa": "San menen (1telefon_nomeri)" }
+            ]
+          },
+          "correct_answer": { "option_id": "a" }
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какое из этих имён переменных является ПРАВИЛЬНЫМ в Python?",
+            "uz": "Quyidagi o'zgaruvchi nomlaridan qaysi biri Python'da TO'G'RI?",
+            "kaa": "Tómendegi ózgeriwshi atamalarınıń qaysısı Python'da DURÍS?"
+          },
+          "hint": {
+            "ru": "Допускается начинать имя с буквы или знака `_`, нельзя с цифры или `@` / `-`.",
+            "uz": "Nomni harf yoki `_` bilan boshlash mumkin, raqam yoki `@` / `-` bilan emas.",
+            "kaa": "Atamanı hárip yamasa `_` penen baslaw múmkin, san yamasa `@` / `-` penen emes."
+          },
+          "explanation": {
+            "ru": "`_schetchik` начинается с подчёркивания — это корректно. Остальные нарушают правила.",
+            "uz": "`_sanoq` pastki chiziq bilan boshlanadi — bu to'g'ri. Qolganlari qoidani buzadi.",
+            "kaa": "`_count` astıńǵı sızıqsha menen baslanadı — bul durıs. Qalǵanları qaǵıydanı buzadı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              { "id": "a", "text_ru": "1name", "text_uz": "1nom", "text_kaa": "1name" },
+              { "id": "b", "text_ru": "user-2", "text_uz": "user-2", "text_kaa": "user-2" },
+              { "id": "c", "text_ru": "_schetchik", "text_uz": "_sanoq", "text_kaa": "_count" },
+              { "id": "d", "text_ru": "user@", "text_uz": "user@", "text_kaa": "user@" }
+            ]
+          },
+          "correct_answer": { "option_id": "c" }
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какое имя переменной ЗАПРЕЩЕНО, потому что является ключевым словом (keyword) Python?",
+            "uz": "Python'ning maxsus kalit so'zi (keyword) bo'lgani uchun qaysi nom TAQIQLANADI?",
+            "kaa": "Python'nıń arnawlı xızmetshi sózi (keyword) bolǵanı ushın qaysı atama QADAǴAN ETILGEN?"
+          },
+          "hint": {
+            "ru": "Слово `class` зарезервировано самим языком Python.",
+            "uz": "`class` so'zi Python tili tomonidan band qilingan.",
+            "kaa": "`class` sózi Python tili tárepinen bánt etilgen."
+          },
+          "explanation": {
+            "ru": "`class` — ключевое слово Python. Чтобы не было ошибки, используют `imya_klassa`.",
+            "uz": "`class` — Python kalit so'zi. Xato bo'lmasligi uchun `sinf_nomi` ishlatiladi.",
+            "kaa": "`class` — Python gilt sózi. Qáte bolmawı ushın `class_name` qollanıladı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              { "id": "a", "text_ru": "imya_klassa", "text_uz": "sinf_nomi", "text_kaa": "class_name" },
+              { "id": "b", "text_ru": "class", "text_uz": "class", "text_kaa": "class" },
+              { "id": "c", "text_ru": "chislo_1", "text_uz": "son_1", "text_kaa": "san_1" },
+              { "id": "d", "text_ru": "imya_studenta", "text_uz": "talaba_ismi", "text_kaa": "first_name" }
+            ]
+          },
+          "correct_answer": { "option_id": "b" }
+        },
+        {
+          "number": 4,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Исправьте имя переменной в стиле `snake_case` (вместо пробела поставьте подходящий символ).",
+            "uz": "O'zgaruvchi nomini `snake_case` usulida to'g'rilang (bo'sh joy o'rniga kerakli belgini qo'ying).",
+            "kaa": "Ózgeriwshi atın `snake_case` usılında dúzetiń (bos orın ornına tiyisli belgini qoyıń)."
+          },
+          "hint": {
+            "ru": "В `snake_case` слова разделяются символом нижнего подчёркивания `_`.",
+            "uz": "`snake_case` usulida so'zlar `_` belgisi bilan ajratiladi.",
+            "kaa": "`snake_case` usılında sózler `_` belgisi menen ajıratıladı."
+          },
+          "explanation": {
+            "ru": "`model_mashiny` — корректное имя переменной без пробела.",
+            "uz": "`mashina_modeli` — bo'sh joysiz to'g'ri o'zgaruvchi nomi.",
+            "kaa": "`mashina_modeli` — bos orınsız durıs ózgeriwshi atı."
+          },
+          "code_snippet": {
+            "ru": "model____mashiny = \"Cobalt\"",
+            "uz": "mashina____modeli = \"Cobalt\"",
+            "kaa": "mashina____modeli = \"Cobalt\""
+          },
+          "options": {},
+          "correct_answer": { "accepted": ["_"], "case_sensitive": true }
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Какое значение хранит переменная `Vozrast` (с заглавной буквы) после выполнения кода?",
+            "uz": "Kod bajarilgandan keyin `Yosh` (bosh harfli) o'zgaruvchisi qanday qiymatni saqlaydi?",
+            "kaa": "Kod orınlanǵannan keyin `Jasi` (bas háripli) ózgeriwshisi qanday mánisti saqlaydı?"
+          },
+          "hint": {
+            "ru": "В Python имена со строчной и заглавной буквы — это две разные переменные.",
+            "uz": "Python'da kichik va bosh harfli nomlar — ikkita alohida o'zgaruvchi.",
+            "kaa": "Python'da kishi hám bas háripli atamalar — eki bólek ózgeriwshi."
+          },
+          "explanation": {
+            "ru": "Изменение `vozrast` не затрагивает `Vozrast`, поэтому `Vozrast` остаётся равным `18`.",
+            "uz": "`yosh` ni o'zgartirish `Yosh` ga ta'sir qilmaydi, shuning uchun `Yosh` = `18`.",
+            "kaa": "`jasi` nı ózgertiw `Jasi` ǵa tásir etpeydi, sonlıqtan `Jasi` = `18`."
+          },
+          "code_snippet": {
+            "ru": "Vozrast = 18\nvozrast = 25",
+            "uz": "Yosh = 18\nyosh = 25",
+            "kaa": "Jasi = 18\njasi = 25"
+          },
+          "options": {},
+          "correct_answer": { "accepted": ["18"], "case_sensitive": true }
+        },
+        {
+          "number": 6,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Сколько отдельных переменных создаётся в этом коде?",
+            "uz": "Ushbu kodda nechta alohida o'zgaruvchi yaratiladi?",
+            "kaa": "Bul kodta neshe bólek ózgeriwshi jaratıladı?"
+          },
+          "hint": {
+            "ru": "Учитывайте разницу между строчными и заглавными буквами.",
+            "uz": "Katta va kichik harflar farqini hisobga oling.",
+            "kaa": "Úlken hám kishi háripler parqın esapqa alıń."
+          },
+          "explanation": {
+            "ru": "Все три имени различаются регистром букв, поэтому это 3 разные переменные.",
+            "uz": "Harflarning katta-kichikligi har xil bo'lgani uchun bular 3 ta alohida o'zgaruvchi.",
+            "kaa": "Háriplerdiń úlken-kishiligi hár qıylı bolǵanı ushın bular 3 bólek ózgeriwshi."
+          },
+          "code_snippet": {
+            "ru": "vozrast_studenta = 14\nVozrast_studenta = 15\nVOZRAST_STUDENTA = 16",
+            "uz": "talaba_yoshi = 14\nTalaba_yoshi = 15\nTALABA_YOSHI = 16",
+            "kaa": "student_jasi = 14\nStudent_jasi = 15\nSTUDENT_JASI = 16"
+          },
+          "options": {
+            "choices": [
+              { "id": "a", "text_ru": "1", "text_uz": "1", "text_kaa": "1" },
+              { "id": "b", "text_ru": "2", "text_uz": "2", "text_kaa": "2" },
+              { "id": "c", "text_ru": "3", "text_uz": "3", "text_kaa": "3" },
+              { "id": "d", "text_ru": "Возникнет ошибка", "text_uz": "Xato chiqadi", "text_kaa": "Qáte shıǵadı" }
+            ]
+          },
+          "correct_answer": { "option_id": "c" }
+        },
+        {
+          "number": 7,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Почему нельзя называть переменную `print = \"Привет\"` или `input = 5`?",
+            "uz": "Nima uchun o'zgaruvchini `print = \"Salom\"` yoki `input = 5` deb nomlab bo'lmaydi?",
+            "kaa": "Ne ushın ózgeriwshini `print = \"Sálem\"` yamasa `input = 5` dep atawǵa bolmaydı?"
+          },
+          "hint": {
+            "ru": "Это перезапишет встроенную функцию строкой или числом.",
+            "uz": "Bu o'rnatilgan funksiyaning ustiga matn yoki son yozib yuboradi.",
+            "kaa": "Bul ornatılǵan funkciyanıń ústine tekst yamasa san jazıp jiberedi."
+          },
+          "explanation": {
+            "ru": "Хотя `print` и `input` не ключевые слова, их перезапись ломает вызов одноимённых встроенных функций (`TypeError`).",
+            "uz": "`print` va `input` kalit so'z bo'lmasa-da, ularni o'zgaruvchi qilib olish funksiyaning ishdan chiqishiga olib keladi.",
+            "kaa": "`print` hám `input` gilt sóz bolmasa da, olardı ózgeriwshi etip alıw funkciyanıń islewden qalıwına alıp keledi."
+          },
+          "code_snippet": {
+            "ru": "print = \"Привет\"",
+            "uz": "print = \"Salom\"",
+            "kaa": "print = \"Sálem\""
+          },
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text_ru": "Перезапишется встроенная функция и она перестанет работать",
+                "text_uz": "O'rnatilgan funksiya ustiga yoziladi va u ishlamay qoladi",
+                "text_kaa": "Ornatılǵan funkciya ústine jazıladı hám ol islewden qaladı"
+              },
+              {
+                "id": "b",
+                "text_ru": "Строки запрещено хранить в переменных",
+                "text_uz": "Matnlarni o'zgaruvchida saqlash taqiqlangan",
+                "text_kaa": "Tekstlerdi ózgeriwshide saqlaw qadaǵan etilgen"
+              },
+              {
+                "id": "c",
+                "text_ru": "Имя должно содержать минимум 6 букв",
+                "text_uz": "Nom kamida 6 harfdan iborat bo'lishi kerak",
+                "text_kaa": "Atama keminde 6 háripten ibarat bolıwı kerek"
+              }
+            ]
+          },
+          "correct_answer": { "option_id": "a" }
+        },
+        {
+          "number": 8,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Исправьте 3 ошибочных имени в стартовом коде на правильные в стиле `snake_case`: `chislo_1 = 50`, `user_2 = \"Мадина\"` и `imya_klassa = \"1А\"`.",
+            "uz": "Boshlang'ich koddagi 3 ta noto'g'ri nomni `snake_case` usulida to'g'rilang: `son_1 = 50`, `user_2 = \"Madina\"` va `sinf_nomi = \"1A\"`.",
+            "kaa": "Baslanǵısh kodtaǵı 3 qáte atamanı `snake_case` usılında dúzetiń: `san_1 = 50`, `user_2 = \"Madina\"` hám `class_name = \"1A\"`."
+          },
+          "hint": {
+            "ru": "Замените ошибочные строки на допустимые имена `chislo_1`, `user_2` и `imya_klassa`.",
+            "uz": "Xato qatorlarni ruxsat etilgan `son_1`, `user_2` va `sinf_nomi` nomlariga almashtiring.",
+            "kaa": "Qáte qatarlardı ruxsat etilgen `san_1`, `user_2` hám `class_name` atamalarına almastırıń."
+          },
+          "explanation": {
+            "ru": "Верно! Теперь все имена соответствуют правилам Python.",
+            "uz": "To'g'ri! Endi barcha nomlar Python qoidalariga mos.",
+            "kaa": "Durıs! Endi barlıq atamalar Python qaǵıydalarına sáykes."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "1_chislo = 50\nuser-2 = \"Мадина\"\nclass = \"1А\"\n",
+              "uz": "1_son = 50\nuser-2 = \"Madina\"\nclass = \"1A\"\n",
+              "kaa": "1_san = 50\nuser-2 = \"Madina\"\nclass = \"1A\"\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "test_code": "assert chislo_1 == 50, 'Создайте chislo_1 = 50'\nassert user_2 == 'Мадина', 'Создайте user_2 = \"Мадина\"'\nassert imya_klassa == '1А', 'Создайте imya_klassa = \"1А\"'"
+              },
+              "uz": {
+                "test_code": "assert son_1 == 50, 'son_1 = 50 yarating'\nassert user_2 == 'Madina', 'user_2 = \"Madina\" yarating'\nassert sinf_nomi == '1A', 'sinf_nomi = \"1A\" yarating'"
+              },
+              "kaa": {
+                "test_code": "assert san_1 == 50, 'san_1 = 50 jaratıń'\nassert user_2 == 'Madina', 'user_2 = \"Madina\" jaratıń'\nassert class_name == '1A', 'class_name = \"1A\" jaratıń'"
+              }
+            }
+          }
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Создайте две переменные с именами в `snake_case`: `nomer_telefona` со строкой `\"+998901234567\"` и `model_mashiny` со строкой `\"Tracker\"`.",
+            "uz": "`snake_case` usulida ikkita o'zgaruvchi yarating: qiymati `\"+998901234567\"` bo'lgan `telefon_raqami` va qiymati `\"Tracker\"` bo'lgan `mashina_modeli`.",
+            "kaa": "`snake_case` usılında eki ózgeriwshi jaratıń: mánisi `\"+998901234567\"` bolǵan `telefon_nomeri` hám mánisi `\"Tracker\"` bolǵan `mashina_modeli`."
+          },
+          "hint": {
+            "ru": "Используйте нижнее подчёркивание между словами и кавычки для строк.",
+            "uz": "So'zlar orasida pastki chiziq va matnlar uchun qo'shtirnoq ishlating.",
+            "kaa": "Sózler arasında astıńǵı sızıqsha hám tekstler ushın tırnaqsha qollanıń."
+          },
+          "explanation": {
+            "ru": "Отличные осмысленные имена в стиле `snake_case`!",
+            "uz": "`snake_case` usulidagi ajoyib ma'noli nomlar!",
+            "kaa": "`snake_case` usılındaǵı ájayıp mánisli atamalar!"
+          },
+          "code_snippet": "",
+          "options": { "starter_code": "" },
+          "correct_answer": {
+            "by_lang": {
+              "ru": { "test_code": "assert nomer_telefona == '+998901234567', 'Проверьте nomer_telefona'\nassert model_mashiny == 'Tracker', 'Проверьте model_mashiny'" },
+              "uz": { "test_code": "assert telefon_raqami == '+998901234567', 'telefon_raqami ni tekshiring'\nassert mashina_modeli == 'Tracker', 'mashina_modeli ni tekshiring'" },
+              "kaa": { "test_code": "assert telefon_nomeri == '+998901234567', 'telefon_nomeri nı tekseriń'\nassert mashina_modeli == 'Tracker', 'mashina_modeli nı tekseriń'" }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Создайте две регистрозависимые переменные: `vozrast = 20` и `Vozrast = 30`, а также переменную `_schetchik = 1`.",
+            "uz": "Katta-kichik harfi farqlanuvchi ikkita o'zgaruvchi: `yosh = 20` va `Yosh = 30`, hamda `_sanoq = 1` o'zgaruvchisini yarating.",
+            "kaa": "Úlken-kishi háribi parıqlanatuǵın eki ózgeriwshi: `jasi = 20` hám `Jasi = 30`, sonday-aq `_count = 1` ózgeriwshisin jaratıń."
+          },
+          "hint": {
+            "ru": "В Python имена, начинающиеся с `_`, разрешены, а `vozrast` и `Vozrast` не мешают друг другу.",
+            "uz": "Python'da `_` bilan boshlanuvchi nomlarga ruxsat etilgan, `yosh` va `Yosh` esa bir-biriga xalaqit bermaydi.",
+            "kaa": "Python'da `_` penen baslanatuǵın atamalarǵa ruxsat etilgen, al `jasi` hám `Jasi` bir-birine kesent etpeydi."
+          },
+          "explanation": {
+            "ru": "Прекрасно! Все три переменные созданы без ошибок и конфликтов.",
+            "uz": "Zo'r! Barcha uchta o'zgaruvchi xatosiz va ziddiyatsiz yaratildi.",
+            "kaa": "Júdá jaqsı! Barlıq úsh ózgeriwshi qátesiz hám kesentsiz jaratıldı."
+          },
+          "code_snippet": "",
+          "options": { "starter_code": "" },
+          "correct_answer": {
+            "by_lang": {
+              "ru": { "test_code": "assert vozrast == 20 and Vozrast == 30 and _schetchik == 1, 'Проверьте vozrast=20, Vozrast=30, _schetchik=1'" },
+              "uz": { "test_code": "assert yosh == 20 and Yosh == 30 and _sanoq == 1, 'yosh=20, Yosh=30, _sanoq=1 ni tekshiring'" },
+              "kaa": { "test_code": "assert jasi == 20 and Jasi == 30 and _count == 1, 'jasi=20, Jasi=30, _count=1 nı tekseriń'" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": {
+        "ru": "Функция print(), параметры sep, end и повторение строк",
+        "uz": "print() funksiyasi, sep, end parametrlari va matnni ko'paytirish",
+        "kaa": "print() funkciyası, sep, end parametrleri hám tekstti kóbeytiw"
+      },
+      "theory": {
+        "ru": "### Что такое функция `print()`?\n`print()` — это встроенная функция Python, которая выводит на экран текст, числа и значения переменных.\n\n### Зачем функция `print()` нужна в программировании?\nКогда программа просто создаёт переменные или считает в памяти, пользователь ничего не видит — код работает «в тишине». Функция `print()` служит главным «экраном» программы, чтобы:\n- показать пользователю готовый результат (сумму, чек, поздравление, сообщение об ошибке);\n- красиво оформить вывод дат, таблиц и отчётов (с помощью параметров `sep`, `end` и разделителей `\"-\" * 30`);\n- проверять во время разработки, какие значения хранятся в переменных на каждом шаге.\n\n### Как использовать `print()`?\n```python\nprint(\"Привет, мир!\")  # Текст всегда пишется в кавычках\n\nimya = \"Гуляйым\"\nvozrast = 22\nprint(imya)             # Значение переменной выводится БЕЗ кавычек!\nprint(\"Имя студента:\", imya, \"возраст:\", vozrast)\n```\n- Если написать `print(\"imya\")`, на экран выведется слово `imya`, а не `Гуляйым`.\n- Аргументы через запятую `,` разделяются **одним пробелом** автоматически.\n\n### Параметры `sep`, `end` и повторение строк `*`\n- **`sep`** (*separator* — разделитель) задаёт свой символ между аргументами вместо пробела:\n```python\nprint(\"Яблоко\", \"Гранат\", \"Персик\", sep=\", \")  # Яблоко, Гранат, Персик\nprint(\"25\", \"10\", \"2026\", sep=\".\")             # 25.10.2026\n```\n- **`end`** задаёт окончание строки вместо переноса на новую строку:\n```python\nprint(\"Python\", end=\" \")\nprint(\"учить\", end=\" -> \")\nprint(\"легко!\")  # Python учить -> легко!\n```\n- **Умножение строки `*`** быстро рисует линии-разделители: `print(\"-\" * 30)`.",
+        "uz": "### `print()` funksiyasi nima?\n`print()` — bu matn, son va o'zgaruvchilar qiymatini ekranga chiqaradigan Python'ning o'rnatilgan funksiyasi.\n\n### `print()` dasturlashda nima uchun kerak?\nAgar dastur faqat xotirada o'zgaruvchi yaratib hisoblasa, foydalanuvchi hech narsani ko'rmaydi. `print()` dasturning «ekrani» bo'lib, quyidagilar uchun zarur:\n- foydalanuvchiga yakuniy natijani (hisob-kitob, chek, tabrik yoki xabar) ko'rsatish;\n- sanalar, ro'yxatlar va chiroyli hisobotlarni (`sep`, `end` va `\"-\" * 30` yordamida) tartibli chiqarish;\n- dastur yozish jarayonida o'zgaruvchi ichida qanday qiymat borligini tekshirib ko'rish.\n\n### `print()` qanday ishlatiladi?\n```python\nprint(\"Salom, Dunyo!\")  # Matn doim qo'shtirnoq ichida yoziladi\n\nism = \"Guloyim\"\nyosh = 22\nprint(ism)              # O'zgaruvchi qiymati QO'SHTIRNOQSIZ chiqariladi!\nprint(\"Talaba ismi:\", ism, \"yoshi:\", yosh)\n```\n- Agar `print(\"ism\")` deb yozsangiz, ekranga `Guloyim` emas, `ism` so'zining o'zi chiqadi.\n- Vergul `,` bilan ajratilgan qiymatlar orasiga Python avtomatik **bitta bo'sh joy** qo'yadi.\n\n### `sep`, `end` parametrlari va matnni `*` bilan ko'paytirish\n- **`sep`** (*separator* — ajratuvchi) argumentlar orasiga bo'sh joy o'rniga boshqa belgi qo'yadi:\n```python\nprint(\"Olma\", \"Anor\", \"Shaftoli\", sep=\", \")  # Olma, Anor, Shaftoli\nprint(\"25\", \"10\", \"2026\", sep=\".\")           # 25.10.2026\n```\n- **`end`** yangi qator o'rniga qator oxirida nima chiqishini belgilaydi:\n```python\nprint(\"Python\", end=\" \")\nprint(\"o'rganish\", end=\" -> \")\nprint(\"oson!\")  # Python o'rganish -> oson!\n```\n- **Matnni `*` bilan ko'paytirish** chiroyli chiziqlar chizishda qulay: `print(\"-\" * 30)`.",
+        "kaa": "### `print()` funkciyası ne?\n`print()` — bul tekst, san hám ózgeriwshiler mánisin ekranǵa shıǵaratuǵın Python'nıń ornatılǵan funkciyası.\n\n### `print()` programmalastırıwda ne ushın kerek?\nEger baǵdarlama tek yadta ózgeriwshi jaratıp esaplasa, paydalanıwshı hesh nárse kórmeydi. `print()` baǵdarlamanıń «ekranı» bolıp, tómendegiler ushın kerek:\n- paydalanıwshıǵa tayın nátiyjeni (esap-kitap, chek, qutlıqlaw yamasa xabar) kórsetiw;\n- sáneler, dizimler hám kestelerdi (`sep`, `end` hám `\"-\" * 30` járdeminde) shıraylı shıǵarıw;\n- kod jazıw waqtında ózgeriwshiler ishinde qanday mánis bar ekenin tekserip kóriw.\n\n### `print()` qalay qollanıladı?\n```python\nprint(\"Sálem, Dúnya!\")  # Tekstti hárdayım tırnaqsha ishinde jazamız\n\nati = \"Gúlayım\"\njasi = 22\nprint(ati)             # Ózgeriwshiniń mánisi tırnaqshasız jazıladı!\nprint(\"Studenttiń atı:\", ati, \"jası:\", jasi)\n```\n- Eger `print(\"ati\")` dep tırnaqsha ishinde jazsańız, ekranǵa `Gúlayım` emes, `ati` sóziniń ózi shıǵıp qaladı.\n- Útir `,` menen ajıratılǵan maǵlıwmatlar arasına Python avtomatikalıq túrde **bir bos orın** qoyadı.\n\n### `sep`, `end` parametrleri hám tekstti `*` penen kóbeytiw\n- **`sep`** (*separator* — ajıratıwshı) útir menen ajıratılǵan maǵlıwmatlar arasına probel ornına basqa belgi qoyadı:\n```python\nprint(\"Alma\", \"Anar\", \"Shabdal\", sep=\", \")  # Alma, Anar, Shabdal\nprint(\"25\", \"10\", \"2026\", sep=\".\")           # 25.10.2026\n```\n- **`end`** (*juwmaqlawshı*) qatar aqırında jańa qatarǵa túsiw ornına ne bolıwın belgileydi:\n```python\nprint(\"Python\", end=\" \")\nprint(\"úyreniw\", end=\" -> \")\nprint(\"ańsat!\")  # Python úyreniw -> ańsat!\n```\n- **Tekstti `*` penen kóbeytiw** tez sızıq sızıw ushın qolaylı: `print(\"-\" * 30)`."
+      },
+      "code_examples": [
+        {
+          "title_ru": "Вывод переменных и параметры sep / end",
+          "title_uz": "O'zgaruvchilarni chiqarish va sep / end parametrlari",
+          "title_kaa": "Ózgeriwshilerdi shıǵarıw hám sep / end parametrleri",
+          "code_ru": "# Вывод значений переменных без кавычек\nimya = \"Гуляйым\"\nvozrast = 22\nprint(imya, vozrast)\n\n# Использование sep и end\nprint(\"25\", \"10\", \"2026\", sep=\".\")\nprint(\"Python\", end=\" -> \")\nprint(\"легко!\")",
+          "code_uz": "# O'zgaruvchilarni qo'shtirnoqsiz chiqarish\nism = \"Guloyim\"\nyosh = 22\nprint(ism, yosh)\n\n# sep va end dan foydalanish\nprint(\"25\", \"10\", \"2026\", sep=\".\")\nprint(\"Python\", end=\" -> \")\nprint(\"oson!\")",
+          "code_kaa": "# Ózgeriwshilerdi tırnaqshasız shıǵarıw\nati = \"Gúlayım\"\njasi = 22\nprint(ati, jasi)\n\n# sep hám end qollanıw\nprint(\"25\", \"10\", \"2026\", sep=\".\")\nprint(\"Python\", end=\" -> \")\nprint(\"ańsat!\")",
+          "output_ru": "Гуляйым 22\n25.10.2026\nPython -> легко!",
+          "output_uz": "Guloyim 22\n25.10.2026\nPython -> oson!",
+          "output_kaa": "Gúlayım 22\n25.10.2026\nPython -> ańsat!"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код на экран? (Обратите внимание на кавычки!)",
+            "uz": "Ushbu kod ekranga nima chiqaradi? (Qo'shtirnoqqa e'tibor bering!)",
+            "kaa": "Bul kod ekranǵa ne shıǵaradı? (Tırnaqshaǵa itibar beriń!)"
+          },
+          "hint": {
+            "ru": "В `print(\"imya\")` слово `imya` взято в кавычки, поэтому это обычный текст, а не переменная.",
+            "uz": "`print(\"ism\")` da `ism` so'zi qo'shtirnoq ichida, shuning uchun u o'zgaruvchi emas, oddiy matn.",
+            "kaa": "`print(\"ati\")` da `ati` sózi tırnaqsha ishinde, sonlıqtan ol ózgeriwshi emes, ápiwayı tekst."
+          },
+          "explanation": {
+            "ru": "Чтобы вывести значение переменной `imya` (`Гуляйым`), кавычки не ставят: `print(imya)`.",
+            "uz": "`ism` o'zgaruvchisi qiymatini chiqarish uchun qo'shtirnoq qo'yilmaydi: `print(ism)`.",
+            "kaa": "`ati` ózgeriwshisi mánisin shıǵarıw ushın tırnaqsha qoyılmaydı: `print(ati)`."
+          },
+          "code_snippet": {
+            "ru": "imya = \"Гуляйым\"\nprint(\"imya\")",
+            "uz": "ism = \"Guloyim\"\nprint(\"ism\")",
+            "kaa": "ati = \"Gúlayım\"\nprint(\"ati\")"
+          },
+          "options": {},
+          "correct_answer": {
+            "case_sensitive": true,
+            "by_lang": {
+              "ru": { "accepted": ["imya"] },
+              "uz": { "accepted": ["ism"] },
+              "kaa": { "accepted": ["ati"] }
+            }
+          }
+        },
+        {
+          "number": 2,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет вызов `print()` с двумя аргументами через запятую?",
+            "uz": "Vergul bilan ajratilgan ikkita argumentli `print()` chaqiruvi nima chiqaradi?",
+            "kaa": "Útir menen ajıratılǵan eki argumentli `print()` shaqırıwı ne shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Между аргументами через запятую `print()` автоматически ставит один пробел.",
+            "uz": "Vergul bilan ajratilgan qiymatlar orasiga `print()` avtomatik bitta bo'sh joy qo'yadi.",
+            "kaa": "Útir menen ajıratılǵan mánisler arasına `print()` avtomatikalıq túrde bir bos orın qoyadı."
+          },
+          "explanation": {
+            "ru": "Выведется строка `Гуляйым 22`.",
+            "uz": "Ekranga `Guloyim 22` chiqadi.",
+            "kaa": "Ekranǵa `Gúlayım 22` shıǵadı."
+          },
+          "code_snippet": {
+            "ru": "imya = \"Гуляйым\"\nvozrast = 22\nprint(imya, vozrast)",
+            "uz": "ism = \"Guloyim\"\nyosh = 22\nprint(ism, yosh)",
+            "kaa": "ati = \"Gúlayım\"\njasi = 22\nprint(ati, jasi)"
+          },
+          "options": {},
+          "correct_answer": {
+            "case_sensitive": true,
+            "by_lang": {
+              "ru": { "accepted": ["Гуляйым 22"] },
+              "uz": { "accepted": ["Guloyim 22"] },
+              "kaa": { "accepted": ["Gúlayım 22"] }
+            }
+          }
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какой параметр `print()` заменяет стандартный пробел между аргументами на другой разделитель?",
+            "uz": "`print()` funksiyasining qaysi parametri argumentlar orasidagi standart bo'sh joyni boshqa belgiga almashtiradi?",
+            "kaa": "`print()` funkciyasınıń qaysı parametri argumentler arasındaǵı standart bos orındı basqa belgige almastıradı?"
+          },
+          "hint": {
+            "ru": "Сокращение от английского *separator* (разделитель).",
+            "uz": "Inglizcha *separator* (ajratuvchi) so'zining qisqartmasi.",
+            "kaa": "Inglis tilindegi *separator* (ajıratıwshı) sóziniń qısqartpası."
+          },
+          "explanation": {
+            "ru": "Параметр `sep` задаёт разделитель между аргументами, а `end` — окончание строки.",
+            "uz": "`sep` parametri argumentlar orasidagi ajratuvchini, `end` esa qator oxirini belgilaydi.",
+            "kaa": "`sep` parametri argumentler arasındaǵı ajıratıwshını, `end` bolsa qatar aqırın belgileydi."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              { "id": "a", "text_ru": "sep", "text_uz": "sep", "text_kaa": "sep" },
+              { "id": "b", "text_ru": "end", "text_uz": "end", "text_kaa": "end" },
+              { "id": "c", "text_ru": "split", "text_uz": "split", "text_kaa": "split" },
+              { "id": "d", "text_ru": "gap", "text_uz": "gap", "text_kaa": "gap" }
+            ]
+          },
+          "correct_answer": { "option_id": "a" }
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет эта команда с параметром `sep`?",
+            "uz": "`sep` parametrli ushbu buyruq nima chiqaradi?",
+            "kaa": "`sep` parametrli bul buyrıq ne shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Между элементами подставится запятая с пробелом `, `.",
+            "uz": "Elementlar orasiga vergul va bo'sh joy `, ` qo'yiladi.",
+            "kaa": "Elementler arasına útir hám bos orın `, ` qoyıladı."
+          },
+          "explanation": {
+            "ru": "Аргументы соединятся через `, `, получится `Яблоко, Гранат, Персик`.",
+            "uz": "Argumentlar `, ` orqali birlashadi: `Olma, Anor, Shaftoli`.",
+            "kaa": "Argumentler `, ` arqalı birlesedi: `Alma, Anar, Shabdal`."
+          },
+          "code_snippet": {
+            "ru": "print(\"Яблоко\", \"Гранат\", \"Персик\", sep=\", \")",
+            "uz": "print(\"Olma\", \"Anor\", \"Shaftoli\", sep=\", \")",
+            "kaa": "print(\"Alma\", \"Anar\", \"Shabdal\", sep=\", \")"
+          },
+          "options": {},
+          "correct_answer": {
+            "case_sensitive": true,
+            "by_lang": {
+              "ru": { "accepted": ["Яблоко, Гранат, Персик"] },
+              "uz": { "accepted": ["Olma, Anor, Shaftoli"] },
+              "kaa": { "accepted": ["Alma, Anar, Shabdal"] }
+            }
+          }
+        },
+        {
+          "number": 5,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните пропуск так, чтобы оба вызова `print()` вывели текст в одну строку: `Python легко!`.",
+            "uz": "Ikkala `print()` bir qatorda `Python oson!` chiqarishi uchun bo'sh joyni to'ldiring.",
+            "kaa": "Ekew `print()` bir qatarda `Python ańsat!` shıǵarıwı ushın bos orındı toltırıń."
+          },
+          "hint": {
+            "ru": "Нужен параметр, задающий окончание первого `print()`.",
+            "uz": "Birinchi `print()` oxirini belgilovchi parametr kerak.",
+            "kaa": "Birinshi `print()` aqırın belgileytuǵın parametr kerek."
+          },
+          "explanation": {
+            "ru": "`end=\" \"` заменяет перенос строки на пробел.",
+            "uz": "`end=\" \"` yangi qatorga o'tishni bo'sh joyga almashtiradi.",
+            "kaa": "`end=\" \"` jańa qatarǵa ótiwdi bos orınǵa almastıradı."
+          },
+          "code_snippet": {
+            "ru": "print(\"Python\", ____=\" \")\nprint(\"легко!\")",
+            "uz": "print(\"Python\", ____=\" \")\nprint(\"oson!\")",
+            "kaa": "print(\"Python\", ____=\" \")\nprint(\"ańsat!\")"
+          },
+          "options": {},
+          "correct_answer": { "accepted": ["end"], "case_sensitive": true }
+        },
+        {
+          "number": 6,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет программа из трёх вызовов `print()`?",
+            "uz": "Uchta `print()` chaqiruvidan iborat dastur nima chiqaradi?",
+            "kaa": "Úsh `print()` shaqırıwınan ibarat baǵdarlama ne shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Все три вывода останутся на одной строке из-за `end`.",
+            "uz": "`end` tufayli barcha uchta chiqish bitta qatorda qoladi.",
+            "kaa": "`end` sebepli barlıq úsh shıǵıw bir qatarda qaladı."
+          },
+          "explanation": {
+            "ru": "Все три строки соединятся в одну: `Python учить -> легко!`.",
+            "uz": "Uchala chiqish bitta qatorga birlashadi: `Python o'rganish -> oson!`.",
+            "kaa": "Úshew shıǵıw da bir qatarǵa birlesedi: `Python úyreniw -> ańsat!`."
+          },
+          "code_snippet": {
+            "ru": "print(\"Python\", end=\" \")\nprint(\"учить\", end=\" -> \")\nprint(\"легко!\")",
+            "uz": "print(\"Python\", end=\" \")\nprint(\"o'rganish\", end=\" -> \")\nprint(\"oson!\")",
+            "kaa": "print(\"Python\", end=\" \")\nprint(\"úyreniw\", end=\" -> \")\nprint(\"ańsat!\")"
+          },
+          "options": {},
+          "correct_answer": {
+            "case_sensitive": true,
+            "by_lang": {
+              "ru": { "accepted": ["Python учить -> легко!"] },
+              "uz": { "accepted": ["Python o'rganish -> oson!"] },
+              "kaa": { "accepted": ["Python úyreniw -> ańsat!"] }
+            }
+          }
+        },
+        {
+          "number": 7,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет выражение `print(\"-\" * 5)`?",
+            "uz": "`print(\"-\" * 5)` ifodasi ekranga nima chiqaradi?",
+            "kaa": "`print(\"-\" * 5)` ańlatpası ekranǵa ne shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Умножение строки на число `5` повторяет её 5 раз подряд.",
+            "uz": "Matnni `5` ga ko'paytirish uni ketma-ket 5 marta takrorlaydi.",
+            "kaa": "Tekstti `5` ke kóbeytiw onı izbe-iz 5 márte tákirarlaydı."
+          },
+          "explanation": {
+            "ru": "`\"-\" * 5` даёт строку из пяти дефисов: `-----`.",
+            "uz": "`\"-\" * 5` beshta defisdan iborat `-----` satrini beradi.",
+            "kaa": "`\"-\" * 5` bes defisten ibarat `-----` qatarın beredi."
+          },
+          "code_snippet": "print(\"-\" * 5)",
+          "options": {},
+          "correct_answer": { "accepted": ["-----"], "case_sensitive": true }
+        },
+        {
+          "number": 8,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Выведите на экран точную дату `25.10.2026`, передав в `print()` три значения `\"25\"`, `\"10\"`, `\"2026\"` и параметр `sep=\".\"`.",
+            "uz": "`print()` ga `\"25\"`, `\"10\"`, `\"2026\"` qiymatlarini va `sep=\".\"` parametrini berib, ekranga `25.10.2026` chiqaring.",
+            "kaa": "`print()` qa `\"25\"`, `\"10\"`, `\"2026\"` mánislerin hám `sep=\".\"` parametrin berip, ekranǵa `25.10.2026` shıǵarıń."
+          },
+          "hint": {
+            "ru": "Напишите `print(\"25\", \"10\", \"2026\", sep=\".\")`.",
+            "uz": "`print(\"25\", \"10\", \"2026\", sep=\".\")` deb yozing.",
+            "kaa": "`print(\"25\", \"10\", \"2026\", sep=\".\")` dep jazıń."
+          },
+          "explanation": {
+            "ru": "Отлично! Параметр `sep` идеально подходит для форматирования дат.",
+            "uz": "Ajoyib! `sep` parametri sanalarni formatlash uchun juda qulay.",
+            "kaa": "Ájayıp! `sep` parametri sánelerdi formatlaw ushın júdá qolaylı."
+          },
+          "code_snippet": "",
+          "options": { "starter_code": "" },
+          "correct_answer": {
+            "expected_output": "25.10.2026",
+            "required_patterns": ["sep\\s*="]
+          }
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Используйте два вызова `print()` с параметром `end` так, чтобы на одной строке вывелось `Привет -> Python`.",
+            "uz": "Ikkita `print()` va `end` parametridan foydalanib, bitta qatorda `Salom -> Python` chiqaring.",
+            "kaa": "Eki `print()` hám `end` parametrinen paydalanıp, bir qatarda `Sálem -> Python` shıǵarıń."
+          },
+          "hint": {
+            "ru": "В первом вызове передайте `end=\" -> \"`.",
+            "uz": "Birinchi chaqiruvda `end=\" -> \"` bering.",
+            "kaa": "Birinshi shaqırıwda `end=\" -> \"` beriń."
+          },
+          "explanation": {
+            "ru": "Браво! Вы научились управлять завершением строки в `print()`.",
+            "uz": "Barakalla! Siz `print()` da qator yakunini boshqarishni o'rgandingiz.",
+            "kaa": "Bárekella! Siz `print()` ta qatar juwmaǵın basqarıwdı úyrendińiz."
+          },
+          "code_snippet": "",
+          "options": { "starter_code": "" },
+          "correct_answer": {
+            "required_patterns": ["end\\s*="],
+            "by_lang": {
+              "ru": { "expected_output": "Привет -> Python" },
+              "uz": { "expected_output": "Salom -> Python" },
+              "kaa": { "expected_output": "Sálem -> Python" }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Выведите линию ровно из 20 символов `=` с помощью умножения строки (`\"=\" * 20`), а на следующей строке — слово `Python`.",
+            "uz": "Matnni ko'paytirish (`\"=\" * 20`) orqali 20 ta `=` belgisidan iborat chiziq, keyingi qatorda esa `Python` so'zini chiqaring.",
+            "kaa": "Tekstti kóbeytiw (`\"=\" * 20`) arqalı 20 dana `=` belgisinen ibarat sızıq, kelesi qatarda bolsa `Python` sózin shıǵarıń."
+          },
+          "hint": {
+            "ru": "Используйте `print(\"=\" * 20)` и `print(\"Python\")`.",
+            "uz": "`print(\"=\" * 20)` va `print(\"Python\")` dan foydalaning.",
+            "kaa": "`print(\"=\" * 20)` hám `print(\"Python\")` nan paydalanıń."
+          },
+          "explanation": {
+            "ru": "Отличная работа! Такой приём часто применяют для красивых рамок в консоли.",
+            "uz": "Zo'r! Bunday usul konsolda chiroyli sarlavha chiziqlarini chizishda ko'p ishlatiladi.",
+            "kaa": "Júdá jaqsı! Bunday usıl konsolda ádemi sızıqlar sızıwda kóp qollanıladı."
+          },
+          "code_snippet": "",
+          "options": { "starter_code": "" },
+          "correct_answer": {
+            "expected_output": "====================\nPython",
+            "required_patterns": ["\\*\\s*20|20\\s*\\*"]
+          }
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": {
+        "ru": "Конкатенация (+) и форматирование f-string",
+        "uz": "Matnlarni qo'shish (+) va f-string formatlash",
+        "kaa": "Tekstlerdi qosıw (+) hám f-string formatlaw"
+      },
+      "theory": {
+        "ru": "### Что такое конкатенация и `f-string`?\nЭто способы собрать одно готовое предложение из обычного текста и значений разных переменных.\n\n### Зачем это нужно в программировании?\nВ сайтах, ботах и приложениях сообщения всегда персональные: *«Привет, Азамат! Ваш заказ на 10,500,000 сум оформлен»*. Программист заранее не знает имя клиента и сумму, поэтому пишет шаблон с переменными.\n- Оператор `+` просто склеивает строки (но пробелы нужно ставить вручную и числа приходится переводить в текст).\n- **`f-string`** позволяет легко вставлять любые переменные (и текст, и числа) прямо внутрь строки в `{}` и красиво форматировать большие суммы.\n\n### Способ 1: Сложение строк через `+`\n```python\nimya = \"Давран\"\ngorod = \"Нукус\"\nprint(\"Привет, меня зовут \" + imya + \". Я из города \" + gorod + \".\")\n```\n\n### Способ 2: `f-string` (современный и самый удобный)\nПоставьте букву `f` перед кавычками (`f\"...\"`), а переменные впишите в фигурные скобки `{}`:\n```python\nimya = \"Давран\"\ngorod = \"Нукус\"\nprint(f\"Привет, меня зовут {imya}. Я из города {gorod}.\")\n```\n\n### Красивый вывод больших чисел через `{:,}`\nДобавив `:,` после имени переменной, можно отделить тысячи запятой — это очень удобно для цен:\n```python\ntsena = 10500000\nprint(f\"Цена: {tsena:,} сум\")  # Цена: 10,500,000 сум\n```",
+        "uz": "### Konkatenatsiya va `f-string` nima?\nBular oddiy matn va turli o'zgaruvchilar qiymatlaridan bitta tayyor gap yig'ish usullaridir.\n\n### Bu dasturlashda nima uchun kerak?\nSaytlar, telegram-botlar va ilovalarda xabarlar har bir foydalanuvchi uchun alohida bo'ladi: *«Salom, Azamat! 10,500,000 so'mlik buyurtmangiz tayyor»*. Dasturchi ism va summani oldindan bilmaydi, shuning uchun o'zgaruvchili shablon yozadi.\n- `+` operatori faqat matnlarni ulaydi (bo'sh joylarni qo'lda qo'shish kerak).\n- **`f-string`** esa har qanday o'zgaruvchini (`str` ham, `int` ham) `{}` ichiga qulay joylashtirish va katta sonlarni chiroyli formatlash imkonini beradi.\n\n### 1-usul: `+` belgisi bilan matnlarni qo'shish\n```python\nism = \"Davron\"\nshahar = \"Toshkent\"\nprint(\"Salom, mening ismim \" + ism + \". Men \" + shahar + \" shahridanman.\")\n```\n\n### 2-usul: `f-string` (eng zamonaviy va qulay usul)\nQo'shtirnoq oldiga `f` harfini qo'ying (`f\"...\"`), o'zgaruvchilarni esa `{}` ichida yozing:\n```python\nism = \"Davron\"\nshahar = \"Toshkent\"\nprint(f\"Salom, mening ismim {ism}. Men {shahar} shahridanman.\")\n```\n\n### Katta sonlarni `{:,}` bilan chiroyli chiqarish\n```python\nnarxi = 10500000\nprint(f\"Narxi: {narxi:,} so'm\")  # Narxi: 10,500,000 so'm\n```",
+        "kaa": "### Konkatenaciya hám `f-string` ne?\nBular ápiwayı tekst hám hár túrli ózgeriwshiler mánisinen bir tayın gáp jıynaw usılları.\n\n### Bul programmalastırıwda ne ushın kerek?\nSaytlarda, botlarda hám qosımshalarda xabarlar hár bir paydalanıwshı ushın bólek boladı: *«Sálem, Azamat! 10,500,000 somlıq buyırtpańız tayın»*. Programmist atı hám bahanı aldın ala bilmeydi, sonlıqtan ózgeriwshili shablon jazadı.\n- `+` operatorı tekstlerdi bir-birine qosadı (bos orınlardı qoldan qoyıw kerek).\n- **`f-string`** bolsa qálegen ózgeriwshini (tekstti de, sandı da) `{}` ishine ańsat jaylastırıwǵa hám úlken sanlardı shıraylı formatlawǵa múmkinshilik beredi.\n\n### 1-usıl: `+` belgisi arqalı tekstlerdi qosıw\n```python\nati = \"Dawran\"\nqala = \"Nókis\"\nprint(\"Sálem, meniń atım \" + ati + \". Men \" + qala + \" qalasınanman.\")\n```\n\n### 2-usıl: `f-string` (eń zamanagóy hám qolaylı usıl)\nTırnaqsha aldına `f` háribin qoyıń (`f\"...\"`), ózgeriwshilerdi bolsa `{}` ishinde jazıń:\n```python\nati = \"Dawran\"\nqala = \"Nókis\"\nprint(f\"Sálem, meniń atım {ati}. Men {qala} qalasınanman.\")\n```\n\n### Úlken sanlardı `{:,}` arqalı oqıwǵa qolaylı etip shıǵarıw\n```python\nbahasi = 10500000\nprint(f\"Bahası: {bahasi:,} som\")  # Bahası: 10,500,000 som\n```"
+      },
+      "code_examples": [
+        {
+          "title_ru": "Сравнение + и f-string",
+          "title_uz": "+ va f-string usullarini taqqoslash",
+          "title_kaa": "+ hám f-string usılların salıstırıw",
+          "code_ru": "imya = \"Давран\"\ntsena = 10500000\nprint(\"Привет, \" + imya + \"!\")\nprint(f\"Цена: {tsena:,} сум\")",
+          "code_uz": "ism = \"Davron\"\nnarxi = 10500000\nprint(\"Salom, \" + ism + \"!\")\nprint(f\"Narxi: {narxi:,} so'm\")",
+          "code_kaa": "ati = \"Dawran\"\nbahasi = 10500000\nprint(\"Sálem, \" + ati + \"!\")\nprint(f\"Bahası: {bahasi:,} som\")",
+          "output_ru": "Привет, Давран!\nЦена: 10,500,000 сум",
+          "output_uz": "Salom, Davron!\nNarxi: 10,500,000 so'm",
+          "output_kaa": "Sálem, Dawran!\nBahası: 10,500,000 som"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какую букву нужно поставить перед кавычками, чтобы строка стала `f-string`?",
+            "uz": "Matn `f-string` bo'lishi uchun qo'shtirnoq oldiga qaysi harf qo'yiladi?",
+            "kaa": "Tekst `f-string` bolıwı ushın tırnaqsha aldına qaysı hárip qoyıladı?"
+          },
+          "hint": {
+            "ru": "Название `f-string` происходит от слова *formatted*.",
+            "uz": "`f-string` nomi *formatted* so'zidan kelib chiqqan.",
+            "kaa": "`f-string` atı *formatted* sózinen kelip shıqqan."
+          },
+          "explanation": {
+            "ru": "Перед строкой пишется буква `f` (или `F`), например `f\"Привет, {imya}\"`.",
+            "uz": "Matn oldidan `f` harfi yoziladi, masalan `f\"Salom, {ism}\"`.",
+            "kaa": "Tekst aldınan `f` háribi jazıladı, máselen `f\"Sálem, {ati}\"`."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              { "id": "a", "text_ru": "s", "text_uz": "s", "text_kaa": "s" },
+              { "id": "b", "text_ru": "f", "text_uz": "f", "text_kaa": "f" },
+              { "id": "c", "text_ru": "p", "text_uz": "p", "text_kaa": "p" },
+              { "id": "d", "text_ru": "v", "text_uz": "v", "text_kaa": "v" }
+            ]
+          },
+          "correct_answer": { "option_id": "b" }
+        },
+        {
+          "number": 2,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет эта программа с конкатенацией `+`?",
+            "uz": "`+` konkatenatsiyasi bilan ushbu dastur nima chiqaradi?",
+            "kaa": "`+` konkatenaciyası menen bul baǵdarlama ne shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Сложите все три строковые части подряд (обратите внимание на пробел после запятой).",
+            "uz": "Uchta matn qismini ketma-ket birlashtiring (verguldan keyingi bo'sh joyga e'tibor bering).",
+            "kaa": "Úsh tekst bólegin izbe-iz birlestiriń (útirden keyingi bos orınǵa itibar beriń)."
+          },
+          "explanation": {
+            "ru": "Результат объединения: `Привет, Расул!`.",
+            "uz": "Birlashtirish natijasi: `Salom, Rasul!`.",
+            "kaa": "Birlestiriw nátiyjesi: `Sálem, Rasul!`."
+          },
+          "code_snippet": {
+            "ru": "imya = \"Расул\"\nprint(\"Привет, \" + imya + \"!\")",
+            "uz": "ism = \"Rasul\"\nprint(\"Salom, \" + ism + \"!\")",
+            "kaa": "ati = \"Rasul\"\nprint(\"Sálem, \" + ati + \"!\")"
+          },
+          "options": {},
+          "correct_answer": {
+            "case_sensitive": true,
+            "by_lang": {
+              "ru": { "accepted": ["Привет, Расул!"] },
+              "uz": { "accepted": ["Salom, Rasul!"] },
+              "kaa": { "accepted": ["Sálem, Rasul!"] }
+            }
+          }
+        },
+        {
+          "number": 3,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните два пропуска, чтобы получить корректную `f-string` с переменной `gorod`.",
+            "uz": "`shahar` o'zgaruvchili to'g'ri `f-string` hosil qilish uchun ikkita bo'sh joyni to'ldiring.",
+            "kaa": "`qala` ózgeriwshili durıs `f-string` payda etiw ushın eki bos orındı toltırıń."
+          },
+          "hint": {
+            "ru": "Поставьте `f` перед кавычкой и имя переменной `gorod` в фигурных скобках `{gorod}`.",
+            "uz": "Qo'shtirnoq oldiga `f`, jingalak qavs ichiga `shahar` yozing.",
+            "kaa": "Tırnaqsha aldına `f`, figuralı qawsırma ishine `qala` jazıń."
+          },
+          "explanation": {
+            "ru": "`print(f\"Город: {gorod}\")` подставит значение переменной `gorod`.",
+            "uz": "`print(f\"Shahar: {shahar}\")` `shahar` o'zgaruvchisi qiymatini qo'yadi.",
+            "kaa": "`print(f\"Qala: {qala}\")` `qala` ózgeriwshisi mánisin qoyadı."
+          },
+          "code_snippet": {
+            "ru": "gorod = \"Нукус\"\nprint(____\"Город: {____}\")",
+            "uz": "shahar = \"Toshkent\"\nprint(____\"Shahar: {____}\")",
+            "kaa": "qala = \"Nókis\"\nprint(____\"Qala: {____}\")"
+          },
+          "options": {},
+          "correct_answer": {
+            "case_sensitive": true,
+            "by_lang": {
+              "ru": { "blanks": [["f", "F"], ["gorod"]] },
+              "uz": { "blanks": [["f", "F"], ["shahar"]] },
+              "kaa": { "blanks": [["f", "F"], ["qala"]] }
+            }
+          }
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот `f-string`?",
+            "uz": "Ushbu `f-string` ekranga nima chiqaradi?",
+            "kaa": "Bul `f-string` ekranǵa ne shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Подставьте значения переменных в фигурные скобки.",
+            "uz": "O'zgaruvchilar qiymatini jingalak qavslar o'rniga qo'ying.",
+            "kaa": "Ózgeriwshiler mánisin figuralı qawsırmalar ornına qoyıń."
+          },
+          "explanation": {
+            "ru": "`f-string` подставляет и строки, и числа без ошибок: `Айбек - 14`.",
+            "uz": "`f-string` matn va sonni xatosiz birlashtiradi: `Oybek - 14`.",
+            "kaa": "`f-string` tekst hám sandı qátesiz birlestiredi: `Aybek - 14`."
+          },
+          "code_snippet": {
+            "ru": "imya = \"Айбек\"\nvozrast = 14\nprint(f\"{imya} - {vozrast}\")",
+            "uz": "ism = \"Oybek\"\nyosh = 14\nprint(f\"{ism} - {yosh}\")",
+            "kaa": "ati = \"Aybek\"\njas = 14\nprint(f\"{ati} - {jas}\")"
+          },
+          "options": {},
+          "correct_answer": {
+            "case_sensitive": true,
+            "by_lang": {
+              "ru": { "accepted": ["Айбек - 14"] },
+              "uz": { "accepted": ["Oybek - 14"] },
+              "kaa": { "accepted": ["Aybek - 14"] }
+            }
+          }
+        },
+        {
+          "number": 5,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Что делает формат `{tsena:,}` внутри `f-string` для `tsena = 10500000`?",
+            "uz": "`narxi = 10500000` uchun `f-string` ichidagi `{narxi:,}` formati nima qiladi?",
+            "kaa": "`bahasi = 10500000` ushın `f-string` ishindegi `{bahasi:,}` formatı ne qıladı?"
+          },
+          "hint": {
+            "ru": "После двоеточия указана запятая — разделитель разрядов тысяч.",
+            "uz": "Ikki nuqtadan keyin mingliklarni ajratuvchi vergul qo'yilgan.",
+            "kaa": "Qos noqattan keyin mıńlıqlardı ajıratıwshı útir qoyılǵan."
+          },
+          "explanation": {
+            "ru": "Спецификатор `:,` форматирует число с запятыми: `10,500,000`.",
+            "uz": "`:,` belgisi sonni o'qishga qulay qilib `10,500,000` ko'rinishida chiqaradi.",
+            "kaa": "`:,` belgisi sandı oqıwǵa qolaylı etip `10,500,000` kórinisinde shıǵaradı."
+          },
+          "code_snippet": {
+            "ru": "tsena = 10500000\nprint(f\"{tsena:,}\")",
+            "uz": "narxi = 10500000\nprint(f\"{narxi:,}\")",
+            "kaa": "bahasi = 10500000\nprint(f\"{bahasi:,}\")"
+          },
+          "options": {
+            "choices": [
+              { "id": "a", "text_ru": "10,500,000", "text_uz": "10,500,000", "text_kaa": "10,500,000" },
+              { "id": "b", "text_ru": "10.500.000", "text_uz": "10.500.000", "text_kaa": "10.500.000" },
+              { "id": "c", "text_ru": "10500000,", "text_uz": "10500000,", "text_kaa": "10500000," },
+              { "id": "d", "text_ru": "Выдаст ошибку SyntaxError", "text_uz": "SyntaxError beradi", "text_kaa": "SyntaxError beredi" }
+            ]
+          },
+          "correct_answer": { "option_id": "a" }
+        },
+        {
+          "number": 6,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет эта строка кода?",
+            "uz": "Ushbu kod qatori nima chiqaradi?",
+            "kaa": "Bul kod qatarı ne shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Число `5110` отформатируется с разделителем тысяч.",
+            "uz": "`5110` soni minglik ajratuvchisi bilan chiqariladi.",
+            "kaa": "`5110` sanı mıńlıq ajıratıwshısı menen shıǵarıladı."
+          },
+          "explanation": {
+            "ru": "Получится `5,110 дней`.",
+            "uz": "Natijada `5,110 kun` chiqadi.",
+            "kaa": "Nátiyjede `5,110 kún` shıǵadı."
+          },
+          "code_snippet": {
+            "ru": "dni = 5110\nprint(f\"{dni:,} дней\")",
+            "uz": "kun = 5110\nprint(f\"{kun:,} kun\")",
+            "kaa": "kun = 5110\nprint(f\"{kun:,} kún\")"
+          },
+          "options": {},
+          "correct_answer": {
+            "case_sensitive": true,
+            "by_lang": {
+              "ru": { "accepted": ["5,110 дней"] },
+              "uz": { "accepted": ["5,110 kun"] },
+              "kaa": { "accepted": ["5,110 kún"] }
+            }
+          }
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните пропуск внутри `f-string`, чтобы число `122640` вывелось как `122,640`.",
+            "uz": "`122640` soni `122,640` ko'rinishida chiqishi uchun `f-string` ichidagi bo'sh joyni to'ldiring.",
+            "kaa": "`122640` sanı `122,640` kórinisinde shıǵıwı ushın `f-string` ishindegi bos orındı toltırıń."
+          },
+          "hint": {
+            "ru": "После двоеточия нужна запятая.",
+            "uz": "Ikki nuqtadan keyin vergul qo'ying.",
+            "kaa": "Qos noqattan keyin útir qoyıń."
+          },
+          "explanation": {
+            "ru": "`{chasy:,}` разделяет тысячи запятой.",
+            "uz": "`{soat:,}` mingliklarni vergul bilan ajratadi.",
+            "kaa": "`{saat:,}` mıńlıqlardı útir menen ajıratadı."
+          },
+          "code_snippet": {
+            "ru": "chasy = 122640\nprint(f\"{chasy:____}\")",
+            "uz": "soat = 122640\nprint(f\"{soat:____}\")",
+            "kaa": "saat = 122640\nprint(f\"{saat:____}\")"
+          },
+          "options": {},
+          "correct_answer": { "accepted": [","], "case_sensitive": true }
+        },
+        {
+          "number": 8,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Даны `privetstvie = \"Здравствуйте\"` и `imya = \"Жасур\"`. Выведите строку `Здравствуйте, Жасур!` с помощью конкатенации `+`.",
+            "uz": "`salomlashish = \"Assalomu alaykum\"` va `ism = \"Jasur\"` berilgan. `+` yordamida `Assalomu alaykum, Jasur!` chiqaring.",
+            "kaa": "`salemlesiw = \"Assalawma aleykum\"` hám `ati = \"Jasur\"` berilgen. `+` járdeminde `Assalawma aleykum, Jasur!` shıǵarıń."
+          },
+          "hint": {
+            "ru": "Склейте строки: `print(privetstvie + \", \" + imya + \"!\")`.",
+            "uz": "Matnlarni qo'shing: `print(salomlashish + \", \" + ism + \"!\")`.",
+            "kaa": "Tekstlerdi qosıń: `print(salemlesiw + \", \" + ati + \"!\")`."
+          },
+          "explanation": {
+            "ru": "Отлично! Конкатенация с `+` выполнена точно.",
+            "uz": "Ajoyib! `+` bilan konkatenatsiya to'g'ri bajarildi.",
+            "kaa": "Ájayıp! `+` penen konkatenaciya durıs orınlandı."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "privetstvie = \"Здравствуйте\"\nimya = \"Жасур\"\n",
+              "uz": "salomlashish = \"Assalomu alaykum\"\nism = \"Jasur\"\n",
+              "kaa": "salemlesiw = \"Assalawma aleykum\"\nati = \"Jasur\"\n"
+            }
+          },
+          "correct_answer": {
+            "required_patterns": ["\\+"],
+            "by_lang": {
+              "ru": { "expected_output": "Здравствуйте, Жасур!" },
+              "uz": { "expected_output": "Assalomu alaykum, Jasur!" },
+              "kaa": { "expected_output": "Assalawma aleykum, Jasur!" }
+            }
+          }
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Даны `imya = \"Давран\"` и `gorod = \"Нукус\"`. С помощью `f-string` выведите: `Привет, меня зовут Давран. Я из города Нукус.`",
+            "uz": "`ism = \"Davron\"` va `shahar = \"Toshkent\"` berilgan. `f-string` yordamida `Salom, mening ismim Davron. Men Toshkent shahridanman.` chiqaring.",
+            "kaa": "`ati = \"Dawran\"` hám `qala = \"Nókis\"` berilgen. `f-string` járdeminde `Sálem, meniń atım Dawran. Men Nókis qalasınanman.` shıǵarıń."
+          },
+          "hint": {
+            "ru": "Используйте `f\"Привет, меня зовут {imya}. Я из города {gorod}.\"`.",
+            "uz": "`f\"Salom, mening ismim {ism}. Men {shahar} shahridanman.\"` dan foydalaning.",
+            "kaa": "`f\"Sálem, meniń atım {ati}. Men {qala} qalasınanman.\"` nan paydalanıń."
+          },
+          "explanation": {
+            "ru": "Прекрасно! `f-string` делает код чистым и коротким.",
+            "uz": "Zo'r! `f-string` kodni toza va tushunarli qiladi.",
+            "kaa": "Júdá jaqsı! `f-string` kodtı taza hám túsinikli etedi."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "imya = \"Давран\"\ngorod = \"Нукус\"\n",
+              "uz": "ism = \"Davron\"\nshahar = \"Toshkent\"\n",
+              "kaa": "ati = \"Dawran\"\nqala = \"Nókis\"\n"
+            }
+          },
+          "correct_answer": {
+            "required_patterns": ["f[\"']"],
+            "by_lang": {
+              "ru": { "expected_output": "Привет, меня зовут Давран. Я из города Нукус." },
+              "uz": { "expected_output": "Salom, mening ismim Davron. Men Toshkent shahridanman." },
+              "kaa": { "expected_output": "Sálem, meniń atım Dawran. Men Nókis qalasınanman." }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Создайте `tsena = 10500000` и выведите через `f-string` с форматированием тысяч: `Цена: 10,500,000 сум`.",
+            "uz": "`narxi = 10500000` yarating va `f-string` orqali mingliklarni ajratib chiqaring: `Narxi: 10,500,000 so'm`.",
+            "kaa": "`bahasi = 10500000` jaratıń hám `f-string` arqalı mıńlıqlardı ajıratıp shıǵarıń: `Bahası: 10,500,000 som`."
+          },
+          "hint": {
+            "ru": "Используйте `{tsena:,}` внутри `f-string`.",
+            "uz": "`f-string` ichida `{narxi:,}` dan foydalaning.",
+            "kaa": "`f-string` ishinde `{bahasi:,}` nan paydalanıń."
+          },
+          "explanation": {
+            "ru": "Браво! Вы научились красиво форматировать большие числа.",
+            "uz": "Barakalla! Katta sonlarni chiroyli formatlashni o'rgandingiz.",
+            "kaa": "Bárekella! Úlken sanlardı shıraylı formatlawdı úyrendińiz."
+          },
+          "code_snippet": "",
+          "options": { "starter_code": "" },
+          "correct_answer": {
+            "required_patterns": ["f[\"']", ":,\\s*\\}"],
+            "by_lang": {
+              "ru": { "expected_output": "Цена: 10,500,000 сум" },
+              "uz": { "expected_output": "Narxi: 10,500,000 so'm" },
+              "kaa": { "expected_output": "Bahası: 10,500,000 som" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": {
+        "ru": "Функция input() и преобразование int(input())",
+        "uz": "input() funksiyasi va int(input()) konvertatsiyasi",
+        "kaa": "input() funkciyası hám int(input()) ózgertiwi"
+      },
+      "theory": {
+        "ru": "### Что такое функция `input()`?\n`input(\"подсказка\")` — это функция, которая просит пользователя ввести данные с клавиатуры и сохраняет ответ в переменную.\n\n### Зачем функция `input()` нужна в программировании?\nБез `input()` программа каждый раз работала бы с одними и теми же заранее вписанными в код данными. В программировании `input()` нужна, чтобы программа стала **интерактивной** — умела вести диалог с человеком:\n- спросить имя при регистрации, логин или город доставки;\n- получить год рождения, количество товаров или сумму, чтобы сразу сделать расчёт.\n\nА функция **`int(...)`** нужна, чтобы превратить введённый текст в настоящее число, с которым можно считать (`+`, `-`, `*`).\n\n### Как работает `input()`?\n```python\nimya = input(\"Введите ваше имя: \")\nvozrast_tekst = input(\"Введите ваш возраст: \")\nprint(\"Привет, \" + imya + \"!\")\nprint(\"Вам \" + vozrast_tekst + \" лет.\")\n```\n\n### Важное правило: `input()` ВСЕГДА возвращает строку (`str`)!\nДаже если пользователь ввёл `19`, Python сохранит это как текст `\"19\"` (а не число `19`). Для математики оберните `input()` в `int(...)` (или `float(...)` для дробных чисел):\n```python\ngod_rozhdeniya = int(input(\"Год рождения: \"))\nvozrast = 2026 - god_rozhdeniya\n```",
+        "uz": "### `input()` funksiyasi nima?\n`input(\"so'rov matni\")` — bu foydalanuvchidan klaviatura orqali ma'lumot qabul qilib, natijani o'zgaruvchiga saqlaydigan funksiya.\n\n### `input()` dasturlashda nima uchun kerak?\n`input()` bo'lmasa, dastur har safar faqat kodga oldindan yozib qo'yilgan bir xil ma'lumotlar bilan ishlar edi. Dasturlashda `input()` dasturni **jonli va interaktiv** qilish uchun kerak:\n- ro'yxatdan o'tishda ism, shahar yoki telefon raqamini so'rash;\n- hisob-kitob qilish uchun tug'ilgan yil, mahsulot soni yoki summani foydalanuvchidan olish.\n\n**`int(...)`** funksiyasi esa kiritilgan matnni arifmetik amallar (`+`, `-`, `*`) bajarish mumkin bo'lgan haqiqiy songa aylantirish uchun kerak.\n\n### `input()` qanday ishlaydi?\n```python\nism = input(\"Ismingizni kiriting: \")\nyosh_matn = input(\"Yoshingizni kiriting: \")\nprint(\"Salom, \" + ism + \"!\")\nprint(\"Siz \" + yosh_matn + \" yoshdasiz.\")\n```\n\n### Muhim qoida: `input()` DOIM matn (`str`) qaytaradi!\nFoydalanuvchi `19` sonini kiritsa ham, Python uni `19` soni emas, `\"19\"` matni deb qabul qiladi. Hisob-kitob uchun `int(input(...))` (kasr sonlar uchun `float(...)`) yozing:\n```python\ntugilgan_yil = int(input(\"Tug'ilgan yilingiz: \"))\nyosh = 2026 - tugilgan_yil\n```",
+        "kaa": "### `input()` funkciyası ne?\n`input(\"soraw teksti\")` — bul paydalanıwshıdan klaviatura arqalı maǵlıwmat qabıl etip, juwaptı ózgeriwshige saqlaytuǵın funkciya.\n\n### `input()` programmalastırıwda ne ushın kerek?\n`input()` bolmasa, baǵdarlama hár saparı tek kodqa aldın ala jazıp qoyılǵan birdey maǵlıwmatlar menen isler edi. Programmalastırıwda `input()` baǵdarlamanı **interaktiv** etiw — adam menen sáwbetlesiw ushın kerek:\n- dizimnen ótiwde atın, qalasın yamasa telefon nomerin soraw;\n- esaplaw ushın tuwılǵan jılın, zatlar sanın yamasa bahanı paydalanıwshıdan alıw.\n\nAl **`int(...)`** funkciyası kirgizilgen tekstti arifmetikalıq ámeller (`+`, `-`, `*`) orınlawǵa bolatuǵın haqıyqıy sanǵa ózgertiw ushın kerek.\n\n### `input()` qalay isleydi?\n```python\nati = input(\"Atıńızdı kiritiń: \")\njasi_tekst = input(\"Jasıńızdı kiritiń: \")\nprint(\"Sálem, \" + ati + \"!\")\nprint(\"Siz \" + jasi_tekst + \" jasta ekensiz.\")\n```\n\n### Itibar beriń: `input()` BÁRQULLA tekst (`str`) qaytaradı!\nEger siz `19` degen san kirgizseńiz de, Python onı `19` sanı emes, al `\"19\"` teksti sıpatında qabıl etedi. Esaplaw ushın `int(input(...))` (bólshek sanlar ushın `float(...)`) jazıń:\n```python\ntuwilgan_jil = int(input(\"Tuwılǵan jılıńız: \"))\njas = 2026 - tuwilgan_jil\n```"
+      },
+      "code_examples": [
+        {
+          "title_ru": "Диалог и вычисление возраста",
+          "title_uz": "Muloqot va yoshni hisoblash",
+          "title_kaa": "Sáwbet hám jastı esaplaw",
+          "code_ru": "# Получаем строку и целое число от пользователя\nimya = input(\"Имя: \")\ngod_rozhdeniya = int(input(\"Год рождения: \"))\nvozrast = 2026 - god_rozhdeniya\nprint(f\"{imya}, ваш возраст: {vozrast}\")",
+          "code_uz": "# Foydalanuvchidan matn va butun son olish\nism = input(\"Ismingiz: \")\ntugilgan_yil = int(input(\"Tug'ilgan yilingiz: \"))\nyosh = 2026 - tugilgan_yil\nprint(f\"{ism}, yoshingiz: {yosh}\")",
+          "code_kaa": "# Paydalanıwshıdan tekst hám pútin san alıw\nati = input(\"Atıńız: \")\ntuwilgan_jil = int(input(\"Tuwılǵan jılıńız: \"))\njas = 2026 - tuwilgan_jil\nprint(f\"{ati}, jasıńız: {jas}\")",
+          "output_ru": "Айбек, ваш возраст: 14",
+          "output_uz": "Oybek, yoshingiz: 14",
+          "output_kaa": "Aybek, jasıńız: 14"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какой тип данных ВСЕГДА возвращает функция `input()`?",
+            "uz": "`input()` funksiyasi DOIM qanday ma'lumot turini qaytaradi?",
+            "kaa": "`input()` funkciyası BÁRQULLA qanday maǵlıwmat túrin qaytaradı?"
+          },
+          "hint": {
+            "ru": "Даже если ввести цифры `19`, функция вернёт их в виде текста.",
+            "uz": "Hatto `19` raqamlari kiritilsa ham, funksiya ularni matn ko'rinishida qaytaradi.",
+            "kaa": "Hátte `19` sanları kirgizilse de, funkciya olardı tekst túrinde qaytaradı."
+          },
+          "explanation": {
+            "ru": "`input()` всегда возвращает строку `str`. Для вычислений нужно использовать `int()` или `float()`.",
+            "uz": "`input()` doim `str` (matn) qaytaradi. Hisoblash uchun `int()` yoki `float()` kerak.",
+            "kaa": "`input()` bárqulla `str` (tekst) qaytaradı. Esaplaw ushın `int()` yamasa `float()` kerek."
+          },
+          "code_snippet": {
+            "ru": "x = input(\"Введите число: \")  # пользователь ввёл 19",
+            "uz": "x = input(\"Son kiriting: \")  # foydalanuvchi 19 kiritdi",
+            "kaa": "x = input(\"San kiritiń: \")  # paydalanıwshı 19 kirgizdi"
+          },
+          "options": {
+            "choices": [
+              { "id": "a", "text_ru": "str (строка)", "text_uz": "str (matn)", "text_kaa": "str (tekst)" },
+              { "id": "b", "text_ru": "int (целое число)", "text_uz": "int (butun son)", "text_kaa": "int (pútin san)" },
+              { "id": "c", "text_ru": "float (дробное число)", "text_uz": "float (kasr son)", "text_kaa": "float (bólshek san)" },
+              { "id": "d", "text_ru": "bool (логический)", "text_uz": "bool (mantiqiy)", "text_kaa": "bool (logikalıq)" }
+            ]
+          },
+          "correct_answer": { "option_id": "a" }
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Как правильно считать с клавиатуры год рождения в виде целого числа, чтобы потом вычесть его из `2026`?",
+            "uz": "Klaviaturadan tug'ilgan yilni `2026` dan ayirish uchun butun son sifatida qanday to'g'ri o'qib olish kerak?",
+            "kaa": "Klaviaturadan tuwılǵan jıldı `2026` dan alıw ushın pútin san sıpatında qalay durıs oqıp alıw kerek?"
+          },
+          "hint": {
+            "ru": "Оберните вызов `input(...)` в функцию преобразования целого числа `int(...)`.",
+            "uz": "`input(...)` chaqiruvini butun songa aylantiruvchi `int(...)` ichiga oling.",
+            "kaa": "`input(...)` shaqırıwın pútin sanǵa ózgertiwshi `int(...)` ishine alıń."
+          },
+          "explanation": {
+            "ru": "`int(input(...))` сразу превращает введённую строку в целое число `int`.",
+            "uz": "`int(input(...))` kiritilgan matnni darhol `int` soniga aylantiradi.",
+            "kaa": "`int(input(...))` kirgizilgen tekstti dárhal `int` sanına ózgertedi."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              { "id": "a", "text_ru": "god = input(\"Год: \")", "text_uz": "yil = input(\"Yil: \")", "text_kaa": "jil = input(\"Jıl: \")" },
+              { "id": "b", "text_ru": "god = int(input(\"Год: \"))", "text_uz": "yil = int(input(\"Yil: \"))", "text_kaa": "jil = int(input(\"Jıl: \"))" },
+              { "id": "c", "text_ru": "god = str(input(\"Год: \"))", "text_uz": "yil = str(input(\"Yil: \"))", "text_kaa": "jil = str(input(\"Jıl: \"))" },
+              { "id": "d", "text_ru": "god = print(input(\"Год: \"))", "text_uz": "yil = print(input(\"Yil: \"))", "text_kaa": "jil = print(input(\"Jıl: \"))" }
+            ]
+          },
+          "correct_answer": { "option_id": "b" }
+        },
+        {
+          "number": 3,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Вставьте имя функции, чтобы запросить имя пользователя и сохранить его в переменную `imya`.",
+            "uz": "Foydalanuvchi ismini so'rash va uni `ism` o'zgaruvchisida saqlash uchun funksiya nomini kiriting.",
+            "kaa": "Paydalanıwshı atın soraw hám onı `ati` ózgeriwshisinde saqlaw ushın funkciya atın kiritiń."
+          },
+          "hint": {
+            "ru": "Функция ввода с клавиатуры по-английски называется `input`.",
+            "uz": "Klaviaturadan ma'lumot olish funksiyasi inglizchada `input` deb ataladi.",
+            "kaa": "Klaviaturadan maǵlıwmat alıw funkciyası inglis tilinde `input` dep ataladı."
+          },
+          "explanation": {
+            "ru": "Функция `input(...)` считывает введённую пользователем строку.",
+            "uz": "`input(...)` funksiyasi foydalanuvchi kiritgan matnni o'qiydi.",
+            "kaa": "`input(...)` funkciyası paydalanıwshı kirgizgen tekstti oqıydı."
+          },
+          "code_snippet": {
+            "ru": "imya = ____(\"Введите имя: \")",
+            "uz": "ism = ____(\"Ismingizni kiriting: \")",
+            "kaa": "ati = ____(\"Atıńızdı kiritiń: \")"
+          },
+          "options": {},
+          "correct_answer": { "accepted": ["input"], "case_sensitive": true }
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Пользователь ввёл `Расул` и `19`. Что выведут последние две строки программы?",
+            "uz": "Foydalanuvchi `Rasul` va `19` kiritdi. Dasturning oxirgi ikki qatori nima chiqaradi?",
+            "kaa": "Paydalanıwshı `Rasul` hám `19` kirgizdi. Baǵdarlamanıń aqırǵı eki qatarı ne shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Выводятся две строки: приветствие и предложение с возрастом.",
+            "uz": "Ikki qator chiqadi: salomlashish va yosh haqidagi gap.",
+            "kaa": "Eki qatar shıǵadı: sálemlesiw hám jas haqqındaǵı gáp."
+          },
+          "explanation": {
+            "ru": "Обе строки используют введённые значения как текст.",
+            "uz": "Ikkala qator kiritilgan qiymatlarni matn sifatida chiqaradi.",
+            "kaa": "Ekew qatar da kirgizilgen mánislerdi tekst sıpatında shıǵaradı."
+          },
+          "code_snippet": {
+            "ru": "imya = input(\"Введите имя: \")           # Расул\nvozrast_tekst = input(\"Введите возраст: \") # 19\nprint(\"Привет, \" + imya + \"!\")\nprint(\"Вам \" + vozrast_tekst + \" лет.\")",
+            "uz": "ism = input(\"Ismingizni kiriting: \")       # Rasul\nyosh_matn = input(\"Yoshingizni kiriting: \") # 19\nprint(\"Salom, \" + ism + \"!\")\nprint(\"Siz \" + yosh_matn + \" yoshdasiz.\")",
+            "kaa": "ati = input(\"Atıńızdı kiritiń: \")        # Rasul\njasi_tekst = input(\"Jasıńızdı kiritiń: \") # 19\nprint(\"Sálem, \" + ati + \"!\")\nprint(\"Siz \" + jasi_tekst + \" jasta ekensiz.\")"
+          },
+          "options": {},
+          "correct_answer": {
+            "case_sensitive": true,
+            "by_lang": {
+              "ru": { "accepted": ["Привет, Расул!\nВам 19 лет."] },
+              "uz": { "accepted": ["Salom, Rasul!\nSiz 19 yoshdasiz."] },
+              "kaa": { "accepted": ["Sálem, Rasul!\nSiz 19 jasta ekensiz."] }
+            }
+          }
+        },
+        {
+          "number": 5,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните пропуск, чтобы преобразовать ввод пользователя в целое число и вычислить возраст.",
+            "uz": "Foydalanuvchi kiritgan qiymatni butun songa aylantirish va yoshni hisoblash uchun bo'sh joyni to'ldiring.",
+            "kaa": "Paydalanıwshı kirgizgen mánisti pútin sanǵa ózgertiw hám jastı esaplaw ushın bos orındı toltırıń."
+          },
+          "hint": {
+            "ru": "Для преобразования строки в целое число используется функция `int`.",
+            "uz": "Matnni butun songa aylantirish uchun `int` funksiyasi ishlatiladi.",
+            "kaa": "Tekstti pútin sanǵa ózgertiw ushın `int` funkciyası qollanıladı."
+          },
+          "explanation": {
+            "ru": "`int(input(...))` позволяет вычитать год рождения из `2026`.",
+            "uz": "`int(input(...))` tug'ilgan yilni `2026` dan ayirish imkonini beradi.",
+            "kaa": "`int(input(...))` tuwılǵan jıldı `2026` dan alıw imkaniyatın beredi."
+          },
+          "code_snippet": {
+            "ru": "god_rozhdeniya = ____(input(\"Год рождения: \"))\nvozrast = 2026 - god_rozhdeniya",
+            "uz": "tugilgan_yil = ____(input(\"Tug'ilgan yilingiz: \"))\nyosh = 2026 - tugilgan_yil",
+            "kaa": "tuwilgan_jil = ____(input(\"Tuwılǵan jılıńız: \"))\njas = 2026 - tuwilgan_jil"
+          },
+          "options": {},
+          "correct_answer": { "accepted": ["int"], "case_sensitive": true }
+        },
+        {
+          "number": 6,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Пользователь ввёл `5` и `3`. Что выведет этот код? (Будьте внимательны: здесь нет `int()`!)",
+            "uz": "Foydalanuvchi `5` va `3` kiritdi. Ushbu kod nima chiqaradi? (Diqqat: bu yerda `int()` yo'q!)",
+            "kaa": "Paydalanıwshı `5` hám `3` kirgizdi. Bul kod ne shıǵaradı? (Itibar beriń: bul jerde `int()` joq!)"
+          },
+          "hint": {
+            "ru": "`input()` возвращает строки `\"5\"` и `\"3\"`. Знак `+` склеивает две строки.",
+            "uz": "`input()` `\"5\"` va `\"3\"` matnlarini qaytaradi. `+` ikki matnni yonma-yon qo'shadi.",
+            "kaa": "`input()` `\"5\"` hám `\"3\"` tekstlerin qaytaradı. `+` eki tekstti qatarına qosadı."
+          },
+          "explanation": {
+            "ru": "Без `int()` происходит конкатенация строк: `\"5\" + \"3\" = \"53\"`!",
+            "uz": "`int()` siz matnlar qo'shiladi: `\"5\" + \"3\" = \"53\"`!",
+            "kaa": "`int()` siz tekstler qosıladı: `\"5\" + \"3\" = \"53\"`!"
+          },
+          "code_snippet": "a = input(\"a: \")  # 5\nb = input(\"b: \")  # 3\nprint(a + b)",
+          "options": {},
+          "correct_answer": { "accepted": ["53"], "case_sensitive": true }
+        },
+        {
+          "number": 7,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Пользователь ввёл `2012`. Чему будет равно значение переменной `dni`?",
+            "uz": "Foydalanuvchi `2012` kiritdi. `kun` o'zgaruvchisi nechaga teng bo'ladi?",
+            "kaa": "Paydalanıwshı `2012` kirgizdi. `kun` ózgeriwshisi neshege teń boladı?"
+          },
+          "hint": {
+            "ru": "Сначала вычтите `2012` из `2026`, затем умножьте на `365`.",
+            "uz": "Avval `2026 - 2012` ni toping, so'ng `365` ga ko'paytiring.",
+            "kaa": "Aldın `2026 - 2012` ni tabıń, soń `365` ke kóbeytiń."
+          },
+          "explanation": {
+            "ru": "Возраст равен `14`, значит `14 * 365 = 5110`.",
+            "uz": "Yosh = `14`, demak `kun = 14 * 365 = 5110`.",
+            "kaa": "Jas = `14`, demek `kun = 14 * 365 = 5110`."
+          },
+          "code_snippet": {
+            "ru": "god_rozhdeniya = int(input(\"Год: \"))  # 2012\nvozrast = 2026 - god_rozhdeniya\ndni = vozrast * 365",
+            "uz": "tugilgan_yil = int(input(\"Yil: \"))  # 2012\nyosh = 2026 - tugilgan_yil\nkun = yosh * 365",
+            "kaa": "tuwilgan_jil = int(input(\"Jıl: \"))  # 2012\njas = 2026 - tuwilgan_jil\nkun = jas * 365"
+          },
+          "options": {},
+          "correct_answer": { "accepted": ["5110"], "case_sensitive": true }
+        },
+        {
+          "number": 8,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Запросите у пользователя город в переменную `gorod` с помощью `input(...)` и выведите через `f-string`: `Город: Муйнак` (при проверке подставится `Муйнак`).",
+            "uz": "`input(...)` yordamida foydalanuvchidan shaharni `shahar` o'zgaruvchisiga so'rang va `f-string` orqali `Shahar: Mo'ynoq` chiqaring (tekshirishda `Mo'ynoq` kiritiladi).",
+            "kaa": "`input(...)` járdeminde paydalanıwshıdan qalanı `qala` ózgeriwshisine sorań hám `f-string` arqalı `Qala: Moynaq` shıǵarıń (tekseriwde `Moynaq` beriledi)."
+          },
+          "hint": {
+            "ru": "Напишите `gorod = input(\"Город: \")` и `print(f\"Город: {gorod}\")`.",
+            "uz": "`shahar = input(\"Shahar: \")` va `print(f\"Shahar: {shahar}\")` deb yozing.",
+            "kaa": "`qala = input(\"Qala: \")` hám `print(f\"Qala: {qala}\")` dep jazıń."
+          },
+          "explanation": {
+            "ru": "Отлично! Программа корректно считывает ввод и выводит результат.",
+            "uz": "Ajoyib! Dastur kiritilgan qiymatni to'g'ri o'qib chiqardi.",
+            "kaa": "Ájayıp! Baǵdarlama kirgizilgen mánisti durıs oqıp shıǵardı."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "# Используйте input() для gorod\n",
+              "uz": "# shahar uchun input() ishlating\n",
+              "kaa": "# qala ushın input() qollanıń\n"
+            }
+          },
+          "correct_answer": {
+            "required_patterns": ["input\\s*\\("],
+            "by_lang": {
+              "ru": {
+                "mock_inputs": ["Муйнак"],
+                "expected_output": "Город: Муйнак",
+                "test_code": "assert __input_calls__ >= 1, 'Вызовите input()'\nassert gorod == 'Муйнак', 'Сохраните результат в переменную gorod'"
+              },
+              "uz": {
+                "mock_inputs": ["Mo'ynoq"],
+                "expected_output": "Shahar: Mo'ynoq",
+                "test_code": "assert __input_calls__ >= 1, 'input() ni chaqiring'\nassert shahar == \"Mo'ynoq\", 'Natijani shahar o\\'zgaruvchisida saqlang'"
+              },
+              "kaa": {
+                "mock_inputs": ["Moynaq"],
+                "expected_output": "Qala: Moynaq",
+                "test_code": "assert __input_calls__ >= 1, 'input() tı shaqırıń'\nassert qala == 'Moynaq', 'Nátiyjeni qala ózgeriwshisinde saqlań'"
+              }
+            }
+          }
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Считайте два целых числа `a` и `b` с помощью `int(input(...))`, найдите их сумму в переменной `summa = a + b` и выведите число `summa` (при проверке вводятся `15` и `25`).",
+            "uz": "`int(input(...))` orqali ikkita butun son `a` va `b` ni o'qing, `yigindi = a + b` ni hisoblang va `yigindi` ni chiqaring (tekshirishda `15` va `25` beriladi).",
+            "kaa": "`int(input(...))` arqalı eki pútin san `a` hám `b` nı oqıń, `qosindi = a + b` nı esaplań hám `qosindi` nı shıǵarıń (tekseriwde `15` hám `25` beriledi)."
+          },
+          "hint": {
+            "ru": "Не забудьте обернуть каждый `input()` в `int(...)`, иначе числа склеятся как строки `1525`.",
+            "uz": "Har bir `input()` ni `int(...)` ga o'rashni unutmang, aks holda `1525` chiqadi.",
+            "kaa": "Hár bir `input()` tı `int(...)` qa orawdı umıtpań, bolmasa `1525` shıǵadı."
+          },
+          "explanation": {
+            "ru": "Браво! Преобразование через `int(input())` сработало идеально.",
+            "uz": "Barakalla! `int(input())` orqali o'zgartirish a'lo darajada ishladi.",
+            "kaa": "Bárekella! `int(input())` arqalı ózgertiw ájayıp isledi."
+          },
+          "code_snippet": "",
+          "options": { "starter_code": "" },
+          "correct_answer": {
+            "mock_inputs": ["15", "25"],
+            "expected_output": "40",
+            "required_patterns": ["int\\s*\\(\\s*input"],
+            "by_lang": {
+              "ru": { "test_code": "assert __input_calls__ >= 2, 'Вызовите input() дважды'\nassert summa == 40, 'summa должна быть равна 40'" },
+              "uz": { "test_code": "assert __input_calls__ >= 2, 'input() ni ikki marta chaqiring'\nassert yigindi == 40, 'yigindi 40 ga teng bo\\'lishi kerak'" },
+              "kaa": { "test_code": "assert __input_calls__ >= 2, 'input() tı eki márte shaqırıń'\nassert qosindi == 40, 'qosindi 40 qa teń bolıwı kerek'" }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Запросите год рождения `god_rozhdeniya = int(input(...))`, вычислите возраст `vozrast = 2026 - god_rozhdeniya` и количество дней `dni = vozrast * 365`, затем выведите: `Вы прожили 5,110 дней.` (для ввода `2012`).",
+            "uz": "Tug'ilgan yilni `tugilgan_yil = int(input(...))` orqali o'qing, `yosh = 2026 - tugilgan_yil` va `kun = yosh * 365` ni hisoblab, `Siz 5,110 kun yashadingiz.` deb chiqaring (`2012` kiritilganda).",
+            "kaa": "Tuwılǵan jıldı `tuwilgan_jil = int(input(...))` arqalı oqıń, `jas = 2026 - tuwilgan_jil` hám `kun = jas * 365` tı esaplap, `Siz 5,110 kún jasadıńız.` dep shıǵarıń (`2012` kirgizilgende)."
+          },
+          "hint": {
+            "ru": "Используйте `f\"Вы прожили {dni:,} дней.\"` для форматирования тысяч.",
+            "uz": "Mingliklarni formatlash uchun `f\"Siz {kun:,} kun yashadingiz.\"` dan foydalaning.",
+            "kaa": "Mıńlıqlardı formatlaw ushın `f\"Siz {kun:,} kún jasadıńız.\"` nan paydalanıń."
+          },
+          "explanation": {
+            "ru": "Великолепно! Вы собрали воедино `int(input())`, вычисления и форматирование `{:,}`.",
+            "uz": "Ajoyib! Siz `int(input())`, hisoblash va `{:,}` formatlashni birlashtirdingiz.",
+            "kaa": "Ájayıp! Siz `int(input())`, esaplaw hám `{:,}` formatlawdı birlestirdińiz."
+          },
+          "code_snippet": "",
+          "options": { "starter_code": "" },
+          "correct_answer": {
+            "mock_inputs": ["2012"],
+            "required_patterns": ["int\\s*\\(\\s*input", ":,\\s*\\}"],
+            "by_lang": {
+              "ru": {
+                "expected_output": "Вы прожили 5,110 дней.",
+                "test_code": "assert __input_calls__ >= 1, 'Используйте input()'\nassert vozrast == 14 and dni == 5110, 'Проверьте формулы vozrast и dni'"
+              },
+              "uz": {
+                "expected_output": "Siz 5,110 kun yashadingiz.",
+                "test_code": "assert __input_calls__ >= 1, 'input() dan foydalaning'\nassert yosh == 14 and kun == 5110, 'yosh va kun formulalarini tekshiring'"
+              },
+              "kaa": {
+                "expected_output": "Siz 5,110 kún jasadıńız.",
+                "test_code": "assert __input_calls__ >= 1, 'input() tan paydalanıń'\nassert jas == 14 and kun == 5110, 'jas hám kun formulaların tekseriń'"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": {
+        "ru": "Комментарии в Python (Comments)",
+        "uz": "Python'da izohlar (Comments)",
+        "kaa": "Python'da kommentariyalar (Comments)"
+      },
+      "theory": {
+        "ru": "### Что такое комментарии?\n**Комментарии** — это пояснительные заметки внутри кода для человека, которые Python полностью пропускает при запуске. Они не влияют ни на скорость программы, ни на её результат.\n\n### Зачем комментарии нужны в программировании?\nКогда проект растёт или над ним работает команда, код пишут для людей, а не только для компьютера. Комментарии нужны для двух задач:\n1. **Пояснение логики кода:** помогают коллегам или вам самому через полгода сразу вспомнить, что делает этот участок кода и почему выбрана такая формула.\n2. **Временное отключение кода (Debugging):** при поиске ошибки удобно временно «выключить» строку символом `#`, чтобы не удалять её навсегда.\n\n### Два вида комментариев в Python\n1. **Однострочный комментарий** начинается с символа `#` (решётка). Всё до конца строки после `#` игнорируется:\n```python\n# Это однострочный комментарий\nchislo = 10  # Комментарий справа от кода\n# print(chislo)  # Эта строка не выполнится\nprint(\"Привет!\")\n```\n2. **Многострочный блок** в тройных кавычках `\"\"\"...\"\"\"` или `'''...'''` (docstrings) применяют для многострочных описаний, а для отключения нескольких строк чаще ставят `#` перед каждой строкой:\n```python\n\"\"\"\nМногострочный текст\nдля документации или заметки.\n\"\"\"\n```\n\n💡 **Горячая клавиша в VS Code:** выделите строки и нажмите **`Ctrl + /`**, чтобы мгновенно закомментировать или раскомментировать их.",
+        "uz": "### Izohlar (Comments) nima?\n**Izohlar** — bu dastur kodining ichida insonlar uchun yoziladigan eslatmalar bo'lib, Python ularni bajarishda butunlay o'tkazib yuboradi. Ular dastur tezligiga ham, natijasiga ham ta'sir qilmaydi.\n\n### Izohlar dasturlashda nima uchun kerak?\nLoyiha kattalashganda yoki jamoada ishlaganda kod faqat kompyuter uchun emas, insonlar uchun ham tushunarli bo'lishi kerak:\n1. **Kod ma'nosini tushuntirish:** jamoadoshlaringiz yoki bir necha oydan keyin o'zingiz kodning bu qismi nima uchun yozilganini tezda eslashingizga yordam beradi.\n2. **Kodni vaqtincha o'chirib turish (Debugging):** xatoni qidirishda qatorni butunlay o'chirmasdan, oldiga `#` qo'yib vaqtincha to'xtatib qo'yish mumkin.\n\n### Python'da izohlarning ikki turi\n1. **Bir qatorli izoh** `#` (panjara / xeshteg) belgisi bilan boshlanadi:\n```python\n# Bu bir qatorli izoh\nson = 10  # Koddan keyin yonida yozilgan izoh\n# print(son)  # Bu qator ishlamaydi\nprint(\"Salom!\")\n```\n2. **Ko'p qatorli blok** uchta qo'shtirnoq `\"\"\"...\"\"\"` yoki `'''...'''` (docstrings) bilan yoziladi:\n```python\n\"\"\"\nHujjatlashtirish yoki eslatma uchun\nko'p qatorli izoh matni.\n\"\"\"\n```\n\n💡 **VS Code tezkor tugmasi:** qatorlarni belgilab **`Ctrl + /`** tugmalarini bossangiz, ular tezda izohga olinadi yoki chiqariladi.",
+        "kaa": "### Kommentariyalar (Comments) ne?\n**Kommentariyalar** — bul kod ishinde adamlar ushın jazılatuǵın túsindirme esletpeler bolıp, Python olardı orınlawda pútkilley taslap ketedi. Olar baǵdarlamanıń islew tezligine hám nátiyjesine tásir etpeydi.\n\n### Kommentariyalar programmalastırıwda ne ushın kerek?\nJoybar úlkeygende yamasa komandada islegende kod tek kompyuter ushın emes, adamlar ushın da túsinikli bolıwı kerek:\n1. **Kodqa túsinik beriw:** basqa programmistler yamasa bir neshe aydan keyin ózińiz bul kod bólimi ne ushın jazılǵanın tez eslewińizge járdem beredi.\n2. **Kodtı waqtınsha óshirip turıw (Debugging):** qátelikti izlegende qatardı pútkilley óshirmesten, aldına `#` qoyıp waqtınsha toqtatıp turıw qolaylı.\n\n### Python'da kommentariyanıń eki túri\n1. **Bir qatarlı kommentariya** `#` (reshotka / heshteg) belgisi menen baslanadı:\n```python\n# Bul bir qatarlı kommentariya\nsan = 10  # Kodtan keyin qaptalına jazılǵan kommentariya\n# print(san)  # Bul qatar islemeydi\nprint(\"Sálem!\")\n```\n2. **Kóp qatarlı blok** úsh qos tırnaqsha `\"\"\"...\"\"\"` yamasa `'''...'''` (docstrings) menen jazıladı:\n```python\n\"\"\"\nKóp qatarlı kommentariya sıpatında\nqollanılıwı múmkin bolǵan tekst.\n\"\"\"\n```\n\n💡 **VS Code qolaylı qısqartpası:** qatarlardı belgilep **`Ctrl + /`** túymelerin bassańız, tez kommentariyaǵa alınadı yamasa shıǵarıladı."
+      },
+      "code_examples": [
+        {
+          "title_ru": "Однострочный комментарий и отключение строки",
+          "title_uz": "Bir qatorli izoh va qatorni vaqtincha o'chirish",
+          "title_kaa": "Bir qatarlı kommentariya hám qatardı óshirip turıw",
+          "code_ru": "# Приветствие студента\nchislo = 10  # числовой пример\n# print(chislo)  # эта строка временно отключена\nprint(\"Привет!\")",
+          "code_uz": "# Talabaga salom berish\nson = 10  # sonli misol\n# print(son)  # bu qator vaqtincha o'chirilgan\nprint(\"Salom!\")",
+          "code_kaa": "# Student penen sálemlesiw\nsan = 10  # sanlı mısal\n# print(san)  # bul qatar waqtınsha óshirilgen\nprint(\"Sálem!\")",
+          "output_ru": "Привет!",
+          "output_uz": "Salom!",
+          "output_kaa": "Sálem!"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какой символ начинает однострочный комментарий в Python?",
+            "uz": "Python'da bir qatorli izoh qaysi belgi bilan boshlanadi?",
+            "kaa": "Python'da bir qatarlı kommentariya qaysı belgi menen baslanadı?"
+          },
+          "hint": {
+            "ru": "Этот символ называют решёткой или хэштегом.",
+            "uz": "Bu belgi panjara yoki xeshteg deb ataladi.",
+            "kaa": "Bul belgi reshotka yamasa heshteg dep ataladı."
+          },
+          "explanation": {
+            "ru": "В Python однострочные комментарии начинаются с `#` (в отличие от `//` в C++/JS).",
+            "uz": "Python'da bir qatorli izohlar `#` belgisi bilan boshlanadi.",
+            "kaa": "Python'da bir qatarlı kommentariyalar `#` belgisi menen baslanadı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              { "id": "a", "text_ru": "//", "text_uz": "//", "text_kaa": "//" },
+              { "id": "b", "text_ru": "#", "text_uz": "#", "text_kaa": "#" },
+              { "id": "c", "text_ru": "/*", "text_uz": "/*", "text_kaa": "/*" },
+              { "id": "d", "text_ru": "--", "text_uz": "--", "text_kaa": "--" }
+            ]
+          },
+          "correct_answer": { "option_id": "b" }
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Влияют ли комментарии на скорость выполнения и итоговый результат программы?",
+            "uz": "Izohlar dasturning ishlash tezligiga va yakuniy natijasiga ta'sir qiladimi?",
+            "kaa": "Kommentariyalar baǵdarlamanıń islew tezligine hám nátiyjesine tásir etedi me?"
+          },
+          "hint": {
+            "ru": "Python полностью пропускает комментарии до запуска кода.",
+            "uz": "Python kodni ishga tushirishdan oldin izohlarni butunlay o'tkazib yuboradi.",
+            "kaa": "Python kodtı iske túsiriwden aldın kommentariyalardı pútkilley ótkerip jiberedi."
+          },
+          "explanation": {
+            "ru": "Комментарии никак не влияют ни на скорость работы, ни на результат программы.",
+            "uz": "Izohlar dasturning ishlash tezligiga ham, natijasiga ham ta'sir qilmaydi.",
+            "kaa": "Kommentariyalar kodtıń islew tezligine hám nátiyjesine tásir etpeydi."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text_ru": "Нет, они полностью игнорируются Python",
+                "text_uz": "Yo'q, Python ularni butunlay e'tiborsiz qoldiradi",
+                "text_kaa": "Yaq, Python olardı pútkilley itibarǵa almaydı"
+              },
+              {
+                "id": "b",
+                "text_ru": "Да, чем больше комментариев, тем медленнее программа",
+                "text_uz": "Ha, izohlar ko'paygani sari dastur sekinlashadi",
+                "text_kaa": "Awa, kommentariyalar kóbeygen sayın baǵdarlama ástenleydi"
+              },
+              {
+                "id": "c",
+                "text_ru": "Да, текст комментариев выводится на экран",
+                "text_uz": "Ha, izohlar matni ekranga chiqariladi",
+                "text_kaa": "Awa, kommentariya teksti ekranǵa shıǵarıladı"
+              }
+            ]
+          },
+          "correct_answer": { "option_id": "a" }
+        },
+        {
+          "number": 3,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет эта программа на экран?",
+            "uz": "Ushbu dastur ekranga nima chiqaradi?",
+            "kaa": "Bul baǵdarlama ekranǵa ne shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Обратите внимание: первая команда `print` начинается с `#`.",
+            "uz": "E'tibor bering: birinchi `print` `#` belgisi bilan boshlangan.",
+            "kaa": "Itibar beriń: birinshi `print` `#` belgisi menen baslanǵan."
+          },
+          "explanation": {
+            "ru": "Первая строка `print` закомментирована (не работает), поэтому выводится только вторая строка.",
+            "uz": "Birinchi `print` izohga olingan (ishlamaydi), shuning uchun faqat ikkinchi qator chiqadi.",
+            "kaa": "Birinshi `print` kommentariyaǵa alınǵan (islemeydi), sonlıqtan tek ekinshi qatar shıǵadı."
+          },
+          "code_snippet": {
+            "ru": "chislo = 10\n# print(chislo)\nprint(\"Привет!\")",
+            "uz": "son = 10\n# print(son)\nprint(\"Salom!\")",
+            "kaa": "san = 10\n# print(san)\nprint(\"Sálem!\")"
+          },
+          "options": {},
+          "correct_answer": {
+            "case_sensitive": true,
+            "by_lang": {
+              "ru": { "accepted": ["Привет!"] },
+              "uz": { "accepted": ["Salom!"] },
+              "kaa": { "accepted": ["Sálem!"] }
+            }
+          }
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот фрагмент с многострочным блоком `\"\"\"...\"\"\"`?",
+            "uz": "Ko'p qatorli `\"\"\"...\"\"\"` blokli ushbu kod nima chiqaradi?",
+            "kaa": "Kóp qatarlı `\"\"\"...\"\"\"` bloklı bul kod ne shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Текст внутри `\"\"\"...\"\"\"` не выполняется как команда вывода.",
+            "uz": "`\"\"\"...\"\"\"` ichidagi matn chiqarish buyrug'i sifatida bajarilmaydi.",
+            "kaa": "`\"\"\"...\"\"\"` ishindegi tekst shıǵarıw buyrıǵı sıpatında orınlanbaydı."
+          },
+          "explanation": {
+            "ru": "Выполнится только последний `print`.",
+            "uz": "Faqat oxirgi `print` bajariladi.",
+            "kaa": "Tek aqırǵı `print` orınlanadı."
+          },
+          "code_snippet": {
+            "ru": "\"\"\"\nprint(\"Скрыто\")\n\"\"\"\nprint(\"Готово\")",
+            "uz": "\"\"\"\nprint(\"Yashirin\")\n\"\"\"\nprint(\"Tayyor\")",
+            "kaa": "\"\"\"\nprint(\"Jasırın\")\n\"\"\"\nprint(\"Tayın\")"
+          },
+          "options": {},
+          "correct_answer": {
+            "case_sensitive": true,
+            "by_lang": {
+              "ru": { "accepted": ["Готово"] },
+              "uz": { "accepted": ["Tayyor"] },
+              "kaa": { "accepted": ["Tayın"] }
+            }
+          }
+        },
+        {
+          "number": 5,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Вставьте символ комментария, чтобы отключить первую строку и на экран вывелось только число `20`.",
+            "uz": "Birinchi qatorni o'chirib, ekranga faqat `20` soni chiqishi uchun izoh belgisini kiriting.",
+            "kaa": "Birinshi qatardı óshirip, ekranǵa tek `20` sanı shıǵıwı ushın kommentariya belgisin kiritiń."
+          },
+          "hint": {
+            "ru": "Поставьте `#` перед первым `print(10)`.",
+            "uz": "Birinchi `print(10)` oldiga `#` belgisini qo'ying.",
+            "kaa": "Birinshi `print(10)` aldına `#` belgisin qoyıń."
+          },
+          "explanation": {
+            "ru": "Закомментированная строка `# print(10)` пропускается при выполнении.",
+            "uz": "`# print(10)` qatori bajarilishda o'tkazib yuboriladi.",
+            "kaa": "`# print(10)` qatarı orınlanıwda ótkerip jiberiledi."
+          },
+          "code_snippet": "____ print(10)\nprint(20)",
+          "options": {},
+          "correct_answer": { "accepted": ["#"], "case_sensitive": true }
+        },
+        {
+          "number": 6,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какое сочетание клавиш в VS Code быстро комментирует или раскомментирует выделенные строки?",
+            "uz": "VS Code'da belgilangan qatorlarni tez izohga olish yoki chiqarish uchun qaysi tugmalar bosiladi?",
+            "kaa": "VS Code'ta belgilengen qatarlardı tez kommentariyaǵa alıw yamasa shıǵarıw ushın qaysı túymeler basıladı?"
+          },
+          "hint": {
+            "ru": "Используется клавиша `Ctrl` вместе со слешем `/`.",
+            "uz": "`Ctrl` tugmasi `/` belgisi bilan birga bosiladi.",
+            "kaa": "`Ctrl` túymesi `/` belgisi menen birge basıladı."
+          },
+          "explanation": {
+            "ru": "Комбинация `Ctrl + /` быстро ставит или убирает `#` у всех выделенных строк.",
+            "uz": "`Ctrl + /` tugmalari barcha belgilangan qatorlarga tezda `#` qo'yadi yoki olib tashlaydi.",
+            "kaa": "`Ctrl + /` túymeleri barlıq belgilengen qatarlarǵa tez `#` qoyadı yamasa alıp taslaydı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              { "id": "a", "text_ru": "Ctrl + /", "text_uz": "Ctrl + /", "text_kaa": "Ctrl + /" },
+              { "id": "b", "text_ru": "Ctrl + S", "text_uz": "Ctrl + S", "text_kaa": "Ctrl + S" },
+              { "id": "c", "text_ru": "Alt + F4", "text_uz": "Alt + F4", "text_kaa": "Alt + F4" },
+              { "id": "d", "text_ru": "Shift + Tab", "text_uz": "Shift + Tab", "text_kaa": "Shift + Tab" }
+            ]
+          },
+          "correct_answer": { "option_id": "a" }
+        },
+        {
+          "number": 7,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код, где `x = x + 5` закомментировано, а рядом с первым `x` есть inline-комментарий?",
+            "uz": "`x = x + 5` izohga olingan va birinchi qatorda yon izoh bo'lgan ushbu kod nima chiqaradi?",
+            "kaa": "`x = x + 5` kommentariyaǵa alınǵan hám birinshi qatarda qaptal kommentariyası bolǵan bul kod ne shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Inline-комментарий после `x = 7` не мешает присвоить `7`, а вторая строка не выполняется.",
+            "uz": "`x = 7` dan keyingi izoh `7` ni saqlashga xalaqit bermaydi, ikkinchi qator esa ishlamaydi.",
+            "kaa": "`x = 7` den keyingi kommentariya `7` ni saqlawǵa kesent etpeydi, ekinshi qatar bolsa islemeydi."
+          },
+          "explanation": {
+            "ru": "Переменная `x` остаётся равной `7`, поэтому выведется `7`.",
+            "uz": "`x` o'zgaruvchisi `7` ligicha qoladi, shuning uchun `7` chiqadi.",
+            "kaa": "`x` ózgeriwshisi `7` bolıp qaladı, sonlıqtan `7` shıǵadı."
+          },
+          "code_snippet": {
+            "ru": "x = 7  # начальное значение\n# x = x + 5\nprint(x)",
+            "uz": "x = 7  # boshlang'ich qiymat\n# x = x + 5\nprint(x)",
+            "kaa": "x = 7  # baslanǵısh mánis\n# x = x + 5\nprint(x)"
+          },
+          "options": {},
+          "correct_answer": { "accepted": ["7"], "case_sensitive": true }
+        },
+        {
+          "number": 8,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Создайте переменную `chislo = 10`, напишите к ней комментарий через `#`, и выведите `10` с помощью `print(chislo)`.",
+            "uz": "`son = 10` o'zgaruvchisini yarating, unga `#` bilan izoh yozing va `print(son)` orqali `10` chiqaring.",
+            "kaa": "`san = 10` ózgeriwshisin jaratıń, oǵan `#` penen kommentariya jazıń hám `print(san)` arqalı `10` shıǵarıń."
+          },
+          "hint": {
+            "ru": "Добавьте строку с `#` или комментарий справа от `chislo = 10`.",
+            "uz": "Kodga `#` bilan izoh qatorini yoki `son = 10` yoniga izoh qo'shing.",
+            "kaa": "Kodqa `#` penen kommentariya qatarın yamasa `san = 10` qaptalına kommentariya qosıń."
+          },
+          "explanation": {
+            "ru": "Отлично! Код документирован комментарием и работает правильно.",
+            "uz": "Ajoyib! Kod izoh bilan hujjatlashtirilgan va to'g'ri ishlaydi.",
+            "kaa": "Ájayıp! Kod kommentariya menen túsindirilgen hám durıs isleydi."
+          },
+          "code_snippet": "",
+          "options": { "starter_code": "" },
+          "correct_answer": {
+            "expected_output": "10",
+            "required_patterns": ["#"],
+            "by_lang": {
+              "ru": { "test_code": "assert chislo == 10, 'Переменная chislo должна быть равна 10'" },
+              "uz": { "test_code": "assert son == 10, 'son o\\'zgaruvchisi 10 ga teng bo\\'lishi kerak'" },
+              "kaa": { "test_code": "assert san == 10, 'san ózgeriwshisi 10 ǵa teń bolıwı kerek'" }
+            }
+          }
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Отладка (Debugging): в стартовом коде выводятся три строки. Закомментируйте через `#` строку `print(\"Отладка\")`, чтобы программа выводила только `Старт` и `Финиш`.",
+            "uz": "Debugging: boshlang'ich kodda uchta qator chiqadi. Dastur faqat `Start` va `Finish` chiqarishi uchun `print(\"Tekshiruv\")` qatorini `#` bilan izohga oling.",
+            "kaa": "Debugging: baslanǵısh kodta úsh qatar shıǵadı. Baǵdarlama tek `Start` hám `Finish` shıǵarıwı ushın `print(\"Tekseriw\")` qatarın `#` penen kommentariyaǵa alıń."
+          },
+          "hint": {
+            "ru": "Поставьте `#` перед строкой отладки — не удаляйте её.",
+            "uz": "Tekshiruv qatori oldiga `#` qo'ying — qatorni o'chirib yubormang.",
+            "kaa": "Tekseriw qatarı aldına `#` qoyıń — qatardı óshirip taslamań."
+          },
+          "explanation": {
+            "ru": "Отлично! Вы временно отключили отладочный вывод с помощью комментария.",
+            "uz": "Zo'r! Siz izoh yordamida tekshiruv chiqishini vaqtincha o'chirdingiz.",
+            "kaa": "Júdá jaqsı! Siz kommentariya járdeminde tekseriw shıǵıwın waqtınsha óshirdińiz."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "print(\"Старт\")\nprint(\"Отладка\")\nprint(\"Финиш\")\n",
+              "uz": "print(\"Start\")\nprint(\"Tekshiruv\")\nprint(\"Finish\")\n",
+              "kaa": "print(\"Start\")\nprint(\"Tekseriw\")\nprint(\"Finish\")\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": { "expected_output": "Старт\nФиниш", "required_patterns": ["#\\s*print\\s*\\(\\s*[\"']Отладка[\"']\\s*\\)"] },
+              "uz": { "expected_output": "Start\nFinish", "required_patterns": ["#\\s*print\\s*\\(\\s*[\"']Tekshiruv[\"']\\s*\\)"] },
+              "kaa": { "expected_output": "Start\nFinish", "required_patterns": ["#\\s*print\\s*\\(\\s*[\"']Tekseriw[\"']\\s*\\)"] }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Добавьте многострочный блок `\"\"\"...\"\"\"` в начале кода, напишите однострочный комментарий `#`, создайте `kurs = \"Python Basic\"` и выведите его на экран.",
+            "uz": "Kod boshiga ko'p qatorli `\"\"\"...\"\"\"` blokini va `#` izohini yozing, `kurs = \"Python Basic\"` yaratib, uni ekranga chiqaring.",
+            "kaa": "Kod basına kóp qatarlı `\"\"\"...\"\"\"` blokın hám `#` kommentariyasın jazıń, `kurs = \"Python Basic\"` jaratıp, onı ekranǵa shıǵarıń."
+          },
+          "hint": {
+            "ru": "Используйте и тройные кавычки `\"\"\"...\"\"\"`, и `#` комментарий, а затем `print(kurs)`.",
+            "uz": "Ham `\"\"\"...\"\"\"`, ham `#` izohidan foydalaning, so'ng `print(kurs)` yozing.",
+            "kaa": "Hám `\"\"\"...\"\"\"`, hám `#` kommentariyasınan paydalanıń, soń `print(kurs)` jazıń."
+          },
+          "explanation": {
+            "ru": "Браво! Вы умеете использовать оба способа оформления комментариев.",
+            "uz": "Barakalla! Siz izoh yozishning har ikki usulini qo'llay olasiz.",
+            "kaa": "Bárekella! Siz kommentariya jazıwdıń ekew usılın da qollana alasız."
+          },
+          "code_snippet": "",
+          "options": { "starter_code": "" },
+          "correct_answer": {
+            "expected_output": "Python Basic",
+            "test_code": "assert kurs == 'Python Basic', 'Создайте kurs = \"Python Basic\"'",
+            "required_patterns": ["\"\"\"|'''", "#"]
+          }
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": {
+        "ru": "Синтаксис Python и чтение ошибок",
+        "uz": "Python sintaksisi va xatolarni o'qish",
+        "kaa": "Python sintaksisi hám qáte xabarların oqıw"
+      },
+      "theory": {
+        "ru": "### Что такое синтаксис языка и сообщения об ошибках?\n**Синтаксис** — это строгие правила записи команд, по которым Python понимает ваш код (отступы, скобки, кавычки, регистр букв). А **сообщение об ошибке** — это подсказка от Python, указывающая, что именно нарушено и на какой строке.\n\n### Зачем знать правила синтаксиса и уметь читать ошибки?\nКомпьютер, в отличие от человека, не «догадывается», что вы имели в виду при опечатке. Понимание синтаксиса и 4 главных ошибок нужно каждому программисту, чтобы:\n- не пугаться красного текста в консоли, а за 5 секунд находить точное место проблемы;\n- писать аккуратный код с правильными отступами, который понимает и Python, и другие разработчики.\n\n### 4 главных правила синтаксиса Python\n1. **Отступы (Indentation):** вместо фигурных скобок `{}` в Python важны отступы в начале строки. Обычные команды должны начинаться ровно с левого края без лишних пробелов — случайный пробел в начале строки вызовет `IndentationError` (отступы в 4 пробела понадобятся позже при изучении блоков кода):\n```python\nimya = \"Азиз\"\nprint(imya)      # правильно: без лишнего пробела в начале\n#  print(imya)   # IndentationError: лишний пробел!\n```\n2. **Чувствительность к регистру:** встроенные функции пишутся строчными буквами (`print()`, `input()`, `int()`). `Print(\"Привет\")` вызывает `NameError`.\n3. **Завершение команд:** каждая команда пишется с новой строки; точка с запятой `;` в конце не нужна.\n4. **Парные кавычки и скобки:** `'Привет\"` или незакрытая `(` вызывают `SyntaxError`.\n\n### 4 самые частые ошибки начинающих\n| Ошибка | Когда возникает | Пример |\n|---|---|---|\n| `SyntaxError` | Опечатка в синтаксисе | `print(\"Привет\"` |\n| `NameError` | Имя не найдено / неверный регистр | `Print(\"Привет\")` |\n| `IndentationError` | Лишний или неверный отступ | лишний пробел перед `print()` |\n| `TypeError` | Несовместимые типы | `\"19\" + 1` или `print = \"Привет\"` |",
+        "uz": "### Til sintaksisi va xato xabarlari nima?\n**Sintaksis** — bu Python kodingizni tushunishi uchun amal qilinishi kerak bo'lgan qat'iy yozish qoidalari (chekinish, qavslar, qo'shtirnoqlar, harf registri). **Xato xabari** esa Python tomonidan qayerda va nima buzilganini ko'rsatadigan aniq maslahatdir.\n\n### Sintaksis qoidalari va xatolarni o'qish nima uchun kerak?\nKompyuter insondan farqli o'laroq xatoni o'zicha «taxmin qilib» to'g'rilab ketmaydi. Sintaksis va 4 asosiy xatoni bilish dasturchiga:\n- konsoldagi qizil yozuvdan qo'rqmasdan, 5 soniyada muammoning aniq joyini topish;\n- ham Python, ham boshqa dasturchilar oson tushunadigan toza kod yozish uchun kerak.\n\n### Python sintaksisining 4 ta asosiy qoidasi\n1. **Chekinish (Indentation):** Python'da qator boshidagi bo'sh joylar muhim. Oddiy buyruqlar qatorning chap chetidan boshlanishi shart — qator boshidagi tasodifiy bo'sh joy `IndentationError` beradi (4 ta bo'sh joyli chekinishlar keyinchalik kod bloklarini o'rganganda kerak bo'ladi):\n```python\nism = \"Aziz\"\nprint(ism)       # to'g'ri: boshida ortiqcha bo'sh joysiz\n#  print(ism)    # IndentationError: ortiqcha bo'sh joy!\n```\n2. **Katta-kichik harf farqi (Case Sensitivity):** standart funksiyalar kichik harfda yoziladi (`print()`, `input()`, `int()`). `Print(\"Salom\")` — `NameError`.\n3. **Buyruqlarning tugashi:** har bir buyruq yangi qatordan yoziladi; `;` shart emas.\n4. **Qo'shtirnoq va qavslarning yopilishi:** `'Salom\"` yoki yopilmagan `(` — `SyntaxError`.\n\n### Eng ko'p uchraydigan 4 ta xato\n| Xato | Qachon chiqadi | Misol |\n|---|---|---|\n| `SyntaxError` | Yozuvda sintaksis xatosi | `print(\"Salom\"` |\n| `NameError` | Bunday nom topilmadi | `Print(\"Salom\")` |\n| `IndentationError` | Noto'g'ri chekinish | sababsiz bo'sh joy |\n| `TypeError` | Turlar mos kelmaydi | `\"19\" + 1` yoki `print = \"Salom\"` |",
+        "kaa": "### Til sintaksisi hám qáte xabarları ne?\n**Sintaksis** — bul Python kodıńızdı túsiniwi ushın ámel qılıw kerek bolǵan qatań jazıw qaǵıydaları (sheginiw, qawsırmalar, tırnaqshalar, hárip registri). Al **qáte xabarı** — Python tárepinen qaysı qatarda hám ne qáte ketkenin kórsetetuǵın anıq járdemshi xabar.\n\n### Sintaksisti biliw hám qátelerdi oqıw ne ushın kerek?\nKompyuter adamnan parıqlı túrde qáteni ózinshe «boljap» dúzetip ketpeydi. Sintaksis hám 4 tiykarǵı qáteni biliw programmistiń:\n- konsoldaǵı qızıl tekstten qorqpay, 5 sekundta máseleniń anıq ornın tabıwı;\n- hám Python, hám basqa programmistler ańsat túsinetuǵın taza kod jazıwı ushın kerek.\n\n### Python sintaksisiniń 4 tiykarǵı qaǵıydası\n1. **Sheginiw (Indentation):** Pythonda qatar basındaǵı bos orınlar áhmiyetli. Ápiwayı buyrıqlar qatardıń shep shetinen baslanıwı kerek — qatar basındaǵı sebepsiz bos orın `IndentationError` beredi (4 probelli sheginiwler keyinirek kod blokların úyrengende kerek boladı):\n```python\nati = \"Aziz\"\nprint(ati)       # durıs: basında artıqsha bos orınsız\n#  print(ati)    # IndentationError: artıqsha bos orın!\n```\n2. **Háriplerdiń úlken-kishiligi (Case Sensitivity):** standart funkciyalar kishi hárip penen jazıladı (`print()`, `input()`, `int()`). `Print(\"Sálem\")` — `NameError`.\n3. **Komandalardıń tamamlanıwı:** hár bir buyrıq jańa qatardan jazıladı; `;` shárt emes.\n4. **Tırnaqsha hám qawsırmalardıń jabılıwı:** `'Sálem\"` yamasa jabılmaǵan `(` — `SyntaxError`.\n\n### Eń kóp ushırasatuǵın 4 qáte\n| Qáte | Qashan shıǵadı | Mısal |\n|---|---|---|\n| `SyntaxError` | Jazıwda qáte | `print(\"Sálem\"` |\n| `NameError` | Bunday at joq | `Print(\"Sálem\")` |\n| `IndentationError` | Sheginiw qáte | sebepsiz probel |\n| `TypeError` | Túrler sáykes emes | `\"19\" + 1` yamasa `print = \"Sálem\"` |"
+      },
+      "code_examples": [
+        {
+          "title_ru": "Правильный синтаксис без лишних отступов и ошибок",
+          "title_uz": "Ortiqcha chekinishsiz va xatosiz to'g'ri sintaksis",
+          "title_kaa": "Artıqsha sheginiwsiz hám qátesiz durıs sintaksis",
+          "code_ru": "imya = \"Азиз\"           # парные двойные кавычки\nvozrast = 20            # целое число без лишнего пробела слева\nprint(\"Имя:\", imya)     # функция print() со строчной буквы\nprint(\"Возраст:\", vozrast)",
+          "code_uz": "ism = \"Aziz\"            # juft qo'shtirnoqlar\nyosh = 20               # chapda ortiqcha bo'sh joysiz butun son\nprint(\"Ism:\", ism)      # print() funksiyasi kichik harf bilan\nprint(\"Yosh:\", yosh)",
+          "code_kaa": "ati = \"Aziz\"            # jup tırnaqshalar\njasi = 20               # shepte artıqsha bos orınsız pútin san\nprint(\"Atı:\", ati)      # print() funkciyası kishi hárip penen\nprint(\"Jası:\", jasi)",
+          "output_ru": "Имя: Азиз\nВозраст: 20",
+          "output_uz": "Ism: Aziz\nYosh: 20",
+          "output_kaa": "Atı: Aziz\nJası: 20"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какая ошибка возникнет из-за лишнего пробела в начале строки ` print(imya)`?",
+            "uz": "` print(ism)` qatori boshidagi ortiqcha bo'sh joy tufayli qanday xato chiqadi?",
+            "kaa": "` print(ati)` qatarı basındaǵı artıqsha bos orın sebepli qanday qáte shıǵadı?"
+          },
+          "hint": {
+            "ru": "Отступ по-английски называется *indentation*.",
+            "uz": "Chekinish ingliz tilida *indentation* deb ataladi.",
+            "kaa": "Sheginiw inglis tilinde *indentation* dep ataladı."
+          },
+          "explanation": {
+            "ru": "Лишний или невыровненный отступ вызывает `IndentationError`.",
+            "uz": "Ortiqcha yoki noto'g'ri chekinish `IndentationError` xatosini beradi.",
+            "kaa": "Artıqsha yamasa qáte sheginiw `IndentationError` qáteligin beredi."
+          },
+          "code_snippet": {
+            "ru": "imya = \"Азиз\"\n print(imya)",
+            "uz": "ism = \"Aziz\"\n print(ism)",
+            "kaa": "ati = \"Aziz\"\n print(ati)"
+          },
+          "options": {
+            "choices": [
+              { "id": "a", "text_ru": "NameError", "text_uz": "NameError", "text_kaa": "NameError" },
+              { "id": "b", "text_ru": "IndentationError", "text_uz": "IndentationError", "text_kaa": "IndentationError" },
+              { "id": "c", "text_ru": "TypeError", "text_uz": "TypeError", "text_kaa": "TypeError" },
+              { "id": "d", "text_ru": "ZeroDivisionError", "text_uz": "ZeroDivisionError", "text_kaa": "ZeroDivisionError" }
+            ]
+          },
+          "correct_answer": { "option_id": "b" }
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какая ошибка возникнет при вызове `Print(\"Привет\")` с заглавной буквы `P`?",
+            "uz": "Bosh harf `P` bilan `Print(\"Salom\")` deb yozilganda qanday xato chiqadi?",
+            "kaa": "Bas hárip `P` menen `Print(\"Sálem\")` dep jazılǵanda qanday qáte shıǵadı?"
+          },
+          "hint": {
+            "ru": "Python не находит имя `Print`, так как функция называется `print`.",
+            "uz": "Python `Print` nomini topa olmaydi, chunki funksiya nomi `print`.",
+            "kaa": "Python `Print` atın taba almaydı, sebebi funkciya atı `print`."
+          },
+          "explanation": {
+            "ru": "Использование несуществующего имени или неверного регистра вызывает `NameError`.",
+            "uz": "Mavjud bo'lmagan nom yoki noto'g'ri harf registri `NameError` beradi.",
+            "kaa": "Joq atama yamasa qáte registr `NameError` beredi."
+          },
+          "code_snippet": {
+            "ru": "Print(\"Привет\")",
+            "uz": "Print(\"Salom\")",
+            "kaa": "Print(\"Sálem\")"
+          },
+          "options": {
+            "choices": [
+              { "id": "a", "text_ru": "NameError", "text_uz": "NameError", "text_kaa": "NameError" },
+              { "id": "b", "text_ru": "IndentationError", "text_uz": "IndentationError", "text_kaa": "IndentationError" },
+              { "id": "c", "text_ru": "TypeError", "text_uz": "TypeError", "text_kaa": "TypeError" },
+              { "id": "d", "text_ru": "Ошибки не будет", "text_uz": "Xato bo'lmaydi", "text_kaa": "Qáte bolmaydı" }
+            ]
+          },
+          "correct_answer": { "option_id": "a" }
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какая ошибка возникнет при попытке сложить строку и число: `\"19\" + 1`?",
+            "uz": "Matn va sonni qo'shishga urinishda (`\"19\" + 1`) qanday xato chiqadi?",
+            "kaa": "Tekst hám sandı qosıwǵa urınǵanda (`\"19\" + 1`) qanday qáte shıǵadı?"
+          },
+          "hint": {
+            "ru": "Эта ошибка связана с несовместимостью типов данных (`str` и `int`).",
+            "uz": "Bu xato ma'lumot turlarining (`str` va `int`) mos kelmasligi bilan bog'liq.",
+            "kaa": "Bul qáte maǵlıwmat túrleriniń (`str` hám `int`) sáykes kelmewi menen baylanıslı."
+          },
+          "explanation": {
+            "ru": "Нельзя складывать `str` и `int` напрямую — Python выдаст `TypeError`.",
+            "uz": "`str` va `int` ni to'g'ridan-to'g'ri qo'shib bo'lmaydi — `TypeError` chiqadi.",
+            "kaa": "`str` hám `int` tı tuwrıdan-tuwrı qosıp bolmaydı — `TypeError` shıǵadı."
+          },
+          "code_snippet": "print(\"19\" + 1)",
+          "options": {
+            "choices": [
+              { "id": "a", "text_ru": "SyntaxError", "text_uz": "SyntaxError", "text_kaa": "SyntaxError" },
+              { "id": "b", "text_ru": "IndentationError", "text_uz": "IndentationError", "text_kaa": "IndentationError" },
+              { "id": "c", "text_ru": "TypeError", "text_uz": "TypeError", "text_kaa": "TypeError" },
+              { "id": "d", "text_ru": "NameError", "text_uz": "NameError", "text_kaa": "NameError" }
+            ]
+          },
+          "correct_answer": { "option_id": "c" }
+        },
+        {
+          "number": 4,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какая ошибка возникнет в строке `print(\"Привет\"` (не закрыта скобка) или `print('Привет\")` (разные кавычки)?",
+            "uz": "`print(\"Salom\"` (yopilmagan qavs) yoki `print('Salom\")` (har xil qo'shtirnoq) qatorlarida qanday xato chiqadi?",
+            "kaa": "`print(\"Sálem\"` (jabılmaǵan qawsırma) yamasa `print('Sálem\")` (hár túrli tırnaqsha) qatarlarında qanday qáte shıǵadı?"
+          },
+          "hint": {
+            "ru": "Нарушена грамматика (синтаксис) записи кода.",
+            "uz": "Kodni yozish grammatikasi (sintaksisi) buzilgan.",
+            "kaa": "Kodtı jazıw grammatikası (sintaksisi) buzılǵan."
+          },
+          "explanation": {
+            "ru": "Незакрытая скобка или несовпадающие кавычки вызывают `SyntaxError`.",
+            "uz": "Yopilmagan qavs yoki mos kelmagan qo'shtirnoq `SyntaxError` beradi.",
+            "kaa": "Jabılmaǵan qawsırma yamasa sáykes kelmegen tırnaqsha `SyntaxError` beredi."
+          },
+          "code_snippet": {
+            "ru": "print(\"Привет\"",
+            "uz": "print(\"Salom\"",
+            "kaa": "print(\"Sálem\""
+          },
+          "options": {
+            "choices": [
+              { "id": "a", "text_ru": "SyntaxError", "text_uz": "SyntaxError", "text_kaa": "SyntaxError" },
+              { "id": "b", "text_ru": "NameError", "text_uz": "NameError", "text_kaa": "NameError" },
+              { "id": "c", "text_ru": "TypeError", "text_uz": "TypeError", "text_kaa": "TypeError" },
+              { "id": "d", "text_ru": "IndentationError", "text_uz": "IndentationError", "text_kaa": "IndentationError" }
+            ]
+          },
+          "correct_answer": { "option_id": "a" }
+        },
+        {
+          "number": 5,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните два пропуска, чтобы корректно закрыть строку и скобку в вызове `print()`.",
+            "uz": "`print()` chaqiruvida matn va qavsni to'g'ri yopish uchun ikkita bo'sh joyni to'ldiring.",
+            "kaa": "`print()` shaqırıwında tekst hám qawsırmanı durıs jabıw ushın eki bos orındı toltırıń."
+          },
+          "hint": {
+            "ru": "Строка открыта двойной кавычкой `\"`, поэтому закрыть её нужно такой же `\"` и затем поставить `)`.",
+            "uz": "Matn `\"` bilan ochilgan, shuning uchun `\"` bilan yopib, keyin `)` qo'ying.",
+            "kaa": "Tekst `\"` penen ashılǵan, sonlıqtan `\"` penen jawıp, keyin `)` qoyıń."
+          },
+          "explanation": {
+            "ru": "Открытая кавычка `\"` и скобка `(` закрываются парными `\"` и `)`.",
+            "uz": "Ochilgan `\"` va `(` mos ravishda `\"` hamda `)` bilan yopiladi.",
+            "kaa": "Ashılǵan `\"` hám `(` sáykes túrde `\"` hám `)` penen jabıladı."
+          },
+          "code_snippet": {
+            "ru": "print(\"Привет____ ____",
+            "uz": "print(\"Salom____ ____",
+            "kaa": "print(\"Sálem____ ____"
+          },
+          "options": {},
+          "correct_answer": {
+            "blanks": [["\""], [")"]],
+            "case_sensitive": true
+          }
+        },
+        {
+          "number": 6,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код? (Обратите внимание на регистр букв в именах переменных!)",
+            "uz": "Ushbu kod nima chiqaradi? (O'zgaruvchi nomlaridagi katta-kichik harflarga e'tibor bering!)",
+            "kaa": "Bul kod ne shıǵaradı? (Ózgeriwshi atlarındaǵı úlken-kishi háriplerge itibar beriń!)"
+          },
+          "hint": {
+            "ru": "В Python переменные `gorod` и `Gorod` — это две разные переменные.",
+            "uz": "Python'da `shahar` va `Shahar` — ikkita alohida o'zgaruvchi.",
+            "kaa": "Pythonda `qala` hám `Qala` — eki bólek ózgeriwshi."
+          },
+          "explanation": {
+            "ru": "Из-за чувствительности к регистру `gorod` и `Gorod` хранят разные значения и выводятся на двух строках.",
+            "uz": "Katta-kichik harflar farqlangani uchun `shahar` va `Shahar` har xil qiymat saqlaydi va ikki qatorda chiqadi.",
+            "kaa": "Úlken-kishi háripler parıqlanǵanı ushın `qala` hám `Qala` hár túrli mánis saqlaydı hám eki qatarda shıǵadı."
+          },
+          "code_snippet": {
+            "ru": "gorod = \"Ташкент\"\nGorod = \"Самарканд\"\nprint(gorod)\nprint(Gorod)",
+            "uz": "shahar = \"Toshkent\"\nShahar = \"Samarqand\"\nprint(shahar)\nprint(Shahar)",
+            "kaa": "qala = \"Nókis\"\nQala = \"Xojeli\"\nprint(qala)\nprint(Qala)"
+          },
+          "options": {},
+          "correct_answer": {
+            "case_sensitive": true,
+            "by_lang": {
+              "ru": { "accepted": ["Ташкент\nСамарканд"] },
+              "uz": { "accepted": ["Toshkent\nSamarqand"] },
+              "kaa": { "accepted": ["Nókis\nXojeli"] }
+            }
+          }
+        },
+        {
+          "number": 7,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Как рекомендуется записывать две отдельные команды в Python?",
+            "uz": "Python'da ikkita alohida buyruqni qanday yozish tavsiya etiladi?",
+            "kaa": "Python'da eki bólek buyrıqtı qalay jazıw usınıs etiledi?"
+          },
+          "hint": {
+            "ru": "Каждую команду пишут с новой строки и без точки с запятой `;`.",
+            "uz": "Har bir buyruq yangi qatordan va nuqtali vergul `;` siz yoziladi.",
+            "kaa": "Hár bir buyrıq jańa qatardan hám noqatlı útir `;` siz jazıladı."
+          },
+          "explanation": {
+            "ru": "В Python стандартный и чистый стиль — по одной команде на строке без `;`.",
+            "uz": "Python'da toza uslub — har bir qatorda bittadan buyruq va `;` siz.",
+            "kaa": "Python'da taza usıl — hár qatarda birden buyrıq hám `;` siz."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              { "id": "a", "text_ru": "Каждую команду с новой строки без ';'", "text_uz": "Har bir buyruqni yangi qatordan ';' siz", "text_kaa": "Hár buyrıqtı jańa qatardan ';' siz" },
+              { "id": "b", "text_ru": "В одну строку через ';'", "text_uz": "Bir qatorda ';' bilan", "text_kaa": "Bir qatarda ';' menen" },
+              { "id": "c", "text_ru": "Обязательно ставить ';' в конце каждой строки", "text_uz": "Har bir qator oxiriga albatta ';' qo'yish", "text_kaa": "Hár qatar aqırına álbette ';' qoyıw" }
+            ]
+          },
+          "correct_answer": { "option_id": "a" }
+        },
+        {
+          "number": 8,
+          "task_type": "code",
+          "prompt": {
+            "ru": "В стартовом коде три ошибки: лишний отступ перед `print`, неверный регистр `Print` и несовпадающие кавычки `'Азиз\"`. Исправьте код так, чтобы вывелось `Азиз` и `18`.",
+            "uz": "Boshlang'ich kodda xatolar bor: ortiqcha chekinish, noto'g'ri `Print` va mos kelmagan `'Aziz\"` qo'shtirnog'i. Kodni `Aziz` va `18` chiqadigan qilib tuzating.",
+            "kaa": "Baslanǵısh kodta qáteler bar: artıqsha sheginiw, qáte `Print` hám sáykes kelmegen `'Aziz\"` tırnaqshası. Kodtı `Aziz` hám `18` shıǵatuǵın etip dúzetiń."
+          },
+          "hint": {
+            "ru": "Уберите лишний пробел в начале строки, исправьте `Print` на `print` и выровняйте кавычки вокруг имени.",
+            "uz": "Qator boshidagi ortiqcha bo'sh joyni oling, `Print` ni `print` ga o'zgartiring va qo'shtirnoqlarni bir xil qiling.",
+            "kaa": "Qatar basındaǵı artıqsha bos orındı alıń, `Print` ti `print` qa ózgertiń hám tırnaqshalardı birdey qılıń."
+          },
+          "explanation": {
+            "ru": "Отлично! Вы исправили ошибки `IndentationError`, `NameError` и `SyntaxError`.",
+            "uz": "Ajoyib! Siz `IndentationError`, `NameError` va `SyntaxError` xatolarini tuzatdingiz.",
+            "kaa": "Ájayıp! Siz `IndentationError`, `NameError` hám `SyntaxError` qátelerin dúzettińiz."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "imya = 'Азиз\"\n Print(imya)\nprint(18)\n",
+              "uz": "ism = 'Aziz\"\n Print(ism)\nprint(18)\n",
+              "kaa": "ati = 'Aziz\"\n Print(ati)\nprint(18)\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": { "expected_output": "Азиз\n18" },
+              "uz": { "expected_output": "Aziz\n18" },
+              "kaa": { "expected_output": "Aziz\n18" }
+            }
+          }
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Исправьте ошибку `TypeError` в стартовом коде (строка `\"19\"` складывается с `1`), чтобы на экране вывелось `20`.",
+            "uz": "Boshlang'ich koddagi `TypeError` xatosini tuzating (`\"19\"` matni `1` ga qo'shilmoqda), ekranga `20` chiqsin.",
+            "kaa": "Baslanǵısh kodtaǵı `TypeError` qáteligin dúzetiń (`\"19\"` teksti `1` ge qosılmaqta), ekranǵa `20` shıqsın."
+          },
+          "hint": {
+            "ru": "Преобразуйте строковую переменную в число через `int(...)` или запишите `19` как целое число.",
+            "uz": "Matnli o'zgaruvchini `int(...)` orqali songa aylantiring yoki `19` ni son sifatida yozing.",
+            "kaa": "Tekstli ózgeriwshini `int(...)` arqalı sanǵa ózgertiń yamasa `19` dı san sıpatında jazıń."
+          },
+          "explanation": {
+            "ru": "Верно! Складывать с числом можно только числовой тип (`int` или `float`).",
+            "uz": "To'g'ri! Son bilan faqat son turini (`int` yoki `float`) qo'shish mumkin.",
+            "kaa": "Durıs! San menen tek san túrin (`int` yamasa `float`) qosıw múmkin."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "vozrast_str = \"19\"\nprint(vozrast_str + 1)\n",
+              "uz": "yosh_str = \"19\"\nprint(yosh_str + 1)\n",
+              "kaa": "jas_str = \"19\"\nprint(jas_str + 1)\n"
+            }
+          },
+          "correct_answer": { "expected_output": "20" }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "В стартовом коде спрятаны сразу все 4 частые ошибки (`SyntaxError`, `IndentationError`, `NameError`, `TypeError`). Исправьте код так, чтобы программа вывела две строки: `Имя: Айбек` и `Через год: 19`.",
+            "uz": "Boshlang'ich kodda barcha 4 ta asosiy xato (`SyntaxError`, `IndentationError`, `NameError`, `TypeError`) yashiringan. Kodni ikki qator (`Ism: Oybek` va `Bir yildan keyin: 19`) chiqadigan qilib tuzating.",
+            "kaa": "Baslanǵısh kodta barlıq 4 tiykarǵı qáte (`SyntaxError`, `IndentationError`, `NameError`, `TypeError`) jasırılǵan. Kodtı eki qatar (`Atı: Aybek` hám `Bir jıldan keyin: 19`) shıǵatuǵın etip dúzetiń."
+          },
+          "hint": {
+            "ru": "Сделайте кавычки одинаковыми, уберите лишний пробел в начале 2-й строки, замените `Print` на `print`, преобразуйте строку в число через `int(...)` и закройте скобку `)` в конце.",
+            "uz": "Qo'shtirnoqlarni bir xil qiling, 2-qator boshidagi ortiqcha bo'sh joyni oling, `Print` ni `print` ga o'zgartiring, matnni `int(...)` bilan songa aylantiring va oxirida `)` qavsni yoping.",
+            "kaa": "Tırnaqshalardı birdey qılıń, 2-qatar basındaǵı artıqsha bos orındı alıń, `Print` ti `print` qa ózgertiń, tekstti `int(...)` penen sanǵa aylandırıń hám aqırında `)` qawsırmanı jabıń."
+          },
+          "explanation": {
+            "ru": "Браво! Вы нашли и исправили все 4 главные ошибки Python: `SyntaxError`, `IndentationError`, `NameError` и `TypeError`.",
+            "uz": "Barakalla! Siz Python'dagi barcha 4 asosiy xatoni topdingiz va tuzatdingiz: `SyntaxError`, `IndentationError`, `NameError` va `TypeError`.",
+            "kaa": "Bárekella! Siz Pythondaǵı barlıq 4 tiykarǵı qáteni taptıńız hám dúzettińiz: `SyntaxError`, `IndentationError`, `NameError` hám `TypeError`."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "imya = 'Айбек\"\n vozrast_str = \"18\"\nPrint(\"Имя:\", imya)\nprint(\"Через год:\", vozrast_str + 1\n",
+              "uz": "ism = 'Oybek\"\n yosh_str = \"18\"\nPrint(\"Ism:\", ism)\nprint(\"Bir yildan keyin:\", yosh_str + 1\n",
+              "kaa": "ati = 'Aybek\"\n jas_str = \"18\"\nPrint(\"Atı:\", ati)\nprint(\"Bir jıldan keyin:\", jas_str + 1\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "Имя: Айбек\nЧерез год: 19",
+                "required_patterns": ["print\\s*\\("]
+              },
+              "uz": {
+                "expected_output": "Ism: Oybek\nBir yildan keyin: 19",
+                "required_patterns": ["print\\s*\\("]
+              },
+              "kaa": {
+                "expected_output": "Atı: Aybek\nBir jıldan keyin: 19",
+                "required_patterns": ["print\\s*\\("]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "number": 1,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Задание 1 из урока — «Моя визитка»: создайте две переменные о себе: `imya_familiya` (строка `str`) и `vozrast` (целое число `int`), справа от каждой добавьте комментарий через `#` с её типом данных, и выведите обе переменные через `print()`.",
+        "uz": "Darsdagi 1-topshiriq — «Mening vizitkam»: o'zingiz haqingizda ikkita o'zgaruvchi yarating: `ism_familiya` (`str` matn) va `yosh` (`int` butun son), har birining yoniga `#` bilan ma'lumot turini izoh qilib yozing va `print()` bilan chiqaring.",
+        "kaa": "Sabaqtaǵı 1-tapsırma — «Meniń vizitkam»: ózińiz haqqında eki ózgeriwshi jaratıń: `at_familiya` (tekst — `str`) hám `jas` (pútin san — `int`), hár biriniń qaptalına `#` arqalı onıń qanday maǵlıwmat túri ekenin kommentariya sıpatında jazıp ketiń hám `print()` arqalı ekranǵa shıǵarıń."
+      },
+      "hint": {
+        "ru": "Пример: `imya_familiya = \"Азамат Турганбаев\"  # str` и `vozrast = 16  # int`, затем выведите обе переменные через `print(...)`.",
+        "uz": "Namuna: `ism_familiya = \"Azamat Turg'anboyev\"  # str` va `yosh = 16  # int`, so'ng ikkala o'zgaruvchini `print(...)` bilan chiqaring.",
+        "kaa": "Úlgi: `at_familiya = \"Azamat Turǵanbaev\"  # str` hám `jas = 16  # int`, soń ekewin de `print(...)` arqalı shıǵarıń."
+      },
+      "explanation": {
+        "ru": "Отлично! Визитка оформлена с правильными типами данных и комментариями.",
+        "uz": "Ajoyib! Vizitka to'g'ri ma'lumot turlari va izohlar bilan tayyorlandi.",
+        "kaa": "Ájayıp! Vizitka durıs maǵlıwmat túrleri hám kommentariyalar menen tayarlandı."
+      },
+      "code_snippet": {
+        "ru": "Имя и фамилия: Азамат Турганбаев\nВозраст: 16",
+        "uz": "Ism-familiya: Azamat Turg'anboyev\nYoshi: 16",
+        "kaa": "Atı-familiyası: Azamat Turǵanbaev\nJası: 16"
+      },
+      "options": {
+        "starter_code": {
+          "ru": "imya_familiya = \"Азамат Турганбаев\"  # str\nvozrast = 16  # int\n",
+          "uz": "ism_familiya = \"Azamat Turg'anboyev\"  # str\nyosh = 16  # int\n",
+          "kaa": "at_familiya = \"Azamat Turǵanbaev\"  # str\njas = 16  # int\n"
+        }
+      },
+      "correct_answer": {
+        "required_patterns": ["#", "print\\s*\\("],
+        "by_lang": {
+          "ru": { "test_code": "assert isinstance(imya_familiya, str) and len(imya_familiya.strip()) > 0, 'imya_familiya должен быть непустой строкой (str)'\nassert type(vozrast) is int and vozrast > 0, 'vozrast должен быть положительным целым числом (int)'\nassert imya_familiya in __stdout__ and str(vozrast) in __stdout__, 'Выведите значения imya_familiya и vozrast через print()'" },
+          "uz": { "test_code": "assert isinstance(ism_familiya, str) and len(ism_familiya.strip()) > 0, 'ism_familiya bo\\'sh bo\\'lmagan matn (str) bo\\'lishi kerak'\nassert type(yosh) is int and yosh > 0, 'yosh musbat butun son (int) bo\\'lishi kerak'\nassert ism_familiya in __stdout__ and str(yosh) in __stdout__, 'ism_familiya va yosh qiymatlarini print() bilan chiqaring'" },
+          "kaa": { "test_code": "assert isinstance(at_familiya, str) and len(at_familiya.strip()) > 0, 'at_familiya bos bolmaǵan tekst (str) bolıwı kerek'\nassert type(jas) is int and jas > 0, 'jas oń pútin san (int) bolıwı kerek'\nassert at_familiya in __stdout__ and str(jas) in __stdout__, 'at_familiya hám jas mánislerin print() arqalı shıǵarıń'" }
+        }
+      }
+    },
+    {
+      "number": 2,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Задание 2 из урока — «Обновление значения и `sep`»: 1) Создайте `zaryad_telefona = 85` и выведите `Начальный заряд: 85`. 2) Обновите `zaryad_telefona = 100` и выведите `Обновлённый заряд: 100`. 3) В одной строке задайте `den, mesyats, god = 26, 10, 2026` и выведите через `sep=\".\"`.",
+        "uz": "Darsdagi 2-topshiriq — «Qiymatni yangilash va `sep`»: 1) `telefon_quvvati = 85` yarating va `Boshlang'ich quvvat: 85` chiqaring. 2) `telefon_quvvati = 100` deb yangilang va `Yangilangan quvvat: 100` chiqaring. 3) Bir qatorda `kun, oy, yil = 26, 10, 2026` bering va `sep=\".\"` bilan chiqaring.",
+        "kaa": "Sabaqtaǵı 2-tapsırma — «Mánisti jańalaw hám `sep`»: 1) `telefon_zaryadi = 85` jaratıń hám `Dáslepki zaryad: 85` shıǵarıń. 2) `telefon_zaryadi = 100` dep jańalań hám `Jańalanǵan zaryad: 100` shıǵarıń. 3) Bir qatarda `kun, ay, jil = 26, 10, 2026` beriń hám `sep=\".\"` penen shıǵarıń."
+      },
+      "hint": {
+        "ru": "Выведите `zaryad_telefona` до и после обновления, а дату выведите через `print(den, mesyats, god, sep=\".\")`.",
+        "uz": "`telefon_quvvati` ni yangilashdan oldin va keyin chiqaring, sanani esa `print(kun, oy, yil, sep=\".\")` bilan chiqaring.",
+        "kaa": "`telefon_zaryadi` nı jańalawdan aldın hám keyin shıǵarıń, sáneni bolsa `print(kun, ay, jil, sep=\".\")` arqalı shıǵarıń."
+      },
+      "explanation": {
+        "ru": "Прекрасно! Переменная успешно обновлена, а дата выведена через `sep=\".\"`.",
+        "uz": "Zo'r! O'zgaruvchi muvaffaqiyatli yangilandi va sana `sep=\".\"` bilan chiqarildi.",
+        "kaa": "Júdá jaqsı! Ózgeriwshi tabıslı jańalandı hám sáne `sep=\".\"` penen shıǵarıldı."
+      },
+      "code_snippet": {
+        "ru": "Начальный заряд: 85\nОбновлённый заряд: 100\n26.10.2026",
+        "uz": "Boshlang'ich quvvat: 85\nYangilangan quvvat: 100\n26.10.2026",
+        "kaa": "Dáslepki zaryad: 85\nJańalanǵan zaryad: 100\n26.10.2026"
+      },
+      "options": {
+        "starter_code": {
+          "ru": "zaryad_telefona = 85\n",
+          "uz": "telefon_quvvati = 85\n",
+          "kaa": "telefon_zaryadi = 85\n"
+        }
+      },
+      "correct_answer": {
+        "required_patterns": ["sep\\s*="],
+        "by_lang": {
+          "ru": {
+            "expected_output": "Начальный заряд: 85\nОбновлённый заряд: 100\n26.10.2026",
+            "test_code": "assert zaryad_telefona == 100, 'В конце zaryad_telefona должен быть равен 100'\nassert 'den' in globals() and 'mesyats' in globals() and 'god' in globals(), 'Создайте переменные den, mesyats, god'",
+            "required_patterns": ["den\\s*,\\s*mesyats\\s*,\\s*god\\s*=", "sep\\s*="]
+          },
+          "uz": {
+            "expected_output": "Boshlang'ich quvvat: 85\nYangilangan quvvat: 100\n26.10.2026",
+            "test_code": "assert telefon_quvvati == 100, 'Oxirida telefon_quvvati 100 bo\\'lishi kerak'\nassert 'kun' in globals() and 'oy' in globals() and 'yil' in globals(), 'kun, oy, yil o\\'zgaruvchilarini yarating'",
+            "required_patterns": ["kun\\s*,\\s*oy\\s*,\\s*yil\\s*=", "sep\\s*="]
+          },
+          "kaa": {
+            "expected_output": "Dáslepki zaryad: 85\nJańalanǵan zaryad: 100\n26.10.2026",
+            "test_code": "assert telefon_zaryadi == 100, 'Aqırında telefon_zaryadi 100 bolıwı kerek'\nassert 'kun' in globals() and 'ay' in globals() and 'jil' in globals(), 'kun, ay, jil ózgeriwshilerin jaratıń'",
+            "required_patterns": ["kun\\s*,\\s*ay\\s*,\\s*jil\\s*=", "sep\\s*="]
+          }
+        }
+      }
+    },
+    {
+      "number": 3,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Задание 3 из урока — «Любимая книга» (`input()` и `f-string`): запросите через `input()` три значения: `imya_chitatelya`, `nazvanie_knigi`, `avtor` и выведите одно предложение через `f-string` (для `Мадина`, `Каратал`, `Тулепберген Каипбергенов`: `Привет, Мадина! Ваша любимая книга - \"Каратал\", автор: Тулепберген Каипбергенов.`).",
+        "uz": "Darsdagi 3-topshiriq — «Sevimli kitobim» (`input()` va `f-string`): `input()` orqali `oquvchi_ismi`, `kitob_nomi`, `muallif` ni so'rang va `f-string` yordamida bir gap chiqaring (`Madina`, `O'tkan kunlar`, `Abdulla Qodiriy` uchun: `Salom, Madina! Sizning sevimli kitobingiz - Abdulla Qodiriy yozgan \"O'tkan kunlar\" asari ekan.`).",
+        "kaa": "Sabaqtaǵı 3-tapsırma — «Súyikli kitabım» (`input()` hám `f-string`): `input()` arqalı `oqirman_ati`, `kitap_ati`, `avtor` dı sorań hám `f-string` usılında bir gápke jámlep shıǵarıń (`Madina`, `Qaratal`, `Tólepbergen Qayıpbergenov` ushın: `Sálem, Madina! Siziń súyikli kitabıńız - Tólepbergen Qayıpbergenov jazǵan \"Qaratal\" shıǵarması eken.`)."
+      },
+      "hint": {
+        "ru": "Используйте `f'...'` с одинарными кавычками снаружи, чтобы свободно писать `\"{nazvanie_knigi}\"` внутри.",
+        "uz": "Ichida `\"{kitob_nomi}\"` ni bemalol yozish uchun tashqarida `f'...'` ishlating.",
+        "kaa": "Ishinde `\"{kitap_ati}\"` nı erkin jazıw ushın sırtında `f'...'` qollanıń."
+      },
+      "explanation": {
+        "ru": "Браво! Вы объединили `input()` и сложное форматирование в `f-string`.",
+        "uz": "Barakalla! `input()` va `f-string` formatlashni a'lo darajada birlashtirdingiz.",
+        "kaa": "Bárekella! `input()` hám `f-string` formatlawdı ájayıp birlestirdińiz."
+      },
+      "code_snippet": {
+        "ru": "Привет, Мадина! Ваша любимая книга - \"Каратал\", автор: Тулепберген Каипбергенов.",
+        "uz": "Salom, Madina! Sizning sevimli kitobingiz - Abdulla Qodiriy yozgan \"O'tkan kunlar\" asari ekan.",
+        "kaa": "Sálem, Madina! Siziń súyikli kitabıńız - Tólepbergen Qayıpbergenov jazǵan \"Qaratal\" shıǵarması eken."
+      },
+      "options": {
+        "starter_code": {
+          "ru": "imya_chitatelya = input(\"Введите ваше имя: \")\nnazvanie_knigi = input(\"Ваша любимая книга? \")\navtor = input(\"Кто автор книги? \")\n",
+          "uz": "oquvchi_ismi = input(\"Ismingizni kiriting: \")\nkitob_nomi = input(\"Sevimli kitobingiz qaysi? \")\nmuallif = input(\"Kitob muallifi kim? \")\n",
+          "kaa": "oqirman_ati = input(\"Atıńızdı kiritiń: \")\nkitap_ati = input(\"Súyikli kitabıńız qaysı? \")\navtor = input(\"Kitaptıń avtorı kim? \")\n"
+        }
+      },
+      "correct_answer": {
+        "required_patterns": ["input\\s*\\(", "f[\"']"],
+        "by_lang": {
+          "ru": {
+            "mock_inputs": ["Мадина", "Каратал", "Тулепберген Каипбергенов"],
+            "expected_output": "Привет, Мадина! Ваша любимая книга - \"Каратал\", автор: Тулепберген Каипбергенов.",
+            "test_code": "assert __input_calls__ >= 3, 'Вызовите input() 3 раза'\nassert imya_chitatelya == 'Мадина' and nazvanie_knigi == 'Каратал' and avtor == 'Тулепберген Каипбергенов'"
+          },
+          "uz": {
+            "mock_inputs": ["Madina", "O'tkan kunlar", "Abdulla Qodiriy"],
+            "expected_output": "Salom, Madina! Sizning sevimli kitobingiz - Abdulla Qodiriy yozgan \"O'tkan kunlar\" asari ekan.",
+            "test_code": "assert __input_calls__ >= 3, 'input() ni 3 marta chaqiring'\nassert oquvchi_ismi == 'Madina' and kitob_nomi == \"O'tkan kunlar\" and muallif == 'Abdulla Qodiriy'"
+          },
+          "kaa": {
+            "mock_inputs": ["Madina", "Qaratal", "Tólepbergen Qayıpbergenov"],
+            "expected_output": "Sálem, Madina! Siziń súyikli kitabıńız - Tólepbergen Qayıpbergenov jazǵan \"Qaratal\" shıǵarması eken.",
+            "test_code": "assert __input_calls__ >= 3, 'input() tı 3 márte shaqırıń'\nassert oqirman_ati == 'Madina' and kitap_ati == 'Qaratal' and avtor == 'Tólepbergen Qayıpbergenov'"
+          }
+        }
+      }
+    },
+    {
+      "number": 4,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Итоговая задача 4 — «Карточка товара»: создайте `nazvanie_tovara = \"ASUS TUF Gaming Ноутбук\"`, `tsena = 10500000`, `v_nalichii = True`. Выведите разделитель `\"=\" * 25`, название товара, цену с `{tsena:,}` (`Цена: 10,500,000 сум`) и наличие (`В наличии: True`).",
+        "uz": "4-yakuniy masala — «Mahsulot kartochkasi»: `mahsulot_nomi = \"ASUS TUF Gaming Noutbuk\"`, `narxi = 10500000`, `omborda_bor = True` yarating. `\"=\" * 25` chizig'ini, mahsulot nomini, `{narxi:,}` formatida `Narxi: 10,500,000 so'm` narxini va `Omborda bormi?: True` holatini chiqaring.",
+        "kaa": "4-juwmaqlawshı másele — «Ónim kartochkası»: `onim_ati = \"ASUS TUF Gaming Noutbuk\"`, `bahasi = 10500000`, `skladda_bar = True` jaratıń. `\"=\" * 25` sızıǵın, ónim atın, `{bahasi:,}` formatında `Bahası: 10,500,000 som` bahasın hám `Skladda bar ma?: True` jaǵdayın shıǵarıń."
+      },
+      "hint": {
+        "ru": "Выведите 4 строки: `print(\"=\" * 25)`, `print(\"Название:\", nazvanie_tovara)`, `print(f\"Цена: {tsena:,} сум\")` и `print(\"В наличии:\", v_nalichii)`.",
+        "uz": "4 ta qator chiqaring: `print(\"=\" * 25)`, `print(\"Nomi:\", mahsulot_nomi)`, `print(f\"Narxi: {narxi:,} so'm\")` va `print(\"Omborda bormi?:\", omborda_bor)`.",
+        "kaa": "4 qatar shıǵarıń: `print(\"=\" * 25)`, `print(\"Atı:\", onim_ati)`, `print(f\"Bahası: {bahasi:,} som\")` hám `print(\"Skladda bar ma?:\", skladda_bar)`."
+      },
+      "explanation": {
+        "ru": "Отлично! Карточка товара оформлена аккуратно и читаемо.",
+        "uz": "Ajoyib! Mahsulot kartochkasi chiroyli va tushunarli chiqarildi.",
+        "kaa": "Ájayıp! Ónim kartochkası shıraylı hám túsinikli shıǵarıldı."
+      },
+      "code_snippet": {
+        "ru": "=========================\nНазвание: ASUS TUF Gaming Ноутбук\nЦена: 10,500,000 сум\nВ наличии: True",
+        "uz": "=========================\nNomi: ASUS TUF Gaming Noutbuk\nNarxi: 10,500,000 so'm\nOmborda bormi?: True",
+        "kaa": "=========================\nAtı: ASUS TUF Gaming Noutbuk\nBahası: 10,500,000 som\nSkladda bar ma?: True"
+      },
+      "options": {
+        "starter_code": {
+          "ru": "nazvanie_tovara = \"ASUS TUF Gaming Ноутбук\"\ntsena = 10500000\nv_nalichii = True\n",
+          "uz": "mahsulot_nomi = \"ASUS TUF Gaming Noutbuk\"\nnarxi = 10500000\nomborda_bor = True\n",
+          "kaa": "onim_ati = \"ASUS TUF Gaming Noutbuk\"\nbahasi = 10500000\nskladda_bar = True\n"
+        }
+      },
+      "correct_answer": {
+        "required_patterns": [":,\\s*\\}", "\\*\\s*25|25\\s*\\*"],
+        "by_lang": {
+          "ru": {
+            "expected_output": "=========================\nНазвание: ASUS TUF Gaming Ноутбук\nЦена: 10,500,000 сум\nВ наличии: True",
+            "test_code": "assert nazvanie_tovara == 'ASUS TUF Gaming Ноутбук' and tsena == 10500000 and v_nalichii is True"
+          },
+          "uz": {
+            "expected_output": "=========================\nNomi: ASUS TUF Gaming Noutbuk\nNarxi: 10,500,000 so'm\nOmborda bormi?: True",
+            "test_code": "assert mahsulot_nomi == 'ASUS TUF Gaming Noutbuk' and narxi == 10500000 and omborda_bor is True"
+          },
+          "kaa": {
+            "expected_output": "=========================\nAtı: ASUS TUF Gaming Noutbuk\nBahası: 10,500,000 som\nSkladda bar ma?: True",
+            "test_code": "assert onim_ati == 'ASUS TUF Gaming Noutbuk' and bahasi == 10500000 and skladda_bar is True"
+          }
+        }
+      }
+    },
+    {
+      "number": 5,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Итоговая задача 5 — «Калькулятор возраста и часов жизни»: с помощью `input()` и `int(input())` считайте имя `imya` и год рождения `god_rozhdeniya`, добавьте комментарий `#`, вычислите `vozrast = 2026 - god_rozhdeniya`, `dni = vozrast * 365`, `chasy = dni * 24` и выведите для тестового ввода `Айбек` и `2012`:\n`Айбек, вам 14 лет.`\n`5,110 дней - 122,640 часов.`",
+        "uz": "5-yakuniy masala — «Yosh va soatlar kalkulyatori»: `input()` va `int(input())` bilan `ism` hamda `tugilgan_yil` ni o'qing, `#` izoh qo'shing, `yosh = 2026 - tugilgan_yil`, `kun = yosh * 365`, `soat = kun * 24` ni hisoblab, `Oybek` va `2012` uchun chiqaring:\n`Oybek, siz 14 yoshdasiz.`\n`5,110 kun - 122,640 soat.`",
+        "kaa": "5-juwmaqlawshı másele — «Jas hám saatlar kalkulyatorı»: `input()` hám `int(input())` penen `ati` hám `tuwilgan_jil` dı oqıń, `#` kommentariya qosıń, `jas = 2026 - tuwilgan_jil`, `kun = jas * 365`, `saat = kun * 24` tı esaplap, `Aybek` hám `2012` ushın shıǵarıń:\n`Aybek, siz 14 jastasız.`\n`5,110 kún - 122,640 saat.`"
+      },
+      "hint": {
+        "ru": "Используйте `f\"{imya}, вам {vozrast} лет.\"` и `f\"{dni:,} дней - {chasy:,} часов.\"`.",
+        "uz": "`f\"{ism}, siz {yosh} yoshdasiz.\"` va `f\"{kun:,} kun - {soat:,} soat.\"` dan foydalaning.",
+        "kaa": "`f\"{ati}, siz {jas} jastasız.\"` hám `f\"{kun:,} kún - {saat:,} saat.\"` nan paydalanıń."
+      },
+      "explanation": {
+        "ru": "Поздравляем! Вы блестяще завершили всю Тему №1!",
+        "uz": "Tabriklaymiz! Siz 1-mavzuni a'lo darajada yakunladingiz!",
+        "kaa": "Qutlıqlaymız! Siz 1-temani ájayıp juwmaqladıńız!"
+      },
+      "code_snippet": {
+        "ru": "Айбек, вам 14 лет.\n5,110 дней - 122,640 часов.",
+        "uz": "Oybek, siz 14 yoshdasiz.\n5,110 kun - 122,640 soat.",
+        "kaa": "Aybek, siz 14 jastasız.\n5,110 kún - 122,640 saat."
+      },
+      "options": {
+        "starter_code": {
+          "ru": "# Получаем данные от пользователя\nimya = input(\"Ваше имя: \")\ngod_rozhdeniya = int(input(\"Год рождения: \"))\n",
+          "uz": "# Foydalanuvchidan ma'lumot olamiz\nism = input(\"Ismingiz: \")\ntugilgan_yil = int(input(\"Tug'ilgan yilingiz: \"))\n",
+          "kaa": "# Paydalanıwshıdan maǵlıwmat alamız\nati = input(\"Atıńız: \")\ntuwilgan_jil = int(input(\"Tuwılǵan jılıńız: \"))\n"
+        }
+      },
+      "correct_answer": {
+        "required_patterns": ["#", "int\\s*\\(\\s*input", ":,\\s*\\}"],
+        "by_lang": {
+          "ru": {
+            "mock_inputs": ["Айбек", "2012"],
+            "expected_output": "Айбек, вам 14 лет.\n5,110 дней - 122,640 часов.",
+            "test_code": "assert __input_calls__ >= 2, 'Вызовите input() дважды'\nassert vozrast == 14 and dni == 5110 and chasy == 122640, 'Проверьте вычисления vozrast, dni, chasy'"
+          },
+          "uz": {
+            "mock_inputs": ["Oybek", "2012"],
+            "expected_output": "Oybek, siz 14 yoshdasiz.\n5,110 kun - 122,640 soat.",
+            "test_code": "assert __input_calls__ >= 2, 'input() ni ikki marta chaqiring'\nassert yosh == 14 and kun == 5110 and soat == 122640, 'yosh, kun, soat hisoblarini tekshiring'"
+          },
+          "kaa": {
+            "mock_inputs": ["Aybek", "2012"],
+            "expected_output": "Aybek, siz 14 jastasız.\n5,110 kún - 122,640 saat.",
+            "test_code": "assert __input_calls__ >= 2, 'input() tı eki márte shaqırıń'\nassert jas == 14 and kun == 5110 and saat == 122640, 'jas, kun, saat esapların tekseriń'"
+          }
+        }
+      }
+    }
+  ]
+}

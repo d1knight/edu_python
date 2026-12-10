@@ -1,0 +1,128 @@
+{% load course_tags %}
+<article
+  class="card task-card {% if task.is_completed %}is-solved{% endif %}"
+  data-task-id="{{ task.id }}"
+  data-task-type="{{ task.task_type }}"
+  data-submit-url="{{ submit_url }}"
+>
+  <div class="task-header">
+    <div class="task-title-group">
+      <span class="task-num-badge">{{ t.task_number_label }} №{{ task.number }}</span>
+      <span class="task-type-pill">{{ task.type_label }}</span>
+    </div>
+    <span
+      class="status-badge status-completed task-solved-badge"
+      style="display:{% if task.is_completed %}inline-flex{% else %}none{% endif %};"
+    >✓ {{ t.task_solved_badge }}</span>
+  </div>
+
+  <div class="task-prompt">{{ task.prompt|format_inline_code }}</div>
+
+  {% if task.code_snippet %}
+    <div class="code-block-wrapper">
+      <div class="code-block-header">
+        <span class="code-lang-badge">python</span>
+        <button type="button" class="copy-code-btn" data-copy-code>{{ t.copy_code }}</button>
+      </div>
+      <pre><code class="language-python">{{ task.code_snippet }}</code></pre>
+    </div>
+  {% endif %}
+
+  {% if task.task_type == 'multiple_choice' %}
+    <div class="mc-options">
+      {% for opt in task.mc_options %}
+        <label class="mc-option-label">
+          <input
+            type="radio"
+            name="task_{{ task.task_type }}_{{ task.id }}"
+            value="{{ opt.id }}"
+            {% if task.submitted_answer.answer == opt.id %}checked{% endif %}
+          >
+          <span>{{ opt.text|format_inline_code }}</span>
+        </label>
+      {% endfor %}
+    </div>
+  {% elif task.task_type == 'output_predict' %}
+    <div class="form-field">
+      {% if task.output_is_multiline %}
+        <label>{{ t.enter_expected_output_multiline }}</label>
+        <textarea
+          class="form-input output-predict-textarea"
+          rows="{{ task.output_rows }}"
+          data-task-input
+          spellcheck="false"
+          placeholder="{{ t.multiline_answer_placeholder }}"
+        >{{ task.submitted_answer.answer|default:'' }}</textarea>
+      {% else %}
+        <label>{{ t.enter_expected_output }}</label>
+        <input
+          type="text"
+          class="form-input"
+          data-task-input
+          value="{{ task.submitted_answer.answer|default:'' }}"
+          placeholder="{{ t.your_answer_placeholder }}"
+        >
+      {% endif %}
+    </div>
+  {% elif task.task_type == 'fill_blank' %}
+    {% if task.blanks_count > 1 %}
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:0.75rem; margin-bottom:0.75rem;">
+        {% for _ in "x"|rjust:task.blanks_count %}
+          <div class="form-field" style="margin-bottom:0;">
+            <label>{{ t.blank_item_label }} {{ forloop.counter }}</label>
+            <input
+              type="text"
+              class="form-input"
+              data-blank-input
+              value="{{ task.submitted_answer.blanks|get_item:forloop.counter0 }}"
+              placeholder="{{ t.your_answer_placeholder }}"
+            >
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="form-field">
+        <label>{{ t.fill_blank_instruction }}</label>
+        <input
+          type="text"
+          class="form-input"
+          data-task-input
+          value="{{ task.submitted_answer.answer|default:'' }}"
+          placeholder="{{ t.your_answer_placeholder }}"
+        >
+      </div>
+    {% endif %}
+  {% elif task.task_type == 'code' %}
+    <div class="form-field">
+      <label>{{ t.your_code_label }}</label>
+      <textarea class="code-editor-textarea" spellcheck="false">{{ task.initial_code }}</textarea>
+    </div>
+    <div class="console-box" aria-live="polite"></div>
+    <script type="application/json" class="task-test-config">{{ task.client_test_config|to_json }}</script>
+  {% endif %}
+
+  <div class="task-actions">
+    {% if task.task_type == 'code' %}
+      <button type="button" class="btn btn-outline" data-run-code>▶ {{ t.run_code_btn }}</button>
+    {% endif %}
+    <button type="button" class="btn btn-primary" data-submit-task>{{ t.check_answer_btn }}</button>
+    {% if task.hint %}
+      <button type="button" class="btn btn-outline" data-toggle-hint>{{ t.show_hint }}</button>
+    {% endif %}
+  </div>
+
+  {% if task.hint %}
+    <div class="hint-box">
+      <strong>{{ t.hint_label }}:</strong> {{ task.hint|format_inline_code }}
+    </div>
+  {% endif %}
+
+  <div class="task-feedback {% if task.is_completed %}is-visible is-success{% endif %}">
+    {% if task.is_completed %}
+      <div>{{ t.correct_feedback }}</div>
+      {% if task.explanation %}
+        <div style="margin-top:0.35rem; font-weight:500;">{{ task.explanation|format_inline_code }}</div>
+      {% endif %}
+    {% endif %}
+  </div>
+</article>

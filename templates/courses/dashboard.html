@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load course_tags %}
+
+{% block title %}{{ t.dashboard_title }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+    <div>
+      <h1 class="page-title">{{ t.dashboard_title }}</h1>
+      <p class="page-subtitle">{{ t.dashboard_subtitle }}</p>
+    </div>
+    <span class="status-badge status-available">{{ access_summary }}</span>
+  </div>
+</div>
+
+{% if not has_any_access %}
+  <div class="alert alert-warning">
+    <strong>{{ t.access_waiting_title }}</strong><br>
+    <span>{{ t.access_waiting_body }}</span>
+  </div>
+{% endif %}
+
+{% if topics_data %}
+  <div class="topics-grid">
+    {% for item in topics_data %}
+      <article class="card topic-card {% if not item.access.can_access %}is-locked{% endif %}">
+        <div>
+          <div class="topic-card-top">
+            <span class="topic-num-pill">{% topic_number_label item.topic lang %}</span>
+            {% if item.access.status == 'completed' %}
+              <span class="status-badge status-completed">✓ {{ t.status_completed }}</span>
+            {% elif item.access.can_access %}
+              <span class="status-badge status-available">{{ t.status_available }}</span>
+            {% else %}
+              <span class="status-badge status-locked">🔒 {{ t.status_locked }}</span>
+            {% endif %}
+          </div>
+
+          <h2 class="topic-title">{% topic_display_title item.topic lang %}</h2>
+          <p class="topic-desc">{% loc item.topic 'description' lang %}</p>
+        </div>
+
+        <div>
+          <div class="topic-meta" style="margin-bottom:0.6rem;">
+            <span>{{ item.progress.completed_stages }} / {{ item.progress.total_stages }} {{ t.stages_unit }}</span>
+            <span>•</span>
+            <span>{{ t.homework_label }}: {{ item.progress.homework_completed }}/{{ item.progress.homework_total }}</span>
+          </div>
+
+          <div class="progress-track sm" style="margin-bottom:1rem;">
+            <div class="progress-fill" style="width: {{ item.progress.percent }}%;"></div>
+          </div>
+
+          {% if item.access.can_access %}
+            <a href="{% url 'courses:topic_detail' item.topic.number %}" class="btn {% if item.access.status == 'completed' %}btn-outline{% else %}btn-primary{% endif %}" style="width:100%;">
+              {% if item.access.status == 'completed' %}{{ t.review_topic_btn }}{% else %}{{ t.open_topic_btn }}{% endif %}
+            </a>
+          {% else %}
+            <a href="{% url 'courses:topic_detail' item.topic.number %}" class="btn btn-outline btn-disabled" style="width:100%;">
+              🔒 {{ t.locked_btn }}
+            </a>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="card">
+    <p style="margin:0; color:var(--text-muted);">{{ t.empty_course_notice }}</p>
+  </div>
+{% endif %}
+{% endblock %}

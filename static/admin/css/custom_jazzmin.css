@@ -1,0 +1,293 @@
+/* Custom Jazzmin styling for clean spacing, crisp borders, and RU/UZ/KAA fieldsets */
+
+.content-wrapper {
+  background-color: #f4f6f9;
+}
+
+.card,
+.module,
+.inline-group .inline-related {
+  border: 1px solid #d9e1ec !important;
+  border-radius: 10px !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+  background-color: #ffffff;
+  margin-bottom: 1.25rem !important;
+  overflow: hidden;
+}
+
+.card-header,
+.module > h2,
+.inline-group .inline-related h3 {
+  background-color: #f8fafc !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  padding: 0.85rem 1.15rem !important;
+  font-weight: 600 !important;
+  color: #1e293b !important;
+}
+
+.card-body {
+  padding: 1.25rem !important;
+}
+
+.form-group,
+.form-row {
+  padding: 0.75rem 1rem !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.form-group:last-child,
+.form-row:last-child {
+  border-bottom: none;
+}
+
+.form-group label,
+.form-row label {
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 0.35rem;
+}
+
+input.vTextField,
+input.vIntegerField,
+textarea.vLargeTextField,
+select.form-control,
+.form-control {
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 6px !important;
+  padding: 0.45rem 0.7rem !important;
+}
+
+textarea.vLargeTextField {
+  min-height: 110px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88rem;
+}
+
+/* Language-grouped fieldsets */
+fieldset.lang-fieldset-ru,
+fieldset.lang-fieldset-uz,
+fieldset.lang-fieldset-kaa {
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  margin-bottom: 1.25rem !important;
+  background: #ffffff;
+}
+
+fieldset.lang-fieldset-ru > h2,
+fieldset.lang-fieldset-ru .card-header {
+  border-left: 4px solid #2563eb !important;
+  background: #eff6ff !important;
+  color: #1e3a8a !important;
+}
+
+fieldset.lang-fieldset-uz > h2,
+fieldset.lang-fieldset-uz .card-header {
+  border-left: 4px solid #059669 !important;
+  background: #ecfdf5 !important;
+  color: #065f46 !important;
+}
+
+fieldset.lang-fieldset-kaa > h2,
+fieldset.lang-fieldset-kaa .card-header {
+  border-left: 4px solid #7c3aed !important;
+  background: #f5f3ff !important;
+  color: #4c1d95 !important;
+}
+
+/* Inline spacing and clear borders */
+.inline-group {
+  margin-top: 1.5rem;
+}
+
+.inline-group > h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.75rem;
+}
+
+.inline-related fieldset.module {
+  border: none !important;
+  box-shadow: none !important;
+  margin-bottom: 0 !important;
+}
+
+/* Table readability in changelist */
+#result_list {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+#result_list thead th {
+  background-color: #f8fafc !important;
+  border-bottom: 2px solid #e2e8f0 !important;
+  padding: 0.8rem 0.9rem !important;
+  color: #1e293b !important;
+  font-weight: 600;
+}
+
+#result_list tbody td,
+#result_list tbody th {
+  padding: 0.75rem 0.9rem !important;
+  vertical-align: middle !important;
+  border-top: 1px solid #f1f5f9 !important;
+}
+
+.actions {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.75rem 1rem !important;
+  margin-bottom: 1rem !important;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.submit-row {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  padding: 0.9rem 1.15rem !important;
+  margin-top: 1rem !important;
+}
+
+.breadcrumb {
+  background: transparent;
+  padding: 0.25rem 0;
+}
+
+/* High-contrast badge fallback for Bootstrap 4/5 compatibility in Jazzmin */
+.badge-success {
+  background-color: #198754 !important;
+  color: #ffffff !important;
+}
+
+.badge-info {
+  background-color: #0284c7 !important;
+  color: #ffffff !important;
+}
+
+.badge-warning {
+  background-color: #f59e0b !important;
+  color: #0f172a !important;
+}
+
+.badge-secondary {
+  background-color: #64748b !important;
+  color: #ffffff !important;
+}
+
+/* Inline per-topic access checkboxes in Users list */
+.topic-access-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 260px;
+  max-width: 420px;
+}
+
+.topic-access-full {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  color: #3730a3;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.topic-access-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.topic-access-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.24rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.topic-access-item:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.topic-access-checkbox {
+  width: 15px;
+  height: 15px;
+  accent-color: #4f46e5;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.topic-access-status {
+  font-size: 0.76rem;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  min-height: 1rem;
+}
+
+.topic-access-status.is-visible {
+  opacity: 1;
+}
+
+.topic-access-status.is-ok {
+  color: #059669;
+}
+
+.topic-access-status.is-err {
+  color: #dc2626;
+}
+
+/* Clean checkbox list inside User edit form */
+#id_allowed_topics {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.25rem 0;
+  list-style: none;
+  margin: 0;
+}
+
+#id_allowed_topics > div,
+#id_allowed_topics > li {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+#id_allowed_topics label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  cursor: pointer;
+  font-weight: 500;
+}
+

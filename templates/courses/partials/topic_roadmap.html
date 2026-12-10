@@ -1,0 +1,23 @@
+<div class="topic-roadmap" aria-label="{{ t.topic_roadmap_label }}">
+  <span class="roadmap-label">{{ t.topic_roadmap_label }}:</span>
+  <div class="roadmap-pills">
+    {% for item in roadmap_stages %}
+      <a
+        href="{% url 'courses:stage_detail' topic.number item.stage.number %}"
+        class="roadmap-pill {% if active_stage_number == item.stage.number %}is-active{% endif %} {% if item.access.status == 'completed' %}is-completed{% elif not item.access.can_access %}is-locked{% endif %}"
+      >
+        {% if item.access.status == 'completed' %}✓{% elif not item.access.can_access %}🔒{% endif %}
+        {{ t.stage_label }} {{ item.stage.number }}
+      </a>
+    {% endfor %}
+
+    <a
+      href="{% if roadmap_hw_access.can_access %}{% url 'courses:homework_detail' topic.number %}{% else %}{% url 'courses:topic_detail' topic.number %}#homework-section{% endif %}"
+      class="roadmap-pill is-homework {% if active_homework %}is-active{% endif %} {% if roadmap_hw_access.status == 'completed' %}is-completed{% elif not roadmap_hw_access.can_access %}is-locked{% endif %}"
+      title="{% if not roadmap_hw_access.can_access %}{{ t.homework_unlock_hint }}{% endif %}"
+    >
+      {% if roadmap_hw_access.status == 'completed' %}✓{% elif not roadmap_hw_access.can_access %}🔒{% else %}📝{% endif %}
+      {{ t.homework_label }} ({{ roadmap_hw_progress.completed }}/{{ roadmap_hw_progress.total }})
+    </a>
+  </div>
+</div>

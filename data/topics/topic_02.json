@@ -1,0 +1,2212 @@
+{
+  "number": 2,
+  "is_published": true,
+  "title": {
+    "ru": "Числовые типы и арифметические операции",
+    "uz": "Son turlari va arifmetik amallar",
+    "kaa": "San túrleri hám arifmetikalıq ámeller"
+  },
+  "description": {
+    "ru": "Типы данных в Python, целые и дробные числа, все арифметические операции, приоритет действий, краткие операторы присваивания и встроенные числовые функции.",
+    "uz": "Python dasturlash tilida ma'lumot turlari, butun va kasr sonlar, barcha arifmetik amallar, amallar tartibi, qisqartirilgan o'zlashtirish operatorlari va sonli funksiyalar.",
+    "kaa": "Python tilinde maǵlıwmat túrleri, pútin hám bólshek sanlar, barlıq arifmetikalıq ámeller, ámel orınlanıw tártibi, qısqartılǵan menshiklew operatorları hám sanlı funkciyalar."
+  },
+  "homework_intro": {
+    "ru": "Закрепите тему на 5 практических заданиях: полный калькулятор для двух чисел, перевод секунд в часы/минуты/секунды, проверка чётности и последней цифры, расчёт стоимости поездки в такси и операции с балансом и числовыми функциями.",
+    "uz": "Mavzuni 5 ta amaliy vazifa bilan mustahkamlang: ikki son uchun to'liq kalkulyator, soniyalarni soat/daqiqa/soniyaga o'tkazish, juftlik va oxirgi raqamni tekshirish, taksi narxini hisoblash hamda balans va sonli funksiyalar.",
+    "kaa": "Temanı 5 ámeliy tapsırma arqalı bekkemleń: eki san ushın tolıq kalkulyator, sekundlardı saat/minut/sekundqa awdarıw, jup yamasa taqlıq hám aqırǵı cifrdı tekseriw, taksi bahasın esaplaw hám balans penen sanlı funkciyalar."
+  },
+  "stages": [
+    {
+      "number": 1,
+      "title": {
+        "ru": "Типы данных в Python",
+        "uz": "Python'da ma'lumot turlari",
+        "kaa": "Pythonda maǵlıwmat túrleri"
+      },
+      "theory": {
+        "ru": "### Что такое тип данных?\nТип данных показывает Python, какую именно информацию хранит переменная: целое число, дробное число, текст, логический флаг или коллекцию значений. Изменяемые (mutable) типы можно менять после создания, а неизменяемые (immutable) — нельзя.\n\n### Зачем типы данных нужны в программировании?\nКомпьютер должен знать, как работать с каждым значением: числа нужно складывать и делить, текст — выводить и склеивать, а логические значения — использовать для проверок (`True` / `False`). Если смешать несовместимые типы (например, число и текст), программа сразу предупредит об ошибке.\n\n### Основные встроенные типы Python\n- **Числа:** `int` (целые: `42`, `-7`), `float` (дробные: `3.14`, `-0.5`), `complex` (`1j`)\n- **Текст:** `str` (`\"Привет\"`)\n- **Логический:** `bool` (`True`, `False`)\n- **Последовательности:** `list` (`[1, 2, 3]` — изменяемый), `tuple` (`(1, 2)` — неизменяемый), `range` (`range(6)`)\n- **Словари и множества:** `dict` (`{\"имя\": \"Тимур\"}`), `set` (`{1, 2, 3}`), `frozenset`\n- **Пустое значение:** `NoneType` (`None` — «ничего»)",
+        "uz": "### Ma'lumot turi nima?\nMa'lumot turi Python'ga o'zgaruvchida aynan qanday ma'lumot saqlanishini bildiradi: butun son, kasr son, matn, mantiqiy qiymat yoki to'plam. O'zgaruvchan (mutable) turlarni yaratilgandan keyin o'zgartirish mumkin, o'zgarmas (immutable) turlarni esa yo'q.\n\n### Dasturlashda ma'lumot turlari nima uchun kerak?\nKompyuter har bir qiymat bilan qanday ishlashni bilishi kerak: sonlarni qo'shish va bo'lish, matnni chiqarish va birlashtirish, mantiqiy qiymatlarni (`True` / `False`) esa tekshiruvlarda ishlatish. Mos kelmaydigan turlarni (masalan, son va matnni) aralashtirsak, dastur darhol xato haqida ogohlantiradi.\n\n### Python'ning asosiy turlari\n- **Sonlar:** `int` (butun: `42`, `-7`), `float` (kasr: `3.14`, `-0.5`), `complex` (`1j`)\n- **Matn:** `str` (`\"Salom\"`)\n- **Mantiqiy:** `bool` (`True`, `False`)\n- **Ketma-ketliklar:** `list` (`[1, 2, 3]` — o'zgaruvchan), `tuple` (`(1, 2)` — o'zgarmas), `range` (`range(6)`)\n- **Lug'at va to'plamlar:** `dict` (`{\"ism\": \"Temur\"}`), `set` (`{1, 2, 3}`), `frozenset`\n- **Bo'sh qiymat:** `NoneType` (`None` — «hech narsa»)",
+        "kaa": "### Maǵlıwmat túri degen ne?\nMaǵlıwmat túri Pythonǵa ózgeriwshide dál qanday maǵlıwmat saqlanıp atırǵanın kórsetedi: pútin san, bólshek san, tekst, logikalıq belgi yamasa jıynaq. Ózgertiletuǵın (mutable) túrlerdi jaratılǵannan keyin ózgertiw múmkin, al ózgermeytuǵın (immutable) túrlerdi ózgertip bolmaydı.\n\n### Programmalastırıwda maǵlıwmat túrleri ne ushın kerek?\nKompyuter hár bir mánis penen qalay islesiwdi biliwi kerek: sanlardı qosıw hám bóliw, tekstti shıǵarıw hám birlestiriw, logikalıq mánislerdi (`True` / `False`) tekseriwlerde qollanıw. Sáykes kelmeytuǵın túrlerdi (mısalı, san hám tekstti) aralastırsaq, programma dárriw qáte haqqında eskertedi.\n\n### Pythonnıń tiykarǵı túrleri\n- **Sanlar:** `int` (pútin: `42`, `-7`), `float` (bólshek: `3.14`, `-0.5`), `complex` (`1j`)\n- **Tekst:** `str` (`\"Sálem\"`)\n- **Logikalıq:** `bool` (`True`, `False`)\n- **Izbe-izlikler:** `list` (`[1, 2, 3]` — ózgertiletuǵın), `tuple` (`(1, 2)` — ózgermeytuǵın), `range` (`range(6)`)\n- **Sózlik hám toplamlar:** `dict` (`{\"at\": \"Aybek\"}`), `set` (`{1, 2, 3}`), `frozenset`\n- **Bos mánis:** `NoneType` (`None` — «hesh nárse»)"
+      },
+      "code_examples": [
+        {
+          "title_ru": "Основные типы данных",
+          "title_uz": "Asosiy ma'lumot turlari",
+          "title_kaa": "Tiykarǵı maǵlıwmat túrleri",
+          "code_ru": "vozrast = 18             # int\ntemperatura = 36.6       # float\ngorod = \"Ташкент\"        # str\nstudent = True           # bool\notsenki = [5, 4, 5]       # list\npusto = None             # NoneType\nprint(vozrast, temperatura, gorod, student, otsenki, pusto)",
+          "code_uz": "yosh = 18                # int\nharorat = 36.6           # float\nshahar = \"Toshkent\"      # str\ntalaba = True            # bool\nbaholar = [5, 4, 5]      # list\nbosh = None              # NoneType\nprint(yosh, harorat, shahar, talaba, baholar, bosh)",
+          "code_kaa": "jas = 18                 # int\ntemperatura = 36.6       # float\nqala = \"Nókis\"           # str\nstudent = True           # bool\nbahalar = [5, 4, 5]      # list\nbos = None               # NoneType\nprint(jas, temperatura, qala, student, bahalar, bos)",
+          "output_ru": "18 36.6 Ташкент True [5, 4, 5] None",
+          "output_uz": "18 36.6 Toshkent True [5, 4, 5] None",
+          "output_kaa": "18 36.6 Nókis True [5, 4, 5] None"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какой тип данных используется для хранения текста в Python?",
+            "uz": "Python'da matnni saqlash uchun qaysi ma'lumot turi ishlatiladi?",
+            "kaa": "Pythonda tekstti saqlaw ushın qaysı maǵlıwmat túri qollanıladı?"
+          },
+          "hint": {
+            "ru": "Сокращение от английского string (строка).",
+            "uz": "Inglizcha string (satr) so'zining qisqartmasi.",
+            "kaa": "Inglis tilindegi string (qatar) sóziniń qısqartpası."
+          },
+          "explanation": {
+            "ru": "Текстовые значения в кавычках всегда имеют тип str.",
+            "uz": "Qo'shtirnoq ichidagi matnli qiymatlar har doim str turiga ega bo'ladi.",
+            "kaa": "Tırnaqsha ishindegi tekstli mánisler hár dayım str túrine iye boladı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "int", "uz": "int", "kaa": "int"}},
+              {"id": "b", "text": {"ru": "str", "uz": "str", "kaa": "str"}},
+              {"id": "c", "text": {"ru": "float", "uz": "float", "kaa": "float"}},
+              {"id": "d", "text": {"ru": "bool", "uz": "bool", "kaa": "bool"}}
+            ]
+          },
+          "correct_answer": {"option_id": "b"}
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какое значение относится к типу NoneType и означает «ничего»?",
+            "uz": "Qaysi qiymat NoneType turiga kiradi va «hech narsa» degan ma'noni anglatadi?",
+            "kaa": "Qaysı mánis NoneType túrine kiredi hám «hesh nárse» degendi ańlatadı?"
+          },
+          "hint": {
+            "ru": "Пишется с заглавной буквы N.",
+            "uz": "Bosh N harfi bilan yoziladi.",
+            "kaa": "Bas N háribi menen jazıladı."
+          },
+          "explanation": {
+            "ru": "None обозначает отсутствие значения в Python.",
+            "uz": "None Python'da qiymat mavjud emasligini bildiradi.",
+            "kaa": "None Pythonda mánistiń joq ekenligin bildiredi."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "0", "uz": "0", "kaa": "0"}},
+              {"id": "b", "text": {"ru": "\"\"", "uz": "\"\"", "kaa": "\"\""}},
+              {"id": "c", "text": {"ru": "None", "uz": "None", "kaa": "None"}},
+              {"id": "d", "text": {"ru": "False", "uz": "False", "kaa": "False"}}
+            ]
+          },
+          "correct_answer": {"option_id": "c"}
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какой из перечисленных типов является изменяемым (mutable)?",
+            "uz": "Quyidagi turlardan qaysi biri o'zgaruvchan (mutable) hisoblanadi?",
+            "kaa": "Tómendegi túrlerden qaysısı ózgertiletuǵın (mutable) bolıp esaplanadı?"
+          },
+          "hint": {
+            "ru": "Элементы списка в квадратных скобках можно добавлять и менять.",
+            "uz": "Kvadrat qavslardagi ro'yxat elementlarini qo'shish va o'zgartirish mumkin.",
+            "kaa": "Kvadrat qawsırmadaǵı dizim elementlerin qosıw hám ózgertiw múmkin."
+          },
+          "explanation": {
+            "ru": "Список (list) изменяемый, а int, str и tuple — неизменяемые.",
+            "uz": "Ro'yxat (list) o'zgaruvchan, int, str va tuple esa o'zgarmas.",
+            "kaa": "Dizim (list) ózgertiletuǵın, al int, str hám tuple ózgermeytuǵın."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "int", "uz": "int", "kaa": "int"}},
+              {"id": "b", "text": {"ru": "str", "uz": "str", "kaa": "str"}},
+              {"id": "c", "text": {"ru": "tuple", "uz": "tuple", "kaa": "tuple"}},
+              {"id": "d", "text": {"ru": "list", "uz": "list", "kaa": "list"}}
+            ]
+          },
+          "correct_answer": {"option_id": "d"}
+        },
+        {
+          "number": 4,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какой тип данных хранит пары «ключ: значение» в фигурных скобках, например {\"имя\": \"Тимур\"}?",
+            "uz": "Figurali qavslarda «kalit: qiymat» juftliklarini, masalan {\"ism\": \"Temur\"}, qaysi tur saqlaydi?",
+            "kaa": "Figuralı qawsırmalarda «gilt: mánis» juplıqların, mısalı {\"at\": \"Aybek\"}, qaysı túr saqlaydı?"
+          },
+          "hint": {
+            "ru": "Сокращение от слова dictionary (словарь).",
+            "uz": "Dictionary (lug'at) so'zining qisqartmasi.",
+            "kaa": "Dictionary (sózlik) sóziniń qısqartpası."
+          },
+          "explanation": {
+            "ru": "Словарь (dict) хранит данные в виде пар ключ-значение.",
+            "uz": "Lug'at (dict) ma'lumotlarni kalit-qiymat juftligi ko'rinishida saqlaydi.",
+            "kaa": "Sózlik (dict) maǵlıwmatlardı gilt-mánis juplıǵı túrinde saqlaydı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "dict", "uz": "dict", "kaa": "dict"}},
+              {"id": "b", "text": {"ru": "set", "uz": "set", "kaa": "set"}},
+              {"id": "c", "text": {"ru": "tuple", "uz": "tuple", "kaa": "tuple"}},
+              {"id": "d", "text": {"ru": "range", "uz": "range", "kaa": "range"}}
+            ]
+          },
+          "correct_answer": {"option_id": "a"}
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет эта программа?",
+            "uz": "Ushbu dastur nimani chiqaradi?",
+            "kaa": "Bul programma neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Переменная хранит пустое значение None.",
+            "uz": "O'zgaruvchi bo'sh None qiymatini saqlaydi.",
+            "kaa": "Ózgeriwshi bos None mánisin saqlaydı."
+          },
+          "explanation": {
+            "ru": "print выведет слово None.",
+            "uz": "print None so'zini chiqaradi.",
+            "kaa": "print None sózin shıǵaradı."
+          },
+          "code_snippet": {
+            "ru": "rezultat = None\nprint(rezultat)",
+            "uz": "natija = None\nprint(natija)",
+            "kaa": "natije = None\nprint(natije)"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["None"]}
+        },
+        {
+          "number": 6,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что появится на экране после выполнения этого кода?",
+            "uz": "Ushbu kod bajarilgandan so'ng ekranda nima chiqadi?",
+            "kaa": "Bul kod orınlanǵannan keyin ekranda ne shıǵadı?"
+          },
+          "hint": {
+            "ru": "Логическое значение True выводится так же, как написано.",
+            "uz": "True mantiqiy qiymati qanday yozilgan bo'lsa, shunday chiqadi.",
+            "kaa": "True logikalıq mánisi qalay jazılǵan bolsa, solay shıǵadı."
+          },
+          "explanation": {
+            "ru": "Логический тип bool содержит значения True или False.",
+            "uz": "Mantiqiy bool turi True yoki False qiymatlarini saqlaydi.",
+            "kaa": "Logikalıq bool túri True yamasa False mánislerin saqlaydı."
+          },
+          "code_snippet": {
+            "ru": "dostup_otkryt = True\nprint(dostup_otkryt)",
+            "uz": "ruxsat_ochiq = True\nprint(ruxsat_ochiq)",
+            "kaa": "ruxsat_ashiq = True\nprint(ruxsat_ashiq)"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["True"]}
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните пропуск так, чтобы переменная хранила пустое значение («ничего»).",
+            "uz": "O'zgaruvchi bo'sh qiymat («hech narsa») saqlashi uchun bo'shliqni to'ldiring.",
+            "kaa": "Ózgeriwshi bos mánis («hesh nárse») saqlawı ushın bos orındı toltırıń."
+          },
+          "hint": {
+            "ru": "В Python пустое значение обозначается ключевым словом None.",
+            "uz": "Python'da bo'sh qiymat None kalit so'zi bilan belgilanadi.",
+            "kaa": "Pythonda bos mánis None gilt sózi menen belgilenedi."
+          },
+          "explanation": {
+            "ru": "None — единственное значение типа NoneType.",
+            "uz": "None — NoneType turining yagona qiymati.",
+            "kaa": "None — NoneType túriniń birden-bir mánisi."
+          },
+          "code_snippet": {
+            "ru": "otvet = ___\nprint(otvet)",
+            "uz": "javob = ___\nprint(javob)",
+            "kaa": "juwap = ___\nprint(juwap)"
+          },
+          "options": {"blanks_count": 1},
+          "correct_answer": {"blanks": ["None"]}
+        },
+        {
+          "number": 8,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните два пропуска, чтобы получился список из трёх чисел и логическое значение «ложь».",
+            "uz": "Uchta sondan iborat ro'yxat va «yolg'on» mantiqiy qiymati hosil bo'lishi uchun ikkita bo'shliqni to'ldiring.",
+            "kaa": "Úsh sannan ibarat dizim hám «jalǵan» logikalıq mánisi payda bolıwı ushın eki bos orındı toltırıń."
+          },
+          "hint": {
+            "ru": "Список задаётся квадратными скобками [...], а ложь — False.",
+            "uz": "Ro'yxat kvadrat qavslar [...] bilan, yolg'on esa False bilan yoziladi.",
+            "kaa": "Dizim kvadrat qawsırmalar [...] menen, jalǵan bolsa False penen jazıladı."
+          },
+          "explanation": {
+            "ru": "list создаётся в [], а логическая ложь — это False.",
+            "uz": "list [] ichida yaratiladi, mantiqiy yolg'on esa False.",
+            "kaa": "list [] ishinde jaratıladı, al logikalıq jalǵan — False."
+          },
+          "code_snippet": {
+            "ru": "spisok = ___1, 2, 3]\noshibka = ___",
+            "uz": "royxat = ___1, 2, 3]\nxato = ___",
+            "kaa": "dizim = ___1, 2, 3]\nqate = ___"
+          },
+          "options": {"blanks_count": 2},
+          "correct_answer": {"blanks": ["[", "False"]}
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Создайте переменную kurs со значением \"Python Basic\", переменную chisla со списком [1, 2, 3] и выведите обе через print(kurs, chisla).",
+            "uz": "kurs o'zgaruvchisini \"Python Basic\" qiymati bilan, sonlar o'zgaruvchisini [1, 2, 3] ro'yxati bilan yarating va ikkalasini print(kurs, sonlar) orqali chiqaring.",
+            "kaa": "kurs ózgeriwshisin \"Python Basic\" mánisi menen, sanlar ózgeriwshisin [1, 2, 3] dizimi menen jaratıń hám ekewin print(kurs, sanlar) arqalı shıǵarıń."
+          },
+          "hint": {
+            "ru": "Строка пишется в кавычках, список — в квадратных скобках.",
+            "uz": "Matn qo'shtirnoq ichida, ro'yxat kvadrat qavslarda yoziladi.",
+            "kaa": "Tekst tırnaqsha ishinde, dizim kvadrat qawsırmada jazıladı."
+          },
+          "explanation": {
+            "ru": "Вы создали две переменные разных типов (str и list) и вывели их.",
+            "uz": "Siz ikki xil turdagi (str va list) o'zgaruvchi yaratdingiz va ularni chiqardingiz.",
+            "kaa": "Siz eki túrli túrdegi (str hám list) ózgeriwshi jarattıńız hám olardı shıǵardıńız."
+          },
+          "options": {
+            "starter_code": {
+              "ru": "kurs = \nchisla = \nprint(kurs, chisla)\n",
+              "uz": "kurs = \nsonlar = \nprint(kurs, sonlar)\n",
+              "kaa": "kurs = \nsanlar = \nprint(kurs, sanlar)\n"
+            }
+          },
+          "correct_answer": {
+            "expected_output": "Python Basic [1, 2, 3]",
+            "by_lang": {
+              "ru": {
+                "expected_output": "Python Basic [1, 2, 3]",
+                "test_code": "assert kurs == 'Python Basic' and chisla == [1, 2, 3]",
+                "required_patterns": ["kurs\\s*=", "chisla\\s*="]
+              },
+              "uz": {
+                "expected_output": "Python Basic [1, 2, 3]",
+                "test_code": "assert kurs == 'Python Basic' and sonlar == [1, 2, 3]",
+                "required_patterns": ["kurs\\s*=", "sonlar\\s*="]
+              },
+              "kaa": {
+                "expected_output": "Python Basic [1, 2, 3]",
+                "test_code": "assert kurs == 'Python Basic' and sanlar == [1, 2, 3]",
+                "required_patterns": ["kurs\\s*=", "sanlar\\s*="]
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Создайте неизменяемый кортеж tochka = (10, 20), переменную otchet = None и логический флаг aktivno = True. Выведите их в одну строку: print(tochka, otchet, aktivno).",
+            "uz": "O'zgarmas kortej nuqta = (10, 20), hisobot = None va mantiqiy belgi faol = True yarating. Ularni bir qatorda chiqaring: print(nuqta, hisobot, faol).",
+            "kaa": "Ózgermeytuǵın kortej noqat = (10, 20), esabat = None hám logikalıq belgi belsendi = True jaratıń. Olardı bir qatarǵa shıǵarıń: print(noqat, esabat, belsendi)."
+          },
+          "hint": {
+            "ru": "Кортеж задаётся в круглых скобках (10, 20).",
+            "uz": "Kortej oddiy qavslarda (10, 20) yoziladi.",
+            "kaa": "Kortej ápiwayı qawsırmalarda (10, 20) jazıladı."
+          },
+          "explanation": {
+            "ru": "Отлично! Вы закрепили tuple, NoneType и bool на практике.",
+            "uz": "Ajoyib! Siz tuple, NoneType va bool turlarini amalda mustahkamladingiz.",
+            "kaa": "Ájayıp! Siz tuple, NoneType hám bool túrlerin ámeliyatta bekkemledińiz."
+          },
+          "options": {
+            "starter_code": {
+              "ru": "",
+              "uz": "",
+              "kaa": ""
+            }
+          },
+          "correct_answer": {
+            "expected_output": "(10, 20) None True",
+            "by_lang": {
+              "ru": {
+                "expected_output": "(10, 20) None True",
+                "test_code": "assert isinstance(tochka, tuple) and tochka == (10, 20) and otchet is None and aktivno is True",
+                "required_patterns": ["tochka\\s*=", "otchet\\s*=", "aktivno\\s*="]
+              },
+              "uz": {
+                "expected_output": "(10, 20) None True",
+                "test_code": "assert isinstance(nuqta, tuple) and nuqta == (10, 20) and hisobot is None and faol is True",
+                "required_patterns": ["nuqta\\s*=", "hisobot\\s*=", "faol\\s*="]
+              },
+              "kaa": {
+                "expected_output": "(10, 20) None True",
+                "test_code": "assert isinstance(noqat, tuple) and noqat == (10, 20) and esabat is None and belsendi is True",
+                "required_patterns": ["noqat\\s*=", "esabat\\s*=", "belsendi\\s*="]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": {
+        "ru": "Целые (int), дробные (float) числа и функция type()",
+        "uz": "Butun (int), kasr (float) sonlar va type() funksiyasi",
+        "kaa": "Pútin (int), bólshek (float) sanlar hám type() funkciyası"
+      },
+      "theory": {
+        "ru": "### Что такое int, float и type()?\n- **`int` (Integer)** — целые числа без дробной части: положительные, отрицательные и ноль (`10`, `-25`, `0`).\n- **`float` (Floating point)** — числа с десятичной точкой (`3.14`, `-0.5`, `2.0`).\n- **`type()`** — встроенная функция, которая точно показывает, к какому типу относится значение.\n\n### Зачем различать int и float и проверять type()?\nКоличество людей, этажи или баллы — всегда целые числа (`int`), а цена со скидкой, температура или средний балл требуют дробей (`float`). В программах важно не путать число `17` (`int`) со строкой `\"17\"` (`str`), а десятичную дробь писать через **точку** (`3.5`), потому что запятая `3,5` в Python создаёт кортеж! Для больших чисел удобно использовать подчёркивание: `8_000_000_000`.",
+        "uz": "### int, float va type() nima?\n- **`int` (Integer)** — kasr qismi bo'lmagan butun sonlar: musbat, manfiy va nol (`10`, `-25`, `0`).\n- **`float` (Floating point)** — o'nli nuqtali kasr sonlar (`3.14`, `-0.5`, `2.0`).\n- **`type()`** — qiymatning aniq turini ko'rsatadigan o'rnatilgan funksiya.\n\n### Nima uchun int va float ni ajratish hamda type() ni tekshirish kerak?\nOdamlar soni, qavatlar yoki ballar har doim butun son (`int`), narx, harorat yoki o'rtacha ball esa kasr (`float`) bo'ladi. Dasturda `17` (`int`) sonini `\"17\"` (`str`) matni bilan adashtirmaslik va o'nli kasrni **nuqta** bilan yozish (`3.5`) muhim — chunki `3,5` verguli Python'da kortej yaratadi! Katta sonlarni o'qish uchun pastki chiziq ishlatiladi: `8_000_000_000`.",
+        "kaa": "### int, float hám type() degen ne?\n- **`int` (Integer)** — bólshek bólimi joq pútin sanlar: oń, teris hám nol (`10`, `-25`, `0`).\n- **`float` (Floating point)** — onlıq noqatı bar bólshek sanlar (`3.14`, `-0.5`, `2.0`).\n- **`type()`** — mánistiń dál qaysı túrge kiretuǵının kórsetetuǵın funkciya.\n\n### Ne ushın int hám float tı ajıratıw hám type() tı tekseriw kerek?\nAdamlar sanı, qabatlar yamasa ballar hár dayım pútin san (`int`), al baha, temperatura yamasa ortasha ball bólshek (`float`) boladı. Programmada `17` (`int`) sanın `\"17\"` (`str`) teksti menen shatastırmaw hám onlıq bólshekti **noqat** penen jazıw (`3.5`) áhmiyetli — sebebi `3,5` útiri Pythonda kortej jaratadı! Úlken sanlardı oqıw ushın astıńǵı sızıq qollanıladı: `8_000_000_000`."
+      },
+      "code_examples": [
+        {
+          "title_ru": "Проверка типов int, float и разделителя _",
+          "title_uz": "int, float turlari va _ ajratuvchisini tekshirish",
+          "title_kaa": "int, float túrleri hám _ ajıratıwshısın tekseriw",
+          "code_ru": "vozrast = 17\ntekst_vozrast = \"17\"\ntsena = 2.0\nnaselenie = 8_000_000_000\nprint(type(vozrast))\nprint(type(tekst_vozrast))\nprint(type(tsena))\nprint(naselenie)",
+          "code_uz": "yosh = 17\nmatn_yosh = \"17\"\nnarx = 2.0\naholi_soni = 8_000_000_000\nprint(type(yosh))\nprint(type(matn_yosh))\nprint(type(narx))\nprint(aholi_soni)",
+          "code_kaa": "jas = 17\ntekst_jas = \"17\"\nbaha = 2.0\nxaliq_sani = 8_000_000_000\nprint(type(jas))\nprint(type(tekst_jas))\nprint(type(baha))\nprint(xaliq_sani)",
+          "output_ru": "<class 'int'>\n<class 'str'>\n<class 'float'>\n8000000000",
+          "output_uz": "<class 'int'>\n<class 'str'>\n<class 'float'>\n8000000000",
+          "output_kaa": "<class 'int'>\n<class 'str'>\n<class 'float'>\n8000000000"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какой тип вернёт выражение type(2.0)?",
+            "uz": "type(2.0) ifodasi qaysi turni qaytaradi?",
+            "kaa": "type(2.0) ańlatpası qaysı túrdi qaytaradı?"
+          },
+          "hint": {
+            "ru": "Любое число с десятичной точкой в Python является дробным.",
+            "uz": "Python'da o'nli nuqtaga ega har qanday son kasr son hisoblanadi.",
+            "kaa": "Pythonda onlıq noqatı bar hár qanday san bólshek san esaplanadı."
+          },
+          "explanation": {
+            "ru": "Даже если после точки стоит ноль, 2.0 имеет тип float.",
+            "uz": "Nuqtadan keyin nol turgan bo'lsa ham, 2.0 float turiga ega.",
+            "kaa": "Noqattan keyin nol tursa da, 2.0 float túrine iye."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "<class 'int'>", "uz": "<class 'int'>", "kaa": "<class 'int'>"}},
+              {"id": "b", "text": {"ru": "<class 'float'>", "uz": "<class 'float'>", "kaa": "<class 'float'>"}},
+              {"id": "c", "text": {"ru": "<class 'str'>", "uz": "<class 'str'>", "kaa": "<class 'str'>"}},
+              {"id": "d", "text": {"ru": "<class 'tuple'>", "uz": "<class 'tuple'>", "kaa": "<class 'tuple'>"}}
+            ]
+          },
+          "correct_answer": {"option_id": "b"}
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Что создаст запись x = 3,5 в Python?",
+            "uz": "Python'da x = 3,5 yozuvi nimani yaratadi?",
+            "kaa": "Pythonda x = 3,5 jazıwı neni jaratadı?"
+          },
+          "hint": {
+            "ru": "Десятичная дробь пишется через точку, а запятая разделяет элементы кортежа.",
+            "uz": "O'nli kasr nuqta bilan yoziladi, vergul esa kortej elementlarini ajratadi.",
+            "kaa": "Onlıq bólshek noqat penen jazıladı, al útir kortej elementlerin ajıratadı."
+          },
+          "explanation": {
+            "ru": "x = 3,5 создаёт кортеж (3, 5) типа tuple, а не дробь 3.5!",
+            "uz": "x = 3,5 yozuvi 3.5 kasrini emas, balki tuple turidagi (3, 5) kortejini yaratadi!",
+            "kaa": "x = 3,5 jazıwı 3.5 bólshegin emes, al tuple túrindegi (3, 5) kortejin jaratadı!"
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "Дробное число float", "uz": "float kasr soni", "kaa": "float bólshek sanı"}},
+              {"id": "b", "text": {"ru": "Целое число int", "uz": "int butun soni", "kaa": "int pútin sanı"}},
+              {"id": "c", "text": {"ru": "Кортеж (3, 5) типа tuple", "uz": "tuple turidagi (3, 5) kortej", "kaa": "tuple túrindegi (3, 5) kortej"}},
+              {"id": "d", "text": {"ru": "Строку \"3,5\"", "uz": "\"3,5\" matni", "kaa": "\"3,5\" teksti"}}
+            ]
+          },
+          "correct_answer": {"option_id": "c"}
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Для чего в Python можно писать 1_000_000?",
+            "uz": "Python'da nima uchun 1_000_000 ko'rinishida yozish mumkin?",
+            "kaa": "Pythonda ne ushın 1_000_000 kórinisinde jazıw múmkin?"
+          },
+          "hint": {
+            "ru": "Подчёркивание не меняет значение числа.",
+            "uz": "Pastki chiziq sonning qiymatini o'zgartirmaydi.",
+            "kaa": "Astıńǵı sızıq sannıń mánisin ózgertpeydi."
+          },
+          "explanation": {
+            "ru": "Символ _ служит только для удобного визуального разделения разрядов больших чисел.",
+            "uz": "_ belgisi faqat katta sonlarning xonalarini ko'z bilan oson o'qish uchun ishlatiladi.",
+            "kaa": "_ belgisi tek úlken sanlardıń razryadların ańsat oqıw ushın qollanıladı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "Чтобы сделать число строкой", "uz": "Sonni matnga aylantirish uchun", "kaa": "Sandı tekstke aylandırıw ushın"}},
+              {"id": "b", "text": {"ru": "Чтобы большие числа было легче читать человеку", "uz": "Katta sonlarni odam oson o'qishi uchun", "kaa": "Úlken sanlardı adam ańsat oqıwı ushın"}},
+              {"id": "c", "text": {"ru": "Чтобы умножить число на 1000", "uz": "Sonni 1000 ga ko'paytirish uchun", "kaa": "Sandı 1000 ǵa kóbeytiw ushın"}},
+              {"id": "d", "text": {"ru": "Это синтаксическая ошибка", "uz": "Bu sintaksis xatosi", "kaa": "Bul sintaksislik qáte"}}
+            ]
+          },
+          "correct_answer": {"option_id": "b"}
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Значение взято в кавычки.",
+            "uz": "Qiymat qo'shtirnoq ichiga olingan.",
+            "kaa": "Mánis tırnaqsha ishine alınǵan."
+          },
+          "explanation": {
+            "ru": "\"17\" в кавычках — это строка (<class 'str'>), а не число.",
+            "uz": "Qo'shtirnoq ichidagi \"17\" son emas, matn (<class 'str'>).",
+            "kaa": "Tırnaqsha ishindegi \"17\" san emes, tekst (<class 'str'>)."
+          },
+          "code_snippet": {
+            "ru": "kod = \"17\"\nprint(type(kod))",
+            "uz": "kod = \"17\"\nprint(type(kod))",
+            "kaa": "kod = \"17\"\nprint(type(kod))"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["<class 'str'>"]}
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что появится на экране?",
+            "uz": "Ekranda nima chiqadi?",
+            "kaa": "Ekranda ne shıǵadı?"
+          },
+          "hint": {
+            "ru": "print выводит само число без подчёркиваний.",
+            "uz": "print sonning o'zini pastki chiziqlarsiz chiqaradi.",
+            "kaa": "print sannıń ózin astıńǵı sızıqlarsız shıǵaradı."
+          },
+          "explanation": {
+            "ru": "Python игнорирует подчёркивания внутри числа и выводит 250000.",
+            "uz": "Python son ichidagi pastki chiziqlarni e'tiborsiz qoldiradi va 250000 chiqaradi.",
+            "kaa": "Python san ishindegi astıńǵı sızıqlardı esapqa almaydı hám 250000 shıǵaradı."
+          },
+          "code_snippet": {
+            "ru": "byudzhet = 250_000\nprint(byudzhet)",
+            "uz": "byudjet = 250_000\nprint(byudjet)",
+            "kaa": "byudjet = 250_000\nprint(byudjet)"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["250000"]}
+        },
+        {
+          "number": 6,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет эта программа?",
+            "uz": "Ushbu dastur nimani chiqaradi?",
+            "kaa": "Bul programma neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Посмотрите, есть ли точка в числе -4.0.",
+            "uz": "-4.0 sonida nuqta borligiga e'tibor bering.",
+            "kaa": "-4.0 sanında noqat bar ekenligine itibar beriń."
+          },
+          "explanation": {
+            "ru": "-4.0 содержит точку, поэтому его тип — <class 'float'>.",
+            "uz": "-4.0 nuqtaga ega, shuning uchun uning turi <class 'float'>.",
+            "kaa": "-4.0 noqatqa iye, sonlıqtan onıń túri <class 'float'>."
+          },
+          "code_snippet": {
+            "ru": "moroz = -4.0\nprint(type(moroz))",
+            "uz": "sovuq = -4.0\nprint(type(sovuq))",
+            "kaa": "suwiq = -4.0\nprint(type(suwiq))"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["<class 'float'>"]}
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Вставьте имя функции, чтобы вывести тип переменной tsena.",
+            "uz": "narx o'zgaruvchisining turini chiqarish uchun funksiya nomini kiriting.",
+            "kaa": "baha ózgeriwshisiniń túrin shıǵarıw ushın funkciya atın kirgiziń."
+          },
+          "hint": {
+            "ru": "Функция называется type.",
+            "uz": "Funksiya type deb nomlanadi.",
+            "kaa": "Funkciya type dep ataladı."
+          },
+          "explanation": {
+            "ru": "type(значение) возвращает класс (тип) значения.",
+            "uz": "type(qiymat) qiymatning turini qaytaradi.",
+            "kaa": "type(mánis) mánistiń túrin qaytaradı."
+          },
+          "code_snippet": {
+            "ru": "tsena = 99.5\nprint(___(tsena))",
+            "uz": "narx = 99.5\nprint(___(narx))",
+            "kaa": "baha = 99.5\nprint(___(baha))"
+          },
+          "options": {"blanks_count": 1},
+          "correct_answer": {"blanks": ["type"]}
+        },
+        {
+          "number": 8,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Исправьте дробное число 7,25 и выведите его тип через type().",
+            "uz": "7,25 kasr sonini to'g'rilang va uning turini type() orqali chiqaring.",
+            "kaa": "7,25 bólshek sanın durıslań hám onıń túrin type() arqalı shıǵarıń."
+          },
+          "hint": {
+            "ru": "Используйте точку вместо запятой и функцию type.",
+            "uz": "Vergul o'rniga nuqta va type funksiyasini ishlating.",
+            "kaa": "Útirdiń ornına noqat hám type funkciyasın qollanıń."
+          },
+          "explanation": {
+            "ru": "7.25 — корректная запись числа типа float.",
+            "uz": "7.25 — float turidagi sonning to'g'ri yozilishi.",
+            "kaa": "7.25 — float túrindegi sannıń durıs jazılıwı."
+          },
+          "code_snippet": {
+            "ru": "ves = 7___25\nprint(___(ves))",
+            "uz": "vazn = 7___25\nprint(___(vazn))",
+            "kaa": "salmaq = 7___25\nprint(___(salmaq))"
+          },
+          "options": {"blanks_count": 2},
+          "correct_answer": {"blanks": [".", "type"]}
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Создайте переменную chislo_etazhey = 9 (int) и sredniy_ball = 4.5 (float), затем выведите их типы в двух строках с помощью type().",
+            "uz": "qavat_soni = 9 (int) va ortacha_ball = 4.5 (float) o'zgaruvchilarini yarating, so'ngra type() yordamida ularning turlarini ikki qatorda chiqaring.",
+            "kaa": "qabat_sani = 9 (int) hám ortasha_ball = 4.5 (float) ózgeriwshilerin jaratıń, keyin type() járdeminde olardıń túrlerin eki qatarda shıǵarıń."
+          },
+          "hint": {
+            "ru": "Вызовите print(type(...)) для каждой переменной.",
+            "uz": "Har bir o'zgaruvchi uchun print(type(...)) ni chaqiring.",
+            "kaa": "Hár bir ózgeriwshi ushın print(type(...)) tı shaqırıń."
+          },
+          "explanation": {
+            "ru": "Функция type() наглядно отличила <class 'int'> от <class 'float'>.",
+            "uz": "type() funksiyasi <class 'int'> va <class 'float'> ni aniq ajratib ko'rsatdi.",
+            "kaa": "type() funkciyası <class 'int'> hám <class 'float'> tı anıq ajıratıp kórsetti."
+          },
+          "options": {
+            "starter_code": {
+              "ru": "chislo_etazhey = 9\nsredniy_ball = 4.5\n",
+              "uz": "qavat_soni = 9\nortacha_ball = 4.5\n",
+              "kaa": "qabat_sani = 9\nortasha_ball = 4.5\n"
+            }
+          },
+          "correct_answer": {
+            "expected_output": "<class 'int'>\n<class 'float'>",
+            "by_lang": {
+              "ru": {
+                "expected_output": "<class 'int'>\n<class 'float'>",
+                "test_code": "assert isinstance(chislo_etazhey, int) and chislo_etazhey == 9 and isinstance(sredniy_ball, float) and sredniy_ball == 4.5",
+                "required_patterns": ["type\\(chislo_etazhey\\)", "type\\(sredniy_ball\\)"]
+              },
+              "uz": {
+                "expected_output": "<class 'int'>\n<class 'float'>",
+                "test_code": "assert isinstance(qavat_soni, int) and qavat_soni == 9 and isinstance(ortacha_ball, float) and ortacha_ball == 4.5",
+                "required_patterns": ["type\\(qavat_soni\\)", "type\\(ortacha_ball\\)"]
+              },
+              "kaa": {
+                "expected_output": "<class 'int'>\n<class 'float'>",
+                "test_code": "assert isinstance(qabat_sani, int) and qabat_sani == 9 and isinstance(ortasha_ball, float) and ortasha_ball == 4.5",
+                "required_patterns": ["type\\(qabat_sani\\)", "type\\(ortasha_ball\\)"]
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Задайте население города переменной naselenie = 1_200_000 (используя подчёркивания _), выведите значение и его тип на отдельных строках.",
+            "uz": "Shahar aholisini aholi_soni = 1_200_000 (pastki chiziq _ bilan) ko'rinishida bering, qiymatini va turini alohida qatorlarda chiqaring.",
+            "kaa": "Qala xalqın xaliq_sani = 1_200_000 (astıńǵı sızıq _ penen) túrinde beriń, mánisin hám túrin bólek qatarlarda shıǵarıń."
+          },
+          "hint": {
+            "ru": "Сначала print(naselenie), затем print(type(naselenie)).",
+            "uz": "Avval print(aholi_soni), keyin print(type(aholi_soni)).",
+            "kaa": "Dáslep print(xaliq_sani), keyin print(type(xaliq_sani))."
+          },
+          "explanation": {
+            "ru": "1_200_000 — это обычный int, равный 1200000.",
+            "uz": "1_200_000 — 1200000 ga teng oddiy int.",
+            "kaa": "1_200_000 — 1200000 ǵa teń ápiwayı int."
+          },
+          "options": {
+            "starter_code": {
+              "ru": "",
+              "uz": "",
+              "kaa": ""
+            }
+          },
+          "correct_answer": {
+            "expected_output": "1200000\n<class 'int'>",
+            "by_lang": {
+              "ru": {
+                "expected_output": "1200000\n<class 'int'>",
+                "test_code": "assert naselenie == 1200000",
+                "required_patterns": ["1_200_000", "type\\(naselenie\\)"]
+              },
+              "uz": {
+                "expected_output": "1200000\n<class 'int'>",
+                "test_code": "assert aholi_soni == 1200000",
+                "required_patterns": ["1_200_000", "type\\(aholi_soni\\)"]
+              },
+              "kaa": {
+                "expected_output": "1200000\n<class 'int'>",
+                "test_code": "assert xaliq_sani == 1200000",
+                "required_patterns": ["1_200_000", "type\\(xaliq_sani\\)"]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": {
+        "ru": "7 арифметических операций (+, -, *, /, //, %, **)",
+        "uz": "7 ta arifmetik amal (+, -, *, /, //, %, **)",
+        "kaa": "7 arifmetikalıq ámel (+, -, *, /, //, %, **)"
+      },
+      "theory": {
+        "ru": "### Что такое арифметические операторы?\nВ Python есть 7 основных математических операций над числами:\n- `+` (сложение), `-` (вычитание), `*` (умножение)\n- `/` (обычное деление — **всегда возвращает `float`**, даже `10 / 2 == 5.0`)\n- `//` (целочисленное деление без остатка: `17 // 5 == 3`)\n- `%` (остаток от деления: `17 % 5 == 2`)\n- `**` (возведение в степень и корни: `2 ** 10 == 1024`, `25 ** 0.5 == 5.0`, `27 ** (1/3)`)\n\n### Зачем они нужны в программировании?\nКроме обычных расчётов денег, баллов и площади, операторы `//` и `%` решают массу реальных задач:\n- **Перевод времени:** `135 // 60` даёт `2` часа, а `135 % 60` даёт `15` минут.\n- **Проверка чётности:** `число % 2 == 0` (чётное) или `1` (нечётное).\n- **Работа с цифрами:** `1234 % 10` даёт последнюю цифру (`4`), а `1234 // 10` отбрасывает её (`123`).\n\nВажно: деление на `0` (`10 / 0`, `10 // 0`, `10 % 0`) вызывает ошибку `ZeroDivisionError`.",
+        "uz": "### Arifmetik operatorlar nima?\nPython'da sonlar ustida 7 ta asosiy matematik amal mavjud:\n- `+` (qo'shish), `-` (ayirish), `*` (ko'paytirish)\n- `/` (oddiy bo'lish — **har doim `float` qaytaradi**, hatto `10 / 2 == 5.0`)\n- `//` (butun sonli bo'lish: `17 // 5 == 3`)\n- `%` (bo'lishdagi qoldiq: `17 % 5 == 2`)\n- `**` (darajaga ko'tarish va ildizlar: `2 ** 10 == 1024`, `25 ** 0.5 == 5.0`, `27 ** (1/3)`)\n\n### Dasturlashda ular nima uchun kerak?\nOddiy hisob-kitoblardan tashqari `//` va `%` operatorlari juda ko'p amaliy masalalarni hal qiladi:\n- **Vaqtni o'tkazish:** `135 // 60` -> `2` soat, `135 % 60` -> `15` daqiqa.\n- **Juftlikni tekshirish:** `son % 2 == 0` (juft) yoki `1` (toq).\n- **Raqamlar bilan ishlash:** `1234 % 10` oxirgi raqamni (`4`) beradi, `1234 // 10` esa uni olib tashlaydi (`123`).\n\nMuhim: `0` ga bo'lish (`10 / 0`, `10 // 0`, `10 % 0`) `ZeroDivisionError` xatosini keltirib chiqaradi.",
+        "kaa": "### Arifmetikalıq operatorlar degen ne?\nPythonda sanlar ústinde 7 tiykarǵı matematikalıq ámel bar:\n- `+` (qosıw), `-` (alıw), `*` (kóbeytiw)\n- `/` (ápiwayı bóliw — **hár dayım `float` qaytaradı**, hátte `10 / 2 == 5.0`)\n- `//` (pútin sanlı bóliw: `17 // 5 == 3`)\n- `%` (bóliwdegi qaldıq: `17 % 5 == 2`)\n- `**` (dárejege kóteriw hám túbirler: `2 ** 10 == 1024`, `25 ** 0.5 == 5.0`, `27 ** (1/3)`)\n\n### Programmalastırıwda olar ne ushın kerek?\nÁpiwayı esap-kitaplardan tısqarı `//` hám `%` operatorları kóplegen ámeliy máselelerdi sheshedi:\n- **Waqıttı awdarıw:** `135 // 60` -> `2` saat, `135 % 60` -> `15` minut.\n- **Juplıqtı tekseriw:** `san % 2 == 0` (jup) yamasa `1` (taq).\n- **Cifrlar menen islesiw:** `1234 % 10` aqırǵı cifrdı (`4`) beredi, `1234 // 10` bolsa onı alıp taslaydı (`123`).\n\nÁhmiyetli: `0` ge bóliw (`10 / 0`, `10 // 0`, `10 % 0`) `ZeroDivisionError` qátesin keltirip shıǵaradı."
+      },
+      "code_examples": [
+        {
+          "title_ru": "Обычное деление, //, % и перевод минут",
+          "title_uz": "Oddiy bo'lish, //, % va daqiqalarni o'tkazish",
+          "title_kaa": "Ápiwayı bóliw, //, % hám minutlardı awdarıw",
+          "code_ru": "vsego_minut = 135\nchasy = vsego_minut // 60\nminuty = vsego_minut % 60\nprint(10 / 2)\nprint(chasy, \"ч\", minuty, \"мин\")\nprint(25 ** 0.5)",
+          "code_uz": "jami_daqiqa = 135\nsoat = jami_daqiqa // 60\ndaqiqa = jami_daqiqa % 60\nprint(10 / 2)\nprint(soat, \"soat\", daqiqa, \"daqiqa\")\nprint(25 ** 0.5)",
+          "code_kaa": "jami_minut = 135\nsaat = jami_minut // 60\nminut = jami_minut % 60\nprint(10 / 2)\nprint(saat, \"saat\", minut, \"minut\")\nprint(25 ** 0.5)",
+          "output_ru": "5.0\n2 ч 15 мин\n5.0",
+          "output_uz": "5.0\n2 soat 15 daqiqa\n5.0",
+          "output_kaa": "5.0\n2 saat 15 minut\n5.0"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какой результат вернёт деление 12 / 4 в Python?",
+            "uz": "Python'da 12 / 4 bo'lishi qanday natija qaytaradi?",
+            "kaa": "Pythonda 12 / 4 bóliwi qanday nátiyje qaytaradı?"
+          },
+          "hint": {
+            "ru": "Обычное деление / всегда даёт дробный результат (float).",
+            "uz": "Oddiy / bo'lishi har doim kasr natija (float) qaytaradi.",
+            "kaa": "Ápiwayı / bóliwi hár dayım bólshek nátiyje (float) qaytaradı."
+          },
+          "explanation": {
+            "ru": "Оператор / всегда возвращает float, поэтому 12 / 4 равно 3.0.",
+            "uz": "/ operatori har doim float qaytaradi, shuning uchun 12 / 4 -> 3.0.",
+            "kaa": "/ operatorı hár dayım float qaytaradı, sonlıqtan 12 / 4 -> 3.0."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "3 (int)", "uz": "3 (int)", "kaa": "3 (int)"}},
+              {"id": "b", "text": {"ru": "3.0 (float)", "uz": "3.0 (float)", "kaa": "3.0 (float)"}},
+              {"id": "c", "text": {"ru": "0", "uz": "0", "kaa": "0"}},
+              {"id": "d", "text": {"ru": "Ошибку", "uz": "Xato", "kaa": "Qáte"}}
+            ]
+          },
+          "correct_answer": {"option_id": "b"}
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какой оператор позволяет получить последнюю цифру целого числа (например, 4 из 1234)?",
+            "uz": "Butun sonning oxirgi raqamini (masalan, 1234 dan 4 ni) olish uchun qaysi operator ishlatiladi?",
+            "kaa": "Pútin sannıń aqırǵı cifrın (mısalı, 1234 ten 4 ti) alıw ushın qaysı operator qollanıladı?"
+          },
+          "hint": {
+            "ru": "Нужен остаток от деления числа на 10.",
+            "uz": "Sonni 10 ga bo'lgandagi qoldiq kerak.",
+            "kaa": "Sandı 10 ǵa bólgendegi qaldıq kerek."
+          },
+          "explanation": {
+            "ru": "1234 % 10 вычисляет остаток от деления на 10 и даёт 4.",
+            "uz": "1234 % 10 10 ga bo'lgandagi qoldiqni hisoblaydi va 4 beradi.",
+            "kaa": "1234 % 10 10 ǵa bólgendegi qaldıqtı esaplaydı hám 4 beredi."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "1234 // 10", "uz": "1234 // 10", "kaa": "1234 // 10"}},
+              {"id": "b", "text": {"ru": "1234 / 10", "uz": "1234 / 10", "kaa": "1234 / 10"}},
+              {"id": "c", "text": {"ru": "1234 % 10", "uz": "1234 % 10", "kaa": "1234 % 10"}},
+              {"id": "d", "text": {"ru": "1234 ** 10", "uz": "1234 ** 10", "kaa": "1234 ** 10"}}
+            ]
+          },
+          "correct_answer": {"option_id": "c"}
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какую ошибку вызовет выполнение выражения 10 // 0?",
+            "uz": "10 // 0 ifodasini bajarish qanday xatoni keltirib chiqaradi?",
+            "kaa": "10 // 0 ańlatpasın orınlaw qanday qáteni keltirip shıǵaradı?"
+          },
+          "hint": {
+            "ru": "По-английски «деление на ноль» — ZeroDivision.",
+            "uz": "Inglizchada «nolga bo'lish» — ZeroDivision.",
+            "kaa": "Inglis tilinde «nolge bóliw» — ZeroDivision."
+          },
+          "explanation": {
+            "ru": "В Python любое деление на ноль (/, //, %) вызывает ZeroDivisionError.",
+            "uz": "Python'da nolga bo'lishning har qanday turi (/, //, %) ZeroDivisionError xatosini beradi.",
+            "kaa": "Pythonda nolge bóliwdiń hár qanday túri (/, //, %) ZeroDivisionError qátesin beredi."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "ValueError", "uz": "ValueError", "kaa": "ValueError"}},
+              {"id": "b", "text": {"ru": "TypeError", "uz": "TypeError", "kaa": "TypeError"}},
+              {"id": "c", "text": {"ru": "ZeroDivisionError", "uz": "ZeroDivisionError", "kaa": "ZeroDivisionError"}},
+              {"id": "d", "text": {"ru": "NameError", "uz": "NameError", "kaa": "NameError"}}
+            ]
+          },
+          "correct_answer": {"option_id": "c"}
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "17 = 5 * 3 + 2.",
+            "uz": "17 = 5 * 3 + 2.",
+            "kaa": "17 = 5 * 3 + 2."
+          },
+          "explanation": {
+            "ru": "17 // 5 равно 3 (целая часть), а 17 % 5 равно 2 (остаток).",
+            "uz": "17 // 5 -> 3 (butun qism), 17 % 5 -> 2 (qoldiq).",
+            "kaa": "17 // 5 -> 3 (pútin bólim), 17 % 5 -> 2 (qaldıq)."
+          },
+          "code_snippet": {
+            "ru": "print(17 // 5)\nprint(17 % 5)",
+            "uz": "print(17 // 5)\nprint(17 % 5)",
+            "kaa": "print(17 // 5)\nprint(17 % 5)"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["3\n2"]}
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет программа?",
+            "uz": "Dastur nimani chiqaradi?",
+            "kaa": "Programma neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Степень 0.5 — это квадратный корень, результат всегда float.",
+            "uz": "0.5 daraja — bu kvadrat ildiz, natija doimo float.",
+            "kaa": "0.5 dáreje — bul kvadrat túbir, nátiyje hár dayım float."
+          },
+          "explanation": {
+            "ru": "2 в степени 10 равно 1024, а корень из 36 (36 ** 0.5) равен 6.0.",
+            "uz": "2 ning 10-darajasi 1024 ga teng, 36 ning ildizi (36 ** 0.5) esa 6.0 ga teng.",
+            "kaa": "2 niń 10-dárejesi 1024 qa teń, 36 nıń túbiri (36 ** 0.5) bolsa 6.0 ge teń."
+          },
+          "code_snippet": {
+            "ru": "print(2 ** 10)\nprint(36 ** 0.5)",
+            "uz": "print(2 ** 10)\nprint(36 ** 0.5)",
+            "kaa": "print(2 ** 10)\nprint(36 ** 0.5)"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["1024\n6.0"]}
+        },
+        {
+          "number": 6,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что появится на экране?",
+            "uz": "Ekranda nima chiqadi?",
+            "kaa": "Ekranda ne shıǵadı?"
+          },
+          "hint": {
+            "ru": "Для 4567: // 10 убирает последнюю цифру, % 10 возвращает её.",
+            "uz": "4567 uchun: // 10 oxirgi raqamni olib tashlaydi, % 10 esa uni qaytaradi.",
+            "kaa": "4567 ushın: // 10 aqırǵı cifrdı alıp taslaydı, % 10 bolsa onı qaytaradı."
+          },
+          "explanation": {
+            "ru": "4567 // 10 == 456, а 4567 % 10 == 7.",
+            "uz": "4567 // 10 == 456, 4567 % 10 == 7.",
+            "kaa": "4567 // 10 == 456, 4567 % 10 == 7."
+          },
+          "code_snippet": {
+            "ru": "chislo = 4567\nprint(chislo // 10, chislo % 10)",
+            "uz": "son = 4567\nprint(son // 10, son % 10)",
+            "kaa": "san = 4567\nprint(san // 10, san % 10)"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["456 7"]}
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните пропуск оператором возведения в степень, чтобы получить 3 в кубе (27).",
+            "uz": "3 ning kubini (27) olish uchun bo'shliqni darajaga ko'tarish operatori bilan to'ldiring.",
+            "kaa": "3 tiń kubın (27) alıw ushın bos orındı dárejege kóteriw operatorı menen toltırıń."
+          },
+          "hint": {
+            "ru": "Две звёздочки подряд.",
+            "uz": "Ketma-ket ikkita yulduzcha.",
+            "kaa": "Izbe-iz eki juldızsha."
+          },
+          "explanation": {
+            "ru": "Оператор ** возводит число в степень: 3 ** 3 == 27.",
+            "uz": "** operatori sonni darajaga ko'taradi: 3 ** 3 == 27.",
+            "kaa": "** operatorı sandı dárejege kóteredi: 3 ** 3 == 27."
+          },
+          "code_snippet": {
+            "ru": "print(3 ___ 3)",
+            "uz": "print(3 ___ 3)",
+            "kaa": "print(3 ___ 3)"
+          },
+          "options": {"blanks_count": 1},
+          "correct_answer": {"blanks": ["**"]}
+        },
+        {
+          "number": 8,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните два пропуска, чтобы перевести 195 минут в полные часы (3) и оставшиеся минуты (15).",
+            "uz": "195 daqiqani to'liq soatlarga (3) va qolgan daqiqalarga (15) o'tkazish uchun ikkita bo'shliqni to'ldiring.",
+            "kaa": "195 minuttı tolıq saatlarǵa (3) hám qalǵan minutlarǵa (15) awdarıw ushın eki bos orındı toltırıń."
+          },
+          "hint": {
+            "ru": "Для часов — целочисленное деление //, для минут — остаток %.",
+            "uz": "Soat uchun butun sonli bo'lish //, daqiqa uchun qoldiq %.",
+            "kaa": "Saat ushın pútin sanlı bóliw //, minut ushın qaldıq %."
+          },
+          "explanation": {
+            "ru": "195 // 60 равно 3, а 195 % 60 равно 15.",
+            "uz": "195 // 60 -> 3, 195 % 60 -> 15.",
+            "kaa": "195 // 60 -> 3, 195 % 60 -> 15."
+          },
+          "code_snippet": {
+            "ru": "chasy = 195 ___ 60\nminuty = 195 ___ 60\nprint(chasy, minuty)",
+            "uz": "soat = 195 ___ 60\ndaqiqa = 195 ___ 60\nprint(soat, daqiqa)",
+            "kaa": "saat = 195 ___ 60\nminut = 195 ___ 60\nprint(saat, minut)"
+          },
+          "options": {"blanks_count": 2},
+          "correct_answer": {"blanks": ["//", "%"]}
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дано всего 250 минут (vsego_minut = 250). Вычислите количество полных часов (chasy) и остаток минут (minuty) и выведите их через пробел с помощью print(chasy, minuty).",
+            "uz": "Jami 250 daqiqa berilgan (jami_daqiqa = 250). To'liq soatlar soni (soat) va qolgan daqiqalarni (daqiqa) hisoblang va ularni print(soat, daqiqa) bilan chiqaring.",
+            "kaa": "Jámi 250 minut berilgen (jami_minut = 250). Tolıq saatlar sanın (saat) hám qalǵan minutlardı (minut) esaplań hám print(saat, minut) penen shıǵarıń."
+          },
+          "hint": {
+            "ru": "Используйте операторы // 60 и % 60.",
+            "uz": "// 60 va % 60 operatorlaridan foydalaning.",
+            "kaa": "// 60 hám % 60 operatorlarınan paydalanıń."
+          },
+          "explanation": {
+            "ru": "250 минут — это ровно 4 часа и 10 минут.",
+            "uz": "250 daqiqa — roppa-rosa 4 soat va 10 daqiqa.",
+            "kaa": "250 minut — dál 4 saat hám 10 minut."
+          },
+          "options": {
+            "starter_code": {
+              "ru": "vsego_minut = 250\nchasy = \nminuty = \nprint(chasy, minuty)\n",
+              "uz": "jami_daqiqa = 250\nsoat = \ndaqiqa = \nprint(soat, daqiqa)\n",
+              "kaa": "jami_minut = 250\nsaat = \nminut = \nprint(saat, minut)\n"
+            }
+          },
+          "correct_answer": {
+            "expected_output": "4 10",
+            "by_lang": {
+              "ru": {
+                "expected_output": "4 10",
+                "test_code": "assert chasy == 4 and minuty == 10",
+                "required_patterns": ["//", "%"]
+              },
+              "uz": {
+                "expected_output": "4 10",
+                "test_code": "assert soat == 4 and daqiqa == 10",
+                "required_patterns": ["//", "%"]
+              },
+              "kaa": {
+                "expected_output": "4 10",
+                "test_code": "assert saat == 4 and minut == 10",
+                "required_patterns": ["//", "%"]
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Для числа chislo = 582 найдите и выведите на отдельных строках: 1) последнюю цифру (chislo % 10), 2) число без последней цифры (chislo // 10), 3) остаток от деления на 2 (chislo % 2).",
+            "uz": "son = 582 soni uchun alohida qatorlarda toping va chiqaring: 1) oxirgi raqamni (son % 10), 2) oxirgi raqamsiz sonni (son // 10), 3) 2 ga bo'lgandagi qoldiqni (son % 2).",
+            "kaa": "san = 582 sanı ushın bólek qatarlarda tabıń hám shıǵarıń: 1) aqırǵı cifrdı (san % 10), 2) aqırǵı cifrsız sandı (san // 10), 3) 2 ge bólgendegi qaldıqtı (san % 2)."
+          },
+          "hint": {
+            "ru": "Напишите три вызова print(...).",
+            "uz": "Uchta print(...) chaqiruvini yozing.",
+            "kaa": "Úsh print(...) shaqırıwın jazıń."
+          },
+          "explanation": {
+            "ru": "Последняя цифра — 2, число без неё — 58, остаток от деления на 2 — 0 (число чётное).",
+            "uz": "Oxirgi raqam — 2, usiz son — 58, 2 ga bo'lgandagi qoldiq — 0 (juft son).",
+            "kaa": "Aqırǵı cifr — 2, onsız san — 58, 2 ge bólgendegi qaldıq — 0 (jup san)."
+          },
+          "options": {
+            "starter_code": {
+              "ru": "chislo = 582\n",
+              "uz": "son = 582\n",
+              "kaa": "san = 582\n"
+            }
+          },
+          "correct_answer": {
+            "expected_output": "2\n58\n0",
+            "by_lang": {
+              "ru": {
+                "expected_output": "2\n58\n0",
+                "test_code": "assert chislo == 582",
+                "required_patterns": ["%\\s*10", "//\\s*10", "%\\s*2"]
+              },
+              "uz": {
+                "expected_output": "2\n58\n0",
+                "test_code": "assert son == 582",
+                "required_patterns": ["%\\s*10", "//\\s*10", "%\\s*2"]
+              },
+              "kaa": {
+                "expected_output": "2\n58\n0",
+                "test_code": "assert san == 582",
+                "required_patterns": ["%\\s*10", "//\\s*10", "%\\s*2"]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": {
+        "ru": "Приоритет арифметических операций",
+        "uz": "Arifmetik amallarning bajarilish tartibi",
+        "kaa": "Arifmetikalıq ámellerdiń orınlanıw tártibi"
+      },
+      "theory": {
+        "ru": "### Что такое приоритет операций?\nВ сложных выражениях Python выполняет операции не просто слева направо, а по строгим математическим правилам (приоритету):\n1. `()` — **скобки** (выполняются в первую очередь)\n2. `**` — **возведение в степень**\n3. `*`, `/`, `//`, `%` — **умножение и деление** (слева направо)\n4. `+`, `-` — **сложение и вычитание** (слева направо)\n\n### Зачем знать приоритет операций?\nОт скобок напрямую зависит правильность расчётов в программе! Например, если нужно найти среднее арифметическое чисел `4` и `6`, то `4 + 6 / 2` вернёт `7.0` (ошибка, так как сначала выполнится деление!), а `(4 + 6) / 2` вернёт правильные `5.0`. Также `2 ** 3 * 2` сначала возведёт `2` в куб (`8`), а затем умножит на `2` (`16`).",
+        "uz": "### Amallar tartibi (prioritet) nima?\nMurakkab ifodalarda Python amallarni shunchaki chapdan o'ngga emas, balki qat'iy matematik qoidalar bo'yicha bajaradi:\n1. `()` — **qavslar** (birinchi navbatda)\n2. `**` — **darajaga ko'tarish**\n3. `*`, `/`, `//`, `%` — **ko'paytirish va bo'lish** (chapdan o'ngga)\n4. `+`, `-` — **qo'shish va ayirish** (chapdan o'ngga)\n\n### Dasturlashda amallar tartibini bilish nima uchun kerak?\nQavslar hisob-kitoblarning to'g'riligiga bevosita ta'sir qiladi! Masalan, `4` va `6` sonlarining o'rta arifmetigini topmoqchi bo'lsangiz, `4 + 6 / 2` ifodasi `7.0` qaytaradi (xato, chunki avval bo'lish bajariladi!), `(4 + 6) / 2` esa to'g'ri `5.0` natijasini beradi. Xuddi shunday `2 ** 3 * 2` avval `2` ni kubga (`8`) ko'taradi, so'ngra `2` ga ko'paytiradi (`16`).",
+        "kaa": "### Ámeller tártibi (prioritet) degen ne?\nQuramalı ańlatpalarda Python ámellerdi tek shepten ońǵa qaray emes, al qatań matematikalıq qaǵıydalar boyınsha orınlaydı:\n1. `()` — **qawsırmalar** (birinshi gezekte)\n2. `**` — **dárejege kóteriw**\n3. `*`, `/`, `//`, `%` — **kóbeytiw hám bóliw** (shepten ońǵa)\n4. `+`, `-` — **qosıw hám alıw** (shepten ońǵa)\n\n### Programmalastırıwda ámeller tártibin biliw ne ushın kerek?\nQawsırmalar esap-kitaplardıń durıslıǵına tuwrıdan-tuwrı tásir etedi! Mısalı, `4` hám `6` sanlarınıń ortasha arifmetigin tabıw kerek bolsa, `4 + 6 / 2` ańlatpası `7.0` qaytaradı (qáte, sebebi dáslep bóliw orınlanadı!), al `(4 + 6) / 2` durıs `5.0` nátiyjesin beredi. Sol sıyaqlı `2 ** 3 * 2` dáslep `2` ni kubqa (`8`) kóteredi, keyin `2` ge kóbeytedi (`16`)."
+      },
+      "code_examples": [
+        {
+          "title_ru": "Влияние скобок и степеней на результат",
+          "title_uz": "Qavslar va darajaning natijaga ta'siri",
+          "title_kaa": "Qawsırmalar hám dárejeniń nátiyjege tásiri",
+          "code_ru": "bez_skobok = 2 + 3 * 4\nso_skobkami = (2 + 3) * 4\nstepen = 2 ** 3 * 2\ndelenie = 10 - 4 / 2\nprint(bez_skobok)\nprint(so_skobkami)\nprint(stepen)\nprint(delenie)",
+          "code_uz": "qavssiz = 2 + 3 * 4\nqavsli = (2 + 3) * 4\ndaraja = 2 ** 3 * 2\nbolish = 10 - 4 / 2\nprint(qavssiz)\nprint(qavsli)\nprint(daraja)\nprint(bolish)",
+          "code_kaa": "qawsirmasiz = 2 + 3 * 4\nqawsirmali = (2 + 3) * 4\ndareje = 2 ** 3 * 2\nboliw = 10 - 4 / 2\nprint(qawsirmasiz)\nprint(qawsirmali)\nprint(dareje)\nprint(boliw)",
+          "output_ru": "14\n20\n16\n8.0",
+          "output_uz": "14\n20\n16\n8.0",
+          "output_kaa": "14\n20\n16\n8.0"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какая операция в Python имеет самый высокий приоритет (выполняется первой)?",
+            "uz": "Python'da qaysi amal eng yuqori ustuvorlikka ega (birinchi bajariladi)?",
+            "kaa": "Pythonda qaysı ámel eń joqarı ústinlikke iye (birinshi orınlanadı)?"
+          },
+          "hint": {
+            "ru": "Как и в математике, в первую очередь вычисляется то, что внутри скобок.",
+            "uz": "Matematikadagi kabi, birinchi navbatda qavslar ichidagi ifoda hisoblanadi.",
+            "kaa": "Matematikadaǵı sıyaqlı, birinshi gezekte qawsırmalar ishindegi ańlatpa esaplanadı."
+          },
+          "explanation": {
+            "ru": "Круглые скобки () имеют самый высокий приоритет.",
+            "uz": "Oddiy qavslar () eng yuqori ustuvorlikka ega.",
+            "kaa": "Ápiwayı qawsırmalar () eń joqarı ústinlikke iye."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "+", "uz": "+", "kaa": "+"}},
+              {"id": "b", "text": {"ru": "*", "uz": "*", "kaa": "*"}},
+              {"id": "c", "text": {"ru": "**", "uz": "**", "kaa": "**"}},
+              {"id": "d", "text": {"ru": "()", "uz": "()", "kaa": "()"}}
+            ]
+          },
+          "correct_answer": {"option_id": "d"}
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "В каком порядке вычисляется выражение 10 - 4 / 2?",
+            "uz": "10 - 4 / 2 ifodasi qaysi tartibda hisoblanadi?",
+            "kaa": "10 - 4 / 2 ańlatpası qaysı tártipte esaplanadı?"
+          },
+          "hint": {
+            "ru": "Приоритет у / выше, чем у -.",
+            "uz": "/ ning ustuvorligi - dan yuqori.",
+            "kaa": "/ nıń ústinligi - dan joqarı."
+          },
+          "explanation": {
+            "ru": "Сначала 4 / 2 == 2.0, затем 10 - 2.0 == 8.0.",
+            "uz": "Avval 4 / 2 == 2.0, so'ngra 10 - 2.0 == 8.0.",
+            "kaa": "Dáslep 4 / 2 == 2.0, keyin 10 - 2.0 == 8.0."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "Сначала вычитание, потом деление (результат 3.0)", "uz": "Avval ayirish, keyin bo'lish (natija 3.0)", "kaa": "Dáslep alıw, keyin bóliw (nátiyje 3.0)"}},
+              {"id": "b", "text": {"ru": "Сначала деление, потом вычитание (результат 8.0)", "uz": "Avval bo'lish, keyin ayirish (natija 8.0)", "kaa": "Dáslep bóliw, keyin alıw (nátiyje 8.0)"}},
+              {"id": "c", "text": {"ru": "Результат равен 8 (int)", "uz": "Natija 8 (int)", "kaa": "Nátiyje 8 (int)"}},
+              {"id": "d", "text": {"ru": "Будет ошибка", "uz": "Xato chiqadi", "kaa": "Qáte shıǵadı"}}
+            ]
+          },
+          "correct_answer": {"option_id": "b"}
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какое выражение правильно вычисляет среднее арифметическое чисел 10 и 20?",
+            "uz": "10 va 20 sonlarining o'rta arifmetigini qaysi ifoda to'g'ri hisoblaydi?",
+            "kaa": "10 hám 20 sanlarınıń ortasha arifmetigin qaysı ańlatpa durıs esaplaydı?"
+          },
+          "hint": {
+            "ru": "Сложение должно выполниться раньше деления.",
+            "uz": "Qo'shish bo'lishdan oldin bajarilishi kerak.",
+            "kaa": "Qosıw bóliwden aldın orınlanıwı kerek."
+          },
+          "explanation": {
+            "ru": "Скобки заставляют сложить 10 + 20 = 30, а затем разделить на 2 = 15.0.",
+            "uz": "Qavslar avval 10 + 20 = 30 ni qo'shib, keyin 2 ga bo'lishni (15.0) ta'minlaydi.",
+            "kaa": "Qawsırmalar dáslep 10 + 20 = 30 dı qosıp, keyin 2 ge bóliwdi (15.0) támiyinleydi."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "10 + 20 / 2", "uz": "10 + 20 / 2", "kaa": "10 + 20 / 2"}},
+              {"id": "b", "text": {"ru": "(10 + 20) / 2", "uz": "(10 + 20) / 2", "kaa": "(10 + 20) / 2"}},
+              {"id": "c", "text": {"ru": "10 + (20 / 2)", "uz": "10 + (20 / 2)", "kaa": "10 + (20 / 2)"}},
+              {"id": "d", "text": {"ru": "10 * 20 / 2", "uz": "10 * 20 / 2", "kaa": "10 * 20 / 2"}}
+            ]
+          },
+          "correct_answer": {"option_id": "b"}
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Во второй строке сначала складываются числа в скобках.",
+            "uz": "Ikkinchi qatorda avval qavs ichidagi sonlar qo'shiladi.",
+            "kaa": "Ekinshi qatarda dáslep qawsırma ishindegi sanlar qosıladı."
+          },
+          "explanation": {
+            "ru": "2 + 3 * 4 == 14, а (2 + 3) * 4 == 20.",
+            "uz": "2 + 3 * 4 == 14, (2 + 3) * 4 == 20.",
+            "kaa": "2 + 3 * 4 == 14, (2 + 3) * 4 == 20."
+          },
+          "code_snippet": {
+            "ru": "print(2 + 3 * 4)\nprint((2 + 3) * 4)",
+            "uz": "print(2 + 3 * 4)\nprint((2 + 3) * 4)",
+            "kaa": "print(2 + 3 * 4)\nprint((2 + 3) * 4)"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["14\n20"]}
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет программа?",
+            "uz": "Dastur nimani chiqaradi?",
+            "kaa": "Programma neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Оператор ** выполняется раньше, чем *.",
+            "uz": "** operatori * dan oldin bajariladi.",
+            "kaa": "** operatorı * dan aldın orınlanadı."
+          },
+          "explanation": {
+            "ru": "Сначала 2 ** 3 == 8, потом 8 * 2 == 16.",
+            "uz": "Avval 2 ** 3 == 8, keyin 8 * 2 == 16.",
+            "kaa": "Dáslep 2 ** 3 == 8, keyin 8 * 2 == 16."
+          },
+          "code_snippet": {
+            "ru": "print(2 ** 3 * 2)",
+            "uz": "print(2 ** 3 * 2)",
+            "kaa": "print(2 ** 3 * 2)"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["16"]}
+        },
+        {
+          "number": 6,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что появится на экране?",
+            "uz": "Ekranda nima chiqadi?",
+            "kaa": "Ekranda ne shıǵadı?"
+          },
+          "hint": {
+            "ru": "Операции // и % одного приоритета, выполняются слева направо после сложения? Нет, раньше!",
+            "uz": "// va % bir xil ustuvorlikka ega va qo'shishdan oldin chapdan o'ngga bajariladi.",
+            "kaa": "// hám % birdey ústinlikke iye hám qosıwdan aldın shepten ońǵa orınlanadı."
+          },
+          "explanation": {
+            "ru": "Сначала 15 // 4 == 3 и 15 % 4 == 3, затем 1 + 3 + 3 == 7.",
+            "uz": "Avval 15 // 4 == 3 va 15 % 4 == 3, so'ngra 1 + 3 + 3 == 7.",
+            "kaa": "Dáslep 15 // 4 == 3 hám 15 % 4 == 3, keyin 1 + 3 + 3 == 7."
+          },
+          "code_snippet": {
+            "ru": "print(1 + 15 // 4 + 15 % 4)",
+            "uz": "print(1 + 15 // 4 + 15 % 4)",
+            "kaa": "print(1 + 15 // 4 + 15 % 4)"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["7"]}
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Расставьте две скобки так, чтобы результат выражения стал равен 35.",
+            "uz": "Ifoda natijasi 35 ga teng bo'lishi uchun ikkita qavs qo'ying.",
+            "kaa": "Ańlatpa nátiyjesi 35 ke teń bolıwı ushın eki qawsırma qoyıń."
+          },
+          "hint": {
+            "ru": "Нужно сначала сложить 3 и 4, затем умножить на 5.",
+            "uz": "Avval 3 va 4 ni qo'shib, keyin 5 ga ko'paytirish kerak.",
+            "kaa": "Dáslep 3 hám 4 ti qosıp, keyin 5 ke kóbeytiw kerek."
+          },
+          "explanation": {
+            "ru": "(3 + 4) * 5 = 7 * 5 = 35.",
+            "uz": "(3 + 4) * 5 = 7 * 5 = 35.",
+            "kaa": "(3 + 4) * 5 = 7 * 5 = 35."
+          },
+          "code_snippet": {
+            "ru": "print(___3 + 4___ * 5)",
+            "uz": "print(___3 + 4___ * 5)",
+            "kaa": "print(___3 + 4___ * 5)"
+          },
+          "options": {"blanks_count": 2},
+          "correct_answer": {"blanks": ["(", ")"]}
+        },
+        {
+          "number": 8,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните пропуск так, чтобы 2 в степени (1 + 2) дало 8.",
+            "uz": "2 ning (1 + 2)-darajasi 8 chiqishi uchun bo'shliqni to'ldiring.",
+            "kaa": "2 niń (1 + 2)-dárejesi 8 shıǵıwı ushın bos orındı toltırıń."
+          },
+          "hint": {
+            "ru": "Используйте оператор возведения в степень.",
+            "uz": "Darajaga ko'tarish operatoridan foydalaning.",
+            "kaa": "Dárejege kóteriw operatorınan paydalanıń."
+          },
+          "explanation": {
+            "ru": "Скобки (1 + 2) дают 3, а 2 ** 3 == 8.",
+            "uz": "(1 + 2) qavslari 3 ni beradi, 2 ** 3 == 8.",
+            "kaa": "(1 + 2) qawsırmaları 3 ti beredi, 2 ** 3 == 8."
+          },
+          "code_snippet": {
+            "ru": "print(2 ___ (1 + 2))",
+            "uz": "print(2 ___ (1 + 2))",
+            "kaa": "print(2 ___ (1 + 2))"
+          },
+          "options": {"blanks_count": 1},
+          "correct_answer": {"blanks": ["**"]}
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Вычислите среднее арифметическое трёх оценок: 4, 5 и 3. Сохраните его в переменную srednee и выведите на экран.",
+            "uz": "Uchta bahoning (4, 5 va 3) o'rta arifmetigini hisoblang. Uni ortacha o'zgaruvchisiga saqlang va ekranga chiqaring.",
+            "kaa": "Úsh bahanıń (4, 5 hám 3) ortasha arifmetigin esaplań. Onı ortasha ózgeriwshisine saqlań hám ekranǵa shıǵarıń."
+          },
+          "hint": {
+            "ru": "Не забудьте скобки вокруг суммы: (4 + 5 + 3) / 3.",
+            "uz": "Yig'indi atrofiga qavs qo'yishni unutmang: (4 + 5 + 3) / 3.",
+            "kaa": "Jıyındınıń átirapına qawsırma qoyıwdı umıtpań: (4 + 5 + 3) / 3."
+          },
+          "explanation": {
+            "ru": "(4 + 5 + 3) / 3 == 12 / 3 == 4.0.",
+            "uz": "(4 + 5 + 3) / 3 == 12 / 3 == 4.0.",
+            "kaa": "(4 + 5 + 3) / 3 == 12 / 3 == 4.0."
+          },
+          "options": {
+            "starter_code": {
+              "ru": "srednee = \nprint(srednee)\n",
+              "uz": "ortacha = \nprint(ortacha)\n",
+              "kaa": "ortasha = \nprint(ortasha)\n"
+            }
+          },
+          "correct_answer": {
+            "expected_output": "4.0",
+            "by_lang": {
+              "ru": {
+                "expected_output": "4.0",
+                "test_code": "assert srednee == 4.0",
+                "required_patterns": ["\\(.*4.*\\+.*5.*\\+.*3.*\\)", "/\\s*3"]
+              },
+              "uz": {
+                "expected_output": "4.0",
+                "test_code": "assert ortacha == 4.0",
+                "required_patterns": ["\\(.*4.*\\+.*5.*\\+.*3.*\\)", "/\\s*3"]
+              },
+              "kaa": {
+                "expected_output": "4.0",
+                "test_code": "assert ortasha == 4.0",
+                "required_patterns": ["\\(.*4.*\\+.*5.*\\+.*3.*\\)", "/\\s*3"]
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Рассчитайте стоимость поездки на такси: подача posadka = 5000, тариф tarif = 2000 за 1 км, расстояние put = 12 км. Сохраните результат в itog = posadka + tarif * put и выведите itog.",
+            "uz": "Taksi narxini hisoblang: boshlang'ich to'lov boshlangich = 5000, har bir km narxi tarif = 2000, masofa masofa = 12 km. Natijani jami = boshlangich + tarif * masofa ko'rinishida hisoblang va chiqaring.",
+            "kaa": "Taksi bahasın esaplań: baslanǵısh tólem baslangish = 5000, hár km bahası tarif = 2000, aralıq araliq = 12 km. Nátiyjeni jami = baslangish + tarif * araliq túrinde esaplań hám shıǵarıń."
+          },
+          "hint": {
+            "ru": "Умножение tarif * put выполнится раньше сложения с posadka.",
+            "uz": "tarif * masofa ko'paytmasi boshlangich bilan qo'shishdan oldin bajariladi.",
+            "kaa": "tarif * araliq kóbeymesi baslangish penen qosıwdan aldın orınlanadı."
+          },
+          "explanation": {
+            "ru": "5000 + 2000 * 12 = 5000 + 24000 = 29000.",
+            "uz": "5000 + 2000 * 12 = 5000 + 24000 = 29000.",
+            "kaa": "5000 + 2000 * 12 = 5000 + 24000 = 29000."
+          },
+          "options": {
+            "starter_code": {
+              "ru": "posadka = 5000\ntarif = 2000\nput = 12\n",
+              "uz": "boshlangich = 5000\ntarif = 2000\nmasofa = 12\n",
+              "kaa": "baslangish = 5000\ntarif = 2000\naraliq = 12\n"
+            }
+          },
+          "correct_answer": {
+            "expected_output": "29000",
+            "by_lang": {
+              "ru": {
+                "expected_output": "29000",
+                "test_code": "assert itog == 29000",
+                "required_patterns": ["posadka\\s*\\+\\s*tarif\\s*\\*\\s*put"]
+              },
+              "uz": {
+                "expected_output": "29000",
+                "test_code": "assert jami == 29000",
+                "required_patterns": ["boshlangich\\s*\\+\\s*tarif\\s*\\*\\s*masofa"]
+              },
+              "kaa": {
+                "expected_output": "29000",
+                "test_code": "assert jami == 29000",
+                "required_patterns": ["baslangish\\s*\\+\\s*tarif\\s*\\*\\s*araliq"]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": {
+        "ru": "Краткие операторы присваивания (+=, -=, *=, /=, //=, %=, **=)",
+        "uz": "Qisqartirilgan o'zlashtirish operatorlari (+=, -=, *=, /=, //=, %=, **=)",
+        "kaa": "Qısqartılǵan menshiklew operatorları (+=, -=, *=, /=, //=, %=, **=)"
+      },
+      "theory": {
+        "ru": "### Что такое краткие операторы присваивания?\nВ Python часто нужно обновить уже существующую переменную: увеличить счёт, списать деньги с баланса или умножить бонусы. Вместо длинной записи `x = x + 5` можно писать коротко: `x += 5`.\n\nОсновные составные операторы:\n- `x += 5` → `x = x + 5`\n- `x -= 3` → `x = x - 3`\n- `x *= 2` → `x = x * 2`\n- `x /= 4` → `x = x / 4`\n- `x //= 2` → `x = x // 2`\n- `x %= 3` → `x = x % 3`\n- `x **= 2` → `x = x ** 2`\n\n### Зачем они нужны в программировании?\nОни делают код короче, чище и уменьшают риск опечататься в длинном имени переменной (например, `balans_polzovatelya += 50_000` вместо повторения имени дважды). Такие операторы постоянно используют в играх (счётчик очков), банках (баланс карты) и циклах.",
+        "uz": "### Qisqartirilgan o'zlashtirish operatorlari nima?\nPython'da mavjud o'zgaruvchini tez-tez yangilashga to'g'ri keladi: ochkoni oshirish, balansdan pul yechish yoki bonuslarni ko'paytirish. Uzun `x = x + 5` yozuvi o'rniga qisqacha `x += 5` deb yozish mumkin.\n\nAsosiy qisqartirilgan operatorlar:\n- `x += 5` → `x = x + 5`\n- `x -= 3` → `x = x - 3`\n- `x *= 2` → `x = x * 2`\n- `x /= 4` → `x = x / 4`\n- `x //= 2` → `x = x // 2`\n- `x %= 3` → `x = x % 3`\n- `x **= 2` → `x = x ** 2`\n\n### Dasturlashda ular nima uchun kerak?\nUlar kodni qisqaroq, toza qiladi va uzun o'zgaruvchi nomini yozishda xato qilish xavfini kamaytiradi (masalan, `foydalanuvchi_balansi += 50_000`). Bunday operatorlar o'yinlarda (ball hisoblagich), bank tizimlarida (karta balansi) va sikllarda doimiy ishlatiladi.",
+        "kaa": "### Qısqartılǵan menshiklew operatorları degen ne?\nPythonda bar bolǵan ózgeriwshini jiyi jańalawǵa tuwrı keledi: upaydı kóbeytiw, balanstan aqsha sheshiw yamasa bonuslardı kóbeytiw. Uzın `x = x + 5` jazıwınıń ornına qısqasha `x += 5` dep jazıw múmkin.\n\nTiykarǵı qısqartılǵan operatorlar:\n- `x += 5` → `x = x + 5`\n- `x -= 3` → `x = x - 3`\n- `x *= 2` → `x = x * 2`\n- `x /= 4` → `x = x / 4`\n- `x //= 2` → `x = x // 2`\n- `x %= 3` → `x = x % 3`\n- `x **= 2` → `x = x ** 2`\n\n### Programmalastırıwda olar ne ushın kerek?\nOlar kodtı qısqaraq, taza qıladı hám uzın ózgeriwshi atın jazıwda qátelesiw qáwpin azaytadı (mısalı, `paydalaniwshi_balansi += 50_000`). Bunday operatorlar oyınlarda (upay esaplaǵısh), bank sistemalarında (karta balansı) hám cikllarda turaqlı qollanıladı."
+      },
+      "code_examples": [
+        {
+          "title_ru": "Операции с балансом через +=, -=, *=",
+          "title_uz": "+=, -=, *= yordamida balans bilan amallar",
+          "title_kaa": "+=, -=, *= járdeminde balans penen ámeller",
+          "code_ru": "balans = 100_000\nbalans += 50_000\nbalans -= 30_000\nbalans *= 2\nprint(balans)",
+          "code_uz": "balans = 100_000\nbalans += 50_000\nbalans -= 30_000\nbalans *= 2\nprint(balans)",
+          "code_kaa": "balans = 100_000\nbalans += 50_000\nbalans -= 30_000\nbalans *= 2\nprint(balans)",
+          "output_ru": "240000",
+          "output_uz": "240000",
+          "output_kaa": "240000"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какой записи эквивалентна строка schet += 10?",
+            "uz": "hisob += 10 qatori qaysi yozuvga teng?",
+            "kaa": "esap += 10 qatarı qaysı jazıwǵa teń?"
+          },
+          "hint": {
+            "ru": "Оператор += прибавляет число к текущему значению переменной.",
+            "uz": "+= operatori o'zgaruvchining joriy qiymatiga son qo'shadi.",
+            "kaa": "+= operatorı ózgeriwshiniń házirgi mánisine san qosadı."
+          },
+          "explanation": {
+            "ru": "schet += 10 означает schet = schet + 10.",
+            "uz": "hisob += 10 yozuvi hisob = hisob + 10 deganidir.",
+            "kaa": "esap += 10 jazıwı esap = esap + 10 degeni."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "schet = 10", "uz": "hisob = 10", "kaa": "esap = 10"}},
+              {"id": "b", "text": {"ru": "schet = schet + 10", "uz": "hisob = hisob + 10", "kaa": "esap = esap + 10"}},
+              {"id": "c", "text": {"ru": "schet = schet * 10", "uz": "hisob = hisob * 10", "kaa": "esap = esap * 10"}},
+              {"id": "d", "text": {"ru": "schet = 10 - schet", "uz": "hisob = 10 - hisob", "kaa": "esap = 10 - esap"}}
+            ]
+          },
+          "correct_answer": {"option_id": "b"}
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какой оператор делит переменную без остатка и сразу сохраняет результат в неё же?",
+            "uz": "Qaysi operator o'zgaruvchini qoldiqsiz bo'lib, natijani darhol o'ziga saqlaydi?",
+            "kaa": "Qaysı operator ózgeriwshini qaldıqsız bólip, nátiyjeni dárriw ózine saqlaydı?"
+          },
+          "hint": {
+            "ru": "Объедините // и =.",
+            "uz": "// va = ni birlashtiring.",
+            "kaa": "// hám = tı birlestiriń."
+          },
+          "explanation": {
+            "ru": "//= выполняет целочисленное деление и обновляет переменную.",
+            "uz": "//= butun sonli bo'lishni bajaradi va o'zgaruvchini yangilaydi.",
+            "kaa": "//= pútin sanlı bóliwdi orınlaydı hám ózgeriwshini jańalaydı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "/=", "uz": "/=", "kaa": "/="}},
+              {"id": "b", "text": {"ru": "//=", "uz": "//=", "kaa": "//="}},
+              {"id": "c", "text": {"ru": "%=", "uz": "%=", "kaa": "%="}},
+              {"id": "d", "text": {"ru": "**=", "uz": "**=", "kaa": "**="}}
+            ]
+          },
+          "correct_answer": {"option_id": "b"}
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Если x = 10, чем станет тип x после выполнения x /= 2?",
+            "uz": "Agar x = 10 bo'lsa, x /= 2 bajarilgandan keyin x ning turi nima bo'ladi?",
+            "kaa": "Eger x = 10 bolsa, x /= 2 orınlanǵannan keyin x tiń túri ne boladı?"
+          },
+          "hint": {
+            "ru": "Обычное деление / всегда возвращает дробное число.",
+            "uz": "Oddiy bo'lish / har doim kasr son qaytaradi.",
+            "kaa": "Ápiwayı bóliw / hár dayım bólshek san qaytaradı."
+          },
+          "explanation": {
+            "ru": "x станет 5.0 (float).",
+            "uz": "x qiymati 5.0 (float) bo'ladi.",
+            "kaa": "x mánisi 5.0 (float) boladı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "int (5)", "uz": "int (5)", "kaa": "int (5)"}},
+              {"id": "b", "text": {"ru": "float (5.0)", "uz": "float (5.0)", "kaa": "float (5.0)"}},
+              {"id": "c", "text": {"ru": "str", "uz": "str", "kaa": "str"}},
+              {"id": "d", "text": {"ru": "bool", "uz": "bool", "kaa": "bool"}}
+            ]
+          },
+          "correct_answer": {"option_id": "b"}
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет эта программа?",
+            "uz": "Ushbu dastur nimani chiqaradi?",
+            "kaa": "Bul programma neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "20 -> +5 = 25 -> -7 = 18.",
+            "uz": "20 -> +5 = 25 -> -7 = 18.",
+            "kaa": "20 -> +5 = 25 -> -7 = 18."
+          },
+          "explanation": {
+            "ru": "После += 5 стало 25, затем -= 7 дало 18.",
+            "uz": "+= 5 dan keyin 25 bo'ldi, keyin -= 7 natijasida 18 chiqdi.",
+            "kaa": "+= 5 ten keyin 25 boldı, keyin -= 7 nátiyjesinde 18 shıqtı."
+          },
+          "code_snippet": {
+            "ru": "ochki = 20\nochki += 5\nochki -= 7\nprint(ochki)",
+            "uz": "ball = 20\nball += 5\nball -= 7\nprint(ball)",
+            "kaa": "upay = 20\nupay += 5\nupay -= 7\nprint(upay)"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["18"]}
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что появится на экране?",
+            "uz": "Ekranda nima chiqadi?",
+            "kaa": "Ekranda ne shıǵadı?"
+          },
+          "hint": {
+            "ru": "Сначала возведение в квадрат (3 ** 2), затем остаток от деления на 4.",
+            "uz": "Avval kvadratga ko'tarish (3 ** 2), keyin 4 ga bo'lgandagi qoldiq.",
+            "kaa": "Dáslep kvadratqa kóteriw (3 ** 2), keyin 4 ke bólgendegi qaldıq."
+          },
+          "explanation": {
+            "ru": "3 **= 2 -> 9, затем 9 %= 4 -> 1.",
+            "uz": "3 **= 2 -> 9, keyin 9 %= 4 -> 1.",
+            "kaa": "3 **= 2 -> 9, keyin 9 %= 4 -> 1."
+          },
+          "code_snippet": {
+            "ru": "chislo = 3\nchislo **= 2\nchislo %= 4\nprint(chislo)",
+            "uz": "son = 3\nson **= 2\nson %= 4\nprint(son)",
+            "kaa": "san = 3\nsan **= 2\nsan %= 4\nprint(san)"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["1"]}
+        },
+        {
+          "number": 6,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "50 * 2 = 100, затем 100 // 3 = 33.",
+            "uz": "50 * 2 = 100, keyin 100 // 3 = 33.",
+            "kaa": "50 * 2 = 100, keyin 100 // 3 = 33."
+          },
+          "explanation": {
+            "ru": "k *= 2 даёт 100, затем k //= 3 оставляет целую часть 33.",
+            "uz": "k *= 2 -> 100, keyin k //= 3 butun qismni (33) qoldiradi.",
+            "kaa": "k *= 2 -> 100, keyin k //= 3 pútin bólimdi (33) qaldıradı."
+          },
+          "code_snippet": {
+            "ru": "koef = 50\nkoef *= 2\nkoef //= 3\nprint(koef)",
+            "uz": "koeff = 50\nkoeff *= 2\nkoeff //= 3\nprint(koeff)",
+            "kaa": "koef = 50\nkoef *= 2\nkoef //= 3\nprint(koef)"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["33"]}
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Уменьшите значение переменной bally на 15 с помощью краткого оператора.",
+            "uz": "Qisqartirilgan operator yordamida ballar o'zgaruvchisini 15 ga kamaytiring.",
+            "kaa": "Qısqartılǵan operator járdeminde ballar ózgeriwshisin 15 ke kemeytiń."
+          },
+          "hint": {
+            "ru": "Для уменьшения используется -=.",
+            "uz": "Kamaytirish uchun -= ishlatiladi.",
+            "kaa": "Kemeytiw ushın -= qollanıladı."
+          },
+          "explanation": {
+            "ru": "bally -= 15 уменьшит 100 до 85.",
+            "uz": "ballar -= 15 qiymatni 100 dan 85 ga tushiradi.",
+            "kaa": "ballar -= 15 mánisti 100 den 85 ke túsiredi."
+          },
+          "code_snippet": {
+            "ru": "bally = 100\nbally ___ 15\nprint(bally)",
+            "uz": "ballar = 100\nballar ___ 15\nprint(ballar)",
+            "kaa": "ballar = 100\nballar ___ 15\nprint(ballar)"
+          },
+          "options": {"blanks_count": 1},
+          "correct_answer": {"blanks": ["-="]}
+        },
+        {
+          "number": 8,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните два пропуска, чтобы сначала удвоить сумму (1000 -> 2000), а потом прибавить 500.",
+            "uz": "Avval summani ikki barobar oshirish (1000 -> 2000), keyin esa 500 qo'shish uchun ikkita bo'shliqni to'ldiring.",
+            "kaa": "Dáslep summanı eki ese asırıw (1000 -> 2000), keyin bolsa 500 qosıw ushın eki bos orındı toltırıń."
+          },
+          "hint": {
+            "ru": "Используйте *= и +=.",
+            "uz": "*= va += dan foydalaning.",
+            "kaa": "*= hám += den paydalanıń."
+          },
+          "explanation": {
+            "ru": "1000 *= 2 = 2000, затем 2000 += 500 = 2500.",
+            "uz": "1000 *= 2 = 2000, keyin 2000 += 500 = 2500.",
+            "kaa": "1000 *= 2 = 2000, keyin 2000 += 500 = 2500."
+          },
+          "code_snippet": {
+            "ru": "summa = 1000\nsumma ___ 2\nsumma ___ 500\nprint(summa)",
+            "uz": "summa = 1000\nsumma ___ 2\nsumma ___ 500\nprint(summa)",
+            "kaa": "summa = 1000\nsumma ___ 2\nsumma ___ 500\nprint(summa)"
+          },
+          "options": {"blanks_count": 2},
+          "correct_answer": {"blanks": ["*=", "+="]}
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Начните с balans = 100_000. Пополните его на 50_000 (через +=), затем потратьте 30_000 (через -=) и выведите итоговый balans.",
+            "uz": "balans = 100_000 dan boshlang. Uni 50_000 ga to'ldiring (+= orqali), so'ng 30_000 sarflang (-= orqali) va yakuniy balans ni chiqaring.",
+            "kaa": "balans = 100_000 nan baslań. Onı 50_000 ǵa toltırıń (+= arqalı), keyin 30_000 jumsap (-= arqalı) aqırǵı balans tı shıǵarıń."
+          },
+          "hint": {
+            "ru": "Две строки с += и -=, затем print(balans).",
+            "uz": "+= va -= bilan ikkita qator, keyin print(balans).",
+            "kaa": "+= hám -= penen eki qatar, keyin print(balans)."
+          },
+          "explanation": {
+            "ru": "100000 + 50000 - 30000 = 120000.",
+            "uz": "100000 + 50000 - 30000 = 120000.",
+            "kaa": "100000 + 50000 - 30000 = 120000."
+          },
+          "options": {
+            "starter_code": {
+              "ru": "balans = 100_000\n",
+              "uz": "balans = 100_000\n",
+              "kaa": "balans = 100_000\n"
+            }
+          },
+          "correct_answer": {
+            "expected_output": "120000",
+            "test_code": "assert balans == 120000",
+            "required_patterns": ["balans\\s*\\+=", "balans\\s*-="]
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "У вас есть переменная uroven = 4. С помощью кратких операторов: возведите uroven в квадрат (**= 2), вычтите 1 (-= 1) и разделите нацело на 3 (//= 3). Выведите итоговый uroven.",
+            "uz": "Sizda daraja = 4 o'zgaruvchisi bor. Qisqartirilgan operatorlar yordamida: daraja ni kvadratga ko'taring (**= 2), 1 ni ayiring (-= 1) va 3 ga butun sonli bo'ling (//= 3). Yakuniy daraja ni chiqaring.",
+            "kaa": "Sizde dareje = 4 ózgeriwshisi bar. Qısqartılǵan operatorlar járdeminde: dareje ni kvadratqa kóteriń (**= 2), 1 di alıń (-= 1) hám 3 ke pútin sanlı bóliń (//= 3). Aqırǵı dareje ni shıǵarıń."
+          },
+          "hint": {
+            "ru": "4 **= 2 даст 16, -= 1 даст 15, //= 3 даст 5.",
+            "uz": "4 **= 2 -> 16, -= 1 -> 15, //= 3 -> 5 beradi.",
+            "kaa": "4 **= 2 -> 16, -= 1 -> 15, //= 3 -> 5 beredi."
+          },
+          "explanation": {
+            "ru": "Последовательность **=, -=, //= превратила 4 в 5.",
+            "uz": "**=, -=, //= ketma-ketligi 4 ni 5 ga aylantirdi.",
+            "kaa": "**=, -=, //= izbe-izligi 4 ti 5 ke aylandırdı."
+          },
+          "options": {
+            "starter_code": {
+              "ru": "uroven = 4\n",
+              "uz": "daraja = 4\n",
+              "kaa": "dareje = 4\n"
+            }
+          },
+          "correct_answer": {
+            "expected_output": "5",
+            "by_lang": {
+              "ru": {
+                "expected_output": "5",
+                "test_code": "assert uroven == 5",
+                "required_patterns": ["\\*\\*=", "-=", "//="]
+              },
+              "uz": {
+                "expected_output": "5",
+                "test_code": "assert daraja == 5",
+                "required_patterns": ["\\*\\*=", "-=", "//="]
+              },
+              "kaa": {
+                "expected_output": "5",
+                "test_code": "assert dareje == 5",
+                "required_patterns": ["\\*\\*=", "-=", "//="]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": {
+        "ru": "Полезные числовые функции: abs, round, max, min, pow, divmod",
+        "uz": "Foydali sonli funksiyalar: abs, round, max, min, pow, divmod",
+        "kaa": "Paydalı sanlı funkciyalar: abs, round, max, min, pow, divmod"
+      },
+      "theory": {
+        "ru": "### Что это за функции?\nВ Python уже встроены готовые математические инструменты, чтобы не писать сложные формулы вручную:\n- `abs(x)` — модуль числа (убирает знак минус: `abs(-15) == 15`).\n- `round(x, n)` — округление до `n` знаков после запятой (`round(3.14159, 2) == 3.14`).\n- `max(...)` и `min(...)` — находят самое большое и самое маленькое число.\n- `pow(a, b)` — возведение в степень (`pow(2, 10) == 1024`).\n- `divmod(a, b)` — сразу возвращает пару `(частное, остаток)`: `divmod(135, 60) == (2, 15)`.\n\n### Зачем они нужны в программировании?\nОни решают частые бытовые задачи в одну строку: `max()` покажет лучшую оценку в классе, `round()` красиво округлит цену или средний балл до копеек/сотых, `abs()` найдёт разницу температур без минуса, а `divmod()` за один вызов заменяет и `//`, и `%` при расчёте часов и минут.",
+        "uz": "### Bu funksiyalar nima?\nPython'da murakkab formulalarni qo'lda yozmaslik uchun tayyor matematik vositalar mavjud:\n- `abs(x)` — sonning moduli (minus belgisini olib tashlaydi: `abs(-15) == 15`).\n- `round(x, n)` — verguldan keyin `n` ta xonagacha yaxlitlash (`round(3.14159, 2) == 3.14`).\n- `max(...)` va `min(...)` — eng katta va eng kichik sonni topadi.\n- `pow(a, b)` — darajaga ko'tarish (`pow(2, 10) == 1024`).\n- `divmod(a, b)` — bir yo'la `(bo'linma, qoldiq)` juftligini qaytaradi: `divmod(135, 60) == (2, 15)`.\n\n### Dasturlashda ular nima uchun kerak?\nUlar kundalik masalalarni bir qatorda hal qiladi: `max()` sinfdagi eng yuqori ballni ko'rsatadi, `round()` narx yoki o'rtacha ballni chiroyli yaxlitlaydi, `abs()` harorat farqini minussiz topadi, `divmod()` esa soat va daqiqani hisoblashda bir vaqtning o'zida `//` va `%` o'rnini bosadi.",
+        "kaa": "### Bul funkciyalar degen ne?\nPythonda quramalı formulalardı qoldan jazbaw ushın tayar matematikalıq qurallar bar:\n- `abs(x)` — sannıń moduli (minus belgisin alıp taslaydı: `abs(-15) == 15`).\n- `round(x, n)` — bólshek noqatınan keyin `n` belgige shekem dóńgeleklew (`round(3.14159, 2) == 3.14`).\n- `max(...)` hám `min(...)` — eń úlken hám eń kishi sandı tabadı.\n- `pow(a, b)` — dárejege kóteriw (`pow(2, 10) == 1024`).\n- `divmod(a, b)` — bir waqıtta `(pútin bólim, qaldıq)` juplıǵın qaytaradı: `divmod(135, 60) == (2, 15)`.\n\n### Programmalastırıwda olar ne ushın kerek?\nOlar kúndelikli máselelerdi bir qatarda sheshedi: `max()` klastaǵı eń joqarı bahanı kórsetedi, `round()` baha yamasa ortasha balldı shıraylı dóńgelekleydi, `abs()` temperatura ayırmashılıǵın minussız tabadı, `divmod()` bolsa saat hám minuttı esaplawda birden `//` hám `%` ornın basadı."
+      },
+      "code_examples": [
+        {
+          "title_ru": "Работа с abs, round, max, min, pow и divmod",
+          "title_uz": "abs, round, max, min, pow va divmod bilan ishlash",
+          "title_kaa": "abs, round, max, min, pow hám divmod penen islesiw",
+          "code_ru": "print(abs(-15))\nprint(round(3.14159, 2))\nprint(max(45, 87, 62, 91, 70))\nprint(min(45, 87, 62, 91, 70))\nchasy, minuty = divmod(135, 60)\nprint(chasy, minuty)",
+          "code_uz": "print(abs(-15))\nprint(round(3.14159, 2))\nprint(max(45, 87, 62, 91, 70))\nprint(min(45, 87, 62, 91, 70))\nsoat, daqiqa = divmod(135, 60)\nprint(soat, daqiqa)",
+          "code_kaa": "print(abs(-15))\nprint(round(3.14159, 2))\nprint(max(45, 87, 62, 91, 70))\nprint(min(45, 87, 62, 91, 70))\nsaat, minut = divmod(135, 60)\nprint(saat, minut)",
+          "output_ru": "15\n3.14\n91\n45\n2 15",
+          "output_uz": "15\n3.14\n91\n45\n2 15",
+          "output_kaa": "15\n3.14\n91\n45\n2 15"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Что делает функция abs(x)?",
+            "uz": "abs(x) funksiyasi nima qiladi?",
+            "kaa": "abs(x) funkciyası ne qıladı?"
+          },
+          "hint": {
+            "ru": "Абсолютное значение (модуль) любого числа всегда неотрицательно.",
+            "uz": "Har qanday sonning absolyut qiymati (moduli) har doim nomanfiy bo'ladi.",
+            "kaa": "Hár qanday sannıń absolyut mánisi (moduli) hár dayım teris emes boladı."
+          },
+          "explanation": {
+            "ru": "abs(-15) возвращает 15 (убирает знак минус).",
+            "uz": "abs(-15) 15 ni qaytaradi (minus belgisini olib tashlaydi).",
+            "kaa": "abs(-15) 15 ti qaytaradı (minus belgisin alıp taslaydı)."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "Округляет число", "uz": "Sonni yaxlitlaydi", "kaa": "Sandı dóńgelekleydi"}},
+              {"id": "b", "text": {"ru": "Возвращает модуль числа (убирает минус)", "uz": "Sonning modulini qaytaradi (minusni olib tashlaydi)", "kaa": "Sannıń modulin qaytaradı (minustı alıp taslaydı)"}},
+              {"id": "c", "text": {"ru": "Находит остаток от деления", "uz": "Bo'lish qoldig'ini topadi", "kaa": "Bóliw qaldıǵın tabadı"}},
+              {"id": "d", "text": {"ru": "Возводит в квадрат", "uz": "Kvadratga ko'taradi", "kaa": "Kvadratqa kóteredi"}}
+            ]
+          },
+          "correct_answer": {"option_id": "b"}
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какая функция за один вызов возвращает сразу и частное //, и остаток %?",
+            "uz": "Qaysi funksiya bir chaqiruvda ham butun bo'linma //, ham qoldiq % ni qaytaradi?",
+            "kaa": "Qaysı funkciya bir shaqırıwda hám pútin bólim //, hám qaldıq % tı qaytaradı?"
+          },
+          "hint": {
+            "ru": "Название образовано от division и modulo.",
+            "uz": "Nomi division va modulo so'zlaridan tuzilgan.",
+            "kaa": "Ataması division hám modulo sózlerinen dúzilgen."
+          },
+          "explanation": {
+            "ru": "divmod(a, b) возвращает кортеж (a // b, a % b).",
+            "uz": "divmod(a, b) (a // b, a % b) kortejini qaytaradi.",
+            "kaa": "divmod(a, b) (a // b, a % b) kortejin qaytaradı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {"id": "a", "text": {"ru": "pow()", "uz": "pow()", "kaa": "pow()"}},
+              {"id": "b", "text": {"ru": "round()", "uz": "round()", "kaa": "round()"}},
+              {"id": "c", "text": {"ru": "divmod()", "uz": "divmod()", "kaa": "divmod()"}},
+              {"id": "d", "text": {"ru": "abs()", "uz": "abs()", "kaa": "abs()"}}
+            ]
+          },
+          "correct_answer": {"option_id": "c"}
+        },
+        {
+          "number": 3,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Число 3.6 без второго аргумента округляется до ближайшего целого.",
+            "uz": "Ikkinchi argumentsiz 3.6 eng yaqin butun songacha yaxlitlanadi.",
+            "kaa": "Ekinshi argumentsız 3.6 eń jaqın pútin sanǵa shekem dóńgeleklenedi."
+          },
+          "explanation": {
+            "ru": "round(3.6) возвращает 4, а round(3.14159, 2) оставляет 2 знака: 3.14.",
+            "uz": "round(3.6) -> 4, round(3.14159, 2) esa 2 ta xona qoldiradi: 3.14.",
+            "kaa": "round(3.6) -> 4, al round(3.14159, 2) 2 belgi qaldıradı: 3.14."
+          },
+          "code_snippet": {
+            "ru": "print(round(3.6))\nprint(round(3.14159, 2))",
+            "uz": "print(round(3.6))\nprint(round(3.14159, 2))",
+            "kaa": "print(round(3.6))\nprint(round(3.14159, 2))"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["4\n3.14"]}
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что появится на экране?",
+            "uz": "Ekranda nima chiqadi?",
+            "kaa": "Ekranda ne shıǵadı?"
+          },
+          "hint": {
+            "ru": "Сравните числа 45, 87, 62, 91, 70.",
+            "uz": "45, 87, 62, 91, 70 sonlarini taqqoslang.",
+            "kaa": "45, 87, 62, 91, 70 sanların salıstırıń."
+          },
+          "explanation": {
+            "ru": "Наибольшее — 91, наименьшее — 45.",
+            "uz": "Eng kattasi — 91, eng kichigi — 45.",
+            "kaa": "Eń úlkeni — 91, eń kishisi — 45."
+          },
+          "code_snippet": {
+            "ru": "print(max(45, 87, 62, 91, 70))\nprint(min(45, 87, 62, 91, 70))",
+            "uz": "print(max(45, 87, 62, 91, 70))\nprint(min(45, 87, 62, 91, 70))",
+            "kaa": "print(max(45, 87, 62, 91, 70))\nprint(min(45, 87, 62, 91, 70))"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["91\n45"]}
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет программа?",
+            "uz": "Dastur nimani chiqaradi?",
+            "kaa": "Programma neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "pow(2, 5) — это 2 в 5-й степени; divmod(20, 6) делит 20 на 6.",
+            "uz": "pow(2, 5) — 2 ning 5-darajasi; divmod(20, 6) 20 ni 6 ga bo'ladi.",
+            "kaa": "pow(2, 5) — 2 niń 5-dárejesi; divmod(20, 6) 20 nı 6 ǵa bóledi."
+          },
+          "explanation": {
+            "ru": "pow(2, 5) == 32, а divmod(20, 6) возвращает кортеж (3, 2).",
+            "uz": "pow(2, 5) == 32, divmod(20, 6) esa (3, 2) kortejini qaytaradi.",
+            "kaa": "pow(2, 5) == 32, al divmod(20, 6) (3, 2) kortejin qaytaradı."
+          },
+          "code_snippet": {
+            "ru": "print(pow(2, 5))\nprint(divmod(20, 6))",
+            "uz": "print(pow(2, 5))\nprint(divmod(20, 6))",
+            "kaa": "print(pow(2, 5))\nprint(divmod(20, 6))"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["32\n(3, 2)"]}
+        },
+        {
+          "number": 6,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "abs(-42) убирает минус, а abs(7) оставляет 7.",
+            "uz": "abs(-42) minusni olib tashlaydi, abs(7) esa 7 ni qoldiradi.",
+            "kaa": "abs(-42) minustı alıp taslaydı, abs(7) bolsa 7 ni qaldıradı."
+          },
+          "explanation": {
+            "ru": "42 + 7 = 49.",
+            "uz": "42 + 7 = 49.",
+            "kaa": "42 + 7 = 49."
+          },
+          "code_snippet": {
+            "ru": "print(abs(-42) + abs(7))",
+            "uz": "print(abs(-42) + abs(7))",
+            "kaa": "print(abs(-42) + abs(7))"
+          },
+          "options": {},
+          "correct_answer": {"accepted": ["49"]}
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните пропуск функцией, которая округлит 5.6789 до одного знака после запятой.",
+            "uz": "5.6789 sonini verguldan keyin bitta xonagacha yaxlitlaydigan funksiya bilan bo'shliqni to'ldiring.",
+            "kaa": "5.6789 sanın noqattan keyin bir belgige shekem dóńgelekleytuǵın funkciya menen bos orındı toltırıń."
+          },
+          "hint": {
+            "ru": "Используйте round.",
+            "uz": "round dan foydalaning.",
+            "kaa": "round tan paydalanıń."
+          },
+          "explanation": {
+            "ru": "round(5.6789, 1) вернёт 5.7.",
+            "uz": "round(5.6789, 1) 5.7 qaytaradi.",
+            "kaa": "round(5.6789, 1) 5.7 qaytaradı."
+          },
+          "code_snippet": {
+            "ru": "print(___(5.6789, 1))",
+            "uz": "print(___(5.6789, 1))",
+            "kaa": "print(___(5.6789, 1))"
+          },
+          "options": {"blanks_count": 1},
+          "correct_answer": {"blanks": ["round"]}
+        },
+        {
+          "number": 8,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните два пропуска, чтобы получить самое большое и самое маленькое значение среди 12, 30, 5.",
+            "uz": "12, 30, 5 sonlari orasida eng kattasi va eng kichigini olish uchun ikkita bo'shliqni to'ldiring.",
+            "kaa": "12, 30, 5 sanları ishinde eń úlkenin hám eń kishisin alıw ushın eki bos orındı toltırıń."
+          },
+          "hint": {
+            "ru": "Сначала max, затем min.",
+            "uz": "Avval max, keyin min.",
+            "kaa": "Dáslep max, keyin min."
+          },
+          "explanation": {
+            "ru": "max(12, 30, 5) == 30, а min(12, 30, 5) == 5.",
+            "uz": "max(12, 30, 5) == 30, min(12, 30, 5) == 5.",
+            "kaa": "max(12, 30, 5) == 30, min(12, 30, 5) == 5."
+          },
+          "code_snippet": {
+            "ru": "print(___(12, 30, 5), ___(12, 30, 5))",
+            "uz": "print(___(12, 30, 5), ___(12, 30, 5))",
+            "kaa": "print(___(12, 30, 5), ___(12, 30, 5))"
+          },
+          "options": {"blanks_count": 2},
+          "correct_answer": {"blanks": ["max", "min"]}
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "С помощью divmod(135, 60) разложите 135 минут в переменные chasy и minuty и выведите их через print(chasy, minuty).",
+            "uz": "divmod(135, 60) yordamida 135 daqiqani soat va daqiqa o'zgaruvchilariga ajrating hamda print(soat, daqiqa) orqali chiqaring.",
+            "kaa": "divmod(135, 60) járdeminde 135 minuttı saat hám minut ózgeriwshilerine ajıratıń hám print(saat, minut) arqalı shıǵarıń."
+          },
+          "hint": {
+            "ru": "Можно распаковать результат в две переменные сразу: chasy, minuty = divmod(135, 60).",
+            "uz": "Natijani birdaniga ikkita o'zgaruvchiga ochish mumkin: soat, daqiqa = divmod(135, 60).",
+            "kaa": "Nátiyjeni birden eki ózgeriwshige ashıw múmkin: saat, minut = divmod(135, 60)."
+          },
+          "explanation": {
+            "ru": "divmod(135, 60) вернула (2, 15) в одну строку кода.",
+            "uz": "divmod(135, 60) bir qatorda (2, 15) qaytardi.",
+            "kaa": "divmod(135, 60) bir qatarda (2, 15) qaytardı."
+          },
+          "options": {
+            "starter_code": {
+              "ru": "",
+              "uz": "",
+              "kaa": ""
+            }
+          },
+          "correct_answer": {
+            "expected_output": "2 15",
+            "by_lang": {
+              "ru": {
+                "expected_output": "2 15",
+                "test_code": "assert chasy == 2 and minuty == 15",
+                "required_patterns": ["divmod\\(\\s*135\\s*,\\s*60\\s*\\)"]
+              },
+              "uz": {
+                "expected_output": "2 15",
+                "test_code": "assert soat == 2 and daqiqa == 15",
+                "required_patterns": ["divmod\\(\\s*135\\s*,\\s*60\\s*\\)"]
+              },
+              "kaa": {
+                "expected_output": "2 15",
+                "test_code": "assert saat == 2 and minut == 15",
+                "required_patterns": ["divmod\\(\\s*135\\s*,\\s*60\\s*\\)"]
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Выведите в 4 строках результаты функций: 1) abs(-15), 2) round(3.14159, 2), 3) max(45, 87, 62, 91, 70), 4) pow(3, 4).",
+            "uz": "4 qatorda funksiyalar natijalarini chiqaring: 1) abs(-15), 2) round(3.14159, 2), 3) max(45, 87, 62, 91, 70), 4) pow(3, 4).",
+            "kaa": "4 qatarda funkciyalar nátiyjelerin shıǵarıń: 1) abs(-15), 2) round(3.14159, 2), 3) max(45, 87, 62, 91, 70), 4) pow(3, 4)."
+          },
+          "hint": {
+            "ru": "Используйте 4 вызова print(...) с соответствующими функциями.",
+            "uz": "Tegishli funksiyalar bilan 4 ta print(...) chaqiruvini yozing.",
+            "kaa": "Sáykes funkciyalar menen 4 print(...) shaqırıwın jazıń."
+          },
+          "explanation": {
+            "ru": "Вы применили сразу четыре встроенные числовые функции: abs, round, max и pow.",
+            "uz": "Siz bir yo'la to'rtta o'rnatilgan sonli funksiyani qo'lladingiz: abs, round, max va pow.",
+            "kaa": "Siz birden tórt ornatılǵan sanlı funkciyanı qollandıńız: abs, round, max hám pow."
+          },
+          "options": {
+            "starter_code": {
+              "ru": "",
+              "uz": "",
+              "kaa": ""
+            }
+          },
+          "correct_answer": {
+            "expected_output": "15\n3.14\n91\n81",
+            "required_patterns": ["abs\\(", "round\\(", "max\\(", "pow\\("]
+          }
+        }
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "number": 1,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Задание 1 (Калькулятор). Задайте две переменные: a = 23 и b = 6. Выведите результаты всех 7 арифметических операций в точном формате:\n23 + 6 = 29\n23 - 6 = 17\n23 * 6 = 138\n23 / 6 = 3.8333333333333335\n23 // 6 = 3\n23 % 6 = 5\n23 ** 6 = 148035889",
+        "uz": "1-vazifa (Kalkulyator). Ikkita o'zgaruvchi bering: a = 23 va b = 6. Barcha 7 ta arifmetik amal natijalarini aniq quyidagi formatda chiqaring:\n23 + 6 = 29\n23 - 6 = 17\n23 * 6 = 138\n23 / 6 = 3.8333333333333335\n23 // 6 = 3\n23 % 6 = 5\n23 ** 6 = 148035889",
+        "kaa": "1-tapsırma (Kalkulyator). Eki ózgeriwshi beriń: a = 23 hám b = 6. Barlıq 7 arifmetikalıq ámel nátiyjelerin dál tómendegi formatta shıǵarıń:\n23 + 6 = 29\n23 - 6 = 17\n23 * 6 = 138\n23 / 6 = 3.8333333333333335\n23 // 6 = 3\n23 % 6 = 5\n23 ** 6 = 148035889"
+      },
+      "hint": {
+        "ru": "Используйте print(a, \"+\", b, \"=\", a + b) и аналогично для остальных 6 операторов.",
+        "uz": "print(a, \"+\", b, \"=\", a + b) va qolgan 6 ta operator uchun ham shunday yozing.",
+        "kaa": "print(a, \"+\", b, \"=\", a + b) hám qalǵan 6 operator ushın da solay jazıń."
+      },
+      "explanation": {
+        "ru": "Отлично! Вы закрепили все 7 арифметических операторов Python.",
+        "uz": "Ajoyib! Siz Python'ning barcha 7 ta arifmetik operatorini mustahkamladingiz.",
+        "kaa": "Ájayıp! Siz Pythonnıń barlıq 7 arifmetikalıq operatorın bekkemledińiz."
+      },
+      "options": {
+        "starter_code": {
+          "ru": "a = 23\nb = 6\n",
+          "uz": "a = 23\nb = 6\n",
+          "kaa": "a = 23\nb = 6\n"
+        }
+      },
+      "correct_answer": {
+        "expected_output": "23 + 6 = 29\n23 - 6 = 17\n23 * 6 = 138\n23 / 6 = 3.8333333333333335\n23 // 6 = 3\n23 % 6 = 5\n23 ** 6 = 148035889",
+        "test_code": "assert a == 23 and b == 6",
+        "required_patterns": ["\\+", "-", "\\*", "/", "//", "%", "\\*\\*"]
+      }
+    },
+    {
+      "number": 2,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Задание 2 (Секунды). Дано vsego_sekund = 7385. Используя // и %, переведите их в часы (chasy), минуты (minuty) и секунды (sekundy) и выведите ровно так: 7385 секунд = 2 часов 3 минут 5 секунд.",
+        "uz": "2-vazifa (Soniyalar). jami_soniya = 7385 berilgan. // va % dan foydalanib, uni soat (soat), daqiqa (daqiqa) va soniyalarga (soniya) aylantiring hamda aynan shunday chiqaring: 7385 soniya = 2 soat 3 daqiqa 5 soniya.",
+        "kaa": "2-tapsırma (Sekundlar). jami_sekund = 7385 berilgen. // hám % ten paydalanıp, onı saat (saat), minut (minut) hám sekundlarǵa (sekund) awdarıń hám dál bılay shıǵarıń: 7385 sekund = 2 saat 3 minut 5 sekund."
+      },
+      "hint": {
+        "ru": "В 1 часе 3600 секунд: chasy = vsego_sekund // 3600, остаток (vsego_sekund % 3600) разделите на 60 для минут и секунд.",
+        "uz": "1 soatda 3600 soniya bor: soat = jami_soniya // 3600, qolgan qismni (jami_soniya % 3600) 60 ga bo'lib daqiqa va soniyani toping.",
+        "kaa": "1 saatta 3600 sekund bar: saat = jami_sekund // 3600, qalǵan bólimdi (jami_sekund % 3600) 60 qa bólip minut hám sekundtı tabıń."
+      },
+      "explanation": {
+        "ru": "7385 = 2 * 3600 + 3 * 60 + 5.",
+        "uz": "7385 = 2 * 3600 + 3 * 60 + 5.",
+        "kaa": "7385 = 2 * 3600 + 3 * 60 + 5."
+      },
+      "options": {
+        "starter_code": {
+          "ru": "vsego_sekund = 7385\nchasy = \nostatok = \nminuty = \nsekundy = \nprint(vsego_sekund, \"секунд =\", chasy, \"часов\", minuty, \"минут\", sekundy, \"секунд\")\n",
+          "uz": "jami_soniya = 7385\nsoat = \nqoldiq = \ndaqiqa = \nsoniya = \nprint(jami_soniya, \"soniya =\", soat, \"soat\", daqiqa, \"daqiqa\", soniya, \"soniya\")\n",
+          "kaa": "jami_sekund = 7385\nsaat = \nqaldiq = \nminut = \nsekund = \nprint(jami_sekund, \"sekund =\", saat, \"saat\", minut, \"minut\", sekund, \"sekund\")\n"
+        }
+      },
+      "correct_answer": {
+        "by_lang": {
+          "ru": {
+            "expected_output": "7385 секунд = 2 часов 3 минут 5 секунд",
+            "test_code": "assert chasy == 2 and minuty == 3 and sekundy == 5",
+            "required_patterns": ["//", "%"]
+          },
+          "uz": {
+            "expected_output": "7385 soniya = 2 soat 3 daqiqa 5 soniya",
+            "test_code": "assert soat == 2 and daqiqa == 3 and soniya == 5",
+            "required_patterns": ["//", "%"]
+          },
+          "kaa": {
+            "expected_output": "7385 sekund = 2 saat 3 minut 5 sekund",
+            "test_code": "assert saat == 2 and minut == 3 and sekund == 5",
+            "required_patterns": ["//", "%"]
+          }
+        }
+      }
+    },
+    {
+      "number": 3,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Задание 3 (Чётное или нечётное?). Задайте chislo = 347. Вычислите остаток от деления на 2 (ostatok_2 = chislo % 2) и последнюю цифру (poslednyaya = chislo % 10), затем выведите их в двух строках: число, остаток и последнюю цифру.",
+        "uz": "3-vazifa (Juft yoki toq?). son = 347 bering. 2 ga bo'lgandagi qoldiqni (qoldiq_2 = son % 2) va oxirgi raqamni (oxirgi = son % 10) hisoblang, so'ngra ikki qatorda chiqaring: qoldiq_2 va oxirgi.",
+        "kaa": "3-tapsırma (Jup yamasa taq?). san = 347 beriń. 2 ge bólgendegi qaldıqtı (qaldiq_2 = san % 2) hám aqırǵı cifrdı (aqirgi = san % 10) esaplań, keyin eki qatarda shıǵarıń: qaldiq_2 hám aqirgi."
+      },
+      "hint": {
+        "ru": "Используйте % 2 для проверки чётности (1 — нечётное) и % 10 для последней цифры.",
+        "uz": "Juftlikni tekshirish uchun % 2 (1 — toq) va oxirgi raqam uchun % 10 dan foydalaning.",
+        "kaa": "Juplıqtı tekseriw ushın % 2 (1 — taq) hám aqırǵı cifr ushın % 10 nan paydalanıń."
+      },
+      "explanation": {
+        "ru": "У 347 остаток от деления на 2 равен 1 (нечётное), а последняя цифра — 7.",
+        "uz": "347 sonini 2 ga bo'lganda qoldiq 1 (toq), oxirgi raqami esa 7.",
+        "kaa": "347 sanın 2 ge bólgende qaldıq 1 (taq), al aqırǵı cifrı 7."
+      },
+      "options": {
+        "starter_code": {
+          "ru": "chislo = 347\nostatok_2 = \nposlednyaya = \nprint(ostatok_2)\nprint(poslednyaya)\n",
+          "uz": "son = 347\nqoldiq_2 = \noxirgi = \nprint(qoldiq_2)\nprint(oxirgi)\n",
+          "kaa": "san = 347\nqaldiq_2 = \naqirgi = \nprint(qaldiq_2)\nprint(aqirgi)\n"
+        }
+      },
+      "correct_answer": {
+        "expected_output": "1\n7",
+        "by_lang": {
+          "ru": {
+            "expected_output": "1\n7",
+            "test_code": "assert chislo == 347 and ostatok_2 == 1 and poslednyaya == 7",
+            "required_patterns": ["%\\s*2", "%\\s*10"]
+          },
+          "uz": {
+            "expected_output": "1\n7",
+            "test_code": "assert son == 347 and qoldiq_2 == 1 and oxirgi == 7",
+            "required_patterns": ["%\\s*2", "%\\s*10"]
+          },
+          "kaa": {
+            "expected_output": "1\n7",
+            "test_code": "assert san == 347 and qaldiq_2 == 1 and aqirgi == 7",
+            "required_patterns": ["%\\s*2", "%\\s*10"]
+          }
+        }
+      }
+    },
+    {
+      "number": 4,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Задание 4 (Калькулятор такси). Подача машины posadka = 5000, тариф tarif = 2000 сум/км, расстояние put = 12 км. Рассчитайте общую сумму itog = posadka + tarif * put и выведите строку: Стоимость поездки: 29000",
+        "uz": "4-vazifa (Taksi kalkulyatori). Boshlang'ich narx boshlangich = 5000, har bir km tarif = 2000 so'm/km, masofa masofa = 12 km. Umumiy summani jami = boshlangich + tarif * masofa ko'rinishida hisoblang va chiqaring: Safar narxi: 29000",
+        "kaa": "4-tapsırma (Taksi kalkulyatorı). Baslanǵısh baha baslangish = 5000, hár km tarif = 2000 swm/km, aralıq araliq = 12 km. Ulıwma summanı jami = baslangish + tarif * araliq túrinde esaplań hám shıǵarıń: Jol haqı: 29000"
+      },
+      "hint": {
+        "ru": "Сначала умножается tarif * put, затем прибавляется posadka.",
+        "uz": "Avval tarif * masofa ko'paytiriladi, keyin boshlangich qo'shiladi.",
+        "kaa": "Dáslep tarif * araliq kóbeytiledi, keyin baslangish qosıladı."
+      },
+      "explanation": {
+        "ru": "Приоритет умножения автоматически даёт правильный результат 29000.",
+        "uz": "Ko'paytirish ustuvorligi avtomatik ravishda to'g'ri 29000 natijasini beradi.",
+        "kaa": "Kóbeytiw ústinligi avtomatik túrde durıs 29000 nátiyjesin beredi."
+      },
+      "options": {
+        "starter_code": {
+          "ru": "posadka = 5000\ntarif = 2000\nput = 12\n",
+          "uz": "boshlangich = 5000\ntarif = 2000\nmasofa = 12\n",
+          "kaa": "baslangish = 5000\ntarif = 2000\naraliq = 12\n"
+        }
+      },
+      "correct_answer": {
+        "by_lang": {
+          "ru": {
+            "expected_output": "Стоимость поездки: 29000",
+            "test_code": "assert itog == 29000",
+            "required_patterns": ["posadka\\s*\\+\\s*tarif\\s*\\*\\s*put"]
+          },
+          "uz": {
+            "expected_output": "Safar narxi: 29000",
+            "test_code": "assert jami == 29000",
+            "required_patterns": ["boshlangich\\s*\\+\\s*tarif\\s*\\*\\s*masofa"]
+          },
+          "kaa": {
+            "expected_output": "Jol haqı: 29000",
+            "test_code": "assert jami == 29000",
+            "required_patterns": ["baslangish\\s*\\+\\s*tarif\\s*\\*\\s*araliq"]
+          }
+        }
+      }
+    },
+    {
+      "number": 5,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Задание 5 (Кошелёк и числовые функции). Начните с balans = 100_000, прибавьте 50_000 (+=) и вычтите 30_000 (-=). Затем выведите в 4 строках: 1) итоговый balans, 2) abs(-15), 3) max(45, 87, 62, 91, 70), 4) round(3.14159, 2).",
+        "uz": "5-vazifa (Hamyon va sonli funksiyalar). balans = 100_000 dan boshlang, 50_000 qo'shing (+=) va 30_000 ayiring (-=). So'ngra 4 qatorda chiqaring: 1) yakuniy balans, 2) abs(-15), 3) max(45, 87, 62, 91, 70), 4) round(3.14159, 2).",
+        "kaa": "5-tapsırma (Qalta hám sanlı funkciyalar). balans = 100_000 nan baslań, 50_000 qosıń (+=) hám 30_000 alıń (-=). Keyin 4 qatarda shıǵarıń: 1) aqırǵı balans, 2) abs(-15), 3) max(45, 87, 62, 91, 70), 4) round(3.14159, 2)."
+      },
+      "hint": {
+        "ru": "Используйте += и -= для balans, а затем 4 вызова print(...).",
+        "uz": "balans uchun += va -=, keyin 4 ta print(...) chaqiruvidan foydalaning.",
+        "kaa": "balans ushın += hám -=, keyin 4 print(...) shaqırıwınan paydalanıń."
+      },
+      "explanation": {
+        "ru": "Браво! Вы объединили работу с краткой арифметикой и встроенными числовыми функциями и завершили тему №2!",
+        "uz": "Barakalla! Siz qisqartirilgan arifmetika va o'rnatilgan sonli funksiyalarni birlashtirdingiz va 2-mavzuni yakunladingiz!",
+        "kaa": "Bárekella! Siz qısqartılǵan arifmetika hám ornatılǵan sanlı funkciyalardı birlestirdińiz hám 2-temani juwmaqladıńız!"
+      },
+      "options": {
+        "starter_code": {
+          "ru": "balans = 100_000\n",
+          "uz": "balans = 100_000\n",
+          "kaa": "balans = 100_000\n"
+        }
+      },
+      "correct_answer": {
+        "expected_output": "120000\n15\n91\n3.14",
+        "test_code": "assert balans == 120000",
+        "required_patterns": ["\\+=", "-=", "abs\\(", "max\\(", "round\\("]
+      }
+    }
+  ]
+}

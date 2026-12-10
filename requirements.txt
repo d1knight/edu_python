@@ -1,0 +1,9 @@
+Django>=5.2.8,<6.0
+django-jazzmin>=3.0.3
+Pillow>=11.0
+markdown>=3.7
+python-dotenv>=1.0.0
+whitenoise>=6.8.0
+gunicorn>=23.0.0
+# For PostgreSQL production deployment:
+# psycopg[binary]>=3.2

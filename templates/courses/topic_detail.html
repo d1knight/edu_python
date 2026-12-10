@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% load course_tags %}
+
+{% block title %}{% topic_display_title topic lang %}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs">
+  <a href="{% url 'courses:dashboard' %}">{{ t.breadcrumbs_home }}</a>
+  <span>/</span>
+  <span>{% topic_display_title topic lang %}</span>
+</nav>
+
+<div class="card page-header" style="margin-bottom:1.5rem;">
+  <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:0.75rem;">
+    <div>
+      <span class="topic-num-pill">{% topic_number_label topic lang %}</span>
+      <h1 class="page-title" style="margin-top:0.5rem;">{% topic_display_title topic lang %}</h1>
+      <p class="page-subtitle">{% loc topic 'description' lang %}</p>
+    </div>
+    {% if topic_progress.is_completed %}
+      <span class="status-badge status-completed">✓ {{ t.status_completed }}</span>
+    {% endif %}
+  </div>
+
+  <div style="display:flex; justify-content:space-between; font-size:0.88rem; margin-bottom:0.35rem;">
+    <strong>{{ t.topic_progress_label }}</strong>
+    <span>{{ topic_progress.completed_units }} / {{ topic_progress.total_units }} ({{ topic_progress.percent }}%)</span>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" style="width: {{ topic_progress.percent }}%;"></div>
+  </div>
+  {% include 'courses/partials/topic_roadmap.html' %}
+</div>
+
+<h2 style="margin:0 0 1rem; font-size:1.25rem;">{{ t.topic_stages_heading }}</h2>
+
+<div class="stages-list" style="margin-bottom:1.5rem;">
+  {% for item in stages_data %}
+    <div class="card stage-row">
+      <div class="stage-row-main">
+        <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap; margin-bottom:0.35rem;">
+          <strong style="font-size:1.06rem;">{% stage_display_title item.stage lang %}</strong>
+          {% if item.access.status == 'completed' %}
+            <span class="status-badge status-completed">✓ {{ t.status_completed }}</span>
+          {% elif item.access.can_access %}
+            <span class="status-badge status-available">{{ t.status_available }}</span>
+          {% else %}
+            <span class="status-badge status-locked">🔒 {{ t.status_locked }}</span>
+          {% endif %}
+        </div>
+        <div style="font-size:0.86rem; color:var(--text-muted); margin-bottom:0.45rem;">
+          {{ item.progress.completed }} / {{ item.progress.total }} {{ t.tasks_unit }} ({{ item.progress.percent }}%)
+        </div>
+        <div class="progress-track sm" style="max-width:340px;">
+          <div class="progress-fill" style="width: {{ item.progress.percent }}%;"></div>
+        </div>
+      </div>
+
+      <div>
+        {% if item.access.can_access %}
+          <a href="{% url 'courses:stage_detail' topic.number item.stage.number %}" class="btn {% if item.access.status == 'completed' %}btn-outline{% else %}btn-primary{% endif %}">
+            {% if item.access.status == 'completed' %}{{ t.review_stage_btn }}{% else %}{{ t.open_stage_btn }}{% endif %}
+          </a>
+        {% else %}
+          <a href="{% url 'courses:stage_detail' topic.number item.stage.number %}" class="btn btn-outline btn-disabled">
+            🔒 {{ t.locked_btn }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<h2 id="homework-section" style="margin:0 0 1rem; font-size:1.25rem;">{{ t.homework_heading }}</h2>
+
+<div class="card stage-row" style="border: 2px solid {% if hw_access.can_access %}#4f46e5{% else %}#cbd5e1{% endif %}; background: {% if hw_access.can_access %}#f8faff{% else %}var(--surface){% endif %};">
+  <div class="stage-row-main">
+    <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap; margin-bottom:0.35rem;">
+      <strong style="font-size:1.08rem;">📝 {{ t.homework_heading }}</strong>
+      {% if hw_access.status == 'completed' %}
+        <span class="status-badge status-completed">✓ {{ t.status_completed }}</span>
+      {% elif hw_access.can_access %}
+        <span class="status-badge status-available">{{ t.status_available }}</span>
+      {% else %}
+        <span class="status-badge status-locked">🔒 {{ t.status_locked }}</span>
+      {% endif %}
+    </div>
+    {% if not hw_access.can_access %}
+      <div style="font-size:0.86rem; color:var(--text-muted); margin-bottom:0.4rem;">
+        {{ t.homework_unlock_hint }}
+      </div>
+    {% endif %}
+    <div style="font-size:0.86rem; color:var(--text-muted); margin-bottom:0.45rem;">
+      {{ hw_progress.completed }} / {{ hw_progress.total }} {{ t.tasks_unit }} ({{ hw_progress.percent }}%)
+    </div>
+    <div class="progress-track sm" style="max-width:340px;">
+      <div class="progress-fill" style="width: {{ hw_progress.percent }}%;"></div>
+    </div>
+  </div>
+
+  <div>
+    {% if hw_access.can_access %}
+      <a href="{% url 'courses:homework_detail' topic.number %}" class="btn {% if hw_access.status == 'completed' %}btn-outline{% else %}btn-primary{% endif %}">
+        {% if hw_access.status == 'completed' %}{{ t.review_homework_btn }}{% else %}{{ t.open_homework_btn }}{% endif %}
+      </a>
+    {% else %}
+      <a href="{% url 'courses:homework_detail' topic.number %}" class="btn btn-outline btn-disabled">
+        🔒 {{ t.locked_btn }}
+      </a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,119 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ t.site_name }}{% endblock %} — {{ t.site_name }}</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-light.min.css">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="{% url 'courses:dashboard' %}" class="brand">
+          <span class="brand-mark">Py</span>
+          <span>{{ t.site_name }}</span>
+        </a>
+
+        <div class="header-controls">
+          <form method="post" action="{% url 'set_language' %}" class="lang-switcher">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            {% for opt in language_options %}
+              <button
+                type="submit"
+                name="lang"
+                value="{{ opt.code }}"
+                class="lang-btn {% if lang == opt.code %}active{% endif %}"
+                title="{{ opt.label }}"
+              >{{ opt.short }}</button>
+            {% endfor %}
+          </form>
+
+          <nav class="nav-links">
+            {% if user.is_authenticated %}
+              <a href="{% url 'courses:dashboard' %}" class="nav-link">{{ t.nav_course }}</a>
+              {% if user.is_staff %}
+                <a href="{% url 'admin:index' %}" class="nav-link">{{ t.nav_admin }}</a>
+              {% endif %}
+              <a href="{% url 'accounts:profile' %}" class="user-pill">
+                {% if user.avatar %}
+                  <img src="{{ user.avatar.url }}" alt="{{ user.get_full_name }}" class="avatar-circle">
+                {% else %}
+                  <span class="avatar-circle" style="background: {{ user.get_avatar_color }};">{{ user.get_initials }}</span>
+                {% endif %}
+                <span>{{ user.first_name }}</span>
+              </a>
+              <form method="post" action="{% url 'accounts:logout' %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline" style="padding:0.4rem 0.75rem; font-size:0.85rem;">{{ t.nav_logout }}</button>
+              </form>
+            {% else %}
+              <a href="{% url 'accounts:login' %}" class="nav-link">{{ t.nav_login }}</a>
+              <a href="{% url 'accounts:register' %}" class="btn btn-primary" style="padding:0.45rem 0.9rem; font-size:0.88rem;">{{ t.nav_register }}</a>
+            {% endif %}
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    {% if user.is_authenticated and global_course_progress %}
+      <div class="global-progress-bar-wrap">
+        <div class="container">
+          <div class="global-progress-row">
+            <div>
+              <strong>{{ t.course_progress_label }}:</strong>
+              <span id="global-course-progress-text" data-unit-label="{{ t.topics_completed_short }}">
+                {{ global_course_progress.completed_topics }} / {{ global_course_progress.total_topics }} {{ t.topics_completed_short }} ({{ global_course_progress.percent }}%)
+              </span>
+            </div>
+            <div class="global-track-box">
+              <div class="progress-track sm">
+                <div
+                  id="global-course-progress-fill"
+                  class="progress-fill"
+                  style="width: {{ global_course_progress.percent }}%;"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  {% include 'courses/partials/celebration_modal.html' %}
+
+  <script>
+    window.APP_I18N = {
+      copied: "{{ t.copied_code|escapejs }}",
+      showHint: "{{ t.show_hint|escapejs }}",
+      hideHint: "{{ t.hide_hint|escapejs }}",
+      checking: "{{ t.checking_btn|escapejs }}",
+      pyodideRunning: "{{ t.pyodide_running|escapejs }}",
+      pyodideNoOutput: "{{ t.pyodide_no_output|escapejs }}",
+      tasksUnit: "{{ t.tasks_unit|escapejs }}"
+    };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+  <script src="{% static 'js/pyodide-runner.js' %}?v=3"></script>
+  <script src="{% static 'js/celebration.js' %}"></script>
+  <script src="{% static 'js/app.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
