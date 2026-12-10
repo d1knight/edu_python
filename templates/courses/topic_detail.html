@@ -39,6 +39,7 @@
     <div class="card stage-row">
       <div class="stage-row-main">
         <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap; margin-bottom:0.35rem;">
+          <span class="stage-dot {% if item.access.status == 'completed' %}is-completed{% elif item.access.can_access %}is-active{% else %}is-locked{% endif %}"></span>
           <strong style="font-size:1.06rem;">{% stage_display_title item.stage lang %}</strong>
           {% if item.access.status == 'completed' %}
             <span class="status-badge status-completed">✓ {{ t.status_completed }}</span>
@@ -73,7 +74,7 @@
 
 <h2 id="homework-section" style="margin:0 0 1rem; font-size:1.25rem;">{{ t.homework_heading }}</h2>
 
-<div class="card stage-row" style="border: 2px solid {% if hw_access.can_access %}#4f46e5{% else %}#cbd5e1{% endif %}; background: {% if hw_access.can_access %}#f8faff{% else %}var(--surface){% endif %};">
+<div class="card stage-row homework-card {% if hw_access.can_access %}is-unlocked{% else %}is-locked{% endif %}">
   <div class="stage-row-main">
     <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap; margin-bottom:0.35rem;">
       <strong style="font-size:1.08rem;">📝 {{ t.homework_heading }}</strong>

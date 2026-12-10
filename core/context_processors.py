@@ -4,12 +4,14 @@ from core.i18n import DEFAULT_LANGUAGE, LANGUAGE_OPTIONS, get_translations
 
 
 def i18n_context(request):
-    """Provide `lang`, `t`, `language_options`, and `global_course_progress`."""
+    """Provide `lang`, `t`, `language_options`, `current_language_option`, and `global_course_progress`."""
     lang = getattr(request, 'lang', DEFAULT_LANGUAGE)
+    current_opt = next((opt for opt in LANGUAGE_OPTIONS if opt['code'] == lang), LANGUAGE_OPTIONS[-1])
     context = {
         'lang': lang,
         't': get_translations(lang),
         'language_options': LANGUAGE_OPTIONS,
+        'current_language_option': current_opt,
         'global_course_progress': None,
     }
     user = getattr(request, 'user', None)

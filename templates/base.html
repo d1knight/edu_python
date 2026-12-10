@@ -5,8 +5,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ t.site_name }}{% endblock %} — {{ t.site_name }}</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-light.min.css">
-  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <link rel="icon" type="image/png" href="{% static 'img/python-logo.png' %}?v=2">
+  <link rel="shortcut icon" type="image/png" href="{% static 'img/python-logo.png' %}?v=2">
+  <link rel="apple-touch-icon" href="{% static 'img/python-logo.png' %}?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('pybasic_theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch (_e) {}
+    })();
+  </script>
+  <link id="hljs-theme-link" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-light.min.css">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v=4">
   {% block extra_head %}{% endblock %}
 </head>
 <body>
@@ -14,48 +29,100 @@
     <div class="container">
       <div class="header-inner">
         <a href="{% url 'courses:dashboard' %}" class="brand">
-          <span class="brand-mark">Py</span>
-          <span>{{ t.site_name }}</span>
+          <img src="{% static 'img/python-logo.png' %}?v=2" alt="{{ t.site_name }}" class="brand-logo-img">
+          <span class="brand-text">{{ t.site_name }}</span>
         </a>
 
-        <div class="header-controls">
-          <form method="post" action="{% url 'set_language' %}" class="lang-switcher">
-            {% csrf_token %}
-            <input type="hidden" name="next" value="{{ request.get_full_path }}">
-            {% for opt in language_options %}
-              <button
-                type="submit"
-                name="lang"
-                value="{{ opt.code }}"
-                class="lang-btn {% if lang == opt.code %}active{% endif %}"
-                title="{{ opt.label }}"
-              >{{ opt.short }}</button>
-            {% endfor %}
-          </form>
-
-          <nav class="nav-links">
-            {% if user.is_authenticated %}
-              <a href="{% url 'courses:dashboard' %}" class="nav-link">{{ t.nav_course }}</a>
-              {% if user.is_staff %}
-                <a href="{% url 'admin:index' %}" class="nav-link">{{ t.nav_admin }}</a>
-              {% endif %}
-              <a href="{% url 'accounts:profile' %}" class="user-pill">
-                {% if user.avatar %}
-                  <img src="{{ user.avatar.url }}" alt="{{ user.get_full_name }}" class="avatar-circle">
-                {% else %}
-                  <span class="avatar-circle" style="background: {{ user.get_avatar_color }};">{{ user.get_initials }}</span>
-                {% endif %}
-                <span>{{ user.first_name }}</span>
-              </a>
-              <form method="post" action="{% url 'accounts:logout' %}" style="display:inline;">
-                {% csrf_token %}
-                <button type="submit" class="btn btn-outline" style="padding:0.4rem 0.75rem; font-size:0.85rem;">{{ t.nav_logout }}</button>
-              </form>
-            {% else %}
-              <a href="{% url 'accounts:login' %}" class="nav-link">{{ t.nav_login }}</a>
-              <a href="{% url 'accounts:register' %}" class="btn btn-primary" style="padding:0.45rem 0.9rem; font-size:0.88rem;">{{ t.nav_register }}</a>
+        {% if user.is_authenticated %}
+          <nav class="nav-pill-bar" aria-label="{{ t.nav_course }}">
+            <a href="{% url 'courses:dashboard' %}" class="nav-pill-link {% if request.resolver_match.url_name == 'dashboard' %}is-active{% endif %}">{{ t.nav_course }}</a>
+            {% if user.is_staff %}
+              <a href="{% url 'admin:index' %}" class="nav-pill-link">{{ t.nav_admin }}</a>
             {% endif %}
           </nav>
+        {% endif %}
+
+        <div class="header-controls">
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            class="theme-toggle-btn"
+            aria-label="Toggle dark mode"
+            title="Dark / Light"
+          >
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </button>
+
+          <div class="lang-dropdown" data-lang-dropdown>
+            <button
+              type="button"
+              class="lang-dropdown-trigger"
+              data-lang-trigger
+              aria-expanded="false"
+              aria-haspopup="true"
+              title="{{ current_language_option.label }}"
+            >
+              <img
+                src="{% static 'img/flags/'|add:current_language_option.code|add:'.svg' %}"
+                alt="{{ current_language_option.short }}"
+                class="flag-icon"
+              >
+              <span class="lang-trigger-code">{{ current_language_option.short }}</span>
+              <svg class="lang-chevron" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 8l4 4 4-4"/>
+              </svg>
+            </button>
+
+            <div class="lang-dropdown-menu" role="menu">
+              <form method="post" action="{% url 'set_language' %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                {% for opt in language_options %}
+                  <button
+                    type="submit"
+                    name="lang"
+                    value="{{ opt.code }}"
+                    class="lang-dropdown-item {% if lang == opt.code %}active{% endif %}"
+                    role="menuitem"
+                  >
+                    <img
+                      src="{% static 'img/flags/'|add:opt.code|add:'.svg' %}"
+                      alt="{{ opt.short }}"
+                      class="flag-icon"
+                    >
+                    <span class="lang-item-label">{{ opt.label }}</span>
+                    <span class="lang-item-code">{{ opt.short }}</span>
+                  </button>
+                {% endfor %}
+              </form>
+            </div>
+          </div>
+
+          {% if user.is_authenticated %}
+            <a href="{% url 'accounts:profile' %}" class="user-pill">
+              {% if user.avatar %}
+                <img src="{{ user.avatar.url }}" alt="{{ user.get_full_name }}" class="avatar-circle">
+              {% else %}
+                <span class="avatar-circle" style="background: {{ user.get_avatar_color }};">{{ user.get_initials }}</span>
+              {% endif %}
+              <span>{{ user.first_name }}</span>
+            </a>
+            <form method="post" action="{% url 'accounts:logout' %}" style="display:inline;">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-outline btn-header-logout">{{ t.nav_logout }}</button>
+            </form>
+          {% else %}
+            <div class="nav-pill-bar">
+              <a href="{% url 'accounts:login' %}" class="nav-pill-link {% if request.resolver_match.url_name == 'login' %}is-active{% endif %}">{{ t.nav_login }}</a>
+            </div>
+            <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-header-register">{{ t.nav_register }}</a>
+          {% endif %}
         </div>
       </div>
     </div>
@@ -113,7 +180,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
   <script src="{% static 'js/pyodide-runner.js' %}?v=3"></script>
   <script src="{% static 'js/celebration.js' %}"></script>
-  <script src="{% static 'js/app.js' %}"></script>
+  <script src="{% static 'js/app.js' %}?v=4"></script>
   {% block extra_js %}{% endblock %}
 </body>
 </html>

@@ -675,3 +675,30 @@ class CoursePlatformTests(TestCase):
         resp_kaa = self.client.get(stage3_url)
         self.assertEqual(resp_kaa.status_code, 200)
         self.assertContains(resp_kaa, 'jasirin = nomer[:6] + &quot;*****&quot; + nomer[-2:]')
+
+    def test_python_favicon_ustudy_header_and_qr_uz_ru_flags(self):
+        dashboard_url = reverse('courses:dashboard')
+        resp = self.client.get(dashboard_url)
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, 'img/python-logo.png')
+        self.assertContains(resp, 'theme-toggle-btn')
+        self.assertContains(resp, 'lang-dropdown')
+        self.assertContains(resp, 'img/flags/kaa.svg')
+        self.assertContains(resp, 'img/flags/uz.svg')
+        self.assertContains(resp, 'img/flags/ru.svg')
+        self.assertContains(resp, 'QR')
+        self.assertContains(resp, 'UZ')
+        self.assertContains(resp, 'RU')
+
+        set_lang_url = reverse('set_language')
+        self.client.post(set_lang_url, {'lang': 'kaa', 'next': dashboard_url})
+        resp_qr = self.client.get(dashboard_url)
+        self.assertContains(resp_qr, '<span class="lang-trigger-code">QR</span>', html=True)
+
+        self.client.post(set_lang_url, {'lang': 'uz', 'next': dashboard_url})
+        resp_uz = self.client.get(dashboard_url)
+        self.assertContains(resp_uz, '<span class="lang-trigger-code">UZ</span>', html=True)
+
+        self.client.post(set_lang_url, {'lang': 'ru', 'next': dashboard_url})
+        resp_ru = self.client.get(dashboard_url)
+        self.assertContains(resp_ru, '<span class="lang-trigger-code">RU</span>', html=True)

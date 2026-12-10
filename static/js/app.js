@@ -280,7 +280,65 @@
     });
   }
 
+  function syncHighlightTheme(isDark) {
+    const link = document.getElementById('hljs-theme-link');
+    if (!link) return;
+    link.href = isDark
+      ? 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css'
+      : 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-light.min.css';
+  }
+
+  function initThemeToggle() {
+    const isInitiallyDark = document.documentElement.dataset.theme === 'dark';
+    syncHighlightTheme(isInitiallyDark);
+    const btn = document.getElementById('theme-toggle-btn');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const nextDark = document.documentElement.dataset.theme !== 'dark';
+      if (nextDark) {
+        document.documentElement.dataset.theme = 'dark';
+      } else {
+        delete document.documentElement.dataset.theme;
+      }
+      try {
+        localStorage.setItem('pybasic_theme', nextDark ? 'dark' : 'light');
+      } catch (_e) {}
+      syncHighlightTheme(nextDark);
+    });
+  }
+
+  function initLangDropdown() {
+    const dropdown = document.querySelector('[data-lang-dropdown]');
+    if (!dropdown) return;
+    const trigger = dropdown.querySelector('[data-lang-trigger]');
+    if (!trigger) return;
+
+    function setOpen(open) {
+      dropdown.classList.toggle('is-open', open);
+      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    trigger.addEventListener('click', (event) => {
+      event.stopPropagation();
+      setOpen(!dropdown.classList.contains('is-open'));
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!dropdown.contains(event.target)) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    initThemeToggle();
+    initLangDropdown();
     initHighlightAndCopy();
     initHintToggles();
     initTaskRunAndSubmit();

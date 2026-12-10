@@ -8,8 +8,8 @@ SUPPORTED_LANGUAGES = ('kaa', 'uz', 'ru')
 DEFAULT_LANGUAGE = 'ru'
 
 LANGUAGE_OPTIONS = [
-    {'code': 'kaa', 'short': 'KAA', 'label': 'Qaraqalpaqsha'},
-    {'code': 'uz', 'short': 'UZ', 'label': "O'zbekcha"},
+    {'code': 'kaa', 'short': 'QR', 'label': 'Qaraqalpaqsha'},
+    {'code': 'uz', 'short': 'UZ', 'label': "O‘zbek"},
     {'code': 'ru', 'short': 'RU', 'label': 'Русский'},
 ]
 
