@@ -376,6 +376,10 @@ def submit_stage_task_view(request, task_id: int):
         progress_obj.is_completed = True
         if progress_obj.completed_at is None:
             progress_obj.completed_at = timezone.now()
+    else:
+        progress_obj.wrong_attempts += 1
+        progress_obj.last_error = str(evaluation.get('message') or '')[:500]
+        progress_obj.last_error_at = timezone.now()
     progress_obj.save()
 
     snap_after = get_user_snapshot(request.user)
@@ -448,6 +452,10 @@ def submit_homework_task_view(request, task_id: int):
         progress_obj.is_completed = True
         if progress_obj.completed_at is None:
             progress_obj.completed_at = timezone.now()
+    else:
+        progress_obj.wrong_attempts += 1
+        progress_obj.last_error = str(evaluation.get('message') or '')[:500]
+        progress_obj.last_error_at = timezone.now()
     progress_obj.save()
 
     snap_after = get_user_snapshot(request.user)

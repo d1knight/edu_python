@@ -248,6 +248,9 @@ class UserStageTaskProgress(models.Model):
     is_completed = models.BooleanField('Выполнено', default=False)
     submitted_answer = models.JSONField('Последний ответ', default=dict, blank=True)
     attempts = models.PositiveIntegerField('Попытки', default=0)
+    wrong_attempts = models.PositiveIntegerField('Ошибки', default=0)
+    last_error = models.TextField('Последняя ошибка', blank=True, default='')
+    last_error_at = models.DateTimeField('Дата последней ошибки', null=True, blank=True)
     completed_at = models.DateTimeField('Дата выполнения', null=True, blank=True)
     updated_at = models.DateTimeField('Обновлено', auto_now=True)
 
@@ -279,6 +282,9 @@ class UserHomeworkTaskProgress(models.Model):
     is_completed = models.BooleanField('Выполнено', default=False)
     submitted_answer = models.JSONField('Последний ответ', default=dict, blank=True)
     attempts = models.PositiveIntegerField('Попытки', default=0)
+    wrong_attempts = models.PositiveIntegerField('Ошибки', default=0)
+    last_error = models.TextField('Последняя ошибка', blank=True, default='')
+    last_error_at = models.DateTimeField('Дата последней ошибки', null=True, blank=True)
     completed_at = models.DateTimeField('Дата выполнения', null=True, blank=True)
     updated_at = models.DateTimeField('Обновлено', auto_now=True)
 

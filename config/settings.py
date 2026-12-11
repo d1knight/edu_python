@@ -171,10 +171,20 @@ JAZZMIN_SETTINGS = {
     'user_avatar': 'avatar',
     'topmenu_links': [
         {'name': 'Открыть сайт', 'url': 'courses:dashboard', 'new_window': False},
+        {'name': 'Мониторинг', 'url': 'admin_monitoring'},
         {'name': 'Заявки на доступ', 'url': 'admin:accounts_accessrequest_changelist'},
         {'name': 'Темы курса', 'url': 'admin:courses_topic_changelist'},
         {'name': 'Студенты', 'url': 'admin:accounts_user_changelist'},
     ],
+    'custom_links': {
+        'courses': [
+            {
+                'name': 'Мониторинг и аналитика',
+                'url': 'admin_monitoring',
+                'icon': 'fas fa-chart-bar',
+            },
+        ],
+    },
     'show_sidebar': True,
     'navigation_expanded': True,
     'hide_apps': [],

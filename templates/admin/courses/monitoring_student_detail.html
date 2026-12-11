@@ -1,0 +1,196 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}{{ title }} | {{ site_title }}{% endblock %}
+
+{% block content_title %}
+  <i class="fas fa-user-chart mr-2 text-indigo"></i>{{ full_name }} — детальный мониторинг
+{% endblock %}
+
+{% block breadcrumbs %}
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'admin:index' %}">Начало</a></li>
+    <li class="breadcrumb-item"><a href="{% url 'admin_monitoring' %}">Мониторинг</a></li>
+    <li class="breadcrumb-item active">{{ full_name }}</li>
+  </ol>
+{% endblock %}
+
+{% block content %}
+<div class="mon-wrap">
+  <div class="card">
+    <div class="card-body mon-student-banner">
+      <div class="mon-student-cell">
+        <span class="mon-avatar is-lg" style="background: {{ avatar_color }};">{{ initials }}</span>
+        <div>
+          <h4 class="mb-1 font-weight-bold">{{ full_name }}</h4>
+          <div class="text-muted">
+            Телефон: <strong>{{ student.phone }}</strong> ·
+            Доступ: <strong>{{ access_label }}</strong> ·
+            Текущий этап: <strong>{{ current_location }}</strong>
+          </div>
+        </div>
+      </div>
+      <div class="mon-filter-actions">
+        <a href="{% url 'admin_monitoring' %}" class="btn btn-outline-secondary btn-sm">
+          <i class="fas fa-arrow-left mr-1"></i>К общему мониторингу
+        </a>
+        <a href="{% url 'admin:accounts_user_change' student.id %}" class="btn btn-primary btn-sm">
+          <i class="fas fa-user-cog mr-1"></i>Настроить профиль и доступ
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mon-kpi-grid">
+    <div class="mon-kpi-card">
+      <div class="mon-kpi-head">
+        <span class="mon-kpi-label">Прогресс по заданиям</span>
+        <span class="mon-kpi-icon is-indigo"><i class="fas fa-tasks"></i></span>
+      </div>
+      <div class="mon-kpi-value">{{ task_progress_percent }}%</div>
+      <div class="mon-kpi-sub">{{ completed_tasks }} из {{ total_tasks }} заданий</div>
+    </div>
+
+    <div class="mon-kpi-card">
+      <div class="mon-kpi-head">
+        <span class="mon-kpi-label">Пройдено тем</span>
+        <span class="mon-kpi-icon is-sky"><i class="fas fa-book"></i></span>
+      </div>
+      <div class="mon-kpi-value">{{ completed_topics }} / {{ total_topics }}</div>
+      <div class="mon-kpi-sub">
+        {% if last_activity %}Активность: {{ last_activity|date:"d.m.Y H:i" }}{% else %}Активности пока нет{% endif %}
+      </div>
+    </div>
+
+    <div class="mon-kpi-card">
+      <div class="mon-kpi-head">
+        <span class="mon-kpi-label">Ошибок допущено</span>
+        <span class="mon-kpi-icon is-rose"><i class="fas fa-times-circle"></i></span>
+      </div>
+      <div class="mon-kpi-value">{{ total_wrong }}</div>
+      <div class="mon-kpi-sub">Попыток: {{ total_attempts }} · Не дорешено: <strong>{{ stuck_count }}</strong></div>
+    </div>
+
+    <div class="mon-kpi-card">
+      <div class="mon-kpi-head">
+        <span class="mon-kpi-label">Точность</span>
+        <span class="mon-kpi-icon is-emerald"><i class="fas fa-bullseye"></i></span>
+      </div>
+      <div class="mon-kpi-value">{% if accuracy is not None %}{{ accuracy }}%{% else %}—{% endif %}</div>
+      <div class="mon-kpi-sub">Успешность по всем отправкам</div>
+    </div>
+  </div>
+
+  <!-- Per-topic breakdown -->
+  <div class="card">
+    <div class="card-header mon-card-header">
+      <h3 class="card-title mb-0"><i class="fas fa-list-ol mr-2 text-indigo"></i>Прогресс и ошибки по темам</h3>
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover mon-table mb-0">
+          <thead>
+            <tr>
+              <th>Тема</th>
+              <th>Доступ</th>
+              <th>Этапы</th>
+              <th>ДЗ</th>
+              <th style="min-width: 160px;">Задания</th>
+              <th>Ошибки</th>
+              <th>Доля ошибок</th>
+              <th>Статус</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in topics_breakdown %}
+            <tr>
+              <td class="font-weight-bold text-dark">Тема №{{ row.topic.number }}: {{ row.topic.title_ru }}</td>
+              <td>
+                {% if row.has_access %}
+                  <span class="badge badge-success">Открыта</span>
+                {% else %}
+                  <span class="badge badge-secondary">Закрыта</span>
+                {% endif %}
+              </td>
+              <td>{{ row.completed_stages }} / {{ row.total_stages }}</td>
+              <td>{{ row.homework_completed }} / {{ row.homework_total }}</td>
+              <td>
+                <div class="mon-bar-wrap">
+                  <div class="mon-bar-track">
+                    <div class="mon-bar-fill is-primary" style="width: {{ row.progress_percent }}%"></div>
+                  </div>
+                  <span class="mon-bar-pct">{{ row.completed_tasks }}/{{ row.total_tasks }}</span>
+                </div>
+              </td>
+              <td><strong class="{% if row.total_wrong > 0 %}text-danger{% else %}text-muted{% endif %}">{{ row.total_wrong }}</strong></td>
+              <td>{{ row.error_rate }}%</td>
+              <td>
+                {% if row.is_completed %}
+                  <span class="badge badge-success">Пройдена</span>
+                {% elif row.total_attempts > 0 %}
+                  <span class="badge badge-info">В процессе</span>
+                {% else %}
+                  <span class="badge badge-light border">Не начата</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exact mistake tasks for this student -->
+  <div class="card">
+    <div class="card-header mon-card-header">
+      <h3 class="card-title mb-0"><i class="fas fa-exclamation-circle mr-2 text-danger"></i>Задания, где студент допускал ошибки</h3>
+      <span class="mon-card-note">Сначала показаны нерешённые задания, затем задания с наибольшим числом ошибок</span>
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover mon-table mb-0">
+          <thead>
+            <tr>
+              <th>Задание</th>
+              <th>Тип</th>
+              <th>Условие</th>
+              <th>Ошибок / Попыток</th>
+              <th>Статус</th>
+              <th>Последняя ошибка</th>
+              <th>Последний ответ</th>
+              <th>Дата</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for m in mistakes %}
+            <tr>
+              <td>
+                <a href="{{ m.admin_edit_url }}" class="font-weight-bold text-dark">{{ m.location_label }}</a>
+              </td>
+              <td><span class="badge badge-light border">{{ m.task_type_label }}</span></td>
+              <td class="mon-prompt-cell">{{ m.prompt_short }}</td>
+              <td><strong class="text-danger">{{ m.wrong_attempts }}</strong> / {{ m.attempts }}</td>
+              <td>
+                {% if m.is_completed %}
+                  <span class="badge badge-success">Решено</span>
+                {% else %}
+                  <span class="badge badge-warning">Не решено</span>
+                {% endif %}
+              </td>
+              <td class="mon-error-msg">{{ m.last_error }}</td>
+              <td><code class="mon-code-preview">{{ m.answer_preview }}</code></td>
+              <td><small class="text-muted">{{ m.timestamp|date:"d.m.Y H:i" }}</small></td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="8" class="text-center text-muted py-4">У этого студента пока не зафиксировано ошибок.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

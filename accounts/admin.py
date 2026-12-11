@@ -332,8 +332,13 @@ class UserAdmin(BaseUserAdmin):
         pct = progress['percent']
         completed = progress['completed_topics']
         total = progress['total_topics']
+        detail_url = reverse('admin_monitoring_student', args=[obj.pk])
         return format_html(
-            '<span class="font-weight-bold text-primary">{}%</span> <small class="text-muted">({}/{})</small>',
+            '<a href="{}" title="Открыть мониторинг студента" class="mon-inline-link">'
+            '<span class="font-weight-bold text-primary">{}%</span> '
+            '<small class="text-muted">({}/{})</small>'
+            '</a>',
+            detail_url,
             pct,
             completed,
             total,

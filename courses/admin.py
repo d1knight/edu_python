@@ -247,19 +247,51 @@ class HomeworkTaskAdmin(admin.ModelAdmin):
 
 @admin.register(UserStageTaskProgress)
 class UserStageTaskProgressAdmin(admin.ModelAdmin):
-    """Inspect student progress on stage tasks."""
+    """Inspect student progress and mistakes on stage tasks."""
 
-    list_display = ('user', 'task', 'is_completed', 'attempts', 'completed_at', 'updated_at')
+    list_display = (
+        'user',
+        'task',
+        'is_completed',
+        'attempts',
+        'wrong_attempts',
+        'last_error_preview',
+        'last_error_at',
+        'completed_at',
+        'updated_at',
+    )
     list_filter = ('is_completed', 'task__stage__topic', 'task__stage')
-    search_fields = ('user__phone', 'user__first_name', 'user__last_name')
-    readonly_fields = ('updated_at',)
+    search_fields = ('user__phone', 'user__first_name', 'user__last_name', 'last_error')
+    readonly_fields = ('last_error_at', 'updated_at')
+
+    @admin.display(description='Последняя ошибка')
+    def last_error_preview(self, obj: UserStageTaskProgress) -> str:
+        if not obj.last_error:
+            return '—'
+        return obj.last_error[:70] + ('…' if len(obj.last_error) > 70 else '')
 
 
 @admin.register(UserHomeworkTaskProgress)
 class UserHomeworkTaskProgressAdmin(admin.ModelAdmin):
-    """Inspect student progress on homework tasks."""
+    """Inspect student progress and mistakes on homework tasks."""
 
-    list_display = ('user', 'task', 'is_completed', 'attempts', 'completed_at', 'updated_at')
+    list_display = (
+        'user',
+        'task',
+        'is_completed',
+        'attempts',
+        'wrong_attempts',
+        'last_error_preview',
+        'last_error_at',
+        'completed_at',
+        'updated_at',
+    )
     list_filter = ('is_completed', 'task__topic')
-    search_fields = ('user__phone', 'user__first_name', 'user__last_name')
-    readonly_fields = ('updated_at',)
+    search_fields = ('user__phone', 'user__first_name', 'user__last_name', 'last_error')
+    readonly_fields = ('last_error_at', 'updated_at')
+
+    @admin.display(description='Последняя ошибка')
+    def last_error_preview(self, obj: UserHomeworkTaskProgress) -> str:
+        if not obj.last_error:
+            return '—'
+        return obj.last_error[:70] + ('…' if len(obj.last_error) > 70 else '')

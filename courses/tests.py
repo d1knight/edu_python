@@ -855,3 +855,195 @@ class CoursePlatformTests(TestCase):
         resp7_kaa = self.client.get(t7_stage6_url)
         self.assertEqual(resp7_kaa.status_code, 200)
         self.assertContains(resp7_kaa, 'sklad = {&quot;alma&quot;: 50, &quot;nan&quot;: 30, &quot;sút&quot;: 20}')
+
+
+class MonitoringDashboardTests(TestCase):
+    """Tests for admin monitoring error tracking, topic difficulty, Top & Anti-Top analytics."""
+
+    def setUp(self):
+        self.topic1 = _create_full_topic(1, 'Переменные')
+        self.topic2 = _create_full_topic(2, 'Условия')
+
+        self.admin = User.objects.create_superuser(
+            phone='+998900000099',
+            first_name='Admin',
+            last_name='Monitor',
+            password='AdminPass123!',
+        )
+        self.top_student = User.objects.create_user(
+            phone='+998901111111',
+            first_name='Алишер',
+            last_name='Каримов',
+            password='Password123!',
+            has_full_access=True,
+            preferred_language='ru',
+        )
+        self.struggling_student = User.objects.create_user(
+            phone='+998902222222',
+            first_name='Дамир',
+            last_name='Иванов',
+            password='Password123!',
+            has_full_access=True,
+            preferred_language='ru',
+        )
+
+    def test_submission_tracks_wrong_attempts_and_preserves_after_success(self):
+        client = Client()
+        client.force_login(self.struggling_student)
+
+        stage1 = self.topic1.stages.get(number=1)
+        task1 = stage1.tasks.get(number=1)
+        submit_url = reverse('courses:submit_stage_task', args=[task1.id])
+
+        # Two wrong attempts
+        bad1 = client.post(
+            submit_url,
+            data=json.dumps({'answer': 'wrong1'}),
+            content_type='application/json',
+        )
+        bad2 = client.post(
+            submit_url,
+            data=json.dumps({'answer': 'wrong2'}),
+            content_type='application/json',
+        )
+        self.assertFalse(bad1.json()['is_correct'])
+        self.assertFalse(bad2.json()['is_correct'])
+
+        prog = UserStageTaskProgress.objects.get(user=self.struggling_student, task=task1)
+        self.assertEqual(prog.attempts, 2)
+        self.assertEqual(prog.wrong_attempts, 2)
+        self.assertTrue(bool(prog.last_error))
+        self.assertIsNotNone(prog.last_error_at)
+        self.assertFalse(prog.is_completed)
+
+        # Solve all 10 tasks of stage 1 & stage 2 to unlock homework
+        ok = client.post(
+            submit_url,
+            data=json.dumps({'answer': '1'}),
+            content_type='application/json',
+        )
+        self.assertTrue(ok.json()['is_correct'])
+        prog.refresh_from_db()
+        self.assertTrue(prog.is_completed)
+        self.assertEqual(prog.attempts, 3)
+        self.assertEqual(prog.wrong_attempts, 2)
+
+        for num in range(2, 11):
+            t = stage1.tasks.get(number=num)
+            UserStageTaskProgress.objects.create(
+                user=self.struggling_student,
+                task=t,
+                is_completed=True,
+                attempts=1,
+            )
+        stage2 = self.topic1.stages.get(number=2)
+        for t in stage2.tasks.all():
+            UserStageTaskProgress.objects.create(
+                user=self.struggling_student,
+                task=t,
+                is_completed=True,
+                attempts=1,
+            )
+
+        hw1 = self.topic1.homework_tasks.get(number=1)
+        hw_url = reverse('courses:submit_homework_task', args=[hw1.id])
+        bad_hw = client.post(
+            hw_url,
+            data=json.dumps({'answer': 'wrong_hw'}),
+            content_type='application/json',
+        )
+        self.assertFalse(bad_hw.json()['is_correct'])
+        hw_prog = UserHomeworkTaskProgress.objects.get(user=self.struggling_student, task=hw1)
+        self.assertEqual(hw_prog.wrong_attempts, 1)
+        self.assertTrue(bool(hw_prog.last_error))
+
+    def test_monitoring_permissions_and_analytics_views(self):
+        from courses.analytics import build_monitoring_dashboard_data, build_student_monitoring_data
+
+        # Anonymous & non-staff cannot access monitoring
+        anon_client = Client()
+        self.assertEqual(anon_client.get(reverse('admin_monitoring')).status_code, 302)
+
+        student_client = Client()
+        student_client.force_login(self.top_student)
+        self.assertEqual(student_client.get(reverse('admin_monitoring')).status_code, 302)
+        self.assertEqual(
+            student_client.get(reverse('admin_monitoring_student', args=[self.top_student.id])).status_code,
+            302,
+        )
+
+        # Populate Topic 1 clean completion for top_student (easy topic / 0 errors)
+        for t in StageTask.objects.filter(stage__topic=self.topic1):
+            UserStageTaskProgress.objects.create(
+                user=self.top_student,
+                task=t,
+                is_completed=True,
+                attempts=1,
+                wrong_attempts=0,
+            )
+        for hw in HomeworkTask.objects.filter(topic=self.topic1):
+            UserHomeworkTaskProgress.objects.create(
+                user=self.top_student,
+                task=hw,
+                is_completed=True,
+                attempts=1,
+                wrong_attempts=0,
+            )
+
+        # Struggling student has mistakes on Topic 2 Stage 1 Task #3 and HW #1
+        t2_stage1 = self.topic2.stages.get(number=1)
+        bad_task = t2_stage1.tasks.get(number=3)
+        UserStageTaskProgress.objects.create(
+            user=self.struggling_student,
+            task=bad_task,
+            is_completed=False,
+            attempts=4,
+            wrong_attempts=4,
+            last_error='Неверный вывод программы',
+            submitted_answer={'answer': '999'},
+        )
+        t2_hw = self.topic2.homework_tasks.get(number=1)
+        UserHomeworkTaskProgress.objects.create(
+            user=self.struggling_student,
+            task=t2_hw,
+            is_completed=True,
+            attempts=3,
+            wrong_attempts=2,
+            last_error='Синтаксическая ошибка Python',
+            submitted_answer={'answer': '1'},
+        )
+
+        data = build_monitoring_dashboard_data()
+        self.assertEqual(data['summary']['total_students'], 2)
+        self.assertEqual(data['summary']['total_wrong_attempts'], 6)
+        self.assertEqual(data['top_students'][0]['user'].id, self.top_student.id)
+        self.assertEqual(data['antitop_students'][0]['user'].id, self.struggling_student.id)
+        self.assertEqual(data['summary']['hardest_topic']['topic'].number, 2)
+        self.assertEqual(data['summary']['easiest_topic']['topic'].number, 1)
+        self.assertEqual(data['problematic_tasks'][0]['total_wrong'], 4)
+
+        student_detail = build_student_monitoring_data(self.struggling_student)
+        self.assertEqual(student_detail['total_wrong'], 6)
+        self.assertEqual(student_detail['stuck_count'], 1)
+        self.assertEqual(len(student_detail['mistakes']), 2)
+
+        # Staff user renders all monitoring pages cleanly
+        admin_client = Client()
+        admin_client.force_login(self.admin)
+
+        dash_resp = admin_client.get(reverse('admin_monitoring'))
+        self.assertEqual(dash_resp.status_code, 200)
+        self.assertContains(dash_resp, 'Алишер Каримов')
+        self.assertContains(dash_resp, 'Дамир Иванов')
+        self.assertContains(dash_resp, 'Условия')
+
+        filtered_resp = admin_client.get(reverse('admin_monitoring') + '?topic=2')
+        self.assertEqual(filtered_resp.status_code, 200)
+        self.assertContains(filtered_resp, 'Этап 1')
+
+        detail_resp = admin_client.get(
+            reverse('admin_monitoring_student', args=[self.struggling_student.id])
+        )
+        self.assertEqual(detail_resp.status_code, 200)
+        self.assertContains(detail_resp, 'Неверный вывод программы')
+        self.assertContains(detail_resp, '999')
