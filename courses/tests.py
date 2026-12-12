@@ -449,6 +449,61 @@ class CoursePlatformTests(TestCase):
         self.assertEqual(resp_kaa.status_code, 200)
         self.assertContains(resp_kaa, 'xaliq_sani = 1_200_000')
 
+    def test_single_blank_fill_blank_accepts_answer_payload(self):
+        from core.i18n import get_translations
+        from courses.validators import evaluate_task_submission
+
+        for fname in ('topic_02.json', 'topic_03.json'):
+            call_command('load_topic', str(Path(settings.BASE_DIR) / 'data' / 'topics' / fname))
+
+        t1 = Topic.objects.get(number=1)
+        t2 = Topic.objects.get(number=2)
+        self.student.has_full_access = True
+        self.student.save()
+        for task in StageTask.objects.filter(stage__topic=t1):
+            UserStageTaskProgress.objects.create(user=self.student, task=task, is_completed=True, attempts=1)
+        for hw in HomeworkTask.objects.filter(topic=t1):
+            UserHomeworkTaskProgress.objects.create(user=self.student, task=hw, is_completed=True, attempts=1)
+
+        task7 = t2.stages.get(number=1).tasks.get(number=7)
+        submit_url = reverse('courses:submit_stage_task', args=[task7.id])
+        t_ru = get_translations('ru')
+
+        empty_resp = self.client.post(
+            submit_url,
+            data=json.dumps({'answer': '   '}),
+            content_type='application/json',
+        )
+        self.assertFalse(empty_resp.json()['is_correct'])
+        self.assertEqual(empty_resp.json()['message'], t_ru['empty_answer_error'])
+
+        wrong_resp = self.client.post(
+            submit_url,
+            data=json.dumps({'answer': 'null'}),
+            content_type='application/json',
+        )
+        self.assertFalse(wrong_resp.json()['is_correct'])
+        self.assertEqual(wrong_resp.json()['message'], t_ru['wrong_feedback'])
+
+        ok_resp = self.client.post(
+            submit_url,
+            data=json.dumps({'answer': 'None'}),
+            content_type='application/json',
+        )
+        self.assertEqual(ok_resp.status_code, 200)
+        self.assertTrue(ok_resp.json()['is_correct'])
+
+        # Every single-blank task in Topics 2 and 3 must pass with {"answer": <expected>}
+        for topic_num in (2, 3):
+            for task in StageTask.objects.filter(stage__topic__number=topic_num, task_type=BaseTask.TASK_FILL_BLANK):
+                for lang in ('ru', 'uz', 'kaa'):
+                    cfg = task.get_correct_config(lang)
+                    if cfg.get('blanks') and len(cfg['blanks']) == 1:
+                        expected = cfg['blanks'][0]
+                        ans = expected[0] if isinstance(expected, list) else expected
+                        result = evaluate_task_submission(task, {'answer': ans}, lang=lang)
+                        self.assertTrue(result['is_correct'], f'Failed single blank {task} ({lang}): {result}')
+
     def test_multiline_output_predict_renders_textarea_and_validates_newlines(self):
         self.student.has_full_access = True
         self.student.save()

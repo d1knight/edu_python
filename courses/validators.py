@@ -87,6 +87,8 @@ def evaluate_task_submission(task: BaseTask, payload: dict, lang: str = DEFAULT_
         blanks_cfg = correct_cfg.get('blanks')
         if blanks_cfg:
             submitted_blanks = payload.get('blanks')
+            if submitted_blanks is None and len(blanks_cfg) == 1 and 'answer' in payload:
+                submitted_blanks = [payload.get('answer', '')]
             if not isinstance(submitted_blanks, list) or len(submitted_blanks) != len(blanks_cfg):
                 return {'is_correct': False, 'message': t['empty_answer_error']}
             if any(not str(val).strip() for val in submitted_blanks):
@@ -110,6 +112,8 @@ def evaluate_task_submission(task: BaseTask, payload: dict, lang: str = DEFAULT_
             }
 
         raw_answer = str(payload.get('answer', ''))
+        if not raw_answer.strip() and isinstance(payload.get('blanks'), list) and len(payload['blanks']) == 1:
+            raw_answer = str(payload['blanks'][0])
         if not raw_answer.strip():
             return {'is_correct': False, 'message': t['empty_answer_error']}
         case_sensitive = bool(correct_cfg.get('case_sensitive', True))
