@@ -504,6 +504,56 @@ class CoursePlatformTests(TestCase):
                         result = evaluate_task_submission(task, {'answer': ans}, lang=lang)
                         self.assertTrue(result['is_correct'], f'Failed single blank {task} ({lang}): {result}')
 
+    def test_multiple_choice_unwraps_nested_text_dicts_and_all_topics(self):
+        from courses.views import _serialize_task_for_template
+
+        call_command('load_all_topics')
+        self.student.has_full_access = True
+        self.student.save()
+
+        # Verify legacy nested dict format is unwrapped cleanly even without reload
+        t2_stage2 = Topic.objects.get(number=2).stages.get(number=2)
+        mc_task = t2_stage2.tasks.get(number=1)
+        mc_task.options = {
+            'choices': [
+                {'id': 'a', 'text': {'ru': 'Вариант RU', 'uz': 'Variant UZ', 'kaa': 'Variant KAA'}},
+            ]
+        }
+        mc_task.save(update_fields=['options'])
+        self.assertEqual(
+            _serialize_task_for_template(mc_task, None, 'ru')['mc_options'][0]['text'],
+            'Вариант RU',
+        )
+        self.assertEqual(
+            _serialize_task_for_template(mc_task, None, 'kaa')['mc_options'][0]['text'],
+            'Variant KAA',
+        )
+
+        # Reload normalized JSONs and verify zero raw dicts in any topic's multiple_choice options
+        call_command('load_topic', str(Path(settings.BASE_DIR) / 'data' / 'topics' / 'topic_02.json'))
+        mc_task.refresh_from_db()
+        for cls in (StageTask, HomeworkTask):
+            for task in cls.objects.filter(task_type=BaseTask.TASK_MULTIPLE_CHOICE):
+                for lang in ('ru', 'uz', 'kaa'):
+                    serialized = _serialize_task_for_template(task, None, lang)
+                    for opt in serialized['mc_options']:
+                        self.assertIsInstance(opt['text'], str)
+                        self.assertNotIn("'ru':", opt['text'])
+
+        # Unlock Topic 2 Stage 2 and verify rendered HTML has clean label (no dict text)
+        t1 = Topic.objects.get(number=1)
+        for task in StageTask.objects.filter(stage__topic=t1):
+            UserStageTaskProgress.objects.create(user=self.student, task=task, is_completed=True, attempts=1)
+        for hw in HomeworkTask.objects.filter(topic=t1):
+            UserHomeworkTaskProgress.objects.create(user=self.student, task=hw, is_completed=True, attempts=1)
+        for task in Topic.objects.get(number=2).stages.get(number=1).tasks.all():
+            UserStageTaskProgress.objects.create(user=self.student, task=task, is_completed=True, attempts=1)
+
+        resp = self.client.get(reverse('courses:stage_detail', args=[2, 2]))
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, "&lt;class &#x27;float&#x27;&gt;")
+        self.assertNotContains(resp, "&#x27;ru&#x27;:")
+
     def test_multiline_output_predict_renders_textarea_and_validates_newlines(self):
         self.student.has_full_access = True
         self.student.save()

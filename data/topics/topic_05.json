@@ -77,35 +77,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "Чтобы хранить сразу много значений в одной переменной",
-                  "uz": "Bitta o'zgaruvchida ko'plab qiymatlarni saqlash uchun",
-                  "kaa": "Bir ózgeriwshide kóp mánislerdi saqlaw ushın"
-                }
+                "text_ru": "Чтобы хранить сразу много значений в одной переменной",
+                "text_uz": "Bitta o'zgaruvchida ko'plab qiymatlarni saqlash uchun",
+                "text_kaa": "Bir ózgeriwshide kóp mánislerdi saqlaw ushın"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "Только для рисования графиков",
-                  "uz": "Faqat grafik chizish uchun",
-                  "kaa": "Tek grafik sızıw ushın"
-                }
+                "text_ru": "Только для рисования графиков",
+                "text_uz": "Faqat grafik chizish uchun",
+                "text_kaa": "Tek grafik sızıw ushın"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "Список хранит максимум 1 число",
-                  "uz": "Ro'yxat ko'pi bilan 1 ta son saqlaydi",
-                  "kaa": "Dizim eń kóbi 1 san saqlaydı"
-                }
+                "text_ru": "Список хранит максимум 1 число",
+                "text_uz": "Ro'yxat ko'pi bilan 1 ta son saqlaydi",
+                "text_kaa": "Dizim eń kóbi 1 san saqlaydı"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "Чтобы заменить функцию print()",
-                  "uz": "print() funksiyasini almashtirish uchun",
-                  "kaa": "print() funkciyasın almastırıw ushın"
-                }
+                "text_ru": "Чтобы заменить функцию print()",
+                "text_uz": "print() funksiyasini almashtirish uchun",
+                "text_kaa": "print() funkciyasın almastırıw ushın"
               }
             ]
           },
@@ -136,35 +128,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "Круглые (...)",
-                  "uz": "Oddiy (...)",
-                  "kaa": "Ápiwayı (...)"
-                }
+                "text_ru": "Круглые (...)",
+                "text_uz": "Oddiy (...)",
+                "text_kaa": "Ápiwayı (...)"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "Квадратные [...]",
-                  "uz": "Kvadrat [...]",
-                  "kaa": "Kvadrat [...]"
-                }
+                "text_ru": "Квадратные [...]",
+                "text_uz": "Kvadrat [...]",
+                "text_kaa": "Kvadrat [...]"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "Фигурные {...}",
-                  "uz": "Jingalak {...}",
-                  "kaa": "Figuralı {...}"
-                }
+                "text_ru": "Фигурные {...}",
+                "text_uz": "Jingalak {...}",
+                "text_kaa": "Figuralı {...}"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "Угловые <...>",
-                  "uz": "Burchakli <...>",
-                  "kaa": "Múyeshli <...>"
-                }
+                "text_ru": "Угловые <...>",
+                "text_uz": "Burchakli <...>",
+                "text_kaa": "Múyeshli <...>"
               }
             ]
           },
@@ -195,35 +179,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "['Code']",
-                  "uz": "['Code']",
-                  "kaa": "['Code']"
-                }
+                "text_ru": "['Code']",
+                "text_uz": "['Code']",
+                "text_kaa": "['Code']"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "['C', 'o', 'd', 'e']",
-                  "uz": "['C', 'o', 'd', 'e']",
-                  "kaa": "['C', 'o', 'd', 'e']"
-                }
+                "text_ru": "['C', 'o', 'd', 'e']",
+                "text_uz": "['C', 'o', 'd', 'e']",
+                "text_kaa": "['C', 'o', 'd', 'e']"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "4",
-                  "uz": "4",
-                  "kaa": "4"
-                }
+                "text_ru": "4",
+                "text_uz": "4",
+                "text_kaa": "4"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "TypeError",
-                  "uz": "TypeError",
-                  "kaa": "TypeError"
-                }
+                "text_ru": "TypeError",
+                "text_uz": "TypeError",
+                "text_kaa": "TypeError"
               }
             ]
           },
@@ -571,35 +547,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "Оба нельзя изменять по индексу",
-                  "uz": "Ikkalasini ham indeks bo'yicha o'zgartirib bo'lmaydi",
-                  "kaa": "Ekewin de indeks boyınsha ózgertip bolmaydı"
-                }
+                "text_ru": "Оба нельзя изменять по индексу",
+                "text_uz": "Ikkalasini ham indeks bo'yicha o'zgartirib bo'lmaydi",
+                "text_kaa": "Ekewin de indeks boyınsha ózgertip bolmaydı"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "Список изменяем (mutable): s[0] = ... работает",
-                  "uz": "Ro'yxat o'zgaruvchan (mutable): s[0] = ... ishlaydi",
-                  "kaa": "Dizim ózgeretuǵın (mutable): s[0] = ... isleydi"
-                }
+                "text_ru": "Список изменяем (mutable): s[0] = ... работает",
+                "text_uz": "Ro'yxat o'zgaruvchan (mutable): s[0] = ... ishlaydi",
+                "text_kaa": "Dizim ózgeretuǵın (mutable): s[0] = ... isleydi"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "В списке индексы начинаются с 1",
-                  "uz": "Ro'yxatda indekslar 1 dan boshlanadi",
-                  "kaa": "Dizimde indeksler 1 den baslanadı"
-                }
+                "text_ru": "В списке индексы начинаются с 1",
+                "text_uz": "Ro'yxatda indekslar 1 dan boshlanadi",
+                "text_kaa": "Dizimde indeksler 1 den baslanadı"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "Срез списка возвращает число",
-                  "uz": "Ro'yxat kesimi son qaytaradi",
-                  "kaa": "Dizim kesimi san qaytaradı"
-                }
+                "text_ru": "Срез списка возвращает число",
+                "text_uz": "Ro'yxat kesimi son qaytaradi",
+                "text_kaa": "Dizim kesimi san qaytaradı"
               }
             ]
           },
@@ -630,35 +598,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "Новый список из элементов 1 и 2",
-                  "uz": "1 va 2 indeksli elementlardan yangi ro'yxat",
-                  "kaa": "1 hám 2 indeksli elementlerden jańa dizim"
-                }
+                "text_ru": "Новый список из элементов 1 и 2",
+                "text_uz": "1 va 2 indeksli elementlardan yangi ro'yxat",
+                "text_kaa": "1 hám 2 indeksli elementlerden jańa dizim"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "Элементы 1, 2 и 3",
-                  "uz": "1, 2 va 3 elementlar",
-                  "kaa": "1, 2 hám 3 elementler"
-                }
+                "text_ru": "Элементы 1, 2 и 3",
+                "text_uz": "1, 2 va 3 elementlar",
+                "text_kaa": "1, 2 hám 3 elementler"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "Только строку",
-                  "uz": "Faqat satr",
-                  "kaa": "Tek tekst"
-                }
+                "text_ru": "Только строку",
+                "text_uz": "Faqat satr",
+                "text_kaa": "Tek tekst"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "Сумму элементов",
-                  "uz": "Elementlar yig'indisini",
-                  "kaa": "Elementler qosındısın"
-                }
+                "text_ru": "Сумму элементов",
+                "text_uz": "Elementlar yig'indisini",
+                "text_kaa": "Elementler qosındısın"
               }
             ]
           },
@@ -689,35 +649,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "ValueError",
-                  "uz": "ValueError",
-                  "kaa": "ValueError"
-                }
+                "text_ru": "ValueError",
+                "text_uz": "ValueError",
+                "text_kaa": "ValueError"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "IndexError",
-                  "uz": "IndexError",
-                  "kaa": "IndexError"
-                }
+                "text_ru": "IndexError",
+                "text_uz": "IndexError",
+                "text_kaa": "IndexError"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "TypeError",
-                  "uz": "TypeError",
-                  "kaa": "TypeError"
-                }
+                "text_ru": "TypeError",
+                "text_uz": "TypeError",
+                "text_kaa": "TypeError"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "Ошибки не будет",
-                  "uz": "Xato bo'lmaydi",
-                  "kaa": "Qáte bolmaydı"
-                }
+                "text_ru": "Ошибки не будет",
+                "text_uz": "Xato bo'lmaydi",
+                "text_kaa": "Qáte bolmaydı"
               }
             ]
           },
@@ -1072,35 +1024,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "Разницы нет",
-                  "uz": "Farqi yo'q",
-                  "kaa": "Parqı joq"
-                }
+                "text_ru": "Разницы нет",
+                "text_uz": "Farqi yo'q",
+                "text_kaa": "Parqı joq"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "append добавляет список целиком как 1 элемент, extend — элементы по одному",
-                  "uz": "append ro'yxatni bitta element qilib, extend esa elementlarni birma-bir qo'shadi",
-                  "kaa": "append dizimdi bir element etip, extend bolsa elementlerdi bir-birlep qosadı"
-                }
+                "text_ru": "append добавляет список целиком как 1 элемент, extend — элементы по одному",
+                "text_uz": "append ro'yxatni bitta element qilib, extend esa elementlarni birma-bir qo'shadi",
+                "text_kaa": "append dizimdi bir element etip, extend bolsa elementlerdi bir-birlep qosadı"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "extend удаляет 4 и 5",
-                  "uz": "extend 4 va 5 ni o'chiradi",
-                  "kaa": "extend 4 hám 5 ti óshiredi"
-                }
+                "text_ru": "extend удаляет 4 и 5",
+                "text_uz": "extend 4 va 5 ni o'chiradi",
+                "text_kaa": "extend 4 hám 5 ti óshiredi"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "append работает только со строками",
-                  "uz": "append faqat satrlar bilan ishlaydi",
-                  "kaa": "append tek tekstler menen isleydi"
-                }
+                "text_ru": "append работает только со строками",
+                "text_uz": "append faqat satrlar bilan ishlaydi",
+                "text_kaa": "append tek tekstler menen isleydi"
               }
             ]
           },
@@ -1131,35 +1075,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "В конец списка",
-                  "uz": "Ro'yxat oxiriga",
-                  "kaa": "Dizim aqırına"
-                }
+                "text_ru": "В конец списка",
+                "text_uz": "Ro'yxat oxiriga",
+                "text_kaa": "Dizim aqırına"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "В начало списка (на индекс 0)",
-                  "uz": "Ro'yxat boshiga (0-indeksga)",
-                  "kaa": "Dizim basına (0-indekske)"
-                }
+                "text_ru": "В начало списка (на индекс 0)",
+                "text_uz": "Ro'yxat boshiga (0-indeksga)",
+                "text_kaa": "Dizim basına (0-indekske)"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "Заменит весь список",
-                  "uz": "Butun ro'yxatni almashtiradi",
-                  "kaa": "Pútkil dizimdi almastıradı"
-                }
+                "text_ru": "Заменит весь список",
+                "text_uz": "Butun ro'yxatni almashtiradi",
+                "text_kaa": "Pútkil dizimdi almastıradı"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "Вызовет ошибку",
-                  "uz": "Xatolik chiqaradi",
-                  "kaa": "Qátelik shıǵaradı"
-                }
+                "text_ru": "Вызовет ошибку",
+                "text_uz": "Xatolik chiqaradi",
+                "text_kaa": "Qátelik shıǵaradı"
               }
             ]
           },
@@ -1190,35 +1126,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "Да, меняет a",
-                  "uz": "Ha, a ni o'zgartiradi",
-                  "kaa": "Awa, a nı ózgertedi"
-                }
+                "text_ru": "Да, меняет a",
+                "text_uz": "Ha, a ni o'zgartiradi",
+                "text_kaa": "Awa, a nı ózgertedi"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "Нет, создаёт новый список, не меняя a и b",
-                  "uz": "Yo'q, a va b ni o'zgartirmay yangi ro'yxat yaratadi",
-                  "kaa": "Yaq, a hám b nı ózgertpey jańa dizim jaratadı"
-                }
+                "text_ru": "Нет, создаёт новый список, не меняя a и b",
+                "text_uz": "Yo'q, a va b ni o'zgartirmay yangi ro'yxat yaratadi",
+                "text_kaa": "Yaq, a hám b nı ózgertpey jańa dizim jaratadı"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "Очищает b",
-                  "uz": "b ni tozalaydi",
-                  "kaa": "b nı tazalaydı"
-                }
+                "text_ru": "Очищает b",
+                "text_uz": "b ni tozalaydi",
+                "text_kaa": "b nı tazalaydı"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "Списки нельзя складывать",
-                  "uz": "Ro'yxatlarni qo'shib bo'lmaydi",
-                  "kaa": "Dizimlerdi qosıp bolmaydı"
-                }
+                "text_ru": "Списки нельзя складывать",
+                "text_uz": "Ro'yxatlarni qo'shib bo'lmaydi",
+                "text_kaa": "Dizimlerdi qosıp bolmaydı"
               }
             ]
           },
@@ -1562,35 +1490,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "pop() возвращает удалённый элемент по индексу, а remove(x) удаляет по значению",
-                  "uz": "pop() indeks bo'yicha o'chirib qaytaradi, remove(x) qiymat bo'yicha o'chiradi",
-                  "kaa": "pop() indeks boyınsha óshirip qaytaradı, remove(x) mánisi boyınsha óshiredi"
-                }
+                "text_ru": "pop() возвращает удалённый элемент по индексу, а remove(x) удаляет по значению",
+                "text_uz": "pop() indeks bo'yicha o'chirib qaytaradi, remove(x) qiymat bo'yicha o'chiradi",
+                "text_kaa": "pop() indeks boyınsha óshirip qaytaradı, remove(x) mánisi boyınsha óshiredi"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "remove() очищает весь список",
-                  "uz": "remove() butun ro'yxatni tozalaydi",
-                  "kaa": "remove() pútkil dizimdi tazalaydı"
-                }
+                "text_ru": "remove() очищает весь список",
+                "text_uz": "remove() butun ro'yxatni tozalaydi",
+                "text_kaa": "remove() pútkil dizimdi tazalaydı"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "pop() работает только с текстом",
-                  "uz": "pop() faqat matn bilan ishlaydi",
-                  "kaa": "pop() tek tekst penen isleydi"
-                }
+                "text_ru": "pop() работает только с текстом",
+                "text_uz": "pop() faqat matn bilan ishlaydi",
+                "text_kaa": "pop() tek tekst penen isleydi"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "Разницы нет",
-                  "uz": "Farqi yo'q",
-                  "kaa": "Parqı joq"
-                }
+                "text_ru": "Разницы нет",
+                "text_uz": "Farqi yo'q",
+                "text_kaa": "Parqı joq"
               }
             ]
           },
@@ -1621,35 +1541,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "IndexError",
-                  "uz": "IndexError",
-                  "kaa": "IndexError"
-                }
+                "text_ru": "IndexError",
+                "text_uz": "IndexError",
+                "text_kaa": "IndexError"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "ValueError",
-                  "uz": "ValueError",
-                  "kaa": "ValueError"
-                }
+                "text_ru": "ValueError",
+                "text_uz": "ValueError",
+                "text_kaa": "ValueError"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "TypeError",
-                  "uz": "TypeError",
-                  "kaa": "TypeError"
-                }
+                "text_ru": "TypeError",
+                "text_uz": "TypeError",
+                "text_kaa": "TypeError"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "Вернётся None",
-                  "uz": "None qaytadi",
-                  "kaa": "None qaytadı"
-                }
+                "text_ru": "Вернётся None",
+                "text_uz": "None qaytadi",
+                "text_kaa": "None qaytadı"
               }
             ]
           },
@@ -1680,35 +1592,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "Удаляет только первый элемент",
-                  "uz": "Faqat birinchi elementni o'chiradi",
-                  "kaa": "Tek birinshi elementti óshiredi"
-                }
+                "text_ru": "Удаляет только первый элемент",
+                "text_uz": "Faqat birinchi elementni o'chiradi",
+                "text_kaa": "Tek birinshi elementti óshiredi"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "Полностью очищает список (остаётся [])",
-                  "uz": "Ro'yxatni to'liq tozalaydi ([] qoladi)",
-                  "kaa": "Dizimdi tolıq tazalaydı ([] qaladı)"
-                }
+                "text_ru": "Полностью очищает список (остаётся [])",
+                "text_uz": "Ro'yxatni to'liq tozalaydi ([] qoladi)",
+                "text_kaa": "Dizimdi tolıq tazalaydı ([] qaladı)"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "Сортирует элементы",
-                  "uz": "Elementlarni saralaydi",
-                  "kaa": "Elementlerdi saralaydı"
-                }
+                "text_ru": "Сортирует элементы",
+                "text_uz": "Elementlarni saralaydi",
+                "text_kaa": "Elementlerdi saralaydı"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "Удаляет саму переменную из программы",
-                  "uz": "O'zgaruvchini dasturdan o'chiradi",
-                  "kaa": "Ózgeriwshini baǵdarlamadan óshiredi"
-                }
+                "text_ru": "Удаляет саму переменную из программы",
+                "text_uz": "O'zgaruvchini dasturdan o'chiradi",
+                "text_kaa": "Ózgeriwshini baǵdarlamadan óshiredi"
               }
             ]
           },
@@ -2059,35 +1963,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "[1, 2, 3]",
-                  "uz": "[1, 2, 3]",
-                  "kaa": "[1, 2, 3]"
-                }
+                "text_ru": "[1, 2, 3]",
+                "text_uz": "[1, 2, 3]",
+                "text_kaa": "[1, 2, 3]"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "None",
-                  "uz": "None",
-                  "kaa": "None"
-                }
+                "text_ru": "None",
+                "text_uz": "None",
+                "text_kaa": "None"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "[3, 1, 2]",
-                  "uz": "[3, 1, 2]",
-                  "kaa": "[3, 1, 2]"
-                }
+                "text_ru": "[3, 1, 2]",
+                "text_uz": "[3, 1, 2]",
+                "text_kaa": "[3, 1, 2]"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "TypeError",
-                  "uz": "TypeError",
-                  "kaa": "TypeError"
-                }
+                "text_ru": "TypeError",
+                "text_uz": "TypeError",
+                "text_kaa": "TypeError"
               }
             ]
           },
@@ -2118,35 +2014,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "spisok.sort()",
-                  "uz": "royxat.sort()",
-                  "kaa": "dizim.sort()"
-                }
+                "text_ru": "spisok.sort()",
+                "text_uz": "royxat.sort()",
+                "text_kaa": "dizim.sort()"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "sorted(spisok)",
-                  "uz": "sorted(royxat)",
-                  "kaa": "sorted(dizim)"
-                }
+                "text_ru": "sorted(spisok)",
+                "text_uz": "sorted(royxat)",
+                "text_kaa": "sorted(dizim)"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "spisok.reverse()",
-                  "uz": "royxat.reverse()",
-                  "kaa": "dizim.reverse()"
-                }
+                "text_ru": "spisok.reverse()",
+                "text_uz": "royxat.reverse()",
+                "text_kaa": "dizim.reverse()"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "spisok.copy()",
-                  "uz": "royxat.copy()",
-                  "kaa": "dizim.copy()"
-                }
+                "text_ru": "spisok.copy()",
+                "text_uz": "royxat.copy()",
+                "text_kaa": "dizim.copy()"
               }
             ]
           },
@@ -2177,35 +2065,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "Вернётся -1",
-                  "uz": "-1 qaytadi",
-                  "kaa": "-1 qaytadı"
-                }
+                "text_ru": "Вернётся -1",
+                "text_uz": "-1 qaytadi",
+                "text_kaa": "-1 qaytadı"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "Возникнет ошибка ValueError",
-                  "uz": "ValueError xatosi chiqadi",
-                  "kaa": "ValueError qáteligi shıǵadı"
-                }
+                "text_ru": "Возникнет ошибка ValueError",
+                "text_uz": "ValueError xatosi chiqadi",
+                "text_kaa": "ValueError qáteligi shıǵadı"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "Вернётся False",
-                  "uz": "False qaytadi",
-                  "kaa": "False qaytadı"
-                }
+                "text_ru": "Вернётся False",
+                "text_uz": "False qaytadi",
+                "text_kaa": "False qaytadı"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "999 добавится в список",
-                  "uz": "999 ro'yxatga qo'shiladi",
-                  "kaa": "999 dizimge qosıladı"
-                }
+                "text_ru": "999 добавится в список",
+                "text_uz": "999 ro'yxatga qo'shiladi",
+                "text_kaa": "999 dizimge qosıladı"
               }
             ]
           },
@@ -2542,35 +2422,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "\"ab\"",
-                  "uz": "\"ab\"",
-                  "kaa": "\"ab\""
-                }
+                "text_ru": "\"ab\"",
+                "text_uz": "\"ab\"",
+                "text_kaa": "\"ab\""
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "Ошибка TypeError",
-                  "uz": "TypeError xatosi",
-                  "kaa": "TypeError qáteligi"
-                }
+                "text_ru": "Ошибка TypeError",
+                "text_uz": "TypeError xatosi",
+                "text_kaa": "TypeError qáteligi"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "2",
-                  "uz": "2",
-                  "kaa": "2"
-                }
+                "text_ru": "2",
+                "text_uz": "2",
+                "text_kaa": "2"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "0",
-                  "uz": "0",
-                  "kaa": "0"
-                }
+                "text_ru": "0",
+                "text_uz": "0",
+                "text_kaa": "0"
               }
             ]
           },
@@ -2601,35 +2473,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "sum(bally) / len(bally)",
-                  "uz": "sum(ballar) / len(ballar)",
-                  "kaa": "sum(ballar) / len(ballar)"
-                }
+                "text_ru": "sum(bally) / len(bally)",
+                "text_uz": "sum(ballar) / len(ballar)",
+                "text_kaa": "sum(ballar) / len(ballar)"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "max(bally) / min(bally)",
-                  "uz": "max(ballar) / min(ballar)",
-                  "kaa": "max(ballar) / min(ballar)"
-                }
+                "text_ru": "max(bally) / min(bally)",
+                "text_uz": "max(ballar) / min(ballar)",
+                "text_kaa": "max(ballar) / min(ballar)"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "len(bally) / sum(bally)",
-                  "uz": "len(ballar) / sum(ballar)",
-                  "kaa": "len(ballar) / sum(ballar)"
-                }
+                "text_ru": "len(bally) / sum(bally)",
+                "text_uz": "len(ballar) / sum(ballar)",
+                "text_kaa": "len(ballar) / sum(ballar)"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "avg(bally)",
-                  "uz": "avg(ballar)",
-                  "kaa": "avg(ballar)"
-                }
+                "text_ru": "avg(bally)",
+                "text_uz": "avg(ballar)",
+                "text_kaa": "avg(ballar)"
               }
             ]
           },
@@ -2660,35 +2524,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "low()",
-                  "uz": "low()",
-                  "kaa": "low()"
-                }
+                "text_ru": "low()",
+                "text_uz": "low()",
+                "text_kaa": "low()"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "min()",
-                  "uz": "min()",
-                  "kaa": "min()"
-                }
+                "text_ru": "min()",
+                "text_uz": "min()",
+                "text_kaa": "min()"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "small()",
-                  "uz": "small()",
-                  "kaa": "small()"
-                }
+                "text_ru": "small()",
+                "text_uz": "small()",
+                "text_kaa": "small()"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "max()",
-                  "uz": "max()",
-                  "kaa": "max()"
-                }
+                "text_ru": "max()",
+                "text_uz": "max()",
+                "text_kaa": "max()"
               }
             ]
           },
@@ -3050,35 +2906,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "Создаёт независимую копию",
-                  "uz": "Mustaqil nusxa yaratadi",
-                  "kaa": "Ǵárezsiz nusqa jaratadı"
-                }
+                "text_ru": "Создаёт независимую копию",
+                "text_uz": "Mustaqil nusxa yaratadi",
+                "text_kaa": "Ǵárezsiz nusqa jaratadı"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "Даёт второе имя тому же самому списку в памяти",
-                  "uz": "Xotiradagi o'sha ro'yxatga ikkinchi nom beradi",
-                  "kaa": "Yadtaǵı sol dizimge ekinshi at beredi"
-                }
+                "text_ru": "Даёт второе имя тому же самому списку в памяти",
+                "text_uz": "Xotiradagi o'sha ro'yxatga ikkinchi nom beradi",
+                "text_kaa": "Yadtaǵı sol dizimge ekinshi at beredi"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "Сортирует список a",
-                  "uz": "a ro'yxatini saralaydi",
-                  "kaa": "a dizimin saralaydı"
-                }
+                "text_ru": "Сортирует список a",
+                "text_uz": "a ro'yxatini saralaydi",
+                "text_kaa": "a dizimin saralaydı"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "Очищает список a",
-                  "uz": "a ro'yxatini tozalaydi",
-                  "kaa": "a dizimin tazalaydı"
-                }
+                "text_ru": "Очищает список a",
+                "text_uz": "a ro'yxatini tozalaydi",
+                "text_kaa": "a dizimin tazalaydı"
               }
             ]
           },
@@ -3109,35 +2957,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "[1, 2, 3]",
-                  "uz": "[1, 2, 3]",
-                  "kaa": "[1, 2, 3]"
-                }
+                "text_ru": "[1, 2, 3]",
+                "text_uz": "[1, 2, 3]",
+                "text_kaa": "[1, 2, 3]"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "[1, 2, 3, 4]",
-                  "uz": "[1, 2, 3, 4]",
-                  "kaa": "[1, 2, 3, 4]"
-                }
+                "text_ru": "[1, 2, 3, 4]",
+                "text_uz": "[1, 2, 3, 4]",
+                "text_kaa": "[1, 2, 3, 4]"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "[4]",
-                  "uz": "[4]",
-                  "kaa": "[4]"
-                }
+                "text_ru": "[4]",
+                "text_uz": "[4]",
+                "text_kaa": "[4]"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "TypeError",
-                  "uz": "TypeError",
-                  "kaa": "TypeError"
-                }
+                "text_ru": "TypeError",
+                "text_uz": "TypeError",
+                "text_kaa": "TypeError"
               }
             ]
           },
@@ -3168,35 +3008,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "a.copy() и a[:]",
-                  "uz": "a.copy() va a[:]",
-                  "kaa": "a.copy() hám a[:]"
-                }
+                "text_ru": "a.copy() и a[:]",
+                "text_uz": "a.copy() va a[:]",
+                "text_kaa": "a.copy() hám a[:]"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "b = a и a.sort()",
-                  "uz": "b = a va a.sort()",
-                  "kaa": "b = a hám a.sort()"
-                }
+                "text_ru": "b = a и a.sort()",
+                "text_uz": "b = a va a.sort()",
+                "text_kaa": "b = a hám a.sort()"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "a.clear() и len(a)",
-                  "uz": "a.clear() va len(a)",
-                  "kaa": "a.clear() hám len(a)"
-                }
+                "text_ru": "a.clear() и len(a)",
+                "text_uz": "a.clear() va len(a)",
+                "text_kaa": "a.clear() hám len(a)"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "a.pop() и a[0]",
-                  "uz": "a.pop() va a[0]",
-                  "kaa": "a.pop() hám a[0]"
-                }
+                "text_ru": "a.pop() и a[0]",
+                "text_uz": "a.pop() va a[0]",
+                "text_kaa": "a.pop() hám a[0]"
               }
             ]
           },
@@ -3528,35 +3360,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "m[2][1]",
-                  "uz": "m[2][1]",
-                  "kaa": "m[2][1]"
-                }
+                "text_ru": "m[2][1]",
+                "text_uz": "m[2][1]",
+                "text_kaa": "m[2][1]"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "m[1][2]",
-                  "uz": "m[1][2]",
-                  "kaa": "m[1][2]"
-                }
+                "text_ru": "m[1][2]",
+                "text_uz": "m[1][2]",
+                "text_kaa": "m[1][2]"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "m[6]",
-                  "uz": "m[6]",
-                  "kaa": "m[6]"
-                }
+                "text_ru": "m[6]",
+                "text_uz": "m[6]",
+                "text_kaa": "m[6]"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "m[1, 2]",
-                  "uz": "m[1, 2]",
-                  "kaa": "m[1, 2]"
-                }
+                "text_ru": "m[1, 2]",
+                "text_uz": "m[1, 2]",
+                "text_kaa": "m[1, 2]"
               }
             ]
           },
@@ -3587,35 +3411,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "9",
-                  "uz": "9",
-                  "kaa": "9"
-                }
+                "text_ru": "9",
+                "text_uz": "9",
+                "text_kaa": "9"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "3",
-                  "uz": "3",
-                  "kaa": "3"
-                }
+                "text_ru": "3",
+                "text_uz": "3",
+                "text_kaa": "3"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "6",
-                  "uz": "6",
-                  "kaa": "6"
-                }
+                "text_ru": "6",
+                "text_uz": "6",
+                "text_kaa": "6"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "1",
-                  "uz": "1",
-                  "kaa": "1"
-                }
+                "text_ru": "1",
+                "text_uz": "1",
+                "text_kaa": "1"
               }
             ]
           },
@@ -3646,35 +3462,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": ".join() -> .sort() -> .split()",
-                  "uz": ".join() -> .sort() -> .split()",
-                  "kaa": ".join() -> .sort() -> .split()"
-                }
+                "text_ru": ".join() -> .sort() -> .split()",
+                "text_uz": ".join() -> .sort() -> .split()",
+                "text_kaa": ".join() -> .sort() -> .split()"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": ".split() -> .sort() -> .join()",
-                  "uz": ".split() -> .sort() -> .join()",
-                  "kaa": ".split() -> .sort() -> .join()"
-                }
+                "text_ru": ".split() -> .sort() -> .join()",
+                "text_uz": ".split() -> .sort() -> .join()",
+                "text_kaa": ".split() -> .sort() -> .join()"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": ".sort() -> .split() -> .join()",
-                  "uz": ".sort() -> .split() -> .join()",
-                  "kaa": ".sort() -> .split() -> .join()"
-                }
+                "text_ru": ".sort() -> .split() -> .join()",
+                "text_uz": ".sort() -> .split() -> .join()",
+                "text_kaa": ".sort() -> .split() -> .join()"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": ".clear() -> .join()",
-                  "uz": ".clear() -> .join()",
-                  "kaa": ".clear() -> .join()"
-                }
+                "text_ru": ".clear() -> .join()",
+                "text_uz": ".clear() -> .join()",
+                "text_kaa": ".clear() -> .join()"
               }
             ]
           },

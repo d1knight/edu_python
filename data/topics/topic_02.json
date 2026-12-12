@@ -64,10 +64,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "int", "uz": "int", "kaa": "int"}},
-              {"id": "b", "text": {"ru": "str", "uz": "str", "kaa": "str"}},
-              {"id": "c", "text": {"ru": "float", "uz": "float", "kaa": "float"}},
-              {"id": "d", "text": {"ru": "bool", "uz": "bool", "kaa": "bool"}}
+              {"id": "a", "text_ru": "int", "text_uz": "int", "text_kaa": "int"},
+              {"id": "b", "text_ru": "str", "text_uz": "str", "text_kaa": "str"},
+              {"id": "c", "text_ru": "float", "text_uz": "float", "text_kaa": "float"},
+              {"id": "d", "text_ru": "bool", "text_uz": "bool", "text_kaa": "bool"}
             ]
           },
           "correct_answer": {"option_id": "b"}
@@ -93,10 +93,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "0", "uz": "0", "kaa": "0"}},
-              {"id": "b", "text": {"ru": "\"\"", "uz": "\"\"", "kaa": "\"\""}},
-              {"id": "c", "text": {"ru": "None", "uz": "None", "kaa": "None"}},
-              {"id": "d", "text": {"ru": "False", "uz": "False", "kaa": "False"}}
+              {"id": "a", "text_ru": "0", "text_uz": "0", "text_kaa": "0"},
+              {"id": "b", "text_ru": "\"\"", "text_uz": "\"\"", "text_kaa": "\"\""},
+              {"id": "c", "text_ru": "None", "text_uz": "None", "text_kaa": "None"},
+              {"id": "d", "text_ru": "False", "text_uz": "False", "text_kaa": "False"}
             ]
           },
           "correct_answer": {"option_id": "c"}
@@ -122,10 +122,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "int", "uz": "int", "kaa": "int"}},
-              {"id": "b", "text": {"ru": "str", "uz": "str", "kaa": "str"}},
-              {"id": "c", "text": {"ru": "tuple", "uz": "tuple", "kaa": "tuple"}},
-              {"id": "d", "text": {"ru": "list", "uz": "list", "kaa": "list"}}
+              {"id": "a", "text_ru": "int", "text_uz": "int", "text_kaa": "int"},
+              {"id": "b", "text_ru": "str", "text_uz": "str", "text_kaa": "str"},
+              {"id": "c", "text_ru": "tuple", "text_uz": "tuple", "text_kaa": "tuple"},
+              {"id": "d", "text_ru": "list", "text_uz": "list", "text_kaa": "list"}
             ]
           },
           "correct_answer": {"option_id": "d"}
@@ -151,10 +151,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "dict", "uz": "dict", "kaa": "dict"}},
-              {"id": "b", "text": {"ru": "set", "uz": "set", "kaa": "set"}},
-              {"id": "c", "text": {"ru": "tuple", "uz": "tuple", "kaa": "tuple"}},
-              {"id": "d", "text": {"ru": "range", "uz": "range", "kaa": "range"}}
+              {"id": "a", "text_ru": "dict", "text_uz": "dict", "text_kaa": "dict"},
+              {"id": "b", "text_ru": "set", "text_uz": "set", "text_kaa": "set"},
+              {"id": "c", "text_ru": "tuple", "text_uz": "tuple", "text_kaa": "tuple"},
+              {"id": "d", "text_ru": "range", "text_uz": "range", "text_kaa": "range"}
             ]
           },
           "correct_answer": {"option_id": "a"}
@@ -365,9 +365,9 @@
         "kaa": "Pútin (int), bólshek (float) sanlar hám type() funkciyası"
       },
       "theory": {
-        "ru": "### Что такое int, float и type()?\n- **`int` (Integer)** — целые числа без дробной части: положительные, отрицательные и ноль (`10`, `-25`, `0`).\n- **`float` (Floating point)** — числа с десятичной точкой (`3.14`, `-0.5`, `2.0`).\n- **`type()`** — встроенная функция, которая точно показывает, к какому типу относится значение.\n\n### Зачем различать int и float и проверять type()?\nКоличество людей, этажи или баллы — всегда целые числа (`int`), а цена со скидкой, температура или средний балл требуют дробей (`float`). В программах важно не путать число `17` (`int`) со строкой `\"17\"` (`str`), а десятичную дробь писать через **точку** (`3.5`), потому что запятая `3,5` в Python создаёт кортеж! Для больших чисел удобно использовать подчёркивание: `8_000_000_000`.",
-        "uz": "### int, float va type() nima?\n- **`int` (Integer)** — kasr qismi bo'lmagan butun sonlar: musbat, manfiy va nol (`10`, `-25`, `0`).\n- **`float` (Floating point)** — o'nli nuqtali kasr sonlar (`3.14`, `-0.5`, `2.0`).\n- **`type()`** — qiymatning aniq turini ko'rsatadigan o'rnatilgan funksiya.\n\n### Nima uchun int va float ni ajratish hamda type() ni tekshirish kerak?\nOdamlar soni, qavatlar yoki ballar har doim butun son (`int`), narx, harorat yoki o'rtacha ball esa kasr (`float`) bo'ladi. Dasturda `17` (`int`) sonini `\"17\"` (`str`) matni bilan adashtirmaslik va o'nli kasrni **nuqta** bilan yozish (`3.5`) muhim — chunki `3,5` verguli Python'da kortej yaratadi! Katta sonlarni o'qish uchun pastki chiziq ishlatiladi: `8_000_000_000`.",
-        "kaa": "### int, float hám type() degen ne?\n- **`int` (Integer)** — bólshek bólimi joq pútin sanlar: oń, teris hám nol (`10`, `-25`, `0`).\n- **`float` (Floating point)** — onlıq noqatı bar bólshek sanlar (`3.14`, `-0.5`, `2.0`).\n- **`type()`** — mánistiń dál qaysı túrge kiretuǵının kórsetetuǵın funkciya.\n\n### Ne ushın int hám float tı ajıratıw hám type() tı tekseriw kerek?\nAdamlar sanı, qabatlar yamasa ballar hár dayım pútin san (`int`), al baha, temperatura yamasa ortasha ball bólshek (`float`) boladı. Programmada `17` (`int`) sanın `\"17\"` (`str`) teksti menen shatastırmaw hám onlıq bólshekti **noqat** penen jazıw (`3.5`) áhmiyetli — sebebi `3,5` útiri Pythonda kortej jaratadı! Úlken sanlardı oqıw ushın astıńǵı sızıq qollanıladı: `8_000_000_000`."
+        "ru": "### Что такое int, float и type()?\n- **`int` (Integer)** — целые числа без дробной части: положительные, отрицательные и ноль (`10`, `-25`, `0`).\n- **`float` (Floating point)** — числа с десятичной точкой (`3.14`, `-0.5`, `2.0`).\n- **`type()`** — встроенная функция, которая точно показывает, к какому типу относится значение (в ответ Python выводит запись вида `<class 'int'>` или `<class 'float'>` — слово `class` пугаться не нужно, просто смотрите на имя типа в кавычках).\n\n### Зачем различать int и float и проверять type()?\nКоличество людей, этажи или баллы — всегда целые числа (`int`), а цена со скидкой, температура или средний балл требуют дробей (`float`). В программах важно не путать число `17` (`int`) со строкой `\"17\"` (`str`), а десятичную дробь писать через **точку** (`3.5`), потому что запятая `3,5` в Python создаёт кортеж! Для больших чисел удобно использовать подчёркивание: `8_000_000_000`.",
+        "uz": "### int, float va type() nima?\n- **`int` (Integer)** — kasr qismi bo'lmagan butun sonlar: musbat, manfiy va nol (`10`, `-25`, `0`).\n- **`float` (Floating point)** — o'nli nuqtali kasr sonlar (`3.14`, `-0.5`, `2.0`).\n- **`type()`** — qiymatning aniq turini ko'rsatadigan o'rnatilgan funksiya (natijada Python `<class 'int'>` yoki `<class 'float'>` ko'rinishida chiqaradi — `class` so'zidan qo'rqmang, shunchaki qo'shtirnoq ichidagi tur nomiga qarang).\n\n### Nima uchun int va float ni ajratish hamda type() ni tekshirish kerak?\nOdamlar soni, qavatlar yoki ballar har doim butun son (`int`), narx, harorat yoki o'rtacha ball esa kasr (`float`) bo'ladi. Dasturda `17` (`int`) sonini `\"17\"` (`str`) matni bilan adashtirmaslik va o'nli kasrni **nuqta** bilan yozish (`3.5`) muhim — chunki `3,5` verguli Python'da kortej yaratadi! Katta sonlarni o'qish uchun pastki chiziq ishlatiladi: `8_000_000_000`.",
+        "kaa": "### int, float hám type() degen ne?\n- **`int` (Integer)** — bólshek bólimi joq pútin sanlar: oń, teris hám nol (`10`, `-25`, `0`).\n- **`float` (Floating point)** — onlıq noqatı bar bólshek sanlar (`3.14`, `-0.5`, `2.0`).\n- **`type()`** — mánistiń dál qaysı túrge kiretuǵının kórsetetuǵın funkciya (nátiyjede Python `<class 'int'>` yamasa `<class 'float'>` túrinde shıǵaradı — `class` sózinen qorqpań, tek tırnaqsha ishindegi túr atamasına qarań).\n\n### Ne ushın int hám float tı ajıratıw hám type() tı tekseriw kerek?\nAdamlar sanı, qabatlar yamasa ballar hár dayım pútin san (`int`), al baha, temperatura yamasa ortasha ball bólshek (`float`) boladı. Programmada `17` (`int`) sanın `\"17\"` (`str`) teksti menen shatastırmaw hám onlıq bólshekti **noqat** penen jazıw (`3.5`) áhmiyetli — sebebi `3,5` útiri Pythonda kortej jaratadı! Úlken sanlardı oqıw ushın astıńǵı sızıq qollanıladı: `8_000_000_000`."
       },
       "code_examples": [
         {
@@ -404,10 +404,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "<class 'int'>", "uz": "<class 'int'>", "kaa": "<class 'int'>"}},
-              {"id": "b", "text": {"ru": "<class 'float'>", "uz": "<class 'float'>", "kaa": "<class 'float'>"}},
-              {"id": "c", "text": {"ru": "<class 'str'>", "uz": "<class 'str'>", "kaa": "<class 'str'>"}},
-              {"id": "d", "text": {"ru": "<class 'tuple'>", "uz": "<class 'tuple'>", "kaa": "<class 'tuple'>"}}
+              {"id": "a", "text_ru": "<class 'int'>", "text_uz": "<class 'int'>", "text_kaa": "<class 'int'>"},
+              {"id": "b", "text_ru": "<class 'float'>", "text_uz": "<class 'float'>", "text_kaa": "<class 'float'>"},
+              {"id": "c", "text_ru": "<class 'str'>", "text_uz": "<class 'str'>", "text_kaa": "<class 'str'>"},
+              {"id": "d", "text_ru": "<class 'tuple'>", "text_uz": "<class 'tuple'>", "text_kaa": "<class 'tuple'>"}
             ]
           },
           "correct_answer": {"option_id": "b"}
@@ -433,10 +433,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "Дробное число float", "uz": "float kasr soni", "kaa": "float bólshek sanı"}},
-              {"id": "b", "text": {"ru": "Целое число int", "uz": "int butun soni", "kaa": "int pútin sanı"}},
-              {"id": "c", "text": {"ru": "Кортеж (3, 5) типа tuple", "uz": "tuple turidagi (3, 5) kortej", "kaa": "tuple túrindegi (3, 5) kortej"}},
-              {"id": "d", "text": {"ru": "Строку \"3,5\"", "uz": "\"3,5\" matni", "kaa": "\"3,5\" teksti"}}
+              {"id": "a", "text_ru": "Дробное число float", "text_uz": "float kasr soni", "text_kaa": "float bólshek sanı"},
+              {"id": "b", "text_ru": "Целое число int", "text_uz": "int butun soni", "text_kaa": "int pútin sanı"},
+              {"id": "c", "text_ru": "Кортеж (3, 5) типа tuple", "text_uz": "tuple turidagi (3, 5) kortej", "text_kaa": "tuple túrindegi (3, 5) kortej"},
+              {"id": "d", "text_ru": "Строку \"3,5\"", "text_uz": "\"3,5\" matni", "text_kaa": "\"3,5\" teksti"}
             ]
           },
           "correct_answer": {"option_id": "c"}
@@ -462,10 +462,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "Чтобы сделать число строкой", "uz": "Sonni matnga aylantirish uchun", "kaa": "Sandı tekstke aylandırıw ushın"}},
-              {"id": "b", "text": {"ru": "Чтобы большие числа было легче читать человеку", "uz": "Katta sonlarni odam oson o'qishi uchun", "kaa": "Úlken sanlardı adam ańsat oqıwı ushın"}},
-              {"id": "c", "text": {"ru": "Чтобы умножить число на 1000", "uz": "Sonni 1000 ga ko'paytirish uchun", "kaa": "Sandı 1000 ǵa kóbeytiw ushın"}},
-              {"id": "d", "text": {"ru": "Это синтаксическая ошибка", "uz": "Bu sintaksis xatosi", "kaa": "Bul sintaksislik qáte"}}
+              {"id": "a", "text_ru": "Чтобы сделать число строкой", "text_uz": "Sonni matnga aylantirish uchun", "text_kaa": "Sandı tekstke aylandırıw ushın"},
+              {"id": "b", "text_ru": "Чтобы большие числа было легче читать человеку", "text_uz": "Katta sonlarni odam oson o'qishi uchun", "text_kaa": "Úlken sanlardı adam ańsat oqıwı ushın"},
+              {"id": "c", "text_ru": "Чтобы умножить число на 1000", "text_uz": "Sonni 1000 ga ko'paytirish uchun", "text_kaa": "Sandı 1000 ǵa kóbeytiw ushın"},
+              {"id": "d", "text_ru": "Это синтаксическая ошибка", "text_uz": "Bu sintaksis xatosi", "text_kaa": "Bul sintaksislik qáte"}
             ]
           },
           "correct_answer": {"option_id": "b"}
@@ -741,10 +741,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "3 (int)", "uz": "3 (int)", "kaa": "3 (int)"}},
-              {"id": "b", "text": {"ru": "3.0 (float)", "uz": "3.0 (float)", "kaa": "3.0 (float)"}},
-              {"id": "c", "text": {"ru": "0", "uz": "0", "kaa": "0"}},
-              {"id": "d", "text": {"ru": "Ошибку", "uz": "Xato", "kaa": "Qáte"}}
+              {"id": "a", "text_ru": "3 (int)", "text_uz": "3 (int)", "text_kaa": "3 (int)"},
+              {"id": "b", "text_ru": "3.0 (float)", "text_uz": "3.0 (float)", "text_kaa": "3.0 (float)"},
+              {"id": "c", "text_ru": "0", "text_uz": "0", "text_kaa": "0"},
+              {"id": "d", "text_ru": "Ошибку", "text_uz": "Xato", "text_kaa": "Qáte"}
             ]
           },
           "correct_answer": {"option_id": "b"}
@@ -770,10 +770,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "1234 // 10", "uz": "1234 // 10", "kaa": "1234 // 10"}},
-              {"id": "b", "text": {"ru": "1234 / 10", "uz": "1234 / 10", "kaa": "1234 / 10"}},
-              {"id": "c", "text": {"ru": "1234 % 10", "uz": "1234 % 10", "kaa": "1234 % 10"}},
-              {"id": "d", "text": {"ru": "1234 ** 10", "uz": "1234 ** 10", "kaa": "1234 ** 10"}}
+              {"id": "a", "text_ru": "1234 // 10", "text_uz": "1234 // 10", "text_kaa": "1234 // 10"},
+              {"id": "b", "text_ru": "1234 / 10", "text_uz": "1234 / 10", "text_kaa": "1234 / 10"},
+              {"id": "c", "text_ru": "1234 % 10", "text_uz": "1234 % 10", "text_kaa": "1234 % 10"},
+              {"id": "d", "text_ru": "1234 ** 10", "text_uz": "1234 ** 10", "text_kaa": "1234 ** 10"}
             ]
           },
           "correct_answer": {"option_id": "c"}
@@ -799,10 +799,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "ValueError", "uz": "ValueError", "kaa": "ValueError"}},
-              {"id": "b", "text": {"ru": "TypeError", "uz": "TypeError", "kaa": "TypeError"}},
-              {"id": "c", "text": {"ru": "ZeroDivisionError", "uz": "ZeroDivisionError", "kaa": "ZeroDivisionError"}},
-              {"id": "d", "text": {"ru": "NameError", "uz": "NameError", "kaa": "NameError"}}
+              {"id": "a", "text_ru": "ValueError", "text_uz": "ValueError", "text_kaa": "ValueError"},
+              {"id": "b", "text_ru": "TypeError", "text_uz": "TypeError", "text_kaa": "TypeError"},
+              {"id": "c", "text_ru": "ZeroDivisionError", "text_uz": "ZeroDivisionError", "text_kaa": "ZeroDivisionError"},
+              {"id": "d", "text_ru": "NameError", "text_uz": "NameError", "text_kaa": "NameError"}
             ]
           },
           "correct_answer": {"option_id": "c"}
@@ -1078,10 +1078,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "+", "uz": "+", "kaa": "+"}},
-              {"id": "b", "text": {"ru": "*", "uz": "*", "kaa": "*"}},
-              {"id": "c", "text": {"ru": "**", "uz": "**", "kaa": "**"}},
-              {"id": "d", "text": {"ru": "()", "uz": "()", "kaa": "()"}}
+              {"id": "a", "text_ru": "+", "text_uz": "+", "text_kaa": "+"},
+              {"id": "b", "text_ru": "*", "text_uz": "*", "text_kaa": "*"},
+              {"id": "c", "text_ru": "**", "text_uz": "**", "text_kaa": "**"},
+              {"id": "d", "text_ru": "()", "text_uz": "()", "text_kaa": "()"}
             ]
           },
           "correct_answer": {"option_id": "d"}
@@ -1107,10 +1107,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "Сначала вычитание, потом деление (результат 3.0)", "uz": "Avval ayirish, keyin bo'lish (natija 3.0)", "kaa": "Dáslep alıw, keyin bóliw (nátiyje 3.0)"}},
-              {"id": "b", "text": {"ru": "Сначала деление, потом вычитание (результат 8.0)", "uz": "Avval bo'lish, keyin ayirish (natija 8.0)", "kaa": "Dáslep bóliw, keyin alıw (nátiyje 8.0)"}},
-              {"id": "c", "text": {"ru": "Результат равен 8 (int)", "uz": "Natija 8 (int)", "kaa": "Nátiyje 8 (int)"}},
-              {"id": "d", "text": {"ru": "Будет ошибка", "uz": "Xato chiqadi", "kaa": "Qáte shıǵadı"}}
+              {"id": "a", "text_ru": "Сначала вычитание, потом деление (результат 3.0)", "text_uz": "Avval ayirish, keyin bo'lish (natija 3.0)", "text_kaa": "Dáslep alıw, keyin bóliw (nátiyje 3.0)"},
+              {"id": "b", "text_ru": "Сначала деление, потом вычитание (результат 8.0)", "text_uz": "Avval bo'lish, keyin ayirish (natija 8.0)", "text_kaa": "Dáslep bóliw, keyin alıw (nátiyje 8.0)"},
+              {"id": "c", "text_ru": "Результат равен 8 (int)", "text_uz": "Natija 8 (int)", "text_kaa": "Nátiyje 8 (int)"},
+              {"id": "d", "text_ru": "Будет ошибка", "text_uz": "Xato chiqadi", "text_kaa": "Qáte shıǵadı"}
             ]
           },
           "correct_answer": {"option_id": "b"}
@@ -1136,10 +1136,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "10 + 20 / 2", "uz": "10 + 20 / 2", "kaa": "10 + 20 / 2"}},
-              {"id": "b", "text": {"ru": "(10 + 20) / 2", "uz": "(10 + 20) / 2", "kaa": "(10 + 20) / 2"}},
-              {"id": "c", "text": {"ru": "10 + (20 / 2)", "uz": "10 + (20 / 2)", "kaa": "10 + (20 / 2)"}},
-              {"id": "d", "text": {"ru": "10 * 20 / 2", "uz": "10 * 20 / 2", "kaa": "10 * 20 / 2"}}
+              {"id": "a", "text_ru": "10 + 20 / 2", "text_uz": "10 + 20 / 2", "text_kaa": "10 + 20 / 2"},
+              {"id": "b", "text_ru": "(10 + 20) / 2", "text_uz": "(10 + 20) / 2", "text_kaa": "(10 + 20) / 2"},
+              {"id": "c", "text_ru": "10 + (20 / 2)", "text_uz": "10 + (20 / 2)", "text_kaa": "10 + (20 / 2)"},
+              {"id": "d", "text_ru": "10 * 20 / 2", "text_uz": "10 * 20 / 2", "text_kaa": "10 * 20 / 2"}
             ]
           },
           "correct_answer": {"option_id": "b"}
@@ -1415,10 +1415,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "schet = 10", "uz": "hisob = 10", "kaa": "esap = 10"}},
-              {"id": "b", "text": {"ru": "schet = schet + 10", "uz": "hisob = hisob + 10", "kaa": "esap = esap + 10"}},
-              {"id": "c", "text": {"ru": "schet = schet * 10", "uz": "hisob = hisob * 10", "kaa": "esap = esap * 10"}},
-              {"id": "d", "text": {"ru": "schet = 10 - schet", "uz": "hisob = 10 - hisob", "kaa": "esap = 10 - esap"}}
+              {"id": "a", "text_ru": "schet = 10", "text_uz": "hisob = 10", "text_kaa": "esap = 10"},
+              {"id": "b", "text_ru": "schet = schet + 10", "text_uz": "hisob = hisob + 10", "text_kaa": "esap = esap + 10"},
+              {"id": "c", "text_ru": "schet = schet * 10", "text_uz": "hisob = hisob * 10", "text_kaa": "esap = esap * 10"},
+              {"id": "d", "text_ru": "schet = 10 - schet", "text_uz": "hisob = 10 - hisob", "text_kaa": "esap = 10 - esap"}
             ]
           },
           "correct_answer": {"option_id": "b"}
@@ -1444,10 +1444,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "/=", "uz": "/=", "kaa": "/="}},
-              {"id": "b", "text": {"ru": "//=", "uz": "//=", "kaa": "//="}},
-              {"id": "c", "text": {"ru": "%=", "uz": "%=", "kaa": "%="}},
-              {"id": "d", "text": {"ru": "**=", "uz": "**=", "kaa": "**="}}
+              {"id": "a", "text_ru": "/=", "text_uz": "/=", "text_kaa": "/="},
+              {"id": "b", "text_ru": "//=", "text_uz": "//=", "text_kaa": "//="},
+              {"id": "c", "text_ru": "%=", "text_uz": "%=", "text_kaa": "%="},
+              {"id": "d", "text_ru": "**=", "text_uz": "**=", "text_kaa": "**="}
             ]
           },
           "correct_answer": {"option_id": "b"}
@@ -1473,10 +1473,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "int (5)", "uz": "int (5)", "kaa": "int (5)"}},
-              {"id": "b", "text": {"ru": "float (5.0)", "uz": "float (5.0)", "kaa": "float (5.0)"}},
-              {"id": "c", "text": {"ru": "str", "uz": "str", "kaa": "str"}},
-              {"id": "d", "text": {"ru": "bool", "uz": "bool", "kaa": "bool"}}
+              {"id": "a", "text_ru": "int (5)", "text_uz": "int (5)", "text_kaa": "int (5)"},
+              {"id": "b", "text_ru": "float (5.0)", "text_uz": "float (5.0)", "text_kaa": "float (5.0)"},
+              {"id": "c", "text_ru": "str", "text_uz": "str", "text_kaa": "str"},
+              {"id": "d", "text_ru": "bool", "text_uz": "bool", "text_kaa": "bool"}
             ]
           },
           "correct_answer": {"option_id": "b"}
@@ -1737,10 +1737,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "Округляет число", "uz": "Sonni yaxlitlaydi", "kaa": "Sandı dóńgelekleydi"}},
-              {"id": "b", "text": {"ru": "Возвращает модуль числа (убирает минус)", "uz": "Sonning modulini qaytaradi (minusni olib tashlaydi)", "kaa": "Sannıń modulin qaytaradı (minustı alıp taslaydı)"}},
-              {"id": "c", "text": {"ru": "Находит остаток от деления", "uz": "Bo'lish qoldig'ini topadi", "kaa": "Bóliw qaldıǵın tabadı"}},
-              {"id": "d", "text": {"ru": "Возводит в квадрат", "uz": "Kvadratga ko'taradi", "kaa": "Kvadratqa kóteredi"}}
+              {"id": "a", "text_ru": "Округляет число", "text_uz": "Sonni yaxlitlaydi", "text_kaa": "Sandı dóńgelekleydi"},
+              {"id": "b", "text_ru": "Возвращает модуль числа (убирает минус)", "text_uz": "Sonning modulini qaytaradi (minusni olib tashlaydi)", "text_kaa": "Sannıń modulin qaytaradı (minustı alıp taslaydı)"},
+              {"id": "c", "text_ru": "Находит остаток от деления", "text_uz": "Bo'lish qoldig'ini topadi", "text_kaa": "Bóliw qaldıǵın tabadı"},
+              {"id": "d", "text_ru": "Возводит в квадрат", "text_uz": "Kvadratga ko'taradi", "text_kaa": "Kvadratqa kóteredi"}
             ]
           },
           "correct_answer": {"option_id": "b"}
@@ -1766,10 +1766,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "pow()", "uz": "pow()", "kaa": "pow()"}},
-              {"id": "b", "text": {"ru": "round()", "uz": "round()", "kaa": "round()"}},
-              {"id": "c", "text": {"ru": "divmod()", "uz": "divmod()", "kaa": "divmod()"}},
-              {"id": "d", "text": {"ru": "abs()", "uz": "abs()", "kaa": "abs()"}}
+              {"id": "a", "text_ru": "pow()", "text_uz": "pow()", "text_kaa": "pow()"},
+              {"id": "b", "text_ru": "round()", "text_uz": "round()", "text_kaa": "round()"},
+              {"id": "c", "text_ru": "divmod()", "text_uz": "divmod()", "text_kaa": "divmod()"},
+              {"id": "d", "text_ru": "abs()", "text_uz": "abs()", "text_kaa": "abs()"}
             ]
           },
           "correct_answer": {"option_id": "c"}

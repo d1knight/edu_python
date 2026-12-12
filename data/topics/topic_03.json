@@ -64,10 +64,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "int", "uz": "int", "kaa": "int"}},
-              {"id": "b", "text": {"ru": "float", "uz": "float", "kaa": "float"}},
-              {"id": "c", "text": {"ru": "str", "uz": "str", "kaa": "str"}},
-              {"id": "d", "text": {"ru": "bool", "uz": "bool", "kaa": "bool"}}
+              {"id": "a", "text_ru": "int", "text_uz": "int", "text_kaa": "int"},
+              {"id": "b", "text_ru": "float", "text_uz": "float", "text_kaa": "float"},
+              {"id": "c", "text_ru": "str", "text_uz": "str", "text_kaa": "str"},
+              {"id": "d", "text_ru": "bool", "text_uz": "bool", "text_kaa": "bool"}
             ]
           },
           "correct_answer": {"option_id": "c"}
@@ -93,10 +93,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "Сначала int(), потом input()", "uz": "Avval int(), keyin input()", "kaa": "Dáslep int(), keyin input()"}},
-              {"id": "b", "text": {"ru": "Сначала input(), потом int()", "uz": "Avval input(), keyin int()", "kaa": "Dáslep input(), keyin int()"}},
-              {"id": "c", "text": {"ru": "Они не зависят друг от друга", "uz": "Ular bir-biriga bog'liq emas", "kaa": "Olar bir-birine baylanıslı emes"}},
-              {"id": "d", "text": {"ru": "Обе вызывают ошибку", "uz": "Ikkalasi ham xato beradi", "kaa": "Ekewi de qáte beredi"}}
+              {"id": "a", "text_ru": "Сначала int(), потом input()", "text_uz": "Avval int(), keyin input()", "text_kaa": "Dáslep int(), keyin input()"},
+              {"id": "b", "text_ru": "Сначала input(), потом int()", "text_uz": "Avval input(), keyin int()", "text_kaa": "Dáslep input(), keyin int()"},
+              {"id": "c", "text_ru": "Они не зависят друг от друга", "text_uz": "Ular bir-biriga bog'liq emas", "text_kaa": "Olar bir-birine baylanıslı emes"},
+              {"id": "d", "text_ru": "Обе вызывают ошибку", "text_uz": "Ikkalasi ham xato beradi", "text_kaa": "Ekewi de qáte beredi"}
             ]
           },
           "correct_answer": {"option_id": "b"}
@@ -122,10 +122,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "int()", "uz": "int()", "kaa": "int()"}},
-              {"id": "b", "text": {"ru": "float()", "uz": "float()", "kaa": "float()"}},
-              {"id": "c", "text": {"ru": "str()", "uz": "str()", "kaa": "str()"}},
-              {"id": "d", "text": {"ru": "text()", "uz": "text()", "kaa": "text()"}}
+              {"id": "a", "text_ru": "int()", "text_uz": "int()", "text_kaa": "int()"},
+              {"id": "b", "text_ru": "float()", "text_uz": "float()", "text_kaa": "float()"},
+              {"id": "c", "text_ru": "str()", "text_uz": "str()", "text_kaa": "str()"},
+              {"id": "d", "text_ru": "text()", "text_uz": "text()", "text_kaa": "text()"}
             ]
           },
           "correct_answer": {"option_id": "c"}
@@ -387,10 +387,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "TypeError", "uz": "TypeError", "kaa": "TypeError"}},
-              {"id": "b", "text": {"ru": "ValueError", "uz": "ValueError", "kaa": "ValueError"}},
-              {"id": "c", "text": {"ru": "SyntaxError", "uz": "SyntaxError", "kaa": "SyntaxError"}},
-              {"id": "d", "text": {"ru": "ZeroDivisionError", "uz": "ZeroDivisionError", "kaa": "ZeroDivisionError"}}
+              {"id": "a", "text_ru": "TypeError", "text_uz": "TypeError", "text_kaa": "TypeError"},
+              {"id": "b", "text_ru": "ValueError", "text_uz": "ValueError", "text_kaa": "ValueError"},
+              {"id": "c", "text_ru": "SyntaxError", "text_uz": "SyntaxError", "text_kaa": "SyntaxError"},
+              {"id": "d", "text_ru": "ZeroDivisionError", "text_uz": "ZeroDivisionError", "text_kaa": "ZeroDivisionError"}
             ]
           },
           "correct_answer": {"option_id": "b"}
@@ -416,10 +416,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "Он всегда уменьшает число на 1", "uz": "U har doim sonni 1 ga kamaytiradi", "kaa": "Ol hár dayım sandı 1 ge kemeytedi"}},
-              {"id": "b", "text": {"ru": "Он не округляет, а обрезает дробную часть", "uz": "U yaxlitlamaydi, balki kasr qismini kesib tashlaydi", "kaa": "Ol dóńgelekemeydi, tek bólshek bólimin kesip taslaydı"}},
-              {"id": "c", "text": {"ru": "Из-за запятой", "uz": "Vergul tufayli", "kaa": "Útir sebepli"}},
-              {"id": "d", "text": {"ru": "Это ошибка в Python", "uz": "Bu Python xatosi", "kaa": "Bul Python qátesi"}}
+              {"id": "a", "text_ru": "Он всегда уменьшает число на 1", "text_uz": "U har doim sonni 1 ga kamaytiradi", "text_kaa": "Ol hár dayım sandı 1 ge kemeytedi"},
+              {"id": "b", "text_ru": "Он не округляет, а обрезает дробную часть", "text_uz": "U yaxlitlamaydi, balki kasr qismini kesib tashlaydi", "text_kaa": "Ol dóńgelekemeydi, tek bólshek bólimin kesip taslaydı"},
+              {"id": "c", "text_ru": "Из-за запятой", "text_uz": "Vergul tufayli", "text_kaa": "Útir sebepli"},
+              {"id": "d", "text_ru": "Это ошибка в Python", "text_uz": "Bu Python xatosi", "text_kaa": "Bul Python qátesi"}
             ]
           },
           "correct_answer": {"option_id": "b"}
@@ -445,10 +445,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "int(\"3.5\")", "uz": "int(\"3.5\")", "kaa": "int(\"3.5\")"}},
-              {"id": "b", "text": {"ru": "int(float(\"3.5\"))", "uz": "int(float(\"3.5\"))", "kaa": "int(float(\"3.5\"))"}},
-              {"id": "c", "text": {"ru": "float(int(\"3.5\"))", "uz": "float(int(\"3.5\"))", "kaa": "float(int(\"3.5\"))"}},
-              {"id": "d", "text": {"ru": "str(\"3.5\")", "uz": "str(\"3.5\")", "kaa": "str(\"3.5\")"}}
+              {"id": "a", "text_ru": "int(\"3.5\")", "text_uz": "int(\"3.5\")", "text_kaa": "int(\"3.5\")"},
+              {"id": "b", "text_ru": "int(float(\"3.5\"))", "text_uz": "int(float(\"3.5\"))", "text_kaa": "int(float(\"3.5\"))"},
+              {"id": "c", "text_ru": "float(int(\"3.5\"))", "text_uz": "float(int(\"3.5\"))", "text_kaa": "float(int(\"3.5\"))"},
+              {"id": "d", "text_ru": "str(\"3.5\")", "text_uz": "str(\"3.5\")", "text_kaa": "str(\"3.5\")"}
             ]
           },
           "correct_answer": {"option_id": "b"}
@@ -708,10 +708,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "int(input())", "uz": "int(input())", "kaa": "int(input())"}},
-              {"id": "b", "text": {"ru": "float(input())", "uz": "float(input())", "kaa": "float(input())"}},
-              {"id": "c", "text": {"ru": "str(input())", "uz": "str(input())", "kaa": "str(input())"}},
-              {"id": "d", "text": {"ru": "bool(input())", "uz": "bool(input())", "kaa": "bool(input())"}}
+              {"id": "a", "text_ru": "int(input())", "text_uz": "int(input())", "text_kaa": "int(input())"},
+              {"id": "b", "text_ru": "float(input())", "text_uz": "float(input())", "text_kaa": "float(input())"},
+              {"id": "c", "text_ru": "str(input())", "text_uz": "str(input())", "text_kaa": "str(input())"},
+              {"id": "d", "text_ru": "bool(input())", "text_uz": "bool(input())", "text_kaa": "bool(input())"}
             ]
           },
           "correct_answer": {"option_id": "b"}
@@ -737,10 +737,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "ValueError", "uz": "ValueError", "kaa": "ValueError"}},
-              {"id": "b", "text": {"ru": "TypeError", "uz": "TypeError", "kaa": "TypeError"}},
-              {"id": "c", "text": {"ru": "NameError", "uz": "NameError", "kaa": "NameError"}},
-              {"id": "d", "text": {"ru": "Выведет Балл: 95", "uz": "Ball: 95 chiqaradi", "kaa": "Ball: 95 shıǵaradı"}}
+              {"id": "a", "text_ru": "ValueError", "text_uz": "ValueError", "text_kaa": "ValueError"},
+              {"id": "b", "text_ru": "TypeError", "text_uz": "TypeError", "text_kaa": "TypeError"},
+              {"id": "c", "text_ru": "NameError", "text_uz": "NameError", "text_kaa": "NameError"},
+              {"id": "d", "text_ru": "Выведет Балл: 95", "text_uz": "Ball: 95 chiqaradi", "text_kaa": "Ball: 95 shıǵaradı"}
             ]
           },
           "correct_answer": {"option_id": "b"}
@@ -766,10 +766,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "Ошибка ValueError", "uz": "ValueError xatosi", "kaa": "ValueError qátesi"}},
-              {"id": "b", "text": {"ru": "Вернёт число 2.5 (float)", "uz": "2.5 (float) sonini qaytaradi", "kaa": "2.5 (float) sanın qaytaradı"}},
-              {"id": "c", "text": {"ru": "Вернёт строку \"2.5\"", "uz": "\"2.5\" matnini qaytaradi", "kaa": "\"2.5\" tekstin qaytaradı"}},
-              {"id": "d", "text": {"ru": "Вернёт 2", "uz": "2 qaytaradi", "kaa": "2 qaytaradı"}}
+              {"id": "a", "text_ru": "Ошибка ValueError", "text_uz": "ValueError xatosi", "text_kaa": "ValueError qátesi"},
+              {"id": "b", "text_ru": "Вернёт число 2.5 (float)", "text_uz": "2.5 (float) sonini qaytaradi", "text_kaa": "2.5 (float) sanın qaytaradı"},
+              {"id": "c", "text_ru": "Вернёт строку \"2.5\"", "text_uz": "\"2.5\" matnini qaytaradi", "text_kaa": "\"2.5\" tekstin qaytaradı"},
+              {"id": "d", "text_ru": "Вернёт 2", "text_uz": "2 qaytaradi", "text_kaa": "2 qaytaradı"}
             ]
           },
           "correct_answer": {"option_id": "b"}
@@ -1050,10 +1050,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "Из-за погрешности двоичного представления дробей", "uz": "Kasrlarning ikkilik ko'rinishidagi kichik xatolik tufayli", "kaa": "Bólsheklerdiń ekilik kórinisindegi kishi qátelik sebepli"}},
-              {"id": "b", "text": {"ru": "В Python нельзя складывать дробные числа", "uz": "Python'da kasr sonlarni qo'shib bo'lmaydi", "kaa": "Pythonda bólshek sanlardı qosıp bolmaydı"}},
-              {"id": "c", "text": {"ru": "Оператор == работает только со строками", "uz": "== operatori faqat matnlar bilan ishlaydi", "kaa": "== operatorı tek tekstler menen isleydi"}},
-              {"id": "d", "text": {"ru": "Это баг только в Python 3", "uz": "Bu faqat Python 3 dagi xato", "kaa": "Bul tek Python 3 te bar qáte"}}
+              {"id": "a", "text_ru": "Из-за погрешности двоичного представления дробей", "text_uz": "Kasrlarning ikkilik ko'rinishidagi kichik xatolik tufayli", "text_kaa": "Bólsheklerdiń ekilik kórinisindegi kishi qátelik sebepli"},
+              {"id": "b", "text_ru": "В Python нельзя складывать дробные числа", "text_uz": "Python'da kasr sonlarni qo'shib bo'lmaydi", "text_kaa": "Pythonda bólshek sanlardı qosıp bolmaydı"},
+              {"id": "c", "text_ru": "Оператор == работает только со строками", "text_uz": "== operatori faqat matnlar bilan ishlaydi", "text_kaa": "== operatorı tek tekstler menen isleydi"},
+              {"id": "d", "text_ru": "Это баг только в Python 3", "text_uz": "Bu faqat Python 3 dagi xato", "text_kaa": "Bul tek Python 3 te bar qáte"}
             ]
           },
           "correct_answer": {"option_id": "a"}
@@ -1079,10 +1079,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "Всегда округляет вверх", "uz": "Har doim yuqoriga yaxlitlaydi", "kaa": "Hár dayım joqarıǵa dóńgelekeydi"}},
-              {"id": "b", "text": {"ru": "Округляет к ближайшему чётному числу", "uz": "Eng yaqin juft songa yaxlitlaydi", "kaa": "Eń jaqın jup sanǵa dóńgelekeydi"}},
-              {"id": "c", "text": {"ru": "Всегда округляет вниз", "uz": "Har doim pastga yaxlitlaydi", "kaa": "Hár dayım tómenge dóńgelekeydi"}},
-              {"id": "d", "text": {"ru": "Вызывает ValueError", "uz": "ValueError beradi", "kaa": "ValueError beredi"}}
+              {"id": "a", "text_ru": "Всегда округляет вверх", "text_uz": "Har doim yuqoriga yaxlitlaydi", "text_kaa": "Hár dayım joqarıǵa dóńgelekeydi"},
+              {"id": "b", "text_ru": "Округляет к ближайшему чётному числу", "text_uz": "Eng yaqin juft songa yaxlitlaydi", "text_kaa": "Eń jaqın jup sanǵa dóńgelekeydi"},
+              {"id": "c", "text_ru": "Всегда округляет вниз", "text_uz": "Har doim pastga yaxlitlaydi", "text_kaa": "Hár dayım tómenge dóńgelekeydi"},
+              {"id": "d", "text_ru": "Вызывает ValueError", "text_uz": "ValueError beradi", "text_kaa": "ValueError beredi"}
             ]
           },
           "correct_answer": {"option_id": "b"}
@@ -1108,10 +1108,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "int(a) == int(b)", "uz": "int(a) == int(b)", "kaa": "int(a) == int(b)"}},
-              {"id": "b", "text": {"ru": "a == b", "uz": "a == b", "kaa": "a == b"}},
-              {"id": "c", "text": {"ru": "round(a, 2) == round(b, 2)", "uz": "round(a, 2) == round(b, 2)", "kaa": "round(a, 2) == round(b, 2)"}},
-              {"id": "d", "text": {"ru": "str(a) == b", "uz": "str(a) == b", "kaa": "str(a) == b"}}
+              {"id": "a", "text_ru": "int(a) == int(b)", "text_uz": "int(a) == int(b)", "text_kaa": "int(a) == int(b)"},
+              {"id": "b", "text_ru": "a == b", "text_uz": "a == b", "text_kaa": "a == b"},
+              {"id": "c", "text_ru": "round(a, 2) == round(b, 2)", "text_uz": "round(a, 2) == round(b, 2)", "text_kaa": "round(a, 2) == round(b, 2)"},
+              {"id": "d", "text_ru": "str(a) == b", "text_uz": "str(a) == b", "text_kaa": "str(a) == b"}
             ]
           },
           "correct_answer": {"option_id": "c"}
@@ -1369,10 +1369,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "{x:.2f}", "uz": "{x:.2f}", "kaa": "{x:.2f}"}},
-              {"id": "b", "text": {"ru": "{x:2}", "uz": "{x:2}", "kaa": "{x:2}"}},
-              {"id": "c", "text": {"ru": "{x:,}", "uz": "{x:,}", "kaa": "{x:,}"}},
-              {"id": "d", "text": {"ru": "{x:.1f}", "uz": "{x:.1f}", "kaa": "{x:.1f}"}}
+              {"id": "a", "text_ru": "{x:.2f}", "text_uz": "{x:.2f}", "text_kaa": "{x:.2f}"},
+              {"id": "b", "text_ru": "{x:2}", "text_uz": "{x:2}", "text_kaa": "{x:2}"},
+              {"id": "c", "text_ru": "{x:,}", "text_uz": "{x:,}", "text_kaa": "{x:,}"},
+              {"id": "d", "text_ru": "{x:.1f}", "text_uz": "{x:.1f}", "text_kaa": "{x:.1f}"}
             ]
           },
           "correct_answer": {"option_id": "a"}
@@ -1398,10 +1398,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "Да, перезаписывает переменную", "uz": "Ha, o'zgaruvchini qayta yozadi", "kaa": "Awa, ózgeriwshini qayta jazadı"}},
-              {"id": "b", "text": {"ru": "Нет, меняет только отображение на экране", "uz": "Yo'q, faqat ekrandagi ko'rinishni o'zgartiradi", "kaa": "Yaq, tek ekranda kórsetiliwin ózgertedi"}},
-              {"id": "c", "text": {"ru": "Превращает переменную в str", "uz": "O'zgaruvchini str ga aylantiradi", "kaa": "Ózgeriwshini str ge aylandıradı"}},
-              {"id": "d", "text": {"ru": "Округляет вверх до целого", "uz": "Yuqoriga butun songacha yaxlitlaydi", "kaa": "Joqarıǵa pútin sanǵa shekem dóńgelekeydi"}}
+              {"id": "a", "text_ru": "Да, перезаписывает переменную", "text_uz": "Ha, o'zgaruvchini qayta yozadi", "text_kaa": "Awa, ózgeriwshini qayta jazadı"},
+              {"id": "b", "text_ru": "Нет, меняет только отображение на экране", "text_uz": "Yo'q, faqat ekrandagi ko'rinishni o'zgartiradi", "text_kaa": "Yaq, tek ekranda kórsetiliwin ózgertedi"},
+              {"id": "c", "text_ru": "Превращает переменную в str", "text_uz": "O'zgaruvchini str ga aylantiradi", "text_kaa": "Ózgeriwshini str ge aylandıradı"},
+              {"id": "d", "text_ru": "Округляет вверх до целого", "text_uz": "Yuqoriga butun songacha yaxlitlaydi", "text_kaa": "Joqarıǵa pútin sanǵa shekem dóńgelekeydi"}
             ]
           },
           "correct_answer": {"option_id": "b"}
@@ -1427,10 +1427,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "{x:.2f,}", "uz": "{x:.2f,}", "kaa": "{x:.2f,}"}},
-              {"id": "b", "text": {"ru": "{x:,.2f}", "uz": "{x:,.2f}", "kaa": "{x:,.2f}"}},
-              {"id": "c", "text": {"ru": "{x:,2f}", "uz": "{x:,2f}", "kaa": "{x:,2f}"}},
-              {"id": "d", "text": {"ru": "{x::2f}", "uz": "{x::2f}", "kaa": "{x::2f}"}}
+              {"id": "a", "text_ru": "{x:.2f,}", "text_uz": "{x:.2f,}", "text_kaa": "{x:.2f,}"},
+              {"id": "b", "text_ru": "{x:,.2f}", "text_uz": "{x:,.2f}", "text_kaa": "{x:,.2f}"},
+              {"id": "c", "text_ru": "{x:,2f}", "text_uz": "{x:,2f}", "text_kaa": "{x:,2f}"},
+              {"id": "d", "text_ru": "{x::2f}", "text_uz": "{x::2f}", "text_kaa": "{x::2f}"}
             ]
           },
           "correct_answer": {"option_id": "b"}
@@ -1687,10 +1687,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "Чтобы избежать погрешности float при расчётах", "uz": "Hisoblashlarda float xatoligining oldini olish uchun", "kaa": "Esaplawlarda float qáteliginiń aldın alıw ushın"}},
-              {"id": "b", "text": {"ru": "Потому что float не работает с +", "uz": "Chunki float + bilan ishlamaydi", "kaa": "Sebebi float + penen islemeydi"}},
-              {"id": "c", "text": {"ru": "Чтобы деньги отображались текстом", "uz": "Pul matn sifatida chiqishi uchun", "kaa": "Pul tekst bolıp shıǵıwı ushın"}},
-              {"id": "d", "text": {"ru": "Так требует input()", "uz": "input() shuni talab qiladi", "kaa": "input() sonı talap etedi"}}
+              {"id": "a", "text_ru": "Чтобы избежать погрешности float при расчётах", "text_uz": "Hisoblashlarda float xatoligining oldini olish uchun", "text_kaa": "Esaplawlarda float qáteliginiń aldın alıw ushın"},
+              {"id": "b", "text_ru": "Потому что float не работает с +", "text_uz": "Chunki float + bilan ishlamaydi", "text_kaa": "Sebebi float + penen islemeydi"},
+              {"id": "c", "text_ru": "Чтобы деньги отображались текстом", "text_uz": "Pul matn sifatida chiqishi uchun", "text_kaa": "Pul tekst bolıp shıǵıwı ushın"},
+              {"id": "d", "text_ru": "Так требует input()", "text_uz": "input() shuni talab qiladi", "text_kaa": "input() sonı talap etedi"}
             ]
           },
           "correct_answer": {"option_id": "a"}
@@ -1716,10 +1716,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "Decimal(0.1)", "uz": "Decimal(0.1)", "kaa": "Decimal(0.1)"}},
-              {"id": "b", "text": {"ru": "Decimal(\"0.1\")", "uz": "Decimal(\"0.1\")", "kaa": "Decimal(\"0.1\")"}},
-              {"id": "c", "text": {"ru": "int(0.1)", "uz": "int(0.1)", "kaa": "int(0.1)"}},
-              {"id": "d", "text": {"ru": "float(\"0.1\")", "uz": "float(\"0.1\")", "kaa": "float(\"0.1\")"}}
+              {"id": "a", "text_ru": "Decimal(0.1)", "text_uz": "Decimal(0.1)", "text_kaa": "Decimal(0.1)"},
+              {"id": "b", "text_ru": "Decimal(\"0.1\")", "text_uz": "Decimal(\"0.1\")", "text_kaa": "Decimal(\"0.1\")"},
+              {"id": "c", "text_ru": "int(0.1)", "text_uz": "int(0.1)", "text_kaa": "int(0.1)"},
+              {"id": "d", "text_ru": "float(\"0.1\")", "text_uz": "float(\"0.1\")", "text_kaa": "float(\"0.1\")"}
             ]
           },
           "correct_answer": {"option_id": "b"}
@@ -1745,10 +1745,10 @@
           "code_snippet": "",
           "options": {
             "choices": [
-              {"id": "a", "text": {"ru": "math", "uz": "math", "kaa": "math"}},
-              {"id": "b", "text": {"ru": "decimal", "uz": "decimal", "kaa": "decimal"}},
-              {"id": "c", "text": {"ru": "money", "uz": "money", "kaa": "money"}},
-              {"id": "d", "text": {"ru": "float", "uz": "float", "kaa": "float"}}
+              {"id": "a", "text_ru": "math", "text_uz": "math", "text_kaa": "math"},
+              {"id": "b", "text_ru": "decimal", "text_uz": "decimal", "text_kaa": "decimal"},
+              {"id": "c", "text_ru": "money", "text_uz": "money", "text_kaa": "money"},
+              {"id": "d", "text_ru": "float", "text_uz": "float", "text_kaa": "float"}
             ]
           },
           "correct_answer": {"option_id": "b"}

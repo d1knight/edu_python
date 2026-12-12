@@ -61,6 +61,31 @@ def _extract_code_snippets(task_data: dict) -> dict:
     }
 
 
+def _normalize_task_options(raw_options: dict | None) -> dict:
+    """Normalize multiple-choice options so every choice has flat `text_ru`, `text_uz`, `text_kaa`."""
+    if not isinstance(raw_options, dict):
+        return {}
+    options = dict(raw_options)
+    choices = options.get('choices')
+    if isinstance(choices, list):
+        normalized_choices = []
+        for choice in choices:
+            if not isinstance(choice, dict):
+                continue
+            item = dict(choice)
+            nested_text = item.pop('text', None)
+            if isinstance(nested_text, dict):
+                for lang_code in ('ru', 'uz', 'kaa'):
+                    if not item.get(f'text_{lang_code}') and lang_code in nested_text:
+                        item[f'text_{lang_code}'] = str(nested_text[lang_code])
+            elif isinstance(nested_text, str) and nested_text:
+                for lang_code in ('ru', 'uz', 'kaa'):
+                    item.setdefault(f'text_{lang_code}', nested_text)
+            normalized_choices.append(item)
+        options['choices'] = normalized_choices
+    return options
+
+
 def _validate_task_payload(task_data: dict, expected_number: int, context: str) -> None:
     if task_data.get('number') != expected_number:
         raise CommandError(f'{context}: expected task number={expected_number}, got {task_data.get("number")}.')
@@ -174,7 +199,7 @@ def load_topic_from_file(file_path: Path) -> Topic:
                         'explanation_uz': explanation['uz'],
                         'explanation_kaa': explanation['kaa'],
                         **snippets,
-                        'options': task_data.get('options') or {},
+                        'options': _normalize_task_options(task_data.get('options')),
                         'correct_answer': task_data.get('correct_answer') or {},
                     },
                 )
@@ -206,7 +231,7 @@ def load_topic_from_file(file_path: Path) -> Topic:
                     'explanation_uz': explanation['uz'],
                     'explanation_kaa': explanation['kaa'],
                     **snippets,
-                    'options': hw_data.get('options') or {},
+                    'options': _normalize_task_options(hw_data.get('options')),
                     'correct_answer': hw_data.get('correct_answer') or {},
                 },
             )

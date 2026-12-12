@@ -77,35 +77,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "str",
-                  "uz": "str",
-                  "kaa": "str"
-                }
+                "text_ru": "str",
+                "text_uz": "str",
+                "text_kaa": "str"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "int",
-                  "uz": "int",
-                  "kaa": "int"
-                }
+                "text_ru": "int",
+                "text_uz": "int",
+                "text_kaa": "int"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "tuple",
-                  "uz": "tuple",
-                  "kaa": "tuple"
-                }
+                "text_ru": "tuple",
+                "text_uz": "tuple",
+                "text_kaa": "tuple"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "list",
-                  "uz": "list",
-                  "kaa": "list"
-                }
+                "text_ru": "list",
+                "text_uz": "list",
+                "text_kaa": "list"
               }
             ]
           },
@@ -136,35 +128,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "Будут оба значения",
-                  "uz": "Ikkala qiymat ham qoladi",
-                  "kaa": "Eki mánis te qaladı"
-                }
+                "text_ru": "Будут оба значения",
+                "text_uz": "Ikkala qiymat ham qoladi",
+                "text_kaa": "Eki mánis te qaladı"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "Второе значение перезапишет первое -> {\"a\": 2}",
-                  "uz": "Ikkinchisi birinchisini ustidan yozadi -> {\"a\": 2}",
-                  "kaa": "Ekinshisi birinshisin basıp ketedi -> {\"a\": 2}"
-                }
+                "text_ru": "Второе значение перезапишет первое -> {\"a\": 2}",
+                "text_uz": "Ikkinchisi birinchisini ustidan yozadi -> {\"a\": 2}",
+                "text_kaa": "Ekinshisi birinshisin basıp ketedi -> {\"a\": 2}"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "Возникнет ошибка",
-                  "uz": "Xato chiqadi",
-                  "kaa": "Qátelik shıǵadı"
-                }
+                "text_ru": "Возникнет ошибка",
+                "text_uz": "Xato chiqadi",
+                "text_kaa": "Qátelik shıǵadı"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "Словарь станет пустым",
-                  "uz": "Lug'at bo'shab qoladi",
-                  "kaa": "Sózlik bosap qaladı"
-                }
+                "text_ru": "Словарь станет пустым",
+                "text_uz": "Lug'at bo'shab qoladi",
+                "text_kaa": "Sózlik bosap qaladı"
               }
             ]
           },
@@ -195,35 +179,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "Пустой список (list)",
-                  "uz": "Bo'sh ro'yxat (list)",
-                  "kaa": "Bos dizim (list)"
-                }
+                "text_ru": "Пустой список (list)",
+                "text_uz": "Bo'sh ro'yxat (list)",
+                "text_kaa": "Bos dizim (list)"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "Пустой словарь (dict)",
-                  "uz": "Bo'sh lug'at (dict)",
-                  "kaa": "Bos sózlik (dict)"
-                }
+                "text_ru": "Пустой словарь (dict)",
+                "text_uz": "Bo'sh lug'at (dict)",
+                "text_kaa": "Bos sózlik (dict)"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "Пустой кортеж (tuple)",
-                  "uz": "Bo'sh kortej (tuple)",
-                  "kaa": "Bos kortej (tuple)"
-                }
+                "text_ru": "Пустой кортеж (tuple)",
+                "text_uz": "Bo'sh kortej (tuple)",
+                "text_kaa": "Bos kortej (tuple)"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "Пустое множество (set)",
-                  "uz": "Bo'sh to'plam (set)",
-                  "kaa": "Bos toplam (set)"
-                }
+                "text_ru": "Пустое множество (set)",
+                "text_uz": "Bo'sh to'plam (set)",
+                "text_kaa": "Bos toplam (set)"
               }
             ]
           },
@@ -588,35 +564,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "KeyError",
-                  "uz": "KeyError",
-                  "kaa": "KeyError"
-                }
+                "text_ru": "KeyError",
+                "text_uz": "KeyError",
+                "text_kaa": "KeyError"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "None",
-                  "uz": "None",
-                  "kaa": "None"
-                }
+                "text_ru": "None",
+                "text_uz": "None",
+                "text_kaa": "None"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "False",
-                  "uz": "False",
-                  "kaa": "False"
-                }
+                "text_ru": "False",
+                "text_uz": "False",
+                "text_kaa": "False"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "0",
-                  "uz": "0",
-                  "kaa": "0"
-                }
+                "text_ru": "0",
+                "text_uz": "0",
+                "text_kaa": "0"
               }
             ]
           },
@@ -647,35 +615,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "IndexError",
-                  "uz": "IndexError",
-                  "kaa": "IndexError"
-                }
+                "text_ru": "IndexError",
+                "text_uz": "IndexError",
+                "text_kaa": "IndexError"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "KeyError",
-                  "uz": "KeyError",
-                  "kaa": "KeyError"
-                }
+                "text_ru": "KeyError",
+                "text_uz": "KeyError",
+                "text_kaa": "KeyError"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "ValueError",
-                  "uz": "ValueError",
-                  "kaa": "ValueError"
-                }
+                "text_ru": "ValueError",
+                "text_uz": "ValueError",
+                "text_kaa": "ValueError"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "None",
-                  "uz": "None",
-                  "kaa": "None"
-                }
+                "text_ru": "None",
+                "text_uz": "None",
+                "text_kaa": "None"
               }
             ]
           },
@@ -706,35 +666,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "Когда ключ может отсутствовать, чтобы программа не упала с ошибкой",
-                  "uz": "Kalit bo'lmasligi mumkin bo'lganda, dastur xato bilan to'xtamasligi uchun",
-                  "kaa": "Gilt bolmawı múmkin bolǵanda, baǵdarlama qáte menen toqtamawı ushın"
-                }
+                "text_ru": "Когда ключ может отсутствовать, чтобы программа не упала с ошибкой",
+                "text_uz": "Kalit bo'lmasligi mumkin bo'lganda, dastur xato bilan to'xtamasligi uchun",
+                "text_kaa": "Gilt bolmawı múmkin bolǵanda, baǵdarlama qáte menen toqtamawı ushın"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "Чтобы удалить ключ из словаря",
-                  "uz": "Kalitni lug'atdan o'chirish uchun",
-                  "kaa": "Giltti sózlikten óshiriw ushın"
-                }
+                "text_ru": "Чтобы удалить ключ из словаря",
+                "text_uz": "Kalitni lug'atdan o'chirish uchun",
+                "text_kaa": "Giltti sózlikten óshiriw ushın"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "Только для чисел",
-                  "uz": "Faqat sonlar uchun",
-                  "kaa": "Tek sanlar ushın"
-                }
+                "text_ru": "Только для чисел",
+                "text_uz": "Faqat sonlar uchun",
+                "text_kaa": "Tek sanlar ushın"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "get() работает только с list",
-                  "uz": "get() faqat list bilan ishlaydi",
-                  "kaa": "get() tek list penen isleydi"
-                }
+                "text_ru": "get() работает только с list",
+                "text_uz": "get() faqat list bilan ishlaydi",
+                "text_kaa": "get() tek list penen isleydi"
               }
             ]
           },
@@ -1099,35 +1051,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "Ошибка KeyError",
-                  "uz": "KeyError xatosi",
-                  "kaa": "KeyError qáteligi"
-                }
+                "text_ru": "Ошибка KeyError",
+                "text_uz": "KeyError xatosi",
+                "text_kaa": "KeyError qáteligi"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "Добавится новая пара ключ-значение",
-                  "uz": "Yangi kalit-qiymat juftligi qo'shiladi",
-                  "kaa": "Jańa gilt-mánis juplıǵı qosıladı"
-                }
+                "text_ru": "Добавится новая пара ключ-значение",
+                "text_uz": "Yangi kalit-qiymat juftligi qo'shiladi",
+                "text_kaa": "Jańa gilt-mánis juplıǵı qosıladı"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "Ничего не изменится",
-                  "uz": "Hech narsa o'zgarmaydi",
-                  "kaa": "Hesh nárse ózgermeydi"
-                }
+                "text_ru": "Ничего не изменится",
+                "text_uz": "Hech narsa o'zgarmaydi",
+                "text_kaa": "Hesh nárse ózgermeydi"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "Словарь очистится",
-                  "uz": "Lug'at tozalanadi",
-                  "kaa": "Sózlik tazalanadı"
-                }
+                "text_ru": "Словарь очистится",
+                "text_uz": "Lug'at tozalanadi",
+                "text_kaa": "Sózlik tazalanadı"
               }
             ]
           },
@@ -1158,35 +1102,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "append()",
-                  "uz": "append()",
-                  "kaa": "append()"
-                }
+                "text_ru": "append()",
+                "text_uz": "append()",
+                "text_kaa": "append()"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "update()",
-                  "uz": "update()",
-                  "kaa": "update()"
-                }
+                "text_ru": "update()",
+                "text_uz": "update()",
+                "text_kaa": "update()"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "insert()",
-                  "uz": "insert()",
-                  "kaa": "insert()"
-                }
+                "text_ru": "insert()",
+                "text_uz": "insert()",
+                "text_kaa": "insert()"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "get()",
-                  "uz": "get()",
-                  "kaa": "get()"
-                }
+                "text_ru": "get()",
+                "text_uz": "get()",
+                "text_kaa": "get()"
               }
             ]
           },
@@ -1217,35 +1153,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "sklad.remove(\"alma\", 5)",
-                  "uz": "ombor.remove(\"olma\", 5)",
-                  "kaa": "sklad.remove(\"alma\", 5)"
-                }
+                "text_ru": "sklad.remove(\"alma\", 5)",
+                "text_uz": "ombor.remove(\"olma\", 5)",
+                "text_kaa": "sklad.remove(\"alma\", 5)"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "sklad[\"alma\"] -= 5",
-                  "uz": "ombor[\"olma\"] -= 5",
-                  "kaa": "sklad[\"alma\"] -= 5"
-                }
+                "text_ru": "sklad[\"alma\"] -= 5",
+                "text_uz": "ombor[\"olma\"] -= 5",
+                "text_kaa": "sklad[\"alma\"] -= 5"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "sklad - 5",
-                  "uz": "ombor - 5",
-                  "kaa": "sklad - 5"
-                }
+                "text_ru": "sklad - 5",
+                "text_uz": "ombor - 5",
+                "text_kaa": "sklad - 5"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "sklad.pop(5)",
-                  "uz": "ombor.pop(5)",
-                  "kaa": "sklad.pop(5)"
-                }
+                "text_ru": "sklad.pop(5)",
+                "text_uz": "ombor.pop(5)",
+                "text_kaa": "sklad.pop(5)"
               }
             ]
           },
@@ -1596,35 +1524,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "Только ключ",
-                  "uz": "Faqat kalitni",
-                  "kaa": "Tek giltti"
-                }
+                "text_ru": "Только ключ",
+                "text_uz": "Faqat kalitni",
+                "text_kaa": "Tek giltti"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "Кортеж (ключ, значение)",
-                  "uz": "(kalit, qiymat) kortejini",
-                  "kaa": "(gilt, mánis) kortejin"
-                }
+                "text_ru": "Кортеж (ключ, значение)",
+                "text_uz": "(kalit, qiymat) kortejini",
+                "text_kaa": "(gilt, mánis) kortejin"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "Список всех ключей",
-                  "uz": "Barcha kalitlar ro'yxatini",
-                  "kaa": "Barlıq giltler dizimin"
-                }
+                "text_ru": "Список всех ключей",
+                "text_uz": "Barcha kalitlar ro'yxatini",
+                "text_kaa": "Barlıq giltler dizimin"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "None",
-                  "uz": "None",
-                  "kaa": "None"
-                }
+                "text_ru": "None",
+                "text_uz": "None",
+                "text_kaa": "None"
               }
             ]
           },
@@ -1655,35 +1575,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "d.pop(\"pitsa\")",
-                  "uz": "d.pop(\"pitsa\")",
-                  "kaa": "d.pop(\"pitsa\")"
-                }
+                "text_ru": "d.pop(\"pitsa\")",
+                "text_uz": "d.pop(\"pitsa\")",
+                "text_kaa": "d.pop(\"pitsa\")"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "d.pop(\"pitsa\", \"Нет\")",
-                  "uz": "d.pop(\"pitsa\", \"Yo'q\")",
-                  "kaa": "d.pop(\"pitsa\", \"Joq\")"
-                }
+                "text_ru": "d.pop(\"pitsa\", \"Нет\")",
+                "text_uz": "d.pop(\"pitsa\", \"Yo'q\")",
+                "text_kaa": "d.pop(\"pitsa\", \"Joq\")"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "del d[\"pitsa\"]",
-                  "uz": "del d[\"pitsa\"]",
-                  "kaa": "del d[\"pitsa\"]"
-                }
+                "text_ru": "del d[\"pitsa\"]",
+                "text_uz": "del d[\"pitsa\"]",
+                "text_kaa": "del d[\"pitsa\"]"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "d.clear(\"pitsa\")",
-                  "uz": "d.clear(\"pitsa\")",
-                  "kaa": "d.clear(\"pitsa\")"
-                }
+                "text_ru": "d.clear(\"pitsa\")",
+                "text_uz": "d.clear(\"pitsa\")",
+                "text_kaa": "d.clear(\"pitsa\")"
               }
             ]
           },
@@ -1714,35 +1626,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "[]",
-                  "uz": "[]",
-                  "kaa": "[]"
-                }
+                "text_ru": "[]",
+                "text_uz": "[]",
+                "text_kaa": "[]"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "{}",
-                  "uz": "{}",
-                  "kaa": "{}"
-                }
+                "text_ru": "{}",
+                "text_uz": "{}",
+                "text_kaa": "{}"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "()",
-                  "uz": "()",
-                  "kaa": "()"
-                }
+                "text_ru": "()",
+                "text_uz": "()",
+                "text_kaa": "()"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "None",
-                  "uz": "None",
-                  "kaa": "None"
-                }
+                "text_ru": "None",
+                "text_uz": "None",
+                "text_kaa": "None"
               }
             ]
           },
@@ -2067,35 +1971,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "Все ключи",
-                  "uz": "Barcha kalitlarni",
-                  "kaa": "Barlıq giltlerdi"
-                }
+                "text_ru": "Все ключи",
+                "text_uz": "Barcha kalitlarni",
+                "text_kaa": "Barlıq giltlerdi"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "Все значения словаря",
-                  "uz": "Lug'atning barcha qiymatlarini",
-                  "kaa": "Sózliktiń barlıq mánislerin"
-                }
+                "text_ru": "Все значения словаря",
+                "text_uz": "Lug'atning barcha qiymatlarini",
+                "text_kaa": "Sózliktiń barlıq mánislerin"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "Только первый ключ",
-                  "uz": "Faqat birinchi kalitni",
-                  "kaa": "Tek birinshi giltti"
-                }
+                "text_ru": "Только первый ключ",
+                "text_uz": "Faqat birinchi kalitni",
+                "text_kaa": "Tek birinshi giltti"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "Длину словаря",
-                  "uz": "Lug'at uzunligini",
-                  "kaa": "Sózlik uzınlıǵın"
-                }
+                "text_ru": "Длину словаря",
+                "text_uz": "Lug'at uzunligini",
+                "text_kaa": "Sózlik uzınlıǵın"
               }
             ]
           },
@@ -2126,35 +2022,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "Как кортеж (ключ, значение)",
-                  "uz": "(kalit, qiymat) korteji sifatida",
-                  "kaa": "(gilt, mánis) korteji túrinde"
-                }
+                "text_ru": "Как кортеж (ключ, значение)",
+                "text_uz": "(kalit, qiymat) korteji sifatida",
+                "text_kaa": "(gilt, mánis) korteji túrinde"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "Только ключи",
-                  "uz": "Faqat kalitlar",
-                  "kaa": "Tek giltler"
-                }
+                "text_ru": "Только ключи",
+                "text_uz": "Faqat kalitlar",
+                "text_kaa": "Tek giltler"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "Одно число",
-                  "uz": "Bitta son",
-                  "kaa": "Bir san"
-                }
+                "text_ru": "Одно число",
+                "text_uz": "Bitta son",
+                "text_kaa": "Bir san"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "Как строку с дефисом",
-                  "uz": "Defisli satr sifatida",
-                  "kaa": "Defisli tekst túrinde"
-                }
+                "text_ru": "Как строку с дефисом",
+                "text_uz": "Defisli satr sifatida",
+                "text_kaa": "Defisli tekst túrinde"
               }
             ]
           },
@@ -2185,35 +2073,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "str(d.keys())",
-                  "uz": "str(d.keys())",
-                  "kaa": "str(d.keys())"
-                }
+                "text_ru": "str(d.keys())",
+                "text_uz": "str(d.keys())",
+                "text_kaa": "str(d.keys())"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "list(d.keys())",
-                  "uz": "list(d.keys())",
-                  "kaa": "list(d.keys())"
-                }
+                "text_ru": "list(d.keys())",
+                "text_uz": "list(d.keys())",
+                "text_kaa": "list(d.keys())"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "d.keys().list()",
-                  "uz": "d.keys().list()",
-                  "kaa": "d.keys().list()"
-                }
+                "text_ru": "d.keys().list()",
+                "text_uz": "d.keys().list()",
+                "text_kaa": "d.keys().list()"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "sum(d.keys())",
-                  "uz": "sum(d.keys())",
-                  "kaa": "sum(d.keys())"
-                }
+                "text_ru": "sum(d.keys())",
+                "text_uz": "sum(d.keys())",
+                "text_kaa": "sum(d.keys())"
               }
             ]
           },
@@ -2564,35 +2444,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "Только ключи словаря",
-                  "uz": "Faqat lug'at kalitlarini",
-                  "kaa": "Tek sózlik giltlerin"
-                }
+                "text_ru": "Только ключи словаря",
+                "text_uz": "Faqat lug'at kalitlarini",
+                "text_kaa": "Tek sózlik giltlerin"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "Только значения словаря",
-                  "uz": "Faqat lug'at qiymatlarini",
-                  "kaa": "Tek sózlik mánislerin"
-                }
+                "text_ru": "Только значения словаря",
+                "text_uz": "Faqat lug'at qiymatlarini",
+                "text_kaa": "Tek sózlik mánislerin"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "И ключи, и значения",
-                  "uz": "Ham kalit, ham qiymatlarni",
-                  "kaa": "Giltlerdi de, mánislerdi de"
-                }
+                "text_ru": "И ключи, и значения",
+                "text_uz": "Ham kalit, ham qiymatlarni",
+                "text_kaa": "Giltlerdi de, mánislerdi de"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "Только числа",
-                  "uz": "Faqat sonlarni",
-                  "kaa": "Tek sanlardı"
-                }
+                "text_ru": "Только числа",
+                "text_uz": "Faqat sonlarni",
+                "text_kaa": "Tek sanlardı"
               }
             ]
           },
@@ -2623,35 +2495,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "50 in d",
-                  "uz": "50 in d",
-                  "kaa": "50 in d"
-                }
+                "text_ru": "50 in d",
+                "text_uz": "50 in d",
+                "text_kaa": "50 in d"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "50 in d.values()",
-                  "uz": "50 in d.values()",
-                  "kaa": "50 in d.values()"
-                }
+                "text_ru": "50 in d.values()",
+                "text_uz": "50 in d.values()",
+                "text_kaa": "50 in d.values()"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "50 in d.keys()",
-                  "uz": "50 in d.keys()",
-                  "kaa": "50 in d.keys()"
-                }
+                "text_ru": "50 in d.keys()",
+                "text_uz": "50 in d.keys()",
+                "text_kaa": "50 in d.keys()"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "d.in(50)",
-                  "uz": "d.in(50)",
-                  "kaa": "d.in(50)"
-                }
+                "text_ru": "d.in(50)",
+                "text_uz": "d.in(50)",
+                "text_kaa": "d.in(50)"
               }
             ]
           },
@@ -2682,35 +2546,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "6",
-                  "uz": "6",
-                  "kaa": "6"
-                }
+                "text_ru": "6",
+                "text_uz": "6",
+                "text_kaa": "6"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "3",
-                  "uz": "3",
-                  "kaa": "3"
-                }
+                "text_ru": "3",
+                "text_uz": "3",
+                "text_kaa": "3"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "2",
-                  "uz": "2",
-                  "kaa": "2"
-                }
+                "text_ru": "2",
+                "text_uz": "2",
+                "text_kaa": "2"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "TypeError",
-                  "uz": "TypeError",
-                  "kaa": "TypeError"
-                }
+                "text_ru": "TypeError",
+                "text_uz": "TypeError",
+                "text_kaa": "TypeError"
               }
             ]
           },
@@ -3058,35 +2914,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "uchenik[\"физика\"]",
-                  "uz": "oquvchi[\"fizika\"]",
-                  "kaa": "oqiwshi[\"fizika\"]"
-                }
+                "text_ru": "uchenik[\"физика\"]",
+                "text_uz": "oquvchi[\"fizika\"]",
+                "text_kaa": "oqiwshi[\"fizika\"]"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "uchenik[\"otsenki\"][\"физика\"]",
-                  "uz": "oquvchi[\"baholar\"][\"fizika\"]",
-                  "kaa": "oqiwshi[\"bahalar\"][\"fizika\"]"
-                }
+                "text_ru": "uchenik[\"otsenki\"][\"физика\"]",
+                "text_uz": "oquvchi[\"baholar\"][\"fizika\"]",
+                "text_kaa": "oqiwshi[\"bahalar\"][\"fizika\"]"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "uchenik[0][\"физика\"]",
-                  "uz": "oquvchi[0][\"fizika\"]",
-                  "kaa": "oqiwshi[0][\"fizika\"]"
-                }
+                "text_ru": "uchenik[0][\"физика\"]",
+                "text_uz": "oquvchi[0][\"fizika\"]",
+                "text_kaa": "oqiwshi[0][\"fizika\"]"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "uchenik.otsenki.физика",
-                  "uz": "oquvchi.baholar.fizika",
-                  "kaa": "oqiwshi.bahalar.fizika"
-                }
+                "text_ru": "uchenik.otsenki.физика",
+                "text_uz": "oquvchi.baholar.fizika",
+                "text_kaa": "oqiwshi.bahalar.fizika"
               }
             ]
           },
@@ -3117,35 +2965,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "Только числа и строки",
-                  "uz": "Faqat son va satrlar",
-                  "kaa": "Tek san hám tekstler"
-                }
+                "text_ru": "Только числа и строки",
+                "text_uz": "Faqat son va satrlar",
+                "text_kaa": "Tek san hám tekstler"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "Абсолютно любой тип, включая list и dict",
-                  "uz": "Istalgan tur, shu jumladan list va dict",
-                  "kaa": "Qálegen túr, sonıń ishinde list hám dict"
-                }
+                "text_ru": "Абсолютно любой тип, включая list и dict",
+                "text_uz": "Istalgan tur, shu jumladan list va dict",
+                "text_kaa": "Qálegen túr, sonıń ishinde list hám dict"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "Только tuple",
-                  "uz": "Faqat tuple",
-                  "kaa": "Tek tuple"
-                }
+                "text_ru": "Только tuple",
+                "text_uz": "Faqat tuple",
+                "text_kaa": "Tek tuple"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "Только списки",
-                  "uz": "Faqat ro'yxatlar",
-                  "kaa": "Tek dizimler"
-                }
+                "text_ru": "Только списки",
+                "text_uz": "Faqat ro'yxatlar",
+                "text_kaa": "Tek dizimler"
               }
             ]
           },
@@ -3176,35 +3016,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "JSON",
-                  "uz": "JSON",
-                  "kaa": "JSON"
-                }
+                "text_ru": "JSON",
+                "text_uz": "JSON",
+                "text_kaa": "JSON"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "PNG",
-                  "uz": "PNG",
-                  "kaa": "PNG"
-                }
+                "text_ru": "PNG",
+                "text_uz": "PNG",
+                "text_kaa": "PNG"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "MP3",
-                  "uz": "MP3",
-                  "kaa": "MP3"
-                }
+                "text_ru": "MP3",
+                "text_uz": "MP3",
+                "text_kaa": "MP3"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "PDF",
-                  "uz": "PDF",
-                  "kaa": "PDF"
-                }
+                "text_ru": "PDF",
+                "text_uz": "PDF",
+                "text_kaa": "PDF"
               }
             ]
           },

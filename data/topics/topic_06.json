@@ -77,35 +77,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "(5)",
-                  "uz": "(5)",
-                  "kaa": "(5)"
-                }
+                "text_ru": "(5)",
+                "text_uz": "(5)",
+                "text_kaa": "(5)"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "(5,)",
-                  "uz": "(5,)",
-                  "kaa": "(5,)"
-                }
+                "text_ru": "(5,)",
+                "text_uz": "(5,)",
+                "text_kaa": "(5,)"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "[5]",
-                  "uz": "[5]",
-                  "kaa": "[5]"
-                }
+                "text_ru": "[5]",
+                "text_uz": "[5]",
+                "text_kaa": "[5]"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "{5}",
-                  "uz": "{5}",
-                  "kaa": "{5}"
-                }
+                "text_ru": "{5}",
+                "text_uz": "{5}",
+                "text_kaa": "{5}"
               }
             ]
           },
@@ -136,35 +128,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "list",
-                  "uz": "list",
-                  "kaa": "list"
-                }
+                "text_ru": "list",
+                "text_uz": "list",
+                "text_kaa": "list"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "int",
-                  "uz": "int",
-                  "kaa": "int"
-                }
+                "text_ru": "int",
+                "text_uz": "int",
+                "text_kaa": "int"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "tuple",
-                  "uz": "tuple",
-                  "kaa": "tuple"
-                }
+                "text_ru": "tuple",
+                "text_uz": "tuple",
+                "text_kaa": "tuple"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "str",
-                  "uz": "str",
-                  "kaa": "str"
-                }
+                "text_ru": "str",
+                "text_uz": "str",
+                "text_kaa": "str"
               }
             ]
           },
@@ -195,35 +179,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "Чтобы защитить постоянные данные от случайного изменения",
-                  "uz": "Doimiy ma'lumotlarni tasodifiy o'zgartirishdan himoyalash uchun",
-                  "kaa": "Turaqlı maǵlıwmattı tosattan ózgertiwden qorǵaw ushın"
-                }
+                "text_ru": "Чтобы защитить постоянные данные от случайного изменения",
+                "text_uz": "Doimiy ma'lumotlarni tasodifiy o'zgartirishdan himoyalash uchun",
+                "text_kaa": "Turaqlı maǵlıwmattı tosattan ózgertiwden qorǵaw ushın"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "Потому что у tuple есть метод append()",
-                  "uz": "Chunki tuple da append() metodi bor",
-                  "kaa": "Sebebi tuple da append() metodı bar"
-                }
+                "text_ru": "Потому что у tuple есть метод append()",
+                "text_uz": "Chunki tuple da append() metodi bor",
+                "text_kaa": "Sebebi tuple da append() metodı bar"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "Потому что tuple нельзя выводить через print()",
-                  "uz": "Chunki tuple ni print() bilan chiqarib bo'lmaydi",
-                  "kaa": "Sebebi tuple dı print() menen shıǵarıp bolmaydı"
-                }
+                "text_ru": "Потому что tuple нельзя выводить через print()",
+                "text_uz": "Chunki tuple ni print() bilan chiqarib bo'lmaydi",
+                "text_kaa": "Sebebi tuple dı print() menen shıǵarıp bolmaydı"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "tuple хранит только 2 элемента",
-                  "uz": "tuple faqat 2 ta element saqlaydi",
-                  "kaa": "tuple tek 2 element saqlaydı"
-                }
+                "text_ru": "tuple хранит только 2 элемента",
+                "text_uz": "tuple faqat 2 ta element saqlaydi",
+                "text_kaa": "tuple tek 2 element saqlaydı"
               }
             ]
           },
@@ -547,35 +523,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "append() и remove()",
-                  "uz": "append() va remove()",
-                  "kaa": "append() hám remove()"
-                }
+                "text_ru": "append() и remove()",
+                "text_uz": "append() va remove()",
+                "text_kaa": "append() hám remove()"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "Только index() и count()",
-                  "uz": "Faqat index() va count()",
-                  "kaa": "Tek index() hám count()"
-                }
+                "text_ru": "Только index() и count()",
+                "text_uz": "Faqat index() va count()",
+                "text_kaa": "Tek index() hám count()"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "sort() и reverse()",
-                  "uz": "sort() va reverse()",
-                  "kaa": "sort() hám reverse()"
-                }
+                "text_ru": "sort() и reverse()",
+                "text_uz": "sort() va reverse()",
+                "text_kaa": "sort() hám reverse()"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "У tuple нет никаких методов",
-                  "uz": "tuple da hech qanday metod yo'q",
-                  "kaa": "tuple da hesh qanday metod joq"
-                }
+                "text_ru": "У tuple нет никаких методов",
+                "text_uz": "tuple da hech qanday metod yo'q",
+                "text_kaa": "tuple da hesh qanday metod joq"
               }
             ]
           },
@@ -606,35 +574,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "list",
-                  "uz": "list",
-                  "kaa": "list"
-                }
+                "text_ru": "list",
+                "text_uz": "list",
+                "text_kaa": "list"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "tuple",
-                  "uz": "tuple",
-                  "kaa": "tuple"
-                }
+                "text_ru": "tuple",
+                "text_uz": "tuple",
+                "text_kaa": "tuple"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "str",
-                  "uz": "str",
-                  "kaa": "str"
-                }
+                "text_ru": "str",
+                "text_uz": "str",
+                "text_kaa": "str"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "int",
-                  "uz": "int",
-                  "kaa": "int"
-                }
+                "text_ru": "int",
+                "text_uz": "int",
+                "text_kaa": "int"
               }
             ]
           },
@@ -665,35 +625,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "0",
-                  "uz": "0",
-                  "kaa": "0"
-                }
+                "text_ru": "0",
+                "text_uz": "0",
+                "text_kaa": "0"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "2",
-                  "uz": "2",
-                  "kaa": "2"
-                }
+                "text_ru": "2",
+                "text_uz": "2",
+                "text_kaa": "2"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "3",
-                  "uz": "3",
-                  "kaa": "3"
-                }
+                "text_ru": "3",
+                "text_uz": "3",
+                "text_kaa": "3"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "TypeError",
-                  "uz": "TypeError",
-                  "kaa": "TypeError"
-                }
+                "text_ru": "TypeError",
+                "text_uz": "TypeError",
+                "text_kaa": "TypeError"
               }
             ]
           },
@@ -1050,35 +1002,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "IndexError",
-                  "uz": "IndexError",
-                  "kaa": "IndexError"
-                }
+                "text_ru": "IndexError",
+                "text_uz": "IndexError",
+                "text_kaa": "IndexError"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "AttributeError",
-                  "uz": "AttributeError",
-                  "kaa": "AttributeError"
-                }
+                "text_ru": "AttributeError",
+                "text_uz": "AttributeError",
+                "text_kaa": "AttributeError"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "ValueError",
-                  "uz": "ValueError",
-                  "kaa": "ValueError"
-                }
+                "text_ru": "ValueError",
+                "text_uz": "ValueError",
+                "text_kaa": "ValueError"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "Ошибки не будет",
-                  "uz": "Xato bo'lmaydi",
-                  "kaa": "Qáte bolmaydı"
-                }
+                "text_ru": "Ошибки не будет",
+                "text_uz": "Xato bo'lmaydi",
+                "text_kaa": "Qáte bolmaydı"
               }
             ]
           },
@@ -1109,35 +1053,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "k[0] = 5",
-                  "uz": "k[0] = 5",
-                  "kaa": "k[0] = 5"
-                }
+                "text_ru": "k[0] = 5",
+                "text_uz": "k[0] = 5",
+                "text_kaa": "k[0] = 5"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "list(k) -> изменить -> tuple(...)",
-                  "uz": "list(k) -> o'zgartirish -> tuple(...)",
-                  "kaa": "list(k) -> ózgertiw -> tuple(...)"
-                }
+                "text_ru": "list(k) -> изменить -> tuple(...)",
+                "text_uz": "list(k) -> o'zgartirish -> tuple(...)",
+                "text_kaa": "list(k) -> ózgertiw -> tuple(...)"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "k.replace(0, 5)",
-                  "uz": "k.replace(0, 5)",
-                  "kaa": "k.replace(0, 5)"
-                }
+                "text_ru": "k.replace(0, 5)",
+                "text_uz": "k.replace(0, 5)",
+                "text_kaa": "k.replace(0, 5)"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "k.insert(0, 5)",
-                  "uz": "k.insert(0, 5)",
-                  "kaa": "k.insert(0, 5)"
-                }
+                "text_ru": "k.insert(0, 5)",
+                "text_uz": "k.insert(0, 5)",
+                "text_kaa": "k.insert(0, 5)"
               }
             ]
           },
@@ -1168,35 +1104,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "a + 4",
-                  "uz": "a + 4",
-                  "kaa": "a + 4"
-                }
+                "text_ru": "a + 4",
+                "text_uz": "a + 4",
+                "text_kaa": "a + 4"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "a + (4)",
-                  "uz": "a + (4)",
-                  "kaa": "a + (4)"
-                }
+                "text_ru": "a + (4)",
+                "text_uz": "a + (4)",
+                "text_kaa": "a + (4)"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "a + (4,)",
-                  "uz": "a + (4,)",
-                  "kaa": "a + (4,)"
-                }
+                "text_ru": "a + (4,)",
+                "text_uz": "a + (4,)",
+                "text_kaa": "a + (4,)"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "a.append(4)",
-                  "uz": "a.append(4)",
-                  "kaa": "a.append(4)"
-                }
+                "text_ru": "a.append(4)",
+                "text_uz": "a.append(4)",
+                "text_kaa": "a.append(4)"
               }
             ]
           },
@@ -1539,35 +1467,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "tuple",
-                  "uz": "tuple",
-                  "kaa": "tuple"
-                }
+                "text_ru": "tuple",
+                "text_uz": "tuple",
+                "text_kaa": "tuple"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "list",
-                  "uz": "list",
-                  "kaa": "list"
-                }
+                "text_ru": "list",
+                "text_uz": "list",
+                "text_kaa": "list"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "str",
-                  "uz": "str",
-                  "kaa": "str"
-                }
+                "text_ru": "str",
+                "text_uz": "str",
+                "text_kaa": "str"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "int",
-                  "uz": "int",
-                  "kaa": "int"
-                }
+                "text_ru": "int",
+                "text_uz": "int",
+                "text_kaa": "int"
               }
             ]
           },
@@ -1598,35 +1518,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "b получит (2, 3)",
-                  "uz": "b (2, 3) ni oladi",
-                  "kaa": "b (2, 3) ti aladı"
-                }
+                "text_ru": "b получит (2, 3)",
+                "text_uz": "b (2, 3) ni oladi",
+                "text_kaa": "b (2, 3) ti aladı"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "Ошибка ValueError",
-                  "uz": "ValueError xatosi",
-                  "kaa": "ValueError qáteligi"
-                }
+                "text_ru": "Ошибка ValueError",
+                "text_uz": "ValueError xatosi",
+                "text_kaa": "ValueError qáteligi"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "3 отбросится",
-                  "uz": "3 tashlab yuboriladi",
-                  "kaa": "3 taslap ketiledi"
-                }
+                "text_ru": "3 отбросится",
+                "text_uz": "3 tashlab yuboriladi",
+                "text_kaa": "3 taslap ketiledi"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "IndexError",
-                  "uz": "IndexError",
-                  "kaa": "IndexError"
-                }
+                "text_ru": "IndexError",
+                "text_uz": "IndexError",
+                "text_kaa": "IndexError"
               }
             ]
           },
@@ -1657,35 +1569,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "list",
-                  "uz": "list",
-                  "kaa": "list"
-                }
+                "text_ru": "list",
+                "text_uz": "list",
+                "text_kaa": "list"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "tuple",
-                  "uz": "tuple",
-                  "kaa": "tuple"
-                }
+                "text_ru": "tuple",
+                "text_uz": "tuple",
+                "text_kaa": "tuple"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "dict",
-                  "uz": "dict",
-                  "kaa": "dict"
-                }
+                "text_ru": "dict",
+                "text_uz": "dict",
+                "text_kaa": "dict"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "int",
-                  "uz": "int",
-                  "kaa": "int"
-                }
+                "text_ru": "int",
+                "text_uz": "int",
+                "text_kaa": "int"
               }
             ]
           },
@@ -2012,35 +1916,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "Корзина товаров в магазине",
-                  "uz": "Do'kondagi xarid savati",
-                  "kaa": "Dúkandaǵı satıp alıw sebeti"
-                }
+                "text_ru": "Корзина товаров в магазине",
+                "text_uz": "Do'kondagi xarid savati",
+                "text_kaa": "Dúkandaǵı satıp alıw sebeti"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "Сообщения чата",
-                  "uz": "Chat xabarlari",
-                  "kaa": "Chat xabarları"
-                }
+                "text_ru": "Сообщения чата",
+                "text_uz": "Chat xabarlari",
+                "text_kaa": "Chat xabarları"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "Дни недели и координаты на карте",
-                  "uz": "Hafta kunlari va xarita koordinatalari",
-                  "kaa": "Hápte kúnleri hám karta koordinataları"
-                }
+                "text_ru": "Дни недели и координаты на карте",
+                "text_uz": "Hafta kunlari va xarita koordinatalari",
+                "text_kaa": "Hápte kúnleri hám karta koordinataları"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "Очередь задач на сегодня",
-                  "uz": "Bugungi vazifalar navbati",
-                  "kaa": "Búgingi tapsırmalar gezegi"
-                }
+                "text_ru": "Очередь задач на сегодня",
+                "text_uz": "Bugungi vazifalar navbati",
+                "text_kaa": "Búgingi tapsırmalar gezegi"
               }
             ]
           },
@@ -2071,35 +1967,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "Да, может, потому что tuple неизменяем",
-                  "uz": "Ha, mumkin, chunki tuple o'zgarmas",
-                  "kaa": "Awa, boladı, sebebi tuple ózgermeydi"
-                }
+                "text_ru": "Да, может, потому что tuple неизменяем",
+                "text_uz": "Ha, mumkin, chunki tuple o'zgarmas",
+                "text_kaa": "Awa, boladı, sebebi tuple ózgermeydi"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "Нет, только list может быть ключом",
-                  "uz": "Yo'q, faqat list kalit bo'ladi",
-                  "kaa": "Yaq, tek list gilt boladı"
-                }
+                "text_ru": "Нет, только list может быть ключом",
+                "text_uz": "Yo'q, faqat list kalit bo'ladi",
+                "text_kaa": "Yaq, tek list gilt boladı"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "Только если в нём 1 элемент",
-                  "uz": "Faqat 1 ta element bo'lsa",
-                  "kaa": "Tek 1 element bolsa"
-                }
+                "text_ru": "Только если в нём 1 элемент",
+                "text_uz": "Faqat 1 ta element bo'lsa",
+                "text_kaa": "Tek 1 element bolsa"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "Нет, ключом бывает только int",
-                  "uz": "Yo'q, kalit faqat int bo'ladi",
-                  "kaa": "Yaq, gilt tek int boladı"
-                }
+                "text_ru": "Нет, ключом бывает только int",
+                "text_uz": "Yo'q, kalit faqat int bo'ladi",
+                "text_kaa": "Yaq, gilt tek int boladı"
               }
             ]
           },
@@ -2130,35 +2018,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "dni[nomer]",
-                  "uz": "kunlar[raqam]",
-                  "kaa": "kunler[nomer]"
-                }
+                "text_ru": "dni[nomer]",
+                "text_uz": "kunlar[raqam]",
+                "text_kaa": "kunler[nomer]"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "dni[nomer - 1]",
-                  "uz": "kunlar[raqam - 1]",
-                  "kaa": "kunler[nomer - 1]"
-                }
+                "text_ru": "dni[nomer - 1]",
+                "text_uz": "kunlar[raqam - 1]",
+                "text_kaa": "kunler[nomer - 1]"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "dni[nomer + 1]",
-                  "uz": "kunlar[raqam + 1]",
-                  "kaa": "kunler[nomer + 1]"
-                }
+                "text_ru": "dni[nomer + 1]",
+                "text_uz": "kunlar[raqam + 1]",
+                "text_kaa": "kunler[nomer + 1]"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "dni[-nomer]",
-                  "uz": "kunlar[-raqam]",
-                  "kaa": "kunler[-nomer]"
-                }
+                "text_ru": "dni[-nomer]",
+                "text_uz": "kunlar[-raqam]",
+                "text_kaa": "kunler[-nomer]"
               }
             ]
           },
@@ -2559,35 +2439,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "1, 2, 3, 4, 5, 6",
-                  "uz": "1, 2, 3, 4, 5, 6",
-                  "kaa": "1, 2, 3, 4, 5, 6"
-                }
+                "text_ru": "1, 2, 3, 4, 5, 6",
+                "text_uz": "1, 2, 3, 4, 5, 6",
+                "text_kaa": "1, 2, 3, 4, 5, 6"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "1, 2, 3, 4, 5",
-                  "uz": "1, 2, 3, 4, 5",
-                  "kaa": "1, 2, 3, 4, 5"
-                }
+                "text_ru": "1, 2, 3, 4, 5",
+                "text_uz": "1, 2, 3, 4, 5",
+                "text_kaa": "1, 2, 3, 4, 5"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "0, 1, 2, 3, 4, 5",
-                  "uz": "0, 1, 2, 3, 4, 5",
-                  "kaa": "0, 1, 2, 3, 4, 5"
-                }
+                "text_ru": "0, 1, 2, 3, 4, 5",
+                "text_uz": "0, 1, 2, 3, 4, 5",
+                "text_kaa": "0, 1, 2, 3, 4, 5"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "2, 3, 4, 5",
-                  "uz": "2, 3, 4, 5",
-                  "kaa": "2, 3, 4, 5"
-                }
+                "text_ru": "2, 3, 4, 5",
+                "text_uz": "2, 3, 4, 5",
+                "text_kaa": "2, 3, 4, 5"
               }
             ]
           },
@@ -2618,35 +2490,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "Не создаёт все числа заранее, а хранит только границы и шаг",
-                  "uz": "Barcha sonlarni oldindan yaratmay, faqat chegara va qadamni saqlaydi",
-                  "kaa": "Barlıq sanlardı aldın ala jaratpay, tek shegara hám qádemdi saqlaydı"
-                }
+                "text_ru": "Не создаёт все числа заранее, а хранит только границы и шаг",
+                "text_uz": "Barcha sonlarni oldindan yaratmay, faqat chegara va qadamni saqlaydi",
+                "text_kaa": "Barlıq sanlardı aldın ala jaratpay, tek shegara hám qádemdi saqlaydı"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "Потому что range(1, 1000000) пустой",
-                  "uz": "Chunki range(1, 1000000) bo'sh",
-                  "kaa": "Sebebi range(1, 1000000) bos"
-                }
+                "text_ru": "Потому что range(1, 1000000) пустой",
+                "text_uz": "Chunki range(1, 1000000) bo'sh",
+                "text_kaa": "Sebebi range(1, 1000000) bos"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "print() не умеет печатать числа больше 1000",
-                  "uz": "print() 1000 dan katta sonlarni chiqara olmaydi",
-                  "kaa": "print() 1000 nan úlken sanlardı shıǵara almaydı"
-                }
+                "text_ru": "print() не умеет печатать числа больше 1000",
+                "text_uz": "print() 1000 dan katta sonlarni chiqara olmaydi",
+                "text_kaa": "print() 1000 nan úlken sanlardı shıǵara almaydı"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "range работает только для строк",
-                  "uz": "range faqat satrlar uchun ishlaydi",
-                  "kaa": "range tek tekstler ushın isleydi"
-                }
+                "text_ru": "range работает только для строк",
+                "text_uz": "range faqat satrlar uchun ishlaydi",
+                "text_kaa": "range tek tekstler ushın isleydi"
               }
             ]
           },
@@ -2677,35 +2541,27 @@
             "choices": [
               {
                 "id": "a",
-                "text": {
-                  "ru": "Останавливает программу",
-                  "uz": "Dasturni to'xtatadi",
-                  "kaa": "Baǵdarlamanı toqtatadı"
-                }
+                "text_ru": "Останавливает программу",
+                "text_uz": "Dasturni to'xtatadi",
+                "text_kaa": "Baǵdarlamanı toqtatadı"
               },
               {
                 "id": "b",
-                "text": {
-                  "ru": "Задаёт обратный шаг: числа уменьшаются на 2",
-                  "uz": "Teskari qadam beradi: sonlar 2 ga kamayadi",
-                  "kaa": "Keri qádem beredi: sanlar 2 ge kemeyedi"
-                }
+                "text_ru": "Задаёт обратный шаг: числа уменьшаются на 2",
+                "text_uz": "Teskari qadam beradi: sonlar 2 ga kamayadi",
+                "text_kaa": "Keri qádem beredi: sanlar 2 ge kemeyedi"
               },
               {
                 "id": "c",
-                "text": {
-                  "ru": "Повторяет числа дважды",
-                  "uz": "Sonlarni ikki marta takrorlaydi",
-                  "kaa": "Sanlardı eki márte tákirarlaydı"
-                }
+                "text_ru": "Повторяет числа дважды",
+                "text_uz": "Sonlarni ikki marta takrorlaydi",
+                "text_kaa": "Sanlardı eki márte tákirarlaydı"
               },
               {
                 "id": "d",
-                "text": {
-                  "ru": "Удаляет 0 из списка",
-                  "uz": "Ro'yxatdan 0 ni o'chiradi",
-                  "kaa": "Dizimnen 0 di óshiredi"
-                }
+                "text_ru": "Удаляет 0 из списка",
+                "text_uz": "Ro'yxatdan 0 ni o'chiradi",
+                "text_kaa": "Dizimnen 0 di óshiredi"
               }
             ]
           },

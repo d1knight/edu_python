@@ -51,6 +51,24 @@ def _format_lock_reason(access_info: dict, lang: str) -> str:
     return template.format(topic=topic_label, stage=stage_label)
 
 
+def _pick_localized_mapping_value(mapping: dict, key: str, lang: str) -> str:
+    """Resolve either `{key}_{lang}` flat keys or nested `{key: {ru, uz, kaa}}` dicts safely."""
+    if not isinstance(mapping, dict):
+        return ''
+    for candidate_key in (f'{key}_{lang}', f'{key}_ru', f'{key}_uz', f'{key}_kaa'):
+        val = mapping.get(candidate_key)
+        if isinstance(val, str) and val:
+            return val
+    raw = mapping.get(key)
+    if isinstance(raw, dict):
+        for lang_code in (lang, 'ru', 'uz', 'kaa'):
+            val = raw.get(lang_code)
+            if isinstance(val, str) and val:
+                return val
+        return ''
+    return str(raw) if raw is not None else ''
+
+
 def _serialize_task_for_template(task: BaseTask, progress_obj, lang: str) -> dict:
     """Prepare safe task payload for rendering (never expose non-code correct answers)."""
     t = get_translations(lang)
@@ -60,7 +78,7 @@ def _serialize_task_for_template(task: BaseTask, progress_obj, lang: str) -> dic
     mc_options = []
     if task.task_type == BaseTask.TASK_MULTIPLE_CHOICE:
         for opt in options_cfg.get('choices', []):
-            text = opt.get(f'text_{lang}') or opt.get('text_ru') or opt.get('text') or ''
+            text = _pick_localized_mapping_value(opt, 'text', lang)
             mc_options.append({'id': opt['id'], 'text': text})
 
     blanks_count = 0
@@ -242,9 +260,9 @@ def stage_detail_view(request, topic_number: int, stage_number: int):
     localized_examples = []
     for example in stage.code_examples or []:
         localized_examples.append({
-            'title': example.get(f'title_{lang}') or example.get('title_ru') or '',
-            'code': example.get(f'code_{lang}') or example.get('code', ''),
-            'output': example.get(f'output_{lang}') or example.get('output', ''),
+            'title': _pick_localized_mapping_value(example, 'title', lang),
+            'code': _pick_localized_mapping_value(example, 'code', lang),
+            'output': _pick_localized_mapping_value(example, 'output', lang),
         })
 
     next_stage = Stage.objects.filter(topic=topic, number__gt=stage.number).order_by('number').first()
