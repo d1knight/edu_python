@@ -554,6 +554,24 @@ class CoursePlatformTests(TestCase):
         self.assertContains(resp, "&lt;class &#x27;float&#x27;&gt;")
         self.assertNotContains(resp, "&#x27;ru&#x27;:")
 
+    def test_type_output_predict_accepts_short_type_and_class_format(self):
+        from courses.validators import evaluate_task_submission
+
+        for fname in ('topic_02.json', 'topic_06.json'):
+            call_command('load_topic', str(Path(settings.BASE_DIR) / 'data' / 'topics' / fname))
+
+        task4 = Topic.objects.get(number=2).stages.get(number=2).tasks.get(number=4)
+        self.assertTrue(evaluate_task_submission(task4, {'answer': 'str'}, lang='ru')['is_correct'])
+        self.assertTrue(evaluate_task_submission(task4, {'answer': "<class 'str'>"}, lang='ru')['is_correct'])
+        self.assertFalse(evaluate_task_submission(task4, {'answer': 'int'}, lang='ru')['is_correct'])
+
+        t6_task4 = Topic.objects.get(number=6).stages.get(number=1).tasks.get(number=4)
+        self.assertTrue(evaluate_task_submission(t6_task4, {'answer': 'int\ntuple'}, lang='ru')['is_correct'])
+        self.assertTrue(
+            evaluate_task_submission(t6_task4, {'answer': "<class 'int'>\n<class 'tuple'>"}, lang='ru')['is_correct']
+        )
+        self.assertFalse(evaluate_task_submission(t6_task4, {'answer': 'tuple\nint'}, lang='ru')['is_correct'])
+
     def test_multiline_output_predict_renders_textarea_and_validates_newlines(self):
         self.student.has_full_access = True
         self.student.save()

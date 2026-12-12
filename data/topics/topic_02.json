@@ -479,9 +479,9 @@
             "kaa": "Bul kod neni shıǵaradı?"
           },
           "hint": {
-            "ru": "Значение взято в кавычки.",
-            "uz": "Qiymat qo'shtirnoq ichiga olingan.",
-            "kaa": "Mánis tırnaqsha ishine alınǵan."
+            "ru": "Значение взято в кавычки — определите его тип (принимается и <class '...'>, и просто название типа).",
+            "uz": "Qiymat qo'shtirnoq ichiga olingan — uning turini aniqlang (<class '...'> ham, shunchaki tur nomi ham qabul qilinadi).",
+            "kaa": "Mánis tırnaqsha ishine alınǵan — onıń túrin anıqlań (<class '...'> da, tek túr ataması da qabıl etiledi)."
           },
           "explanation": {
             "ru": "\"17\" в кавычках — это строка (<class 'str'>), а не число.",
@@ -494,7 +494,7 @@
             "kaa": "kod = \"17\"\nprint(type(kod))"
           },
           "options": {},
-          "correct_answer": {"accepted": ["<class 'str'>"]}
+          "correct_answer": {"accepted": ["<class 'str'>", "str"]}
         },
         {
           "number": 5,
@@ -531,9 +531,9 @@
             "kaa": "Bul programma neni shıǵaradı?"
           },
           "hint": {
-            "ru": "Посмотрите, есть ли точка в числе -4.0.",
-            "uz": "-4.0 sonida nuqta borligiga e'tibor bering.",
-            "kaa": "-4.0 sanında noqat bar ekenligine itibar beriń."
+            "ru": "Посмотрите, есть ли точка в числе -4.0 (принимается и <class '...'>, и просто название типа).",
+            "uz": "-4.0 sonida nuqta borligiga e'tibor bering (<class '...'> ham, shunchaki tur nomi ham qabul qilinadi).",
+            "kaa": "-4.0 sanında noqat bar ekenligine itibar beriń (<class '...'> da, tek túr ataması da qabıl etiledi)."
           },
           "explanation": {
             "ru": "-4.0 содержит точку, поэтому его тип — <class 'float'>.",
@@ -546,7 +546,7 @@
             "kaa": "suwiq = -4.0\nprint(type(suwiq))"
           },
           "options": {},
-          "correct_answer": {"accepted": ["<class 'float'>"]}
+          "correct_answer": {"accepted": ["<class 'float'>", "float"]}
         },
         {
           "number": 7,

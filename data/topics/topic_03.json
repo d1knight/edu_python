@@ -191,9 +191,9 @@
             "kaa": "type(natije) neni kórsetedi?"
           },
           "hint": {
-            "ru": "str() превращает число в строку.",
-            "uz": "str() sonni matnga aylantiradi.",
-            "kaa": "str() sandı tekstke aylandıradı."
+            "ru": "str() превращает число в строку (принимается и <class '...'>, и просто название типа).",
+            "uz": "str() sonni matnga aylantiradi (<class '...'> ham, shunchaki tur nomi ham qabul qilinadi).",
+            "kaa": "str() sandı tekstke aylandıradı (<class '...'> da, tek túr ataması da qabıl etiledi)."
           },
           "explanation": {
             "ru": "str(100) имеет тип <class 'str'>.",
@@ -206,7 +206,7 @@
             "kaa": "natije = str(100)\nprint(type(natije))"
           },
           "options": {},
-          "correct_answer": {"accepted": ["<class 'str'>"]}
+          "correct_answer": {"accepted": ["<class 'str'>", "str"]}
         },
         {
           "number": 7,

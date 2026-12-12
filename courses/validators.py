@@ -8,6 +8,8 @@ import re
 from core.i18n import DEFAULT_LANGUAGE, get_translations
 from courses.models import BaseTask
 
+_CLASS_TYPE_RE = re.compile(r"<class'([a-zA-Z_][a-zA-Z0-9_]*)'>")
+
 
 def _collapse_line_spaces(line: str) -> str:
     cleaned = re.sub(r'[\u2012\u2013\u2014\u2015\u2212]', '-', line)
@@ -65,17 +67,26 @@ def evaluate_task_submission(task: BaseTask, payload: dict, lang: str = DEFAULT_
             _normalize_ignore_spaces(str(item), strip_lines=True, case_sensitive=case_sensitive)
             for item in accepted_list
         ]
-        is_correct = submitted in accepted_norm
+        short_accepted = {
+            _CLASS_TYPE_RE.sub(r'\1', item)
+            for item in accepted_norm
+            if _CLASS_TYPE_RE.search(item)
+        }
+        submitted_short = _CLASS_TYPE_RE.sub(r'\1', submitted)
+        is_correct = submitted in accepted_norm or (
+            bool(short_accepted) and submitted_short in short_accepted
+        )
         message = t['correct_feedback'] if is_correct else t['wrong_feedback']
         if not is_correct and '\n' not in submitted:
+            all_expected = [*accepted_norm, *short_accepted]
             if any(
                 '\n' in item
                 and _normalize_ignore_spaces(
                     item.replace('\n', ' '),
                     strip_lines=False,
                     case_sensitive=case_sensitive,
-                ) == submitted
-                for item in accepted_norm
+                ) == submitted_short
+                for item in all_expected
             ):
                 message = t['multiline_newline_hint_error']
         return {
