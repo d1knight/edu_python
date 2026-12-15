@@ -1088,6 +1088,51 @@ class CoursePlatformTests(TestCase):
             evaluate_task_submission(task10, {'code': code, 'pyodide_passed': True}, lang='kaa')['is_correct']
         )
 
+    def test_load_topic_09_and_localized_variables(self):
+        call_command('load_all_topics')
+
+        t9 = Topic.objects.get(number=9)
+        self.assertEqual(t9.title_ru, 'Язык условий: True, False и логические операторы')
+        self.assertEqual(t9.title_uz, 'Shartlar tili: True, False va mantiqiy operatorlar')
+        self.assertEqual(t9.title_kaa, 'Shártler tili: True, False hám logikalıq operatorlar')
+        self.assertEqual(t9.stages.count(), 6)
+        self.assertEqual(StageTask.objects.filter(stage__topic=t9).count(), 60)
+        self.assertEqual(t9.homework_tasks.count(), 5)
+
+        self.student.has_full_access = True
+        self.student.save()
+        for num in range(1, 9):
+            t = Topic.objects.get(number=num)
+            for task in StageTask.objects.filter(stage__topic=t):
+                UserStageTaskProgress.objects.create(user=self.student, task=task, is_completed=True, attempts=1)
+            for hw in HomeworkTask.objects.filter(topic=t):
+                UserHomeworkTaskProgress.objects.create(user=self.student, task=hw, is_completed=True, attempts=1)
+
+        # Unlock Topic 9 Stage 4 by completing Stages 1..3 of Topic 9
+        for st_num in range(1, 4):
+            for task in t9.stages.get(number=st_num).tasks.all():
+                UserStageTaskProgress.objects.create(user=self.student, task=task, is_completed=True, attempts=1)
+
+        set_lang_url = reverse('set_language')
+        t9_stage4_url = reverse('courses:stage_detail', args=[9, 4])
+
+        self.client.post(set_lang_url, {'lang': 'ru', 'next': t9_stage4_url})
+        resp_ru = self.client.get(t9_stage4_url)
+        self.assertEqual(resp_ru.status_code, 200)
+        self.assertContains(resp_ru, 'vyhodnoy = False')
+        self.assertNotContains(resp_ru, 'jawin')
+
+        self.client.post(set_lang_url, {'lang': 'uz', 'next': t9_stage4_url})
+        resp_uz = self.client.get(t9_stage4_url)
+        self.assertEqual(resp_uz.status_code, 200)
+        self.assertContains(resp_uz, 'nafaqaxor = True')
+        self.assertNotContains(resp_uz, 'jawin')
+
+        self.client.post(set_lang_url, {'lang': 'kaa', 'next': t9_stage4_url})
+        resp_kaa = self.client.get(t9_stage4_url)
+        self.assertEqual(resp_kaa.status_code, 200)
+        self.assertContains(resp_kaa, 'dem_alis = False')
+
 
 class MonitoringDashboardTests(TestCase):
     """Tests for admin monitoring error tracking, topic difficulty, Top & Anti-Top analytics."""

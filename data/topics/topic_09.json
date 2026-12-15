@@ -1,0 +1,3088 @@
+{
+  "number": 9,
+  "is_published": true,
+  "title": {
+    "ru": "Язык условий: True, False и логические операторы",
+    "uz": "Shartlar tili: True, False va mantiqiy operatorlar",
+    "kaa": "Shártler tili: True, False hám logikalıq operatorlar"
+  },
+  "description": {
+    "ru": "Как программы принимают решения: логический тип bool (True, False), 6 операторов сравнения (==, !=, >, <, >=, <=), отличие = от ==, сравнение строк и разных типов, логические операторы and/or/not и их приоритет, цепочки сравнений и операторы in / not in.",
+    "uz": "Dasturlar qanday qaror qabul qiladi: bool mantiqiy turi (True, False), 6 ta taqqoslash operatori (==, !=, >, <, >=, <=), = va == farqi, matn va har xil turlarni solishtirish, mantiqiy and/or/not operatorlari va tartibi, zanjirli taqqoslash hamda in / not in.",
+    "kaa": "Programma qalay qarar qabıllaydı: bool logikalıq túri (True, False), 6 salıstırıw operatorı (==, !=, >, <, >=, <=), = hám == parqı, tekst hám hár túrli túrlerdi salıstırıw, and/or/not logikalıq operatorları hám tártibi, shınjırlı salıstırıw hám in / not in."
+  },
+  "homework_intro": {
+    "ru": "Закрепите язык условий на 5 практических заданиях из урока: банкомат и доставка, проверка формы регистрации, сравнение двух чисел, правила кинотеатра и надёжность пароля.",
+    "uz": "Shartlar tilini darsdagi 5 amaliy topshiriq bilan mustahkamlang: bankomat va yetkazib berish, ro'yxatdan o'tish formasi, ikki sonni solishtirish, kinoteatr qoidalari hamda parol ishonchliligi.",
+    "kaa": "Shártler tilin sabaqtaǵı 5 ámeliy tapsırma menen bekkemleń: bankomat hám jetkerip beriw, dizimnen ótiw formasın tekseriw, eki sandı salıstırıw, kinoteatr qaǵıydaları hám paroldiń isenimliligi."
+  },
+  "stages": [
+    {
+      "number": 1,
+      "title": {
+        "ru": "Как программы принимают решения и логический тип bool (True, False)",
+        "uz": "Dastur qanday qaror qabul qiladi va bool turi (True, False)",
+        "kaa": "Programma qalay qarar qabıllaydı hám bool túri (True, False)"
+      },
+      "theory": {
+        "ru": "### Что это такое?\nДо сих пор наши программы выполняли команды строго сверху вниз, строка за строкой. Но в жизни компьютер должен принимать решения: хватит ли денег на карте, верный ли пароль в телефоне, есть ли скидка у студента. В основе любого решения лежит вопрос с ответом **«Да» (`True`)** или **«Нет» (`False`)** — это логический тип **`bool`**.\n\n### Зачем это нужно в программировании?\nПрежде чем писать ветвления `if` (их мы изучим на следующем уроке), нужно научиться задавать программе точные вопросы. Сам по себе `if` не умеет думать — он просто смотрит, получилось `True` или `False`.\n\n### Как это используется?\n- В типе `bool` ровно два значения: **`True`** (истина / да) и **`False`** (ложь / нет).\n- **Обязательно с заглавной буквы!** Если написать `true` или `false` со строчной, Python подумает, что это имя переменной, и выдаст **`NameError`**.\n- На практике `True` и `False` редко пишут вручную — обычно они появляются сами как результат сравнения. В этой теме мы учимся именно таким выражениям (пока без `if`).",
+        "uz": "### Bu nima?\nHozirgacha dasturlarimiz yuqoridan pastga qarab bir xil yo'l bilan ishlardi. Lekin hayotda terminal kartadagi balansni tekshirishi, telefon parolni solishtirishi yoki avtobusda talabaga chegirma berishi kerak. Har qanday qaror asosida javobi **«Ha» (`True`)** yoki **«Yo'q» (`False`)** bo'lgan savol yotadi — bu **`bool`** mantiqiy turidir.\n\n### Dasturlashda bu nima uchun kerak?\nKeyingi darsda o'tiladigan `if` shart operatorini yozishdan oldin dasturga savol berishni o'rganishimiz shart. Chunki `if` ham faqat `True` yoki `False` natijasiga qarab ishlaydi.\n\n### Qanday ishlatiladi?\n- `bool` turida faqat ikkita qiymat bor: **`True`** (rost / ha) va **`False`** (yolg'on / yo'q).\n- **Faqat bosh harf bilan yoziladi!** Agar `true` deb kichik harf bilan yozsangiz, Python uni o'zgaruvchi nomi deb o'ylab **`NameError`** beradi.\n- Amaliyotda `True` va `False` ni qo'lda kam yozamiz — odatda ular taqqoslash natijasida o'z-o'zidan hosil bo'ladi.",
+        "kaa": "### Bul ne?\nUsı waqıtqa shekem programmalarımız joqarıdan tómenge bir jol menen júrdi. Biraq turmısta terminal balanstı tekseredi, telefon paroldı salıstıradı yamasa avtobusta studentke jeńillik beredi. Hár bir qarardıń negizinde juwabı tek **«Awa» (`True`)** yamasa **«Yaq» (`False`)** bolatuǵın soraw turadı — bul **`bool`** logikalıq túri.\n\n### Programmalastırıwda bul ne ushın kerek?\nKelesi sabaqta ótiletuǵın `if` operatorın jazbastan aldın programmaǵa soraw beriwdi úyrenip alıw kerek, sebebi `if` tıń ózi de tek `True` yamasa `False` nátiyjesine qarap isleydi.\n\n### Qalay qollanıladı?\n- `bool` túrinde tek eki mánis bar: **`True`** (shın / awa) hám **`False`** (jalǵan / yaq).\n- **Tek úlken hárip penen baslanadı!** `true` dep kishi hárip penen jazsańız, Python onı ózgeriwshi atı dep oylap **`NameError`** beredi.\n- Ámeliyatta `True` penen `False` ti qolda kem jazamız — kóbinese olar salıstırıw nátiyjesinde óz-ózinen payda boladı."
+      },
+      "code_examples": [
+        {
+          "title_ru": "Логические флаги True и False и проверка типа bool",
+          "title_uz": "Mantiqiy bayroqlar True, False va bool turini tekshirish",
+          "title_kaa": "True, False logikalıq belgileri hám bool túrin tekseriw",
+          "code_ru": "oplata_proshla = True\nparol_nevernyy = False\nprint(oplata_proshla)\nprint(type(parol_nevernyy))",
+          "code_uz": "tolov_otdi = True\nparol_xato = False\nprint(tolov_otdi)\nprint(type(parol_xato))",
+          "code_kaa": "tolem_otti = True\nparol_qate = False\nprint(tolem_otti)\nprint(type(parol_qate))",
+          "output_ru": "True\n<class 'bool'>",
+          "output_uz": "True\n<class 'bool'>",
+          "output_kaa": "True\n<class 'bool'>"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Сколько возможных значений существует у логического типа bool в Python?",
+            "uz": "Python'da mantiqiy bool turining nechta mumkin bo'lgan qiymati bor?",
+            "kaa": "Pythonda logikalıq bool túriniń neshe mánisi bar?"
+          },
+          "hint": {
+            "ru": "Только «да» или «нет».",
+            "uz": "Faqat «ha» yoki «yo'q».",
+            "kaa": "Tek «awa» yamasa «yaq»."
+          },
+          "explanation": {
+            "ru": "Тип bool имеет ровно два значения: True и False.",
+            "uz": "bool turi faqat ikkita qiymatga ega: True va False.",
+            "kaa": "bool túri tek eki mániske iye: True hám False."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text_ru": "Два: True и False",
+                "text_uz": "Ikkita: True va False",
+                "text_kaa": "Ekew: True hám False"
+              },
+              {
+                "id": "b",
+                "text_ru": "Три: True, False и None",
+                "text_uz": "Uchta: True, False va None",
+                "text_kaa": "Úshew: True, False hám None"
+              },
+              {
+                "id": "c",
+                "text_ru": "Сколько угодно чисел",
+                "text_uz": "Istalgancha sonlar",
+                "text_kaa": "Qálegeninshe sanlar"
+              },
+              {
+                "id": "d",
+                "text_ru": "Только одно: True",
+                "text_uz": "Faqat bitta: True",
+                "text_kaa": "Tek birew: True"
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "a"
+          }
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какую ошибку выдаст код dostup = true со строчной буквы?",
+            "uz": "Kichik harf bilan yozilgan ruxsat = true kodi qanday xato beradi?",
+            "kaa": "Kishi hárip penen jazılǵan ruxsat = true kodı qanday qáte beredi?"
+          },
+          "hint": {
+            "ru": "Python решит, что true — это имя неизвестной переменной.",
+            "uz": "Python true ni noma'lum o'zgaruvchi nomi deb o'ylaydi.",
+            "kaa": "Python true dı belgisiz ózgeriwshi atı dep oylaydı."
+          },
+          "explanation": {
+            "ru": "True и False всегда пишутся с заглавной буквы; true вызовет NameError.",
+            "uz": "True va False har doim bosh harf bilan yoziladi; true NameError beradi.",
+            "kaa": "True hám False hár dayım bas hárip penen jazıladı; true NameError beredi."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text_ru": "ZeroDivisionError",
+                "text_uz": "ZeroDivisionError",
+                "text_kaa": "ZeroDivisionError"
+              },
+              {
+                "id": "b",
+                "text_ru": "NameError",
+                "text_uz": "NameError",
+                "text_kaa": "NameError"
+              },
+              {
+                "id": "c",
+                "text_ru": "IndexError",
+                "text_uz": "IndexError",
+                "text_kaa": "IndexError"
+              },
+              {
+                "id": "d",
+                "text_ru": "Ошибки не будет, это то же самое",
+                "text_uz": "Xato bo'lmaydi",
+                "text_kaa": "Qáte bolmaydı"
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какая запись правильно создаёт логическое значение «ложь»?",
+            "uz": "Qaysi yozuv «yolg'on» mantiqiy qiymatini to'g'ri yaratadi?",
+            "kaa": "Qaysı jazıw «jalǵan» logikalıq mánisin durıs jaratadı?"
+          },
+          "hint": {
+            "ru": "Без кавычек и с заглавной первой буквы.",
+            "uz": "Qo'shtirnoqsiz va birinchi harfi katta.",
+            "kaa": "Tırnaqshasız hám birinshi háribi úlken."
+          },
+          "explanation": {
+            "ru": "Правильно: False. Значение \"False\" в кавычках — это строка (str), а 0 — число (int).",
+            "uz": "To'g'risi: False. Qo'shtirnoqdagi \"False\" bu matn (str), 0 esa son (int).",
+            "kaa": "Durısı: False. Tırnaqshadaǵı \"False\" bul tekst (str), 0 bolsa san (int)."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text_ru": "flag = false",
+                "text_uz": "flag = false",
+                "text_kaa": "flag = false"
+              },
+              {
+                "id": "b",
+                "text_ru": "flag = \"False\"",
+                "text_uz": "flag = \"False\"",
+                "text_kaa": "flag = \"False\""
+              },
+              {
+                "id": "c",
+                "text_ru": "flag = False",
+                "text_uz": "flag = False",
+                "text_kaa": "flag = False"
+              },
+              {
+                "id": "d",
+                "text_ru": "flag = FALSE",
+                "text_uz": "flag = FALSE",
+                "text_kaa": "flag = FALSE"
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "c"
+          }
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "В первой строке выводится значение, во второй — тип (принимается и <class 'bool'>, и bool).",
+            "uz": "Birinchi qatorda qiymat, ikkinchisida tur chiqadi (<class 'bool'> yoki bool qabul qilinadi).",
+            "kaa": "Birinshi qatarda mánis, ekinshisinde túr shıǵadı (<class 'bool'> da, bool da qabıl etiledi)."
+          },
+          "explanation": {
+            "ru": "Переменная имеет значение False и тип <class 'bool'>.",
+            "uz": "O'zgaruvchi False qiymatiga va <class 'bool'> turiga ega.",
+            "kaa": "Ózgeriwshi False mánisine hám <class 'bool'> túrine iye."
+          },
+          "code_snippet": {
+            "ru": "aktivno = False\nprint(aktivno)\nprint(type(aktivno))",
+            "uz": "faol = False\nprint(faol)\nprint(type(faol))",
+            "kaa": "belsendi = False\nprint(belsendi)\nprint(type(belsendi))"
+          },
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "False\n<class 'bool'>",
+              "False\nbool"
+            ]
+          }
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что напечатает программа?",
+            "uz": "Dastur nimani chop etadi?",
+            "kaa": "Programma neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Обратите внимание на кавычки во второй переменной!",
+            "uz": "Ikkinchi o'zgaruvchidagi qo'shtirnoqlarga e'tibor bering!",
+            "kaa": "Ekinshi ózgeriwshidegi tırnaqshalarǵa itibar beriń!"
+          },
+          "explanation": {
+            "ru": "a — настоящий bool (<class 'bool'>), а b взято в кавычки, поэтому это str (<class 'str'>).",
+            "uz": "a — haqiqiy bool (<class 'bool'>), b esa qo'shtirnoq ichida bo'lgani uchun str (<class 'str'>).",
+            "kaa": "a — haqıyqıy bool (<class 'bool'>), al b tırnaqsha ishinde bolǵanı ushın str (<class 'str'>)."
+          },
+          "code_snippet": "a = True\nb = \"True\"\nprint(type(a))\nprint(type(b))",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "<class 'bool'>\n<class 'str'>",
+              "bool\nstr"
+            ]
+          }
+        },
+        {
+          "number": 6,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Присваивание меняет значение переменной на новое.",
+            "uz": "Qayta qiymat berish o'zgaruvchini yangisiga almashtiradi.",
+            "kaa": "Qayta mánis beriw ózgeriwshini jańasına almastıradı."
+          },
+          "explanation": {
+            "ru": "Сначала eto_student = True, затем перезаписано на False.",
+            "uz": "Avval False ga yangilangandan keyin True va False chiqadi.",
+            "kaa": "Aldın True, keyin False bolıp jańalanadı."
+          },
+          "code_snippet": {
+            "ru": "eto_student = True\nprint(eto_student)\neto_student = False\nprint(eto_student)",
+            "uz": "talabami = True\nprint(talabami)\ntalabami = False\nprint(talabami)",
+            "kaa": "student_pe = True\nprint(student_pe)\nstudent_pe = False\nprint(student_pe)"
+          },
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "True\nFalse"
+            ]
+          }
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните пропуск значением «истина» в Python.",
+            "uz": "Bo'shliqni Python'dagi «rost» qiymati bilan to'ldiring.",
+            "kaa": "Bos orındı Pythondaǵı «shın / awa» mánisi menen toltırıń."
+          },
+          "hint": {
+            "ru": "Пишется с заглавной буквы T, без кавычек.",
+            "uz": "Bosh harf T bilan, qo'shtirnoqsiz yoziladi.",
+            "kaa": "Bas hárip T menen, tırnaqshasız jazıladı."
+          },
+          "explanation": {
+            "ru": "oplata_proshla = True задаёт логическую истину.",
+            "uz": "tolov_otdi = True mantiqiy rost qiymatini beradi.",
+            "kaa": "tolem_otti = True logikalıq shın mánisin beredi."
+          },
+          "code_snippet": {
+            "ru": "oplata_proshla = ___\nprint(type(oplata_proshla))",
+            "uz": "tolov_otdi = ___\nprint(type(tolov_otdi))",
+            "kaa": "tolem_otti = ___\nprint(type(tolem_otti))"
+          },
+          "options": {
+            "blanks_count": 1
+          },
+          "correct_answer": {
+            "blanks": [
+              "True"
+            ]
+          }
+        },
+        {
+          "number": 8,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните два пропуска логическими значениями: платёж прошёл («да»), пароль неверный («нет»).",
+            "uz": "Ikki bo'shliqni to'ldiring: to'lov o'tdi («ha»), parol xato («yo'q»).",
+            "kaa": "Eki bos orındı toltırıń: tólem ótti («awa»), parol qáte («yaq»)."
+          },
+          "hint": {
+            "ru": "Первое значение True, второе False.",
+            "uz": "Birinchi qiymat True, ikkinchisi False.",
+            "kaa": "Birinshi mánis True, ekinshisi False."
+          },
+          "explanation": {
+            "ru": "Оба слова начинаются с заглавной буквы и пишутся без кавычек.",
+            "uz": "Ikkala so'z ham bosh harf bilan qo'shtirnoqsiz yoziladi.",
+            "kaa": "Eki sóz de bas hárip penen tırnaqshasız jazıladı."
+          },
+          "code_snippet": {
+            "ru": "oplata_ok = ___\noshibka_parolya = ___",
+            "uz": "tolov_ok = ___\nparol_xato = ___",
+            "kaa": "tolem_ok = ___\nparol_qate = ___"
+          },
+          "options": {
+            "blanks_count": 2
+          },
+          "correct_answer": {
+            "blanks": [
+              [
+                "True"
+              ],
+              [
+                "False"
+              ]
+            ]
+          }
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Создайте две логические переменные: bilet_est = True и opozdal = False. Выведите их значения и типы в 4 строках (сначала значения, затем type каждого).",
+            "uz": "Ikkita mantiqiy o'zgaruvchi yarating: bilet_bor = True va kechikdi = False. 4 qatorda ularning qiymatlarini va type() larini chiqaring.",
+            "kaa": "Eki logikalıq ózgeriwshi jaratıń: bilet_bar = True hám keshikti = False. 4 qatarda olardıń mánislerin hám type() ların shıǵarıń."
+          },
+          "hint": {
+            "ru": "Используйте print(bilet_est), print(opozdal), print(type(bilet_est)), print(type(opozdal)).",
+            "uz": "print(bilet_bor), print(kechikdi), print(type(bilet_bor)), print(type(kechikdi)) yozing.",
+            "kaa": "print(bilet_bar), print(keshikti), print(type(bilet_bar)), print(type(keshikti)) jazıń."
+          },
+          "explanation": {
+            "ru": "Отлично! Оба флага имеют тип <class 'bool'>.",
+            "uz": "Ajoyib! Ikkala bayroq ham <class 'bool'> turiga ega.",
+            "kaa": "Ájayıp! Eki belgi de <class 'bool'> túrine iye."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "",
+              "uz": "",
+              "kaa": ""
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "True\nFalse\n<class 'bool'>\n<class 'bool'>",
+                "required_patterns": [
+                  "bilet_est\\s*=\\s*True",
+                  "opozdal\\s*=\\s*False",
+                  "type\\("
+                ],
+                "test_code": "assert bilet_est is True and opozdal is False, 'Создайте переменные bilet_est = True и opozdal = False'"
+              },
+              "uz": {
+                "expected_output": "True\nFalse\n<class 'bool'>\n<class 'bool'>",
+                "required_patterns": [
+                  "bilet_bor\\s*=\\s*True",
+                  "kechikdi\\s*=\\s*False",
+                  "type\\("
+                ],
+                "test_code": "assert bilet_bor is True and kechikdi is False, \"bilet_bor = True va kechikdi = False o'zgaruvchilarini yarating\""
+              },
+              "kaa": {
+                "expected_output": "True\nFalse\n<class 'bool'>\n<class 'bool'>",
+                "required_patterns": [
+                  "bilet_bar\\s*=\\s*True",
+                  "keshikti\\s*=\\s*False",
+                  "type\\("
+                ],
+                "test_code": "assert bilet_bar is True and keshikti is False, 'bilet_bar = True hám keshikti = False ózgeriwshilerin jaratıń'"
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "В магазине проверяют: есть ли карта и открыта ли касса. Задайте karta_aktivna = True и kassa_zakryta = False, затем выведите два значения в формате:\nКарта активна: True\nКасса закрыта: False",
+            "uz": "Do'konda karta faolligi va kassa holati tekshiriladi. karta_faol = True va kassa_yopiq = False deb belgilang va 2 qatorda chiqaring:\nKarta faol: True\nKassa yopiq: False",
+            "kaa": "Dúkanda karta aktivligi hám kassa jaǵdayı tekseriledi. karta_aktiv = True hám kassa_jabiq = False dep berip, 2 qatarda shıǵarıń:\nKarta aktiv: True\nKassa jabıq: False"
+          },
+          "hint": {
+            "ru": "Передайте строку и переменную через запятую в print().",
+            "uz": "print() ichida matn va o'zgaruvchini vergul bilan bering.",
+            "kaa": "print() ishinde tekst penen ózgeriwshini útir menen beriń."
+          },
+          "explanation": {
+            "ru": "Готово! Логические флаги хранят состояние системы в понятном виде.",
+            "uz": "Tayyor! Mantiqiy bayroqlar tizim holatini aniq saqlaydi.",
+            "kaa": "Tayın! Logikalıq belgiler sistema jaǵdayın anıq saqlaydı."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "",
+              "uz": "",
+              "kaa": ""
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "Карта активна: True\nКасса закрыта: False",
+                "required_patterns": [
+                  "karta_aktivna\\s*=\\s*True",
+                  "kassa_zakryta\\s*=\\s*False",
+                  "print\\("
+                ],
+                "test_code": "assert karta_aktivna is True and kassa_zakryta is False, 'Проверьте значения karta_aktivna и kassa_zakryta'"
+              },
+              "uz": {
+                "expected_output": "Karta faol: True\nKassa yopiq: False",
+                "required_patterns": [
+                  "karta_faol\\s*=\\s*True",
+                  "kassa_yopiq\\s*=\\s*False",
+                  "print\\("
+                ],
+                "test_code": "assert karta_faol is True and kassa_yopiq is False, \"karta_faol va kassa_yopiq qiymatlarini tekshiring\""
+              },
+              "kaa": {
+                "expected_output": "Karta aktiv: True\nKassa jabıq: False",
+                "required_patterns": [
+                  "karta_aktiv\\s*=\\s*True",
+                  "kassa_jabiq\\s*=\\s*False",
+                  "print\\("
+                ],
+                "test_code": "assert karta_aktiv is True and kassa_jabiq is False, 'karta_aktiv hám kassa_jabiq mánislerin tekseriń'"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": {
+        "ru": "6 операторов сравнения (==, !=, >, <, >=, <=) и отличие = от ==",
+        "uz": "6 ta taqqoslash operatori (==, !=, >, <, >=, <=) va = bilan == farqi",
+        "kaa": "6 salıstırıw operatorı (==, !=, >, <, >=, <=) hám = penen == parqı"
+      },
+      "theory": {
+        "ru": "### Что это такое?\n**Операторы сравнения** сравнивают два значения и **всегда возвращают `True` или `False`**. Это главный источник условий в Python.\n\n### Зачем это нужно в программировании?\nTerminal оплаты проверяет `balans >= tsena`, вход в систему — `parol == vernyy`, а фильтр цен — `tsena <= 100000`. Результат такого сравнения можно сразу сохранить в переменную: `deneg_hvataet = balans >= tsena`.\n\n### Как это используется?\n| Оператор | Что спрашивает | Пример | Результат |\n|---|---|---|---|\n| `==` | Равно ли? | `5 == 5` | `True` |\n| `!=` | Не равно ли? | `5 != 3` | `True` |\n| `>` | Больше ли? | `5 > 8` | `False` |\n| `<` | Меньше ли? | `5 < 8` | `True` |\n| `>=` | Больше или равно? | `5 >= 5` | `True` |\n| `<=` | Меньше или равно? | `9 <= 5` | `False` |\n\n**Не путайте `=` и `==`!**\n- Одинарный знак `vozrast = 18` **записывает** число `18` в переменную.\n- Двойной знак `vozrast == 18` **спрашивает**, равно ли значение `18`.\nВ следующем уроке новички часто ошибаются и пишут `if vozrast = 18:`, получая `SyntaxError` — для вопроса всегда нужно `==`!",
+        "uz": "### Bu nima?\n**Taqqoslash operatorlari** ikkita qiymatni solishtiradi va **har doim `True` yoki `False` qaytaradi**.\n\n### Dasturlashda bu nima uchun kerak?\nTo'lov terminali `balans >= narx` ni, tizim kirishi `parol == togri_parol` ni, narx filtri esa `narx <= 100000` ni tekshiradi. Bunday taqqoslash natijasini darhol o'zgaruvchiga saqlash mumkin: `pul_yetadimi = balans >= narx`.\n\n### Qanday ishlatiladi?\n| Operator | Ma'nosi | Misol | Natija |\n|---|---|---|---|\n| `==` | Tengmi? | `5 == 5` | `True` |\n| `!=` | Teng emasmi? | `5 != 3` | `True` |\n| `>` | Kattami? | `5 > 8` | `False` |\n| `<` | Kichikmi? | `5 < 8` | `True` |\n| `>=` | Katta yoki tengmi? | `5 >= 5` | `True` |\n| `<=` | Kichik yoki tengmi? | `9 <= 5` | `False` |\n\n**`=` va `==` ni adashtirmang!**\n- Bitta `yosh = 18` o'zgaruvchiga `18` qiymatini **beradi**.\n- Ikkita `yosh == 18` esa `yosh` `18` ga tengmi deb **so'raydi**.",
+        "kaa": "### Bul ne?\n**Salıstırıw operatorları** eki mánisti salıstıradı hám **hár dayım `True` yamasa `False` qaytaradı**.\n\n### Programmalastırıwda bul ne ushın kerek?\nTerminal `balans >= baha` nı, telefon `parol == duris` tı, al filtr `baha <= 100000` dı tekseredi. Salıstırıwdıń nátiyjesin ózgeriwshige de saqlawǵa boladı: `pul_jete_me = balans >= baha`.\n\n### Qalay qollanıladı?\n| Operator | Mánisi | Mısal | Nátiyje |\n|---|---|---|---|\n| `==` | Teń be? | `5 == 5` | `True` |\n| `!=` | Teń emes pe? | `5 != 3` | `True` |\n| `>` | Úlken be? | `5 > 8` | `False` |\n| `<` | Kishi me? | `5 < 8` | `True` |\n| `>=` | Úlken yamasa teń be? | `5 >= 5` | `True` |\n| `<=` | Kishi yamasa teń be? | `9 <= 5` | `False` |\n\n**`=` hám `==` nı shatastırmań!**\n- Bir `jas = 18` ózgeriwshige `18` mánisin **beredi**.\n- Eki `jas == 18` bolsa `jas` `18` ge teń be dep **soraydı**."
+      },
+      "code_examples": [
+        {
+          "title_ru": "Проверка баланса терминала и сохранение результата сравнения",
+          "title_uz": "Terminal balansini tekshirish va natijani saqlash",
+          "title_kaa": "Terminaldaǵı balanstı tekseriw hám nátiyjeni saqlaw",
+          "code_ru": "balans = 50000\ntsena = 35000\nprint(balans >= tsena)\nprint(balans == tsena)\nprint(balans != tsena)\ndeneg_hvataet = balans >= tsena\nprint(deneg_hvataet)",
+          "code_uz": "balans = 50000\nnarx = 35000\nprint(balans >= narx)\nprint(balans == narx)\nprint(balans != narx)\npul_yetadimi = balans >= narx\nprint(pul_yetadimi)",
+          "code_kaa": "balans = 50000\nbaha = 35000\nprint(balans >= baha)\nprint(balans == baha)\nprint(balans != baha)\npul_jete_me = balans >= baha\nprint(pul_jete_me)",
+          "output_ru": "True\nFalse\nTrue\nTrue",
+          "output_uz": "True\nFalse\nTrue\nTrue",
+          "output_kaa": "True\nFalse\nTrue\nTrue"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Чем отличается оператор = от оператора == в Python?",
+            "uz": "Python'da = operatori == operatoridan nimasi bilan farq qiladi?",
+            "kaa": "Pythonda = operatorı == operatorınan nesi menen parıqlanadı?"
+          },
+          "hint": {
+            "ru": "Один символ изменяет переменную, два символа задают вопрос.",
+            "uz": "Bittasi qiymat beradi, ikkitasi solishtiradi.",
+            "kaa": "Birewi mánis beredi, ekewi salıstıradı."
+          },
+          "explanation": {
+            "ru": "= присваивает значение переменной, а == проверяет равенство двух значений.",
+            "uz": "= o'zgaruvchiga qiymat beradi, == esa ikki qiymat tengligini tekshiradi.",
+            "kaa": "= ózgeriwshige mánis beredi, == bolsa eki mánisti salıstıradı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text_ru": "Ничем не отличаются",
+                "text_uz": "Hech farqi yo'q",
+                "text_kaa": "Parqı joq"
+              },
+              {
+                "id": "b",
+                "text_ru": "= присваивает значение, а == сравнивает два значения",
+                "text_uz": "= qiymat beradi, == esa solishtiradi",
+                "text_kaa": "= mánis beredi, == bolsa salıstıradı"
+              },
+              {
+                "id": "c",
+                "text_ru": "= сравнивает числа, а == только строки",
+                "text_uz": "= sonlarni, == matnlarni solishtiradi",
+                "text_kaa": "= sanlardı, == tekstlerdi salıstıradı"
+              },
+              {
+                "id": "d",
+                "text_ru": "== присваивает значение быстрее",
+                "text_uz": "== tezroq qiymat beradi",
+                "text_kaa": "== tezirek mánis beredi"
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какой оператор означает «не равно» в Python?",
+            "uz": "Python'da «teng emas» ma'nosini qaysi operator bildiradi?",
+            "kaa": "Pythonda «teń emes» mánisin qaysı operator bildiredi?"
+          },
+          "hint": {
+            "ru": "Восклицательный знак и знак равенства.",
+            "uz": "Undov belgisi va tenglik belgisi.",
+            "kaa": "Úndew belgisi hám teńlik belgisi."
+          },
+          "explanation": {
+            "ru": "!= проверяет, что два значения не равны друг другу.",
+            "uz": "!= ikki qiymat bir-biriga teng emasligini tekshiradi.",
+            "kaa": "!= eki mánistiń bir-birine teń emesligin tekseredi."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text_ru": "<>",
+                "text_uz": "<>",
+                "text_kaa": "<>"
+              },
+              {
+                "id": "b",
+                "text_ru": "=/=",
+                "text_uz": "=/=",
+                "text_kaa": "=/="
+              },
+              {
+                "id": "c",
+                "text_ru": "!=",
+                "text_uz": "!=",
+                "text_kaa": "!="
+              },
+              {
+                "id": "d",
+                "text_ru": "not=",
+                "text_uz": "not=",
+                "text_kaa": "not="
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "c"
+          }
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Что вернёт выражение 15 >= 15?",
+            "uz": "15 >= 15 ifodasi nimani qaytaradi?",
+            "kaa": "15 >= 15 ańlatpası neni qaytaradı?"
+          },
+          "hint": {
+            "ru": "Оператор >= означает «больше ИЛИ равно».",
+            "uz": ">= operatori «katta YOKI teng» degani.",
+            "kaa": ">= operatorı «úlken YAMASA teń» degeni."
+          },
+          "explanation": {
+            "ru": "Так как 15 равно 15, условие «больше или равно» выполняется (True).",
+            "uz": "15 ga teng bo'lgani uchun «katta yoki teng» sharti bajariladi (True).",
+            "kaa": "15 ke teń bolǵanı ushın «úlken yamasa teń» shárti orınlanadı (True)."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text_ru": "True",
+                "text_uz": "True",
+                "text_kaa": "True"
+              },
+              {
+                "id": "b",
+                "text_ru": "False",
+                "text_uz": "False",
+                "text_kaa": "False"
+              },
+              {
+                "id": "c",
+                "text_ru": "15",
+                "text_uz": "15",
+                "text_kaa": "15"
+              },
+              {
+                "id": "d",
+                "text_ru": "SyntaxError",
+                "text_uz": "SyntaxError",
+                "text_kaa": "SyntaxError"
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "a"
+          }
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Вычислите каждое сравнение по порядку.",
+            "uz": "Har bir taqqoslashni ketma-ket hisoblang.",
+            "kaa": "Hár bir salıstırıwdı izbe-iz esaplań."
+          },
+          "explanation": {
+            "ru": "10 > 8 -> True, 10 == 8 -> False, 10 != 8 -> True.",
+            "uz": "10 > 8 -> True, 10 == 8 -> False, 10 != 8 -> True.",
+            "kaa": "10 > 8 -> True, 10 == 8 -> False, 10 != 8 -> True."
+          },
+          "code_snippet": "a = 10\nb = 8\nprint(a > b)\nprint(a == b)\nprint(a != b)",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "True\nFalse\nTrue"
+            ]
+          }
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что появится на экране?",
+            "uz": "Ekranda nima chiqadi?",
+            "kaa": "Ekranda ne shıǵadı?"
+          },
+          "hint": {
+            "ru": "Первое выражение проверяет строго «больше» (>), а второе «больше или равно» (>=).",
+            "uz": "Birinchisi qat'iy «katta» (>), ikkinchisi «katta yoki teng» (>=).",
+            "kaa": "Birinshisi tek «úlken» (>), ekinshisi «úlken yamasa teń» (>=)."
+          },
+          "explanation": {
+            "ru": "18 не больше 18 (False), но 18 больше или равно 18 (True).",
+            "uz": "18 dan katta emas (False), lekin 18 ga katta yoki teng (True).",
+            "kaa": "18 den úlken emes (False), biraq úlken yamasa teń (True)."
+          },
+          "code_snippet": {
+            "ru": "vozrast = 18\nprint(vozrast > 18)\nprint(vozrast >= 18)",
+            "uz": "yosh = 18\nprint(yosh > 18)\nprint(yosh >= 18)",
+            "kaa": "jas = 18\nprint(jas > 18)\nprint(jas >= 18)"
+          },
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "False\nTrue"
+            ]
+          }
+        },
+        {
+          "number": 6,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет программа?",
+            "uz": "Dastur nimani chiqaradi?",
+            "kaa": "Programma neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Сначала посчитайте правую часть <= 100, затем сравните результат.",
+            "uz": "Avval <= 100 ning o'ng tomonini hisoblang.",
+            "kaa": "Aldın <= 100 dıń oń tárepin esaplań."
+          },
+          "explanation": {
+            "ru": "20 * 5 = 100; 100 <= 100 -> True. 90 < 90 -> False.",
+            "uz": "20 * 5 = 100; 100 <= 100 -> True. 90 < 90 -> False.",
+            "kaa": "20 * 5 = 100; 100 <= 100 -> True. 90 < 90 -> False."
+          },
+          "code_snippet": "print(20 * 5 <= 100)\nprint(90 < 90)",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "True\nFalse"
+            ]
+          }
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Вставьте оператор сравнения «больше или равно», чтобы проверить, хватает ли баланса.",
+            "uz": "Balans yetarli ekanini tekshirish uchun «katta yoki teng» operatorini yozing.",
+            "kaa": "Balans jeterli ekenin tekseriw ushın «úlken yamasa teń» operatorın jazıń."
+          },
+          "hint": {
+            "ru": "Если balans равен tsena, платёж тоже должен пройти.",
+            "uz": "balans narx ga teng bo'lsa ham to'lov o'tishi kerak.",
+            "kaa": "balans baha ǵa teń bolsa da tólem ótiwi kerek."
+          },
+          "explanation": {
+            "ru": "balans >= tsena возвращает True, даже если суммы равны.",
+            "uz": "balans >= narx summalar teng bo'lganda ham True qaytaradi.",
+            "kaa": "balans >= baha summalar teń bolǵanda da True qaytaradı."
+          },
+          "code_snippet": {
+            "ru": "balans = 50000\ntsena = 50000\nprint(balans ___ tsena)",
+            "uz": "balans = 50000\nnarx = 50000\nprint(balans ___ narx)",
+            "kaa": "balans = 50000\nbaha = 50000\nprint(balans ___ baha)"
+          },
+          "options": {
+            "blanks_count": 1
+          },
+          "correct_answer": {
+            "blanks": [
+              ">="
+            ]
+          }
+        },
+        {
+          "number": 8,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните два пропуска: проверка равенства (==) и проверка неравенства (!=).",
+            "uz": "Ikki bo'shliqni to'ldiring: tenglikni tekshirish (==) va teng emasligini tekshirish (!=).",
+            "kaa": "Eki bos orındı toltırıń: teńlikti tekseriw (==) hám teń emesligin tekseriw (!=)."
+          },
+          "hint": {
+            "ru": "Первое — двойное равно ==, второе — !=.",
+            "uz": "Birinchisi ==, ikkinchisi !=.",
+            "kaa": "Birinshisi ==, ekinshisi !=."
+          },
+          "explanation": {
+            "ru": "x == 10 (True), а x != 20 (True).",
+            "uz": "x == 10 (True), x != 20 (True).",
+            "kaa": "x == 10 (True), x != 20 (True)."
+          },
+          "code_snippet": "x = 10\nprint(x ___ 10)\nprint(x ___ 20)",
+          "options": {
+            "blanks_count": 2
+          },
+          "correct_answer": {
+            "blanks": [
+              [
+                "=="
+              ],
+              [
+                "!="
+              ]
+            ]
+          }
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Даны balans = 120000 и pokupka = 120000. Сохраните в переменную hvatit результат проверки balans >= pokupka и выведите её значение. На второй строке выведите результат проверки balans != pokupka.",
+            "uz": "balans = 120000 va xarid = 120000 berilgan. yetadimi o'zgaruvchisiga balans >= xarid natijasini saqlang va chiqaring. 2-qatorda balans != xarid natijasini chiqaring.",
+            "kaa": "balans = 120000 hám satip_aliw = 120000 berilgen. jetkilikli ózgeriwshisine balans >= satip_aliw nátiyjesin saqlap shıǵarıń. 2-qatarda balans != satip_aliw nátiyjesin shıǵarıń."
+          },
+          "hint": {
+            "ru": "Используйте hvatit = balans >= pokupka и два вызова print().",
+            "uz": "yetadimi = balans >= xarid va ikkita print() dan foydalaning.",
+            "kaa": "jetkilikli = balans >= satip_aliw hám eki print() ten paydalanıń."
+          },
+          "explanation": {
+            "ru": "Отлично! Баланс равен сумме покупки, поэтому хватает (True) и неравенство даёт False.",
+            "uz": "Ajoyib! Balans xaridga teng, shuning uchun yetadi (True) va != False beradi.",
+            "kaa": "Ájayıp! Balans bahaǵa teń, sonlıqtan jetedi (True) hám != False beredi."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "balans = 120000\npokupka = 120000\n",
+              "uz": "balans = 120000\nxarid = 120000\n",
+              "kaa": "balans = 120000\nsatip_aliw = 120000\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "True\nFalse",
+                "required_patterns": [
+                  "hvatit\\s*=",
+                  ">=",
+                  "!="
+                ],
+                "test_code": "assert hvatit is True, 'Сохраните результат balans >= pokupka в переменную hvatit'"
+              },
+              "uz": {
+                "expected_output": "True\nFalse",
+                "required_patterns": [
+                  "yetadimi\\s*=",
+                  ">=",
+                  "!="
+                ],
+                "test_code": "assert yetadimi is True, \"balans >= xarid natijasini yetadimi o'zgaruvchisiga saqlang\""
+              },
+              "kaa": {
+                "expected_output": "True\nFalse",
+                "required_patterns": [
+                  "jetkilikli\\s*=",
+                  ">=",
+                  "!="
+                ],
+                "test_code": "assert jetkilikli is True, 'balans >= satip_aliw nátiyjesin jetkilikli ózgeriwshisine saqlań'"
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дано число chislo = 24. Проверьте и выведите в 3 строках: больше ли оно 20 (>), меньше ли или равно 25 (<=) и делится ли без остатка на 6 (chislo % 6 == 0).",
+            "uz": "son = 24 berilgan. 3 qatorda tekshirib chiqaring: u 20 dan kattami (>), 25 dan kichik yoki tengmi (<=) va 6 ga qoldiqsiz bo'linadimi (son % 6 == 0).",
+            "kaa": "san = 24 berilgen. 3 qatarda tekserip shıǵarıń: ol 20 dan úlken be (>), 25 ten kishi yamasa teń be (<=) hám 6 ǵa qaldıqsız bóline me (san % 6 == 0)."
+          },
+          "hint": {
+            "ru": "Проверка делимости без остатка: chislo % 6 == 0.",
+            "uz": "Qoldiqsiz bo'linish: son % 6 == 0.",
+            "kaa": "Qaldıqsız bólinisi: san % 6 == 0."
+          },
+          "explanation": {
+            "ru": "Все три сравнения дали True! Приём % ... == 0 пригодится в задачах очень часто.",
+            "uz": "Uchala taqqoslash ham True berdi! % ... == 0 usuli masalalarda juda ko'p kerak bo'ladi.",
+            "kaa": "Úsh salıstırıw da True berdi! % ... == 0 usılı esaplarda júdá kóp kerek boladı."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "chislo = 24\n",
+              "uz": "son = 24\n",
+              "kaa": "san = 24\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "True\nTrue\nTrue",
+                "required_patterns": [
+                  ">",
+                  "<=",
+                  "%\\s*6\\s*=="
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['True', 'True', 'True'], 'Выведите 3 строки с результатами сравнений'"
+              },
+              "uz": {
+                "expected_output": "True\nTrue\nTrue",
+                "required_patterns": [
+                  ">",
+                  "<=",
+                  "%\\s*6\\s*=="
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['True', 'True', 'True'], '3 ta taqqoslash natijasini alohida qatorlarda chiqaring'"
+              },
+              "kaa": {
+                "expected_output": "True\nTrue\nTrue",
+                "required_patterns": [
+                  ">",
+                  "<=",
+                  "%\\s*6\\s*=="
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['True', 'True', 'True'], '3 salıstırıw nátiyjesin bólek qatarlarda shıǵarıń'"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": {
+        "ru": "Сравнение строк, разных типов (5 == \"5\") и точность float",
+        "uz": "Matnlar, har xil turlar (5 == \"5\") va float aniqligini solishtirish",
+        "kaa": "Tekstler, hár qıylı túrler (5 == \"5\") hám float anıqlıǵın salıstırıw"
+      },
+      "theory": {
+        "ru": "### Что это такое?\nСравнивать можно не только числа, но и строки (`str`). При этом в Python действуют строгие правила насчёт регистра букв, типов данных и дробных чисел (`float`).\n\n### Зачем это нужно в программировании?\nРеальные ошибки новичков почти всегда связаны с тремя ловушками:\n1. **Регистр в строках:** пользователь вводит `\"ДА\"` или `\"Да\"`, а программа ждёт `\"да\"`. Чтобы сравнение сработало для любого ввода, сначала делают `.lower()` (или `.upper()`).\n2. **Строка vs число:** `input()` всегда возвращает **строку**! А в Python `5 == \"5\"` — это всегда **`False`**. Перед сравнением с числом ввод нужно превратить в `int()` или `float()`.\n3. **Точность `float`:** как мы видели в 3-й теме, `0.1 + 0.2 == 0.3` даёт **`False`** из-за двоичной арифметики. Поэтому дробные числа перед `==` округляют через `round(0.1 + 0.2, 2)`.\n\n### Как это используется?\n- `\"Nukus2026\" == \"nukus2026\"` → `False` (разные заглавные/строчные буквы).\n- `\"alma\" < \"anar\"` → `True` (сравнение по алфавиту / словарю).\n- `otvet.strip().lower() == \"да\"` → надёжное сравнение пользовательского ввода.\n- `5 == 5.0` → **`True`** (оба числовые), но `5 == \"5\"` → **`False`**!",
+        "uz": "### Bu nima?\nNafaqat sonlarni, balki matnlarni (`str`) ham solishtirish mumkin. Bunda Python harflarning katta-kichikligi, ma'lumot turi va kasr sonlar (`float`) bo'yicha qat'iy qoidalarga amal qiladi.\n\n### Dasturlashda bu nima uchun kerak?\nYangi o'rganuvchilarning eng ko'p xatolari uchta tuzoqdan kelib chiqadi:\n1. **Katta-kichik harf:** foydalanuvchi `\"HA\"` yoki `\"Ha\"` deb yozishi mumkin. Shuning uchun solishtirishdan oldin `.lower()` bilan kichik harfga o'tkazamiz.\n2. **Matn va son:** `input()` har doim **matn** qaytaradi, Python'da esa `5 == \"5\"` har doim **`False`** bo'ladi. Solishtirishdan oldin `int()` yoki `float()` ga aylantirish shart.\n3. **`float` aniqligi:** `0.1 + 0.2 == 0.3` **`False`** chiqadi, shuning uchun kasr sonlarni `round()` bilan yaxlitlab solishtiramiz.\n\n### Qanday ishlatiladi?\n- `\"Nukus2026\" == \"nukus2026\"` → `False`.\n- `\"olma\" < \"anor\"` → `False` (`\"a\"` harfi `\"o\"` dan oldin keladi), `\"alma\" < \"anar\"` → `True`.\n- `javob.strip().lower() == \"ha\"` → foydalanuvchi kiritmasini ishonchli tekshirish.\n- `5 == 5.0` → **`True`**, lekin `5 == \"5\"` → **`False`**!",
+        "kaa": "### Bul ne?\nTek sanlardı emes, tekstlerdi (`str`) de salıstırıwǵa boladı. Bunda Python bas hám kishi háriplerdi, túrlerdi hám bólshek sanlardı (`float`) qatań qadaǵalaydı.\n\n### Programmalastırıwda bul ne ushın kerek?\nKóp ushırasatuǵın úsh qáte bar:\n1. **Bas hám kishi hárip:** paydalanıwshı `\"AWA\"` yamasa `\"Awa\"` dep jazıwı múmkin. Sonlıqtan salıstırmastan aldın `.lower()` menen kishi háripke túsirip alamız.\n2. **Tekst hám san:** `input()` hár dayım **tekst** qaytaradı, al `5 == \"5\"` hár dayım **`False`** boladı! San menen salıstırıwdan aldın `int()` yamasa `float()` qa aylandırıw kerek.\n3. **`float` anıqlıǵı:** `0.1 + 0.2 == 0.3` nátiyjesi **`False`**, sonlıqtan bólshek sanlardı `round()` penen dóńgelekep alıp salıstıramız.\n\n### Qalay qollanıladı?\n- `\"Nukus2026\" == \"nukus2026\"` → `False`.\n- `\"alma\" < \"anar\"` → `True` (sózliktegi tártip boyınsha).\n- `juwap.strip().lower() == \"awa\"` → isenimli tekseriw.\n- `5 == 5.0` → **`True`**, biraq `5 == \"5\"` → **`False`**!"
+      },
+      "code_examples": [
+        {
+          "title_ru": "Строки, lower(), числа против строк и round()",
+          "title_uz": "Matnlar, lower(), son va matn hamda round()",
+          "title_kaa": "Tekstler, lower(), san hám tekst jáne round()",
+          "code_ru": "parol = \"Nukus2026\"\nprint(parol == \"Nukus2026\")\nprint(parol == \"nukus2026\")\notvet = \"ДА\"\nprint(otvet.lower() == \"да\")\nprint(5 == \"5\", 5 == 5.0)\nprint(round(0.1 + 0.2, 2) == 0.3)",
+          "code_uz": "parol = \"Nukus2026\"\nprint(parol == \"Nukus2026\")\nprint(parol == \"nukus2026\")\njavob = \"HA\"\nprint(javob.lower() == \"ha\")\nprint(5 == \"5\", 5 == 5.0)\nprint(round(0.1 + 0.2, 2) == 0.3)",
+          "code_kaa": "parol = \"Nukus2026\"\nprint(parol == \"Nukus2026\")\nprint(parol == \"nukus2026\")\njuwap = \"AWA\"\nprint(juwap.lower() == \"awa\")\nprint(5 == \"5\", 5 == 5.0)\nprint(round(0.1 + 0.2, 2) == 0.3)",
+          "output_ru": "True\nFalse\nTrue\nFalse True\nTrue",
+          "output_uz": "True\nFalse\nTrue\nFalse True\nTrue",
+          "output_kaa": "True\nFalse\nTrue\nFalse True\nTrue"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Что вернёт сравнение \"10\" == 10 в Python?",
+            "uz": "Python'da \"10\" == 10 taqqoslashi nimani qaytaradi?",
+            "kaa": "Pythonda \"10\" == 10 salıstırıwı neni qaytaradı?"
+          },
+          "hint": {
+            "ru": "Слева строка (str), справа целое число (int).",
+            "uz": "Chapda matn (str), o'ngda butun son (int).",
+            "kaa": "Shepte tekst (str), ońda pútin san (int)."
+          },
+          "explanation": {
+            "ru": "Строка и число — разные типы данных, поэтому \"10\" == 10 всегда False.",
+            "uz": "Matn va son — har xil turlar, shuning uchun \"10\" == 10 har doim False.",
+            "kaa": "Tekst hám san — hár túrli túrler, sonlıqtan \"10\" == 10 hár dayım False."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text_ru": "True",
+                "text_uz": "True",
+                "text_kaa": "True"
+              },
+              {
+                "id": "b",
+                "text_ru": "False",
+                "text_uz": "False",
+                "text_kaa": "False"
+              },
+              {
+                "id": "c",
+                "text_ru": "10",
+                "text_uz": "10",
+                "text_kaa": "10"
+              },
+              {
+                "id": "d",
+                "text_ru": "TypeError",
+                "text_uz": "TypeError",
+                "text_kaa": "TypeError"
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Зачем перед сравнением пользовательского ответа пишут otvet.lower() == \"да\"?",
+            "uz": "Foydalanuvchi javobini solishtirishdan oldin nima uchun javob.lower() == \"ha\" deb yoziladi?",
+            "kaa": "Paydalanıwshı juwabın salıstırmastan aldın ne ushın juwap.lower() == \"awa\" dep jazıladı?"
+          },
+          "hint": {
+            "ru": "Пользователь может ввести ответ большими или маленькими буквами.",
+            "uz": "Foydalanuvchi javobni katta yoki kichik harflar bilan yozishi mumkin.",
+            "kaa": "Paydalanıwshı juwaptı úlken yamasa kishi háripler menen jazıwı múmkin."
+          },
+          "explanation": {
+            "ru": ".lower() переводит строку в нижний регистр, поэтому подойдут «да», «Да» и «ДА».",
+            "uz": ".lower() matnni kichik harfga o'tkazadi, shuning uchun «ha», «Ha» va «HA» hammasi mos keladi.",
+            "kaa": ".lower() tekstti kishi háripke túsiredi, sonlıqtan «awa», «Awa» hám «AWA» báride tuwrı keledi."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text_ru": "Чтобы убрать числа из строки",
+                "text_uz": "Matndan sonlarni o'chirish uchun",
+                "text_kaa": "Tekstten sanlardı óshiriw ushın"
+              },
+              {
+                "id": "b",
+                "text_ru": "Чтобы сравнение не зависело от заглавных и строчных букв",
+                "text_uz": "Taqqoslash katta-kichik harflarga bog'liq bo'lmasligi uchun",
+                "text_kaa": "Salıstırıw bas hám kishi háriplerge baylanıslı bolmawı ushın"
+              },
+              {
+                "id": "c",
+                "text_ru": "Иначе Python выдаст ошибку SyntaxError",
+                "text_uz": "Aks holda Python SyntaxError beradi",
+                "text_kaa": "Bolmasa Python SyntaxError beredi"
+              },
+              {
+                "id": "d",
+                "text_ru": "Чтобы превратить строку в число",
+                "text_uz": "Matnni songa aylantirish uchun",
+                "text_kaa": "Tekstti sanǵa aylandırıw ushın"
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Как правильно сравнить сумму 0.1 + 0.2 с числом 0.3, чтобы получить True?",
+            "uz": "True olish uchun 0.1 + 0.2 yig'indisini 0.3 bilan qanday to'g'ri solishtirish kerak?",
+            "kaa": "True alıw ushın 0.1 + 0.2 qosındısın 0.3 penen qalay durıs salıstırıw kerek?"
+          },
+          "hint": {
+            "ru": "Округлите дробный результат перед сравнением.",
+            "uz": "Solishtirishdan oldin kasr natijani yaxlitlab oling.",
+            "kaa": "Salıstırmastan aldın bólshek nátiyjeni dóńgelekep alıń."
+          },
+          "explanation": {
+            "ru": "round(0.1 + 0.2, 2) убирает микроскопическую погрешность двоичной дроби.",
+            "uz": "round(0.1 + 0.2, 2) ikkilik kasr xatoligini bartaraf etadi.",
+            "kaa": "round(0.1 + 0.2, 2) ekilik bólshek qáteligin saplastıradı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text_ru": "0.1 + 0.2 == 0.3",
+                "text_uz": "0.1 + 0.2 == 0.3",
+                "text_kaa": "0.1 + 0.2 == 0.3"
+              },
+              {
+                "id": "b",
+                "text_ru": "round(0.1 + 0.2, 2) == 0.3",
+                "text_uz": "round(0.1 + 0.2, 2) == 0.3",
+                "text_kaa": "round(0.1 + 0.2, 2) == 0.3"
+              },
+              {
+                "id": "c",
+                "text_ru": "int(0.1 + 0.2) == 0.3",
+                "text_uz": "int(0.1 + 0.2) == 0.3",
+                "text_kaa": "int(0.1 + 0.2) == 0.3"
+              },
+              {
+                "id": "d",
+                "text_ru": "str(0.1 + 0.2) == 0.3",
+                "text_uz": "str(0.1 + 0.2) == 0.3",
+                "text_kaa": "str(0.1 + 0.2) == 0.3"
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Проверьте: равно ли целое число 5 дробному 5.0, и больше ли длина слова.",
+            "uz": "Tekshiring: 5 soni 5.0 ga tengmi va so'z uzunligi 5 ga tengmi.",
+            "kaa": "Tekseriń: 5 sanı 5.0 ge teń be hám sóz uzınlıǵı 5 ke teń be."
+          },
+          "explanation": {
+            "ru": "5 == 5.0 -> True, а len(\"Nókis\") == 5 -> True (в слове 5 букв).",
+            "uz": "5 == 5.0 -> True, len(\"Nukus\") == 5 -> True (so'zda 5 ta harf bor).",
+            "kaa": "5 == 5.0 -> True, al len(\"Nókis\") == 5 -> True (sózde 5 hárip bar)."
+          },
+          "code_snippet": {
+            "ru": "print(5 == 5.0)\nprint(len(\"Нукус\") == 5)",
+            "uz": "print(5 == 5.0)\nprint(len(\"Nukus\") == 5)",
+            "kaa": "print(5 == 5.0)\nprint(len(\"Nókis\") == 5)"
+          },
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "True\nTrue"
+            ]
+          }
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведут эти 3 сравнения?",
+            "uz": "Ushbu 3 ta taqqoslash nimani chiqaradi?",
+            "kaa": "Usı 3 salıstırıw neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Учитывайте заглавные буквы и тип кавычек.",
+            "uz": "Katta harflar va qo'shtirnoqlarni hisobga oling.",
+            "kaa": "Bas háripler hám tırnaqshalardı esapqa alıń."
+          },
+          "explanation": {
+            "ru": "\"Python\" == \"python\" -> False, \"alma\" < \"anar\" -> True, 7 != 7 -> False.",
+            "uz": "\"Python\" == \"python\" -> False, \"alma\" < \"anar\" -> True, 7 != 7 -> False.",
+            "kaa": "\"Python\" == \"python\" -> False, \"alma\" < \"anar\" -> True, 7 != 7 -> False."
+          },
+          "code_snippet": "print(\"Python\" == \"python\")\nprint(\"alma\" < \"anar\")\nprint(7 != 7)",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "False\nTrue\nFalse"
+            ]
+          }
+        },
+        {
+          "number": 6,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что напечатает программа?",
+            "uz": "Dastur nimani chop etadi?",
+            "kaa": "Programma neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "strip() уберёт пробелы по краям, lower() переведёт всё в нижний регистр.",
+            "uz": "strip() chetdagi bo'sh joylarni, lower() esa katta harflarni olib tashlaydi.",
+            "kaa": "strip() shettegi bos orınlardı, lower() bolsa háriplerdi kishi háripke túsiredi."
+          },
+          "explanation": {
+            "ru": "После .strip().lower() получается точное совпадение (True), а 0.1 + 0.2 без round() даёт False.",
+            "uz": ".strip().lower() dan keyin True chiqadi, round() siz 0.1 + 0.2 esa False beradi.",
+            "kaa": ".strip().lower() den keyin True shıǵadı, round() sız 0.1 + 0.2 bolsa False beredi."
+          },
+          "code_snippet": {
+            "ru": "vvod = \"  Да  \"\nprint(vvod.strip().lower() == \"да\")\nprint(0.1 + 0.2 == 0.3)",
+            "uz": "kiritma = \"  Ha  \"\nprint(kiritma.strip().lower() == \"ha\")\nprint(0.1 + 0.2 == 0.3)",
+            "kaa": "kiritiw = \"  Awa  \"\nprint(kiritiw.strip().lower() == \"awa\")\nprint(0.1 + 0.2 == 0.3)"
+          },
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "True\nFalse"
+            ]
+          }
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Вставьте метод строки, чтобы ответ \"AWA\" или \"Awa\" успешно сравнился с \"awa\".",
+            "uz": "\"AWA\" yoki \"Awa\" javobi \"awa\" bilan muvaffaqiyatli solishtirilishi uchun metodni yozing.",
+            "kaa": "\"AWA\" yamasa \"Awa\" juwabı \"awa\" menen tabıslı salıstırılıwı ushın metodtı jazıń."
+          },
+          "hint": {
+            "ru": "Метод перевода в нижний регистр.",
+            "uz": "Kichik harfga o'tkazish metodi.",
+            "kaa": "Kishi háripke túsiriw metodı."
+          },
+          "explanation": {
+            "ru": "juwap.lower() приводит все буквы к строчным.",
+            "uz": "javob.lower() barcha harflarni kichik harfga o'tkazadi.",
+            "kaa": "juwap.lower() barlıq háriplerdi kishi háripke túsiredi."
+          },
+          "code_snippet": {
+            "ru": "otvet = \"ДА\"\nprint(otvet.___() == \"да\")",
+            "uz": "javob = \"HA\"\nprint(javob.___() == \"ha\")",
+            "kaa": "juwap = \"AWA\"\nprint(juwap.___() == \"awa\")"
+          },
+          "options": {
+            "blanks_count": 1
+          },
+          "correct_answer": {
+            "blanks": [
+              "lower"
+            ]
+          }
+        },
+        {
+          "number": 8,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните пропуск функцией, чтобы сравнить число, введённое через input(), с числом 18.",
+            "uz": "input() orqali kiritilgan sonni 18 bilan solishtirish uchun bo'shliqni to'ldiring.",
+            "kaa": "input() arqalı kirgizilgen sandı 18 benen salıstırıw ushın bos orındı toltırıń."
+          },
+          "hint": {
+            "ru": "Преобразуйте текст в целое число с помощью int.",
+            "uz": "Matnni int yordamida butun songa aylantiring.",
+            "kaa": "Tekstti int járdeminde pútin sanǵa aylandırıń."
+          },
+          "explanation": {
+            "ru": "int(\"20\") превращает строку в число 20, после чего 20 >= 18 возвращает True.",
+            "uz": "int(\"20\") matnni 20 soniga aylantiradi va 20 >= 18 True beradi.",
+            "kaa": "int(\"20\") tekstti 20 sanına aylandıradı hám 20 >= 18 True beredi."
+          },
+          "code_snippet": {
+            "ru": "stroka_vozrast = \"20\"\nprint(___(stroka_vozrast) >= 18)",
+            "uz": "matn_yosh = \"20\"\nprint(___(matn_yosh) >= 18)",
+            "kaa": "tekst_jas = \"20\"\nprint(___(tekst_jas) >= 18)"
+          },
+          "options": {
+            "blanks_count": 1
+          },
+          "correct_answer": {
+            "blanks": [
+              "int"
+            ]
+          }
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дана строка vvod = \"  PyThOn  \". Очистите пробелы и приведите её к нижнему регистру, сравните с \"python\" (==) и выведите результат. На второй строке сравните round(0.1 + 0.2, 1) == 0.3.",
+            "uz": "kiritma = \"  PyThOn  \" berilgan. Bo'sh joylarni olib, kichik harfga o'tkazing va \"python\" bilan solishtiring (==). 2-qatorda round(0.1 + 0.2, 1) == 0.3 natijasini chiqaring.",
+            "kaa": "kiritiw = \"  PyThOn  \" berilgen. Bos orınlardı alıp, kishi háripke túsiriń hám \"python\" menen salıstırıń (==). 2-qatarda round(0.1 + 0.2, 1) == 0.3 nátiyjesin shıǵarıń."
+          },
+          "hint": {
+            "ru": "Используйте .strip().lower() == \"python\" и round(0.1 + 0.2, 1) == 0.3.",
+            "uz": ".strip().lower() == \"python\" va round(0.1 + 0.2, 1) == 0.3 dan foydalaning.",
+            "kaa": ".strip().lower() == \"python\" hám round(0.1 + 0.2, 1) == 0.3 ten paydalanıń."
+          },
+          "explanation": {
+            "ru": "Обе проверки вернули True благодаря strip().lower() и round().",
+            "uz": "Ikkala tekshiruv ham strip().lower() va round() tufayli True qaytardi.",
+            "kaa": "Eki tekseriw de strip().lower() hám round() arqalı True qaytardı."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "vvod = \"  PyThOn  \"\n",
+              "uz": "kiritma = \"  PyThOn  \"\n",
+              "kaa": "kiritiw = \"  PyThOn  \"\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "True\nTrue",
+                "required_patterns": [
+                  "\\.strip\\(",
+                  "\\.lower\\(",
+                  "round\\("
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['True', 'True'], 'Выведите True и True в двух строках'"
+              },
+              "uz": {
+                "expected_output": "True\nTrue",
+                "required_patterns": [
+                  "\\.strip\\(",
+                  "\\.lower\\(",
+                  "round\\("
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['True', 'True'], 'Ikki qatorda True va True chiqaring'"
+              },
+              "kaa": {
+                "expected_output": "True\nTrue",
+                "required_patterns": [
+                  "\\.strip\\(",
+                  "\\.lower\\(",
+                  "round\\("
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['True', 'True'], 'Eki qatarda True hám True shıǵarıń'"
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Закрепим упражнение из урока: выведите в 6 отдельных строках результаты выражений:\n10 > 9\n\"10\" == 10\n7 != 7\nlen(\"Nókis\") == 5\n\"Python\" == \"python\"\n3 * 4 >= 12",
+            "uz": "Darsdagi mashqni mustahkamlaymiz: 6 ta alohida qatorda quyidagi ifodalar natijalarini chiqaring:\n10 > 9\n\"10\" == 10\n7 != 7\nlen(\"Nókis\") == 5\n\"Python\" == \"python\"\n3 * 4 >= 12",
+            "kaa": "Sabaqtaǵı shınıǵıwdı orınlaymız: 6 bólek qatarda mına ańlatpalardıń nátiyjelerin shıǵarıń:\n10 > 9\n\"10\" == 10\n7 != 7\nlen(\"Nókis\") == 5\n\"Python\" == \"python\"\n3 * 4 >= 12"
+          },
+          "hint": {
+            "ru": "Выведите каждое из 6 выражений отдельным вызовом print(...).",
+            "uz": "Har bir ifodani alohida print(...) bilan chiqaring.",
+            "kaa": "Hár bir ańlatpanı bólek print(...) penen shıǵarıń."
+          },
+          "explanation": {
+            "ru": "Все 6 проверок из блока «Попробуйте сами» выполнены точно!",
+            "uz": "«O'zingiz bajarib ko'ring» bo'limidagi barcha 6 ta tekshiruv aniq bajarildi!",
+            "kaa": "«Ózińiz islep kóriń» bólimindegi barlıq 6 tekseriw anıq orınlandı!"
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "",
+              "uz": "",
+              "kaa": ""
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "True\nFalse\nFalse\nTrue\nFalse\nTrue",
+                "required_patterns": [
+                  ">",
+                  "==",
+                  "!=",
+                  "len\\(",
+                  ">="
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['True', 'False', 'False', 'True', 'False', 'True'], 'Выведите 6 строк для всех 6 выражений из условия'"
+              },
+              "uz": {
+                "expected_output": "True\nFalse\nFalse\nTrue\nFalse\nTrue",
+                "required_patterns": [
+                  ">",
+                  "==",
+                  "!=",
+                  "len\\(",
+                  ">="
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['True', 'False', 'False', 'True', 'False', 'True'], 'Shartdagi 6 ta ifodaning barchasini 6 qatorda chiqaring'"
+              },
+              "kaa": {
+                "expected_output": "True\nFalse\nFalse\nTrue\nFalse\nTrue",
+                "required_patterns": [
+                  ">",
+                  "==",
+                  "!=",
+                  "len\\(",
+                  ">="
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['True', 'False', 'False', 'True', 'False', 'True'], 'Shárttegi 6 ańlatpanıń hámmesin 6 qatarda shıǵarıń'"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": {
+        "ru": "Логические операторы and, or, not и порядок их выполнения",
+        "uz": "Mantiqiy operatorlar and, or, not va bajarilish tartibi",
+        "kaa": "Logikalıq operatorlar and, or, not hám olardıń tártibi"
+      },
+      "theory": {
+        "ru": "### Что это такое?\nКогда нужно проверить сразу несколько условий, используют три логических оператора:\n- **`and` (И)** — возвращает `True`, только если **оба** условия истинны.\n- **`or` (ИЛИ)** — возвращает `True`, если истинно **хотя бы одно** условие.\n- **`not` (НЕ)** — переворачивает значение на противоположное (`not True` → `False`, `not False` → `True`).\n\n### Зачем это нужно в программировании?\nВ кино на фильм `16+` пускают, если зрителю не меньше 16 лет **И** у него есть билет (`and`). В автобусе льгота даётся, если пассажир студент **ИЛИ** пенсионер (`or`). На прогулку выходят, если дождя **НЕ** идёт (`not`).\n\n### Порядок выполнения и скобки\nPython сначала выполняет **`not`**, потом **`and`**, и только в конце **`or`** (как умножение раньше сложения в математике!). Если смешивать `and` и `or` в одном выражении, без скобок легко получить ошибку смысла — всегда ставьте круглые скобки `(...)`, чтобы код легко читал человек.",
+        "uz": "### Bu nima?\nBir nechta shartni birdan tekshirish uchun uchta mantiqiy operator ishlatiladi:\n- **`and` (VA)** — faqat **ikkala** tomoni ham `True` bo'lganda `True` qaytaradi.\n- **`or` (YOKI)** — kamida **bittasi** `True` bo'lsa, `True` qaytaradi.\n- **`not` (EMAS)** — qiymatni teskarisiga aylantiradi (`not True` → `False`).\n\n### Dasturlashda bu nima uchun kerak?\nKinoteatrda `16+` filmiga kirish uchun yoshi yetarli **VA** bileti bor bo'lishi shart (`and`). Avtobusda imtiyoz talaba **YOKI** nafaqaxo'rlarga beriladi (`or`). Sayrga chiqish uchun yomg'ir yog'mayotgan (`not`) bo'lishi kerak.\n\n### Bajarilish tartibi va qavslar\nPython avval **`not`**, keyin **`and`**, oxirida **`or`** ni bajaradi. Agar `and` va `or` bitta ifodada aralashib kelsa, Python uchun emas, kodni o'qiydigan odam uchun albatta qavs `(...)` qo'ying!",
+        "kaa": "### Bul ne?\nBir neshe shártti birden tekseriw ushın úsh logikalıq operator qollanıladı:\n- **`and` (HÁM)** — tek **eki tárepi de** `True` bolǵanda `True` qaytaradı.\n- **`or` (YAMASA)** — keminde **birewi** `True` bolsa, `True` qaytaradı.\n- **`not` (EMES)** — mánisti kerisine aylandıradı (`not True` → `False`).\n\n### Programmalastırıwda bul ne ushın kerek?\nKinoteatrda `16+` filmge kiriw ushın jası 16 dan kishi bolmawı **HÁM** bileti bolıwı kerek (`and`). Avtobusta jeńillik studentke **YAMASA** pensionerge beriledi (`or`). Sayrǵa shıǵıw ushın jawın jawıp turmaǵan (`not`) bolıwı kerek.\n\n### Operatorlardıń tártibi hám qawsırmalar\nPython aldın **`not`**, keyin **`and`**, eń aqırında **`or`** dı orınlaydı. Eger `and` penen `or` bir ańlatpada aralasıp kelse, Python ushın emes, kodtı oqıytuǵın adam ushın qawsırma `(...)` qoyıń!"
+      },
+      "code_examples": [
+        {
+          "title_ru": "Кинотеатр (and), льгота (or), инверсия (not) и приоритет со скобками",
+          "title_uz": "Kinoteatr (and), imtiyoz (or), inkor (not) va qavslar tartibi",
+          "title_kaa": "Kinoteatr (and), jeńillik (or), kerisinshe (not) hám qawsırmalar",
+          "code_ru": "vozrast = 17\nbilet = True\nprint(vozrast >= 16 and bilet)\nstudent = False\npensioner = True\nprint(student or pensioner)\ndozhd = False\nprint(not dozhd)\nvyhodnoy = False\nteplyy = True\nsolntse = True\nprint(vyhodnoy and (teplyy or solntse))",
+          "code_uz": "yosh = 17\nbilet = True\nprint(yosh >= 16 and bilet)\ntalaba = False\nnafaqaxor = True\nprint(talaba or nafaqaxor)\nyomgir = False\nprint(not yomgir)\ndam_olish = False\nissiq = True\nquyoshli = True\nprint(dam_olish and (issiq or quyoshli))",
+          "code_kaa": "jas = 17\nbilet = True\nprint(jas >= 16 and bilet)\nstudent = False\npensioner = True\nprint(student or pensioner)\njawin = False\nprint(not jawin)\ndem_alis = False\nissi = True\nquyashli = True\nprint(dem_alis and (issi or quyashli))",
+          "output_ru": "True\nTrue\nTrue\nFalse",
+          "output_uz": "True\nTrue\nTrue\nFalse",
+          "output_kaa": "True\nTrue\nTrue\nFalse"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какой оператор возвращает True ТОЛЬКО когда оба условия равны True?",
+            "uz": "FAQAT ikkala shart ham True bo'lganda True qaytaradigan operator qaysi?",
+            "kaa": "TEK eki tárepi de True bolǵanda True qaytaratuǵın operator qaysı?"
+          },
+          "hint": {
+            "ru": "Требовательный оператор «И»: ему нужно выполнение всех условий.",
+            "uz": "Talabchan «VA» operatori: unga hamma shart bajarilishi kerak.",
+            "kaa": "Talapshań «HÁM» operatorı: oǵan hámmesi kerek."
+          },
+          "explanation": {
+            "ru": "Оператор and возвращает True только при True and True.",
+            "uz": "and operatori faqat True and True da True qaytaradi.",
+            "kaa": "and operatorı tek True and True da True qaytaradı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text_ru": "or",
+                "text_uz": "or",
+                "text_kaa": "or"
+              },
+              {
+                "id": "b",
+                "text_ru": "and",
+                "text_uz": "and",
+                "text_kaa": "and"
+              },
+              {
+                "id": "c",
+                "text_ru": "not",
+                "text_uz": "not",
+                "text_kaa": "not"
+              },
+              {
+                "id": "d",
+                "text_ru": "in",
+                "text_uz": "in",
+                "text_kaa": "in"
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "В каком порядке Python выполняет логические операторы без скобок?",
+            "uz": "Qavslarsiz Python mantiqiy operatorlarni qaysi tartibda bajaradi?",
+            "kaa": "Qawsırmasız Python logikalıq operatorlardı qaysı tártipte orınlaydı?"
+          },
+          "hint": {
+            "ru": "Сначала отрицание, потом логическое И, в самом конце ИЛИ.",
+            "uz": "Avval inkor, keyin VA, eng oxirida YOKI.",
+            "kaa": "Aldın biykarlaw, keyin HÁM, eń aqırında YAMASA."
+          },
+          "explanation": {
+            "ru": "Приоритет такой: 1) not, 2) and, 3) or.",
+            "uz": "Tartib: 1) not, 2) and, 3) or.",
+            "kaa": "Tártip: 1) not, 2) and, 3) or."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text_ru": "Слева направо без приоритета",
+                "text_uz": "Chapdan o'ngga tartibsiz",
+                "text_kaa": "Shepten ońǵa tártipsiz"
+              },
+              {
+                "id": "b",
+                "text_ru": "or -> and -> not",
+                "text_uz": "or -> and -> not",
+                "text_kaa": "or -> and -> not"
+              },
+              {
+                "id": "c",
+                "text_ru": "not -> and -> or",
+                "text_uz": "not -> and -> or",
+                "text_kaa": "not -> and -> or"
+              },
+              {
+                "id": "d",
+                "text_ru": "and -> or -> not",
+                "text_uz": "and -> or -> not",
+                "text_kaa": "and -> or -> not"
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "c"
+          }
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Чему равно выражение not False?",
+            "uz": "not False ifodasi nimaga teng?",
+            "kaa": "not False ańlatpası nege teń?"
+          },
+          "hint": {
+            "ru": "not переворачивает значение на противоположное.",
+            "uz": "not qiymatni teskarisiga o'giradi.",
+            "kaa": "not mánisti kerisine aylandıradı."
+          },
+          "explanation": {
+            "ru": "Отрицание лжи (not False) — это истина (True).",
+            "uz": "Yolg'onning inkori (not False) — bu rost (True).",
+            "kaa": "Jalǵannıń kerisi (not False) — bul shın (True)."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text_ru": "True",
+                "text_uz": "True",
+                "text_kaa": "True"
+              },
+              {
+                "id": "b",
+                "text_ru": "False",
+                "text_uz": "False",
+                "text_kaa": "False"
+              },
+              {
+                "id": "c",
+                "text_ru": "None",
+                "text_uz": "None",
+                "text_kaa": "None"
+              },
+              {
+                "id": "d",
+                "text_ru": "0",
+                "text_uz": "0",
+                "text_kaa": "0"
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "a"
+          }
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "У первого парня 14 лет и билет есть; у второго 18 лет, но билета нет.",
+            "uz": "Birinchisi 14 yosh va bileti bor; ikkinchisi 18 yosh, lekin bileti yo'q.",
+            "kaa": "Birinshisi 14 jasta hám bileti bar; ekinshisi 18 jasta, biraq bileti joq."
+          },
+          "explanation": {
+            "ru": "Для and нужны оба True: в обоих случаях один из флагов False.",
+            "uz": "and uchun ikkalasi ham True bo'lishi shart: har ikki holatda ham False chiqadi.",
+            "kaa": "and ushın ekewi de True bolıwı shárt: eki jaǵdayda da False shıǵadı."
+          },
+          "code_snippet": {
+            "ru": "print(14 >= 16 and True)\nprint(18 >= 16 and False)",
+            "uz": "print(14 >= 16 and True)\nprint(18 >= 16 and False)",
+            "kaa": "print(14 >= 16 and True)\nprint(18 >= 16 and False)"
+          },
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "False\nFalse"
+            ]
+          }
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет код с приоритетом and и or?",
+            "uz": "and va or tartibiga oid bu kod nimani chiqaradi?",
+            "kaa": "and hám or tártibine tiyisli bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "В первой строке сначала выполнится (False and True) -> False, а затем (False or True) -> True!",
+            "uz": "Birinchi qatorda avval (False and True) -> False bajariladi, so'ngra (False or True) -> True!",
+            "kaa": "Birinshi qatarda aldın (False and True) -> False, keyin (False or True) -> True orınlanadı!"
+          },
+          "explanation": {
+            "ru": "Без скобок and вычисляется раньше or, поэтому первая строка True, а вторая False.",
+            "uz": "Qavssiz and or dan oldin bajariladi: 1-qator True, 2-qator False.",
+            "kaa": "Qawsırmasız and or dan aldın orınlanadı: 1-qatar True, 2-qatar False."
+          },
+          "code_snippet": {
+            "ru": "dem_alis = False\nissi = True\nquyashli = True\nprint(dem_alis and issi or quyashli)\nprint(dem_alis and (issi or quyashli))",
+            "uz": "dam_olish = False\nissiq = True\nquyoshli = True\nprint(dam_olish and issiq or quyoshli)\nprint(dam_olish and (issiq or quyoshli))",
+            "kaa": "dem_alis = False\nissi = True\nquyashli = True\nprint(dem_alis and issi or quyashli)\nprint(dem_alis and (issi or quyashli))"
+          },
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "True\nFalse"
+            ]
+          }
+        },
+        {
+          "number": 6,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что напечатает эта программа?",
+            "uz": "Ushbu dastur nimani chop etadi?",
+            "kaa": "Bul programma neni basıp shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Помните: not работает первым (not False -> True).",
+            "uz": "Esda tuting: not birinchi ishlaydi (not False -> True).",
+            "kaa": "Este saqlań: not birinshi isleydi (not False -> True)."
+          },
+          "explanation": {
+            "ru": "or с хотя бы одним True даёт True; not False -> True.",
+            "uz": "Kamida bitta True bilan or True beradi; not False -> True.",
+            "kaa": "Keminde bir True menen or True beredi; not False -> True."
+          },
+          "code_snippet": {
+            "ru": "student = False\npensioner = True\ndozhd = False\nprint(student or pensioner)\nprint(not dozhd)",
+            "uz": "talaba = False\nnafaqaxor = True\nyomgir = False\nprint(talaba or nafaqaxor)\nprint(not yomgir)",
+            "kaa": "student = False\npensioner = True\njawin = False\nprint(student or pensioner)\nprint(not jawin)"
+          },
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "True\nTrue"
+            ]
+          }
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Вставьте логический оператор, чтобы скидка была доступна студентам ИЛИ пенсионерам.",
+            "uz": "Chegirma talabalar YOKI nafaqaxo'rlar uchun amal qilishi uchun operatorni yozing.",
+            "kaa": "Jeńillik studentler YAMASA pensionerler ushın beriliwi ushın operatordı jazıń."
+          },
+          "hint": {
+            "ru": "Достаточно одного из условий — нужен оператор or.",
+            "uz": "Shartlardan bittasi yetarli — or operatori kerak.",
+            "kaa": "Shártlerdiń birewi jetkilikli — or operatorı kerek."
+          },
+          "explanation": {
+            "ru": "student or pensioner возвращает True, если подходит хотя бы одна категория.",
+            "uz": "talaba or nafaqaxor kamida bitta toifa mos kelsa True qaytaradi.",
+            "kaa": "student or pensioner keminde bir kategoriya tuwrı kelse True qaytaradı."
+          },
+          "code_snippet": {
+            "ru": "student = True\npensioner = False\nskidka = student ___ pensioner",
+            "uz": "talaba = True\nnafaqaxor = False\nchegirma = talaba ___ nafaqaxor",
+            "kaa": "student = True\npensioner = False\njenillik = student ___ pensioner"
+          },
+          "options": {
+            "blanks_count": 1
+          },
+          "correct_answer": {
+            "blanks": [
+              "or"
+            ]
+          }
+        },
+        {
+          "number": 8,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните два пропуска: вход в зал при возрасте >= 16 И билете, а прогулка когда НЕ идёт дождь.",
+            "uz": "Ikki bo'shliqni to'ldiring: yosh >= 16 VA bilet bo'lsa zalga kirish, yomg'ir yog'MAyOTGAN bo'lsa sayr.",
+            "kaa": "Eki bos orındı toltırıń: jası >= 16 HÁM bileti bolsa kirisiw, jawın jawıp turMAǵan bolsa sayr."
+          },
+          "hint": {
+            "ru": "Первый пропуск and, второй — not.",
+            "uz": "Birinchi bo'shliq and, ikkinchisi not.",
+            "kaa": "Birinshi bos orın and, ekinshisi not."
+          },
+          "explanation": {
+            "ru": "and требует выполнения обоих условий, а not переворачивает dozhd.",
+            "uz": "and ikkala shartni talab qiladi, not esa yomgir ni teskarisiga aylantiradi.",
+            "kaa": "and eki shártti de talap etedi, not bolsa jawin dı kerisine aylandıradı."
+          },
+          "code_snippet": {
+            "ru": "print(18 >= 16 ___ True)\ndozhd = False\nprint(___ dozhd)",
+            "uz": "print(18 >= 16 ___ True)\nyomgir = False\nprint(___ yomgir)",
+            "kaa": "print(18 >= 16 ___ True)\njawin = False\nprint(___ jawin)"
+          },
+          "options": {
+            "blanks_count": 2
+          },
+          "correct_answer": {
+            "blanks": [
+              [
+                "and"
+              ],
+              [
+                "not"
+              ]
+            ]
+          }
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Для зачёта нужно набрать не менее 60 баллов (bally >= 60) И не иметь долгов (not est_dolgi). Даны bally = 75 и est_dolgi = False. Выведите результат проверки через and и not.",
+            "uz": "Sinovdan o'tish uchun ball >= 60 VA qarzi yo'q (not qarz_bor) bo'lishi kerak. ball = 75 va qarz_bor = False berilgan. and va not bilan natijani chiqaring.",
+            "kaa": "Sınaqtan ótiw ushın ball >= 60 HÁM qarızı joq (not qariz_bar) bolıwı kerek. ball = 75 hám qariz_bar = False berilgen. and hám not penen nátiyjeni shıǵarıń."
+          },
+          "hint": {
+            "ru": "Используйте bally >= 60 and not est_dolgi.",
+            "uz": "ball >= 60 and not qarz_bor dan foydalaning.",
+            "kaa": "ball >= 60 and not qariz_bar dan paydalanıń."
+          },
+          "explanation": {
+            "ru": "Верно! При 75 баллах и отсутствии долгов зачёт сдан (True).",
+            "uz": "To'g'ri! 75 ball va qarzsiz holatda natija True.",
+            "kaa": "Durıs! 75 ball hám qarızsız jaǵdayda nátiyje True."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "bally = 75\nest_dolgi = False\n",
+              "uz": "ball = 75\nqarz_bor = False\n",
+              "kaa": "ball = 75\nqariz_bar = False\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "True",
+                "required_patterns": [
+                  ">=",
+                  "\\band\\b",
+                  "\\bnot\\b"
+                ],
+                "test_code": "assert __stdout__.strip() == 'True', 'Выведите True с помощью >=, and и not'"
+              },
+              "uz": {
+                "expected_output": "True",
+                "required_patterns": [
+                  ">=",
+                  "\\band\\b",
+                  "\\bnot\\b"
+                ],
+                "test_code": "assert __stdout__.strip() == 'True', '>=, and va not yordamida True chiqaring'"
+              },
+              "kaa": {
+                "expected_output": "True",
+                "required_patterns": [
+                  ">=",
+                  "\\band\\b",
+                  "\\bnot\\b"
+                ],
+                "test_code": "assert __stdout__.strip() == 'True', '>=, and hám not járdeminde True shıǵarıń'"
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Бесплатная доставка действует, если сумма заказа >= 200000 ИЛИ промокод равен \"FREE\", но только если это НЕ выходной (not vyhodnoy). Даны summa = 150000, kod = \"FREE\", vyhodnoy = False. Выведите результат со скобками вокруг условия or.",
+            "uz": "Bepul yetkazib berish summa >= 200000 YOKI promokod == \"FREE\" bo'lsa, lekin dam olish kuni bo'lmasa (not dam_olish) amal qiladi. summa = 150000, promokod = \"FREE\", dam_olish = False berilgan. or atrofida qavs qo'yib natijani chiqaring.",
+            "kaa": "Biypul jetkerip beriw summa >= 200000 YAMASA promokod == \"FREE\" bolsa, biraq dem alıs kúni bolmasa (not dem_alis) beriledi. summa = 150000, promokod = \"FREE\", dem_alis = False berilgen. or átirapına qawsırma qoyıp nátiyjeni shıǵarıń."
+          },
+          "hint": {
+            "ru": "Запишите: (summa >= 200000 or kod == \"FREE\") and not vyhodnoy.",
+            "uz": "(summa >= 200000 or promokod == \"FREE\") and not dam_olish deb yozing.",
+            "kaa": "(summa >= 200000 or promokod == \"FREE\") and not dem_alis dep jazıń."
+          },
+          "explanation": {
+            "ru": "Отлично! Скобки сделали сложное условие кристально понятным.",
+            "uz": "Ajoyib! Qavslar murakkab shartni tushunarli qildi.",
+            "kaa": "Ájayıp! Qawsırmalar quramalı shártti túsinikli etti."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "summa = 150000\nkod = \"FREE\"\nvyhodnoy = False\n",
+              "uz": "summa = 150000\npromokod = \"FREE\"\ndam_olish = False\n",
+              "kaa": "summa = 150000\npromokod = \"FREE\"\ndem_alis = False\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "True",
+                "required_patterns": [
+                  "\\(.*or.*\\)",
+                  "\\band\\b",
+                  "\\bnot\\b"
+                ],
+                "test_code": "assert __stdout__.strip() == 'True', 'Используйте скобки вокруг or, оператор and и not'"
+              },
+              "uz": {
+                "expected_output": "True",
+                "required_patterns": [
+                  "\\(.*or.*\\)",
+                  "\\band\\b",
+                  "\\bnot\\b"
+                ],
+                "test_code": "assert __stdout__.strip() == 'True', 'or atrofida qavs, and hamda not operatorlarini ishlating'"
+              },
+              "kaa": {
+                "expected_output": "True",
+                "required_patterns": [
+                  "\\(.*or.*\\)",
+                  "\\band\\b",
+                  "\\bnot\\b"
+                ],
+                "test_code": "assert __stdout__.strip() == 'True', 'or átirapında qawsırma, and hám not operatorların qollanıń'"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": {
+        "ru": "Цепочки сравнений (18 <= t <= 25) и операторы in / not in",
+        "uz": "Zanjirli taqqoslash (18 <= t <= 25) va in / not in operatorlari",
+        "kaa": "Shınjırlı salıstırıw (18 <= t <= 25) hám in / not in operatorları"
+      },
+      "theory": {
+        "ru": "### Что это такое?\n1. **Цепочка сравнений** позволяет проверить попадание числа в диапазон короткой записью из математики: **`18 <= temp <= 25`** (внутри Python сам превращает её в `temp >= 18 and temp <= 25`).\n2. **Операторы `in` и `not in`** тоже возвращают `True` или `False` при проверке подстроки в строке, элемента в списке/множестве или ключа в словаре.\n\n### Зачем это нужно в программировании?\nВместо длинного `chasy >= 9 and chasy < 18` гораздо проще и чище писать `9 <= chasy < 18` — меньше шансов ошибиться в имени переменной. А `email not in chernyy_spisok` читается почти как обычный язык (и понятнее, чем `not email in chernyy_spisok`).\n\n### Как это используется?\n- `18 <= temperatura <= 25` → входит ли температура в комфортный диапазон от 18 до 25 включительно.\n- `9 <= chasy < 18` → рабочее время с 9:00 до 17:59 (`18` не включается!).\n- `\"@\" in email` → проверяет символ `@` внутри строки.\n- `\"молоко\" in sklad` → ищет ключ `\"молоко\"` в словаре (не проверяет значение `0`, только сам ключ!).",
+        "uz": "### Bu nima?\n1. **Zanjirli taqqoslash** sonning oraliqqa tushishini matematikadagi qo'sh tengsizlik kabi qisqa yozishga imkon beradi: **`18 <= harorat <= 25`** (Python buni o'zi `harorat >= 18 and harorat <= 25` deb tushunadi).\n2. **`in` va `not in` operatorlari** ham satr, ro'yxat, to'plam yoki lug'atda tekshiruv qilib `True` yoki `False` qaytaradi.\n\n### Dasturlashda bu nima uchun kerak?\nUzun `soat >= 9 and soat < 18` o'rniga `9 <= soat < 18` yozish o'qishga osonroq va xato qilish ehtimoli kamroq. `email not in qora_royxat` esa `not email in qora_royxat` dan ancha tushunarli o'qiladi.\n\n### Qanday ishlatiladi?\n- `18 <= harorat <= 25` → harorat 18 va 25 oralig'ida ekanini tekshiradi.\n- `9 <= soat < 18` → ish vaqti 9 dan 18 gacha (`18` kirmaydi!).\n- `\"@\" in email` → matn ichida `@` belgisi bor-yo'qligini tekshiradi.\n- `\"sut\" in ombor` → lug'atda kalit borligini tekshiradi.",
+        "kaa": "### Bul ne?\n1. **Shınjırlı salıstırıw** sannıń aralıqqa kirgenin matematikadaǵı qos teńsizlik sıyaqlı qısqa jazıwǵa múmkinshilik beredi: **`18 <= temperatura <= 25`** (Python bunı óz ishinde `temperatura >= 18 and temperatura <= 25` dep túsinedi).\n2. **`in` hám `not in` operatorları** da tekst, dizim, toplam yamasa sózlikti tekserip `True` yamasa `False` qaytaradı.\n\n### Programmalastırıwda bul ne ushın kerek?\nUzın `saat >= 9 and saat < 18` ornına `9 <= saat < 18` dep jazıw oqıwǵa júdá ańsat. Al `email not in qara_dizim` bolsa `not email in qara_dizim` nan anaǵurlım túsinikli oqıladı.\n\n### Qalay qollanıladı?\n- `18 <= temperatura <= 25` → temperatura 18 benen 25 aralıǵında ekenin tekseredi.\n- `9 <= saat < 18` → jumıs waqtı 9 dan 18 ge shekem (`18` kirmeydi!).\n- `\"@\" in email` → tekst ishinde `@` belgisi bar ma ekenin tekseredi.\n- `\"sút\" in sklad` → sózlikte gilt bar ekenin tekseredi."
+      },
+      "code_examples": [
+        {
+          "title_ru": "Двойное неравенство и проверки in / not in",
+          "title_uz": "Qo'sh tengsizlik va in / not in tekshiruvlari",
+          "title_kaa": "Qos teńsizlik hám in / not in tekseriwleri",
+          "code_ru": "temperatura = 22\nprint(18 <= temperatura <= 25)\nchernyy = [\"spam@mail.com\", \"bot@test.com\"]\npochta = \"aybek@gmail.com\"\nprint(pochta not in chernyy)\nprint(\"@\" in pochta)\nsklad = {\"яблоко\": 50, \"хлеб\": 0}\nprint(\"молоко\" in sklad, \"хлеб\" in sklad)",
+          "code_uz": "harorat = 22\nprint(18 <= harorat <= 25)\nqora = [\"spam@mail.com\", \"bot@test.com\"]\nemail = \"oybek@gmail.com\"\nprint(email not in qora)\nprint(\"@\" in email)\nombor = {\"olma\": 50, \"non\": 0}\nprint(\"sut\" in ombor, \"non\" in ombor)",
+          "code_kaa": "temperatura = 22\nprint(18 <= temperatura <= 25)\nqara = [\"spam@mail.com\", \"bot@test.com\"]\nemail = \"aybek@gmail.com\"\nprint(email not in qara)\nprint(\"@\" in email)\nsklad = {\"alma\": 50, \"nan\": 0}\nprint(\"sút\" in sklad, \"nan\" in sklad)",
+          "output_ru": "True\nTrue\nTrue\nFalse True",
+          "output_uz": "True\nTrue\nTrue\nFalse True",
+          "output_kaa": "True\nTrue\nTrue\nFalse True"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какому выражению эквивалентна цепочка 18 <= t <= 25 в Python?",
+            "uz": "Python'da 18 <= t <= 25 zanjiri qaysi ifodaga teng?",
+            "kaa": "Pythonda 18 <= t <= 25 shınjırı qaysı ańlatpaǵa teń?"
+          },
+          "hint": {
+            "ru": "Число должно одновременно быть >= 18 И <= 25.",
+            "uz": "Son bir vaqtda >= 18 VA <= 25 bo'lishi kerak.",
+            "kaa": "San bir waqıtta >= 18 HÁM <= 25 bolıwı kerek."
+          },
+          "explanation": {
+            "ru": "Цепочка 18 <= t <= 25 означает t >= 18 and t <= 25.",
+            "uz": "18 <= t <= 25 yozuvi t >= 18 and t <= 25 deganidir.",
+            "kaa": "18 <= t <= 25 jazıwı t >= 18 and t <= 25 degendi bildiredi."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text_ru": "t >= 18 or t <= 25",
+                "text_uz": "t >= 18 or t <= 25",
+                "text_kaa": "t >= 18 or t <= 25"
+              },
+              {
+                "id": "b",
+                "text_ru": "t >= 18 and t <= 25",
+                "text_uz": "t >= 18 and t <= 25",
+                "text_kaa": "t >= 18 and t <= 25"
+              },
+              {
+                "id": "c",
+                "text_ru": "t > 18 and t < 25",
+                "text_uz": "t > 18 and t < 25",
+                "text_kaa": "t > 18 and t < 25"
+              },
+              {
+                "id": "d",
+                "text_ru": "not 18 == t == 25",
+                "text_uz": "not 18 == t == 25",
+                "text_kaa": "not 18 == t == 25"
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "При каком значении saat выражение 9 <= saat < 18 вернёт False?",
+            "uz": "soat ning qaysi qiymatida 9 <= soat < 18 ifodasi False qaytaradi?",
+            "kaa": "saat tıń qaysı mánisinde 9 <= saat < 18 ańlatpası False qaytaradı?"
+          },
+          "hint": {
+            "ru": "Правая граница использует строгое неравенство < 18.",
+            "uz": "O'ng chegara qat'iy < 18 bilan yozilgan.",
+            "kaa": "Oń shegara qatań < 18 benen jazılǵan."
+          },
+          "explanation": {
+            "ru": "При saat = 18 условие 18 < 18 не выполняется -> False.",
+            "uz": "soat = 18 bo'lganda 18 < 18 bajarilmaydi -> False.",
+            "kaa": "saat = 18 bolǵanda 18 < 18 orınlanbaydı -> False."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text_ru": "9",
+                "text_uz": "9",
+                "text_kaa": "9"
+              },
+              {
+                "id": "b",
+                "text_ru": "12",
+                "text_uz": "12",
+                "text_kaa": "12"
+              },
+              {
+                "id": "c",
+                "text_ru": "17",
+                "text_uz": "17",
+                "text_kaa": "17"
+              },
+              {
+                "id": "d",
+                "text_ru": "18",
+                "text_uz": "18",
+                "text_kaa": "18"
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "d"
+          }
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какая запись считается более понятной и правильной по стилю Python?",
+            "uz": "Python uslubida qaysi yozuv tushunarliroq hisoblanadi?",
+            "kaa": "Python stilinde qaysı jazıw túsiniklirek esaplanadı?"
+          },
+          "hint": {
+            "ru": "«email не в чёрном списке» читается естественнее, чем «не (email в чёрном списке)».",
+            "uz": "«email qora ro'yxatda emas» shakli tushunarliroq o'qiladi.",
+            "kaa": "«email qara dizimde joq» dep jazılǵanı anaǵurlım túsinikli."
+          },
+          "explanation": {
+            "ru": "Оператор not in читается естественно и рекомендован стилем Python.",
+            "uz": "not in operatori tabiiy o'qiladi va Python'da tavsiya etiladi.",
+            "kaa": "not in operatorı túsinikli oqıladı hám Pythonda usınıs etiledi."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text_ru": "not x in spisok",
+                "text_uz": "not x in spisok",
+                "text_kaa": "not x in spisok"
+              },
+              {
+                "id": "b",
+                "text_ru": "x not in spisok",
+                "text_uz": "x not in spisok",
+                "text_kaa": "x not in spisok"
+              },
+              {
+                "id": "c",
+                "text_ru": "x !in spisok",
+                "text_uz": "x !in spisok",
+                "text_kaa": "x !in spisok"
+              },
+              {
+                "id": "d",
+                "text_ru": "x out spisok",
+                "text_uz": "x out spisok",
+                "text_kaa": "x out spisok"
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код?",
+            "uz": "Ushbu kod nimani chiqaradi?",
+            "kaa": "Bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Проверьте два диапазона для чисел 15 и 25.",
+            "uz": "15 va 25 sonlari uchun ikki oraliqni tekshiring.",
+            "kaa": "15 hám 25 sanları ushın eki aralıqtı tekseriń."
+          },
+          "explanation": {
+            "ru": "15 находится в [10..20] (True), а 25 < 25 — ложь (False).",
+            "uz": "15 [10..20] oralig'ida (True), 25 < 25 esa yolg'on (False).",
+            "kaa": "15 [10..20] aralıǵında (True), al 25 < 25 bolsa jalǵan (False)."
+          },
+          "code_snippet": "print(10 <= 15 <= 20)\nprint(10 <= 25 < 25)",
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "True\nFalse"
+            ]
+          }
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что появится на экране?",
+            "uz": "Ekranda nima chiqadi?",
+            "kaa": "Ekranda ne shıǵadı?"
+          },
+          "hint": {
+            "ru": "Обратите внимание: in в словаре проверяет наличие ключа (независимо от значения 0).",
+            "uz": "Diqqat: lug'atda in qiymat 0 bo'lsa ham kalit bor-yo'qligini tekshiradi.",
+            "kaa": "Itibar beriń: sózlikte in mánis 0 bolsa da gilt bar-joqlıǵın tekseredi."
+          },
+          "explanation": {
+            "ru": "\"@\" есть в email (True), ключ \"хлеб\" есть в словаре (True), но ключа \"чай\" нет (False).",
+            "uz": "email da \"@\" bor (True), lug'atda \"non\" kaliti bor (True).",
+            "kaa": "email da \"@\" bar (True), sózlikte \"nan\" gilti bar (True)."
+          },
+          "code_snippet": {
+            "ru": "email = \"ali@mail.uz\"\nsklad = {\"хлеб\": 0}\nprint(\"@\" in email)\nprint(\"хлеб\" in sklad)",
+            "uz": "email = \"ali@mail.uz\"\nombor = {\"non\": 0}\nprint(\"@\" in email)\nprint(\"non\" in ombor)",
+            "kaa": "email = \"ali@mail.uz\"\nsklad = {\"nan\": 0}\nprint(\"@\" in email)\nprint(\"nan\" in sklad)"
+          },
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "True\nTrue"
+            ]
+          }
+        },
+        {
+          "number": 6,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет программа?",
+            "uz": "Dastur nimani chiqaradi?",
+            "kaa": "Programma neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Условие проверяет, что балл входит в [80..100] и слово \"Python\" есть в тексте.",
+            "uz": "Ball [80..100] oralig'ida va matnda \"Python\" so'zi borligi tekshiriladi.",
+            "kaa": "Ball [80..100] aralıǵında hám tekstte \"Python\" sózi bar ekenligi tekseriledi."
+          },
+          "explanation": {
+            "ru": "90 попадает в диапазон (True), \"Python\" есть в строке (True), их and -> True.",
+            "uz": "90 oraliqda (True), \"Python\" matnda bor (True) -> True.",
+            "kaa": "90 aralıqta (True), \"Python\" tekstte bar (True) -> True."
+          },
+          "code_snippet": {
+            "ru": "ball = 90\nkurs = \"Python Basic\"\nprint(80 <= ball <= 100 and \"Python\" in kurs)",
+            "uz": "ball = 90\nkurs = \"Python Basic\"\nprint(80 <= ball <= 100 and \"Python\" in kurs)",
+            "kaa": "ball = 90\nkurs = \"Python Basic\"\nprint(80 <= ball <= 100 and \"Python\" in kurs)"
+          },
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "True"
+            ]
+          }
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните два пропуска, чтобы записать цепочку сравнений: температура от 18 до 25 включительно.",
+            "uz": "Harorat 18 dan 25 gacha (ikkalasi ham kiradi) ekanini zanjirli yozish uchun bo'shliqlarni to'ldiring.",
+            "kaa": "Temperatura 18 benen 25 aralıǵında (ekewi de kiredi) ekenin shınjırlı jazıw ushın bos orınlardı toltırıń."
+          },
+          "hint": {
+            "ru": "Оба сравнения должны включать границы (<=).",
+            "uz": "Ikkala chegara ham kirgani uchun <= ishlatiladi.",
+            "kaa": "Eki shegara da kirgeni ushın <= qollanıladı."
+          },
+          "explanation": {
+            "ru": "18 <= t <= 25 — компактное двойное неравенство.",
+            "uz": "18 <= t <= 25 — qisqa qo'sh tengsizlik.",
+            "kaa": "18 <= t <= 25 — qısqa qos teńsizlik."
+          },
+          "code_snippet": "t = 22\nprint(18 ___ t ___ 25)",
+          "options": {
+            "blanks_count": 2
+          },
+          "correct_answer": {
+            "blanks": [
+              [
+                "<="
+              ],
+              [
+                "<="
+              ]
+            ]
+          }
+        },
+        {
+          "number": 8,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Вставьте оператор, чтобы проверить, что адрес НЕ входит в чёрный список.",
+            "uz": "Manzil qora ro'yxatda YO'QLIGINI tekshirish uchun operator yozing.",
+            "kaa": "Adres qara dizimde JOQ ekenin tekseriw ushın operator jazıń."
+          },
+          "hint": {
+            "ru": "Два слова: not in.",
+            "uz": "Ikki so'z: not in.",
+            "kaa": "Eki sóz: not in."
+          },
+          "explanation": {
+            "ru": "pochta not in chernyy вернёт True.",
+            "uz": "email not in qora True qaytaradi.",
+            "kaa": "email not in qara True qaytaradı."
+          },
+          "code_snippet": {
+            "ru": "chernyy = [\"spam@mail.com\"]\npochta = \"user@mail.uz\"\nprint(pochta ___ chernyy)",
+            "uz": "qora = [\"spam@mail.com\"]\nemail = \"user@mail.uz\"\nprint(email ___ qora)",
+            "kaa": "qara = [\"spam@mail.com\"]\nemail = \"user@mail.uz\"\nprint(email ___ qara)"
+          },
+          "options": {
+            "blanks_count": 1
+          },
+          "correct_answer": {
+            "blanks": [
+              "not in"
+            ]
+          }
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Дано время chasy = 14 и оценка ball = 88. Используя цепочки сравнений, выведите в 2 строках: является ли время рабочим (9 <= chasy < 18) и попадает ли оценка в диапазон «хорошо» (70 <= ball < 90).",
+            "uz": "soat = 14 va ball = 88 berilgan. Zanjirli taqqoslash bilan 2 qatorda chiqaring: ish vaqtimi (9 <= soat < 18) va ball «yaxshi» oralig'idami (70 <= ball < 90).",
+            "kaa": "saat = 14 hám ball = 88 berilgen. Shınjırlı salıstırıw menen 2 qatarda shıǵarıń: jumıs waqtı ma (9 <= saat < 18) hám ball «jaqsı» aralıǵında ma (70 <= ball < 90)."
+          },
+          "hint": {
+            "ru": "Напишите два двойных неравенства через <= и < без and.",
+            "uz": "and siz <= va < bilan ikkita qo'sh tengsizlik yozing.",
+            "kaa": "and sız <= hám < penen eki qos teńsizlik jazıń."
+          },
+          "explanation": {
+            "ru": "Отлично! Цепочки сравнений читаются чисто и лаконично.",
+            "uz": "Ajoyib! Zanjirli taqqoslashlar qisqa va tushunarli yozildi.",
+            "kaa": "Ájayıp! Shınjırlı salıstırıwlar qısqa hám túsinikli jazıldı."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "chasy = 14\nball = 88\n",
+              "uz": "soat = 14\nball = 88\n",
+              "kaa": "saat = 14\nball = 88\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "True\nTrue",
+                "required_patterns": [
+                  "9\\s*<=\\s*chasy\\s*<\\s*18",
+                  "70\\s*<=\\s*ball\\s*<\\s*90"
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['True', 'True'], 'Используйте цепочки 9 <= chasy < 18 и 70 <= ball < 90'"
+              },
+              "uz": {
+                "expected_output": "True\nTrue",
+                "required_patterns": [
+                  "9\\s*<=\\s*soat\\s*<\\s*18",
+                  "70\\s*<=\\s*ball\\s*<\\s*90"
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['True', 'True'], '9 <= soat < 18 va 70 <= ball < 90 zanjirlaridan foydalaning'"
+              },
+              "kaa": {
+                "expected_output": "True\nTrue",
+                "required_patterns": [
+                  "9\\s*<=\\s*saat\\s*<\\s*18",
+                  "70\\s*<=\\s*ball\\s*<\\s*90"
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['True', 'True'], '9 <= saat < 18 hám 70 <= ball < 90 shınjırların qollanıń'"
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Проверьте строку pochta = \"madina@mail.uz\" и чёрный список chernyy = {\"spam@mail.com\", \"bot@test.com\"}. Выведите в 2 строках: есть ли одновременно \"@\" и \".\" внутри pochta, а также отсутствует ли pochta в chernyy.",
+            "uz": "email = \"madina@mail.uz\" va qora = {\"spam@mail.com\", \"bot@test.com\"} berilgan. 2 qatorda chiqaring: email ichida ham \"@\", ham \".\" bormi va email qora to'plamida yo'qmi (not in).",
+            "kaa": "email = \"madina@mail.uz\" hám qara = {\"spam@mail.com\", \"bot@test.com\"} berilgen. 2 qatarda shıǵarıń: email ishinde \"@\" hám \".\" bar ma hám email qara toplamında joq pa (not in)."
+          },
+          "hint": {
+            "ru": "Первая строка: \"@\" in pochta and \".\" in pochta, вторая: pochta not in chernyy.",
+            "uz": "Birinchi qator: \"@\" in email and \".\" in email, ikkinchi qator: email not in qora.",
+            "kaa": "Birinshi qatar: \"@\" in email and \".\" in email, ekinshi qatar: email not in qara."
+          },
+          "explanation": {
+            "ru": "Замечательно! Вы объединили in, not in и and в реальную проверку адреса.",
+            "uz": "Ajoyib! Siz in, not in va and ni haqiqiy manzil tekshiruvida qo'lladingiz.",
+            "kaa": "Ájayıp! Siz in, not in hám and ti haqıyqıy adres tekseriwinde qollandıńız."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "pochta = \"madina@mail.uz\"\nchernyy = {\"spam@mail.com\", \"bot@test.com\"}\n",
+              "uz": "email = \"madina@mail.uz\"\nqora = {\"spam@mail.com\", \"bot@test.com\"}\n",
+              "kaa": "email = \"madina@mail.uz\"\nqara = {\"spam@mail.com\", \"bot@test.com\"}\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "True\nTrue",
+                "required_patterns": [
+                  "\\bin\\b",
+                  "\\band\\b",
+                  "\\bnot\\s+in\\b"
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['True', 'True'], 'Выведите 2 строки True используя in, and, not in'"
+              },
+              "uz": {
+                "expected_output": "True\nTrue",
+                "required_patterns": [
+                  "\\bin\\b",
+                  "\\band\\b",
+                  "\\bnot\\s+in\\b"
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['True', 'True'], 'in, and va not in bilan 2 qator True chiqaring'"
+              },
+              "kaa": {
+                "expected_output": "True\nTrue",
+                "required_patterns": [
+                  "\\bin\\b",
+                  "\\band\\b",
+                  "\\bnot\\s+in\\b"
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['True', 'True'], 'in, and hám not in menen 2 qatar True shıǵarıń'"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": {
+        "ru": "Комбинированные условия с input() на практике",
+        "uz": "Amaliyotda input() bilan qo'shma shartlar",
+        "kaa": "Ámeliyatta input() penen birlesken shártler"
+      },
+      "theory": {
+        "ru": "### Что это такое?\nТеперь соединим все приёмы этой темы в единую схему для реальных программ: **ввод через `input()`** + **очистка `.strip().lower()` / `.upper()` или перевод в `int()` / `float()`** + **логическая проверка**.\n\n### Зачем это нужно в программировании?\nИменно так работают анкеты, формы регистрации, кассы онлайн-магазинов и валидаторы паролей:\n- Пользователь ввёл промокод `\"free\"` с маленькой буквы → `.strip().upper() == \"FREE\"` всё равно сработает.\n- При проверке надёжного пароля нужно убедиться сразу в трёх вещах: длина `>= 8`, пароль не состоит только из цифр (`not parol.isdigit()`) и не равен слабому слову `\"password\"`.\n- А уже в следующей теме `if / else` превратит эти `True` и `False` в понятные сообщения для пользователя!\n\n### Как это используется?\n- `promokod = input().strip().upper()` → `besplatnaya_dostavka = summa >= 200000 or promokod == \"FREE\"`.\n- `dostavka_segodnya = 9 <= chasy < 18`.\n- `parol_nadezhnyy = len(parol) >= 8 and not parol.isdigit() and parol != \"password\"`.",
+        "uz": "### Bu nima?\nEndi ushbu mavzudagi barcha usullarni haqiqiy dasturlar uchun yagona zanjirga birlashtiramiz: **`input()` orqali kiritish** + **`.strip().lower()` / `.upper()` yoki `int()` / `float()` ga o'tkazish** + **mantiqiy tekshiruv**.\n\n### Dasturlashda bu nima uchun kerak?\nRo'yxatdan o'tish formalari, onlayn do'kon kassalari va parol tekshiruvchilari aynan shunday ishlaydi:\n- Foydalanuvchi promokodni `\"free\"` deb kichik harfda yozsa ham `.strip().upper() == \"FREE\"` uni to'g'ri taniydi.\n- Ishonchli parolda 3 ta talab birdan tekshiriladi: uzunligi `>= 8`, faqat raqamlardan iborat emas (`not parol.isdigit()`) va `\"password\"` ga teng emas.\n- Keyingi darsda `if / else` aynan shu `True` / `False` javoblarni chiroyli xabarlarga aylantiradi!\n\n### Qanday ishlatiladi?\n- `promokod = input().strip().upper()` → `bepul = summa >= 200000 or promokod == \"FREE\"`.\n- `bugun = 9 <= soat < 18`.\n- `ishonchli = len(parol) >= 8 and not parol.isdigit() and parol != \"password\"`.",
+        "kaa": "### Bul ne?\nEndi usı temadaǵı barlıq usıllardı haqıyqıy programmalar ushın bir sistemada birlestiremiz: **`input()` arqalı kirgiziw** + **`.strip().lower()` / `.upper()` yamasa `int()` / `float()` qa ótkeriw** + **logikalıq tekseriw**.\n\n### Programmalastırıwda bul ne ushın kerek?\nDizimnen ótiw formaları, onlayn dúkanlar hám parol tekseriwshileri tap usılay isleydi:\n- Paydalanıwshı promokodtı `\"free\"` dep kishi hárip penen jazsa da, `.strip().upper() == \"FREE\"` onı durıs tanıydı.\n- Isenimli parolda úsh talap birden tekseriledi: uzınlıǵı `>= 8`, tek sanlardan turmaydı (`not parol.isdigit()`) hám `\"password\"` sózine teń emes.\n- Kelesi sabaqta `if / else` usı `True` hám `False` juwaplarǵa qarap túsinikli xabar shıǵaradı!\n\n### Qalay qollanıladı?\n- `promokod = input().strip().upper()` → `biypul_jetkeriw = summa >= 200000 or promokod == \"FREE\"`.\n- `bugin_jetkeriw = 9 <= saat < 18`.\n- `parol_isenimli = len(parol) >= 8 and not parol.isdigit() and parol != \"password\"`."
+      },
+      "code_examples": [
+        {
+          "title_ru": "Проверка заказа онлайн-магазина (сумма, промокод и время)",
+          "title_uz": "Onlayn do'kon buyurtmasini tekshirish (summa, promokod va vaqt)",
+          "title_kaa": "Onlayn dúkannıń tekseriwi (summa, promokod hám saat)",
+          "code_ru": "summa = 150000\npromokod = \"  free  \".strip().upper()\nchas = 20\nbesplatno = summa >= 200000 or promokod == \"FREE\"\nsegodnya = 9 <= chas < 18\nprint(\"Бесплатная доставка:\", besplatno)\nprint(\"Доставка сегодня:\", segodnya)",
+          "code_uz": "summa = 150000\npromokod = \"  free  \".strip().upper()\nsoat = 20\nbepul = summa >= 200000 or promokod == \"FREE\"\nbugun = 9 <= soat < 18\nprint(\"Bepul yetkazib berish:\", bepul)\nprint(\"Bugun yetkazib beriladi:\", bugun)",
+          "code_kaa": "summa = 150000\npromokod = \"  free  \".strip().upper()\nsaat = 20\nbiypul_jetkeriw = summa >= 200000 or promokod == \"FREE\"\nbugin_jetkeriw = 9 <= saat < 18\nprint(\"Biypul jetkerip beriw:\", biypul_jetkeriw)\nprint(\"Búgin jetkerip beriledi:\", bugin_jetkeriw)",
+          "output_ru": "Бесплатная доставка: True\nДоставка сегодня: False",
+          "output_uz": "Bepul yetkazib berish: True\nBugun yetkazib beriladi: False",
+          "output_kaa": "Biypul jetkerip beriw: True\nBúgin jetkerip beriledi: False"
+        }
+      ],
+      "tasks": [
+        {
+          "number": 1,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Какой метод проверяет, что строка состоит ТОЛЬКО из цифр?",
+            "uz": "Satr FAQAT raqamlardan iborat ekanini qaysi metod tekshiradi?",
+            "kaa": "Tekst TEK sanlardan turatuǵının qaysı metod tekseredi?"
+          },
+          "hint": {
+            "ru": "Этот строковый метод изучался в теме про строки (isdigit).",
+            "uz": "Satrlar mavzusida o'tilgan metod (isdigit).",
+            "kaa": "Tekstler temasında ótilgen metod (isdigit)."
+          },
+          "explanation": {
+            "ru": "parol.isdigit() возвращает True, если все символы — цифры (например \"20262026\").",
+            "uz": "parol.isdigit() barcha belgilar raqam bo'lsa True qaytaradi.",
+            "kaa": "parol.isdigit() barlıq belgiler san bolsa True qaytaradı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text_ru": ".isdigit()",
+                "text_uz": ".isdigit()",
+                "text_kaa": ".isdigit()"
+              },
+              {
+                "id": "b",
+                "text_ru": ".lower()",
+                "text_uz": ".lower()",
+                "text_kaa": ".lower()"
+              },
+              {
+                "id": "c",
+                "text_ru": ".split()",
+                "text_uz": ".split()",
+                "text_kaa": ".split()"
+              },
+              {
+                "id": "d",
+                "text_ru": ".strip()",
+                "text_uz": ".strip()",
+                "text_kaa": ".strip()"
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "a"
+          }
+        },
+        {
+          "number": 2,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Почему для проверки «пароль состоит НЕ только из цифр» пишут not parol.isdigit()?",
+            "uz": "«parol faqat raqamlardan iborat EMAS»ligini tekshirish uchun nima uchun not parol.isdigit() yoziladi?",
+            "kaa": "«parol tek sanlardan turMAYDÍ» ekenin tekseriw ushın ne ushın not parol.isdigit() jazıladı?"
+          },
+          "hint": {
+            "ru": "parol.isdigit() возвращает True, если там одни цифры — а нам нужно противоположное.",
+            "uz": "parol.isdigit() faqat raqam bo'lsa True beradi — bizga esa buning aksi kerak.",
+            "kaa": "parol.isdigit() tek san bolsa True beredi — bizge bolsa bunıń kerisi kerek."
+          },
+          "explanation": {
+            "ru": "not переворачивает True (одни цифры) в False (пароль слишком простой).",
+            "uz": "not True ni False ga aylantiradi (faqat raqamli parol yaroqsiz).",
+            "kaa": "not True nı False qa aylandıradı (tek sanlı parol jaramsız)."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text_ru": "Потому что isdigit() без not вызывает ошибку",
+                "text_uz": "Chunki isdigit() not siz xato beradi",
+                "text_kaa": "Sebebi isdigit() not sız qáte beredi"
+              },
+              {
+                "id": "b",
+                "text_ru": "Потому что isdigit() проверяет наличие одних цифр, а not инвертирует результат",
+                "text_uz": "Chunki isdigit() faqat raqamligini tekshiradi, not esa natijani teskarisiga o'giradi",
+                "text_kaa": "Sebebi isdigit() tek san ekenin tekseredi, not bolsa nátiyjeni kerisine aylandıradı"
+              },
+              {
+                "id": "c",
+                "text_ru": "Чтобы перевести строку в число",
+                "text_uz": "Matnni songa aylantirish uchun",
+                "text_kaa": "Tekstti sanǵa aylandırıw ushın"
+              },
+              {
+                "id": "d",
+                "text_ru": "not удаляет цифры из строки",
+                "text_uz": "not raqamlarni o'chiradi",
+                "text_kaa": "not sanlardı óshiredi"
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "b"
+          }
+        },
+        {
+          "number": 3,
+          "task_type": "multiple_choice",
+          "prompt": {
+            "ru": "Что сделает выражение input().strip().upper() == \"FREE\", если пользователь введёт \"  free \"?",
+            "uz": "Agar foydalanuvchi \"  free \" deb kiritsa, input().strip().upper() == \"FREE\" nima qaytaradi?",
+            "kaa": "Paydalanıwshı \"  free \" dep kirgizse, input().strip().upper() == \"FREE\" ne qaytaradı?"
+          },
+          "hint": {
+            "ru": "strip() уберёт пробелы, а upper() сделает все буквы заглавными.",
+            "uz": "strip() bo'sh joylarni olib tashlaydi, upper() hammasini katta harfga o'tkazadi.",
+            "kaa": "strip() bos orınlardı aladı, upper() hámmesin úlken hárip etedi."
+          },
+          "explanation": {
+            "ru": "Получится \"FREE\" == \"FREE\", то есть True.",
+            "uz": "\"FREE\" == \"FREE\" bo'lib, True qaytadi.",
+            "kaa": "\"FREE\" == \"FREE\" bolıp, True qaytadı."
+          },
+          "code_snippet": "",
+          "options": {
+            "choices": [
+              {
+                "id": "a",
+                "text_ru": "True",
+                "text_uz": "True",
+                "text_kaa": "True"
+              },
+              {
+                "id": "b",
+                "text_ru": "False",
+                "text_uz": "False",
+                "text_kaa": "False"
+              },
+              {
+                "id": "c",
+                "text_ru": "\"FREE\"",
+                "text_uz": "\"FREE\"",
+                "text_kaa": "\"FREE\""
+              },
+              {
+                "id": "d",
+                "text_ru": "ValueError",
+                "text_uz": "ValueError",
+                "text_kaa": "ValueError"
+              }
+            ]
+          },
+          "correct_answer": {
+            "option_id": "a"
+          }
+        },
+        {
+          "number": 4,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет этот код проверки возраста и льготы?",
+            "uz": "Yosh va imtiyozni tekshiruvchi ushbu kod nimani chiqaradi?",
+            "kaa": "Jas hám jeńillikti tekseriwshi bul kod neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Возраст 17 >= 16 (True); льгота даётся младше 18 ИЛИ от 65 и старше.",
+            "uz": "Yosh 17 >= 16 (True); imtiyoz 18 dan kichik YOKI 65 va kattalarga beriladi.",
+            "kaa": "Jas 17 >= 16 (True); jeńillik 18 den kishi YAMASA 65 hám onnan úlkenlerge beriledi."
+          },
+          "explanation": {
+            "ru": "17 >= 16 -> True; 17 < 18 -> True (значит or тоже True).",
+            "uz": "17 >= 16 -> True; 17 < 18 -> True (demak or ham True).",
+            "kaa": "17 >= 16 -> True; 17 < 18 -> True (demek or da True)."
+          },
+          "code_snippet": {
+            "ru": "jas = 17\nprint(jas >= 16)\nprint(jas < 18 or jas >= 65)",
+            "uz": "yosh = 17\nprint(yosh >= 16)\nprint(yosh < 18 or yosh >= 65)",
+            "kaa": "jas = 17\nprint(jas >= 16)\nprint(jas < 18 or jas >= 65)"
+          },
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "True\nTrue"
+            ]
+          }
+        },
+        {
+          "number": 5,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет эта проверка пароля?",
+            "uz": "Ushbu parol tekshiruvi nimani chiqaradi?",
+            "kaa": "Bul parol tekseriwi neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "Посчитайте длину, проверьте не из одних ли цифр он состоит и не равен ли \"password\".",
+            "uz": "Uzunligini sanang, faqat raqamlardan iborat emasligini va \"password\" ga teng emasligini tekshiring.",
+            "kaa": "Uzınlıǵın sanań, tek sanlardan turmaytuǵının hám \"password\" qa teń emesligin tekseriń."
+          },
+          "explanation": {
+            "ru": "\"20262026\" имеет длину 8 (True), состоит из цифр (not True -> False), поэтому итог False.",
+            "uz": "\"20262026\" uzunligi 8 (True), faqat raqamlardan iborat (not True -> False), yakuniy natija False.",
+            "kaa": "\"20262026\" uzınlıǵı 8 (True), tek sanlardan turadı (not True -> False), juwmaǵı False."
+          },
+          "code_snippet": {
+            "ru": "parol = \"20262026\"\nprint(len(parol) >= 8)\nprint(not parol.isdigit())\nprint(len(parol) >= 8 and not parol.isdigit() and parol != \"password\")",
+            "uz": "parol = \"20262026\"\nprint(len(parol) >= 8)\nprint(not parol.isdigit())\nprint(len(parol) >= 8 and not parol.isdigit() and parol != \"password\")",
+            "kaa": "parol = \"20262026\"\nprint(len(parol) >= 8)\nprint(not parol.isdigit())\nprint(len(parol) >= 8 and not parol.isdigit() and parol != \"password\")"
+          },
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "True\nFalse\nFalse"
+            ]
+          }
+        },
+        {
+          "number": 6,
+          "task_type": "output_predict",
+          "prompt": {
+            "ru": "Что выведет проверка ответа на вход в зал?",
+            "uz": "Zalga kirish javobini tekshirish nimani chiqaradi?",
+            "kaa": "Zalǵa kiriw juwabın tekseriw neni shıǵaradı?"
+          },
+          "hint": {
+            "ru": "strip().lower() превратит \"  Awa \" в \"awa\".",
+            "uz": "strip().lower() \"  Ha \" ni \"ha\" ga aylantiradi.",
+            "kaa": "strip().lower() \"  Awa \" nı \"awa\" ǵa aylandıradı."
+          },
+          "explanation": {
+            "ru": "Первое условие и второе условие истинны -> True.",
+            "uz": "Har ikkala shart rost -> True.",
+            "kaa": "Eki shárt te durıs -> True."
+          },
+          "code_snippet": {
+            "ru": "jas = 19\nbilet = \"  Да \".strip().lower() == \"да\"\nprint(jas >= 16 and bilet)",
+            "uz": "yosh = 19\nbilet = \"  Ha \".strip().lower() == \"ha\"\nprint(yosh >= 16 and bilet)",
+            "kaa": "jas = 19\nbilet = \"  Awa \".strip().lower() == \"awa\"\nprint(jas >= 16 and bilet)"
+          },
+          "options": {},
+          "correct_answer": {
+            "accepted": [
+              "True"
+            ]
+          }
+        },
+        {
+          "number": 7,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Вставьте метод строки, чтобы промокод \"free\" (в любом регистре и с пробелами) сравнился с \"FREE\".",
+            "uz": "\"free\" promokodi (har qanday harf va bo'sh joy bilan) \"FREE\" bilan solishtirilishi uchun metodni yozing.",
+            "kaa": "\"free\" promokodı \"FREE\" menen salıstırılıwı ushın metodtı jazıń."
+          },
+          "hint": {
+            "ru": "Метод перевода строки в верхний регистр: upper.",
+            "uz": "Matnni katta harfga o'tkazish metodi: upper.",
+            "kaa": "Tekstti úlken háripke ótkeriw metodı: upper."
+          },
+          "explanation": {
+            "ru": "promokod.strip().upper() превратит \" free \" в \"FREE\".",
+            "uz": "promokod.strip().upper() \" free \" ni \"FREE\" ga aylantiradi.",
+            "kaa": "promokod.strip().upper() \" free \" di \"FREE\" ge aylandıradı."
+          },
+          "code_snippet": "promokod = \" free \".strip().___()\nprint(promokod == \"FREE\")",
+          "options": {
+            "blanks_count": 1
+          },
+          "correct_answer": {
+            "blanks": [
+              "upper"
+            ]
+          }
+        },
+        {
+          "number": 8,
+          "task_type": "fill_blank",
+          "prompt": {
+            "ru": "Заполните два пропуска: проверка длины пароля >= 8 и проверка, что он НЕ состоит только из цифр.",
+            "uz": "Ikki bo'shliqni to'ldiring: parol uzunligi >= 8 va u faqat raqamlardan iborat EMASligi.",
+            "kaa": "Eki bos orındı toltırıń: parol uzınlıǵı >= 8 hám ol tek sanlardan turMAYTuǵını."
+          },
+          "hint": {
+            "ru": "Первое — функция len, второе — метод isdigit.",
+            "uz": "Birinchisi len funksiyasi, ikkinchisi isdigit metodi.",
+            "kaa": "Birinshisi len funkciyası, ekinshisi isdigit metodı."
+          },
+          "explanation": {
+            "ru": "len(parol) >= 8 and not parol.isdigit() -> True для \"Python2026\".",
+            "uz": "len(parol) >= 8 and not parol.isdigit() -> \"Python2026\" uchun True.",
+            "kaa": "len(parol) >= 8 and not parol.isdigit() -> \"Python2026\" ushın True."
+          },
+          "code_snippet": "parol = \"Python2026\"\nprint(___(parol) >= 8 and not parol.___())",
+          "options": {
+            "blanks_count": 2
+          },
+          "correct_answer": {
+            "blanks": [
+              [
+                "len"
+              ],
+              [
+                "isdigit"
+              ]
+            ]
+          }
+        },
+        {
+          "number": 9,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Повторим пример из урока: прочитайте через input() сумму заказа (float), промокод (.strip().upper()) и текущий час (int). Посчитайте логические переменные для бесплатной доставки (summa >= 200000 or promokod == \"FREE\") и доставки сегодня (9 <= chas < 18) и выведите 3 строки:\n-------------------------\nБесплатная доставка: True\nДоставка сегодня: False",
+            "uz": "Darsdagi misolni bajaramiz: input() orqali buyurtma summasi (float), promokod (.strip().upper()) va hozirgi soat (int) ni o'qing. Bepul yetkazish (summa >= 200000 or promokod == \"FREE\") va bugun yetkazish (9 <= soat < 18) natijalarini 3 qatorda chiqaring:\n-------------------------\nBepul yetkazib berish: True\nBugun yetkazib beriladi: False",
+            "kaa": "Sabaqtaǵı mısaldı orınlaymız: input() arqalı buyırtpa summasın (float), promokodtı (.strip().upper()) hám házirgi saattı (int) oqıń. Biypul jetkeriw (summa >= 200000 or promokod == \"FREE\") hám búgin jetkeriw (9 <= saat < 18) nátiyjelerin 3 qatarda shıǵarıń:\n-------------------------\nBiypul jetkerip beriw: True\nBúgin jetkerip beriledi: False"
+          },
+          "hint": {
+            "ru": "Используйте or для доставки, цепочку 9 <= chas < 18 и приведите промокод к .strip().upper().",
+            "uz": "Yetkazish uchun or, 9 <= soat < 18 zanjirini va promokod uchun .strip().upper() ishlating.",
+            "kaa": "Jetkeriw ushın or, 9 <= saat < 18 shınjırın hám promokod ushın .strip().upper() qollanıń."
+          },
+          "explanation": {
+            "ru": "Идеально! Программа учла маленький регистр \"free\" и вечерний час 20.",
+            "uz": "A'lo! Dastur kichik \"free\" yozuvini va kechki 20 soatini to'g'ri tekshirdi.",
+            "kaa": "Ájayıp! Programma kishi \"free\" jazıwın hám keshki 20 saattı durıs tekserdi."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "summa = float(input(\"Сумма: \"))\npromokod = input(\"Промокод: \").strip().upper()\nchas = int(input(\"Час (0-23): \"))\n",
+              "uz": "summa = float(input(\"Summa: \"))\npromokod = input(\"Promokod: \").strip().upper()\nsoat = int(input(\"Soat (0-23): \"))\n",
+              "kaa": "summa = float(input(\"Summa: \"))\npromokod = input(\"Promokod: \").strip().upper()\nsaat = int(input(\"Saat (0-23): \"))\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "-------------------------\nБесплатная доставка: True\nДоставка сегодня: False",
+                "mock_inputs": [
+                  "150000",
+                  "free",
+                  "20"
+                ],
+                "required_patterns": [
+                  "\\bor\\b",
+                  "9\\s*<=\\s*chas\\s*<\\s*18"
+                ],
+                "test_code": "assert len(__stdout__.strip().splitlines()) == 3, 'Выведите разделитель и две строки результата'"
+              },
+              "uz": {
+                "expected_output": "-------------------------\nBepul yetkazib berish: True\nBugun yetkazib beriladi: False",
+                "mock_inputs": [
+                  "150000",
+                  "free",
+                  "20"
+                ],
+                "required_patterns": [
+                  "\\bor\\b",
+                  "9\\s*<=\\s*soat\\s*<\\s*18"
+                ],
+                "test_code": "assert len(__stdout__.strip().splitlines()) == 3, 'Ajratgich va ikki qator natijani chiqaring'"
+              },
+              "kaa": {
+                "expected_output": "-------------------------\nBiypul jetkerip beriw: True\nBúgin jetkerip beriledi: False",
+                "mock_inputs": [
+                  "150000",
+                  "free",
+                  "20"
+                ],
+                "required_patterns": [
+                  "\\bor\\b",
+                  "9\\s*<=\\s*saat\\s*<\\s*18"
+                ],
+                "test_code": "assert len(__stdout__.strip().splitlines()) == 3, 'Ajıratıwshı sızıq hám eki qatar nátiyjeni shıǵarıń'"
+              }
+            }
+          }
+        },
+        {
+          "number": 10,
+          "task_type": "code",
+          "prompt": {
+            "ru": "Прочитайте строку через input(). Выведите в 3 строках: длиннее ли строка 5 символов (len > 5), начинается ли с буквы \"P\" (или \"p\" после .lower()) и НЕ состоит ли строка только из цифр (not ...isdigit()).",
+            "uz": "input() bilan satr o'qing. 3 qatorda chiqaring: uzunligi 5 dan kattami (len > 5), \"p\" harfidan boshlanadimi (.lower()) va faqat raqamlardan iborat emasmi (not ...isdigit()).",
+            "kaa": "input() penen qatar oqıń. 3 qatarda shıǵarıń: uzınlıǵı 5 ten úlken be (len > 5), \"p\" háribimen baslana ma (.lower()) hám tek sanlardan turmay ma (not ...isdigit())."
+          },
+          "hint": {
+            "ru": "Начало строки можно проверить через .lower().startswith(\"p\") или [0].lower() == \"p\".",
+            "uz": "Boshlanishini .lower().startswith(\"p\") yoki [0].lower() == \"p\" bilan tekshirish mumkin.",
+            "kaa": "Baslanıwın .lower().startswith(\"p\") yamasa [0].lower() == \"p\" penen tekseriw múmkin."
+          },
+          "explanation": {
+            "ru": "Отлично! Все три проверки строки работают чисто без единого if.",
+            "uz": "Ajoyib! Uchala satr tekshiruvi bitta ham if siz a'lo ishladi.",
+            "kaa": "Ájayıp! Úsh tekst tekseriwi birde-bir if sız ájayıp isledi."
+          },
+          "code_snippet": "",
+          "options": {
+            "starter_code": {
+              "ru": "tekst = input().strip()\n",
+              "uz": "matn = input().strip()\n",
+              "kaa": "tekst = input().strip()\n"
+            }
+          },
+          "correct_answer": {
+            "by_lang": {
+              "ru": {
+                "expected_output": "True\nTrue\nTrue",
+                "mock_inputs": [
+                  "Python3"
+                ],
+                "required_patterns": [
+                  "len\\(",
+                  "isdigit\\(",
+                  "\\bnot\\b"
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['True', 'True', 'True'], 'Выведите 3 строки True'"
+              },
+              "uz": {
+                "expected_output": "True\nTrue\nTrue",
+                "mock_inputs": [
+                  "Python3"
+                ],
+                "required_patterns": [
+                  "len\\(",
+                  "isdigit\\(",
+                  "\\bnot\\b"
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['True', 'True', 'True'], '3 qatorda True chiqaring'"
+              },
+              "kaa": {
+                "expected_output": "True\nTrue\nTrue",
+                "mock_inputs": [
+                  "Python3"
+                ],
+                "required_patterns": [
+                  "len\\(",
+                  "isdigit\\(",
+                  "\\bnot\\b"
+                ],
+                "test_code": "assert __stdout__.strip().splitlines() == ['True', 'True', 'True'], '3 qatarda True shıǵarıń'"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "number": 1,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Домашнее задание №1 — «Банкомат и доставка» (упражнение из урока):\nДаны переменные: karta_aktivna = True, balans = 120000, summa = 150000, zakaz = 180000, promokod = \"FREE\".\n1. Можно снять деньги, если карта активна И на балансе достаточно денег (balans >= summa).\n2. Бесплатная доставка, если заказ не меньше 200 000 ИЛИ промокод равен \"FREE\".\nВыведите ровно 2 строки:\nМожно снять деньги: False\nБесплатная доставка: True",
+        "uz": "1-uy vazifasi — «Bankomat va yetkazib berish» (darsdagi mashq):\nkarta_faol = True, balans = 120000, summa = 150000, buyurtma = 180000, promokod = \"FREE\" berilgan.\n1. Karta faol VA balansda yetarli pul (balans >= summa) bo'lsa pul yechish mumkin.\n2. Buyurtma 200 000 dan kam bo'lmasa YOKI promokod \"FREE\" bo'lsa bepul yetkazib beriladi.\n2 qatorda chiqaring:\nPul yechish mumkin: False\nBepul yetkazib berish: True",
+        "kaa": "1-úy tapsırması — «Bankomat hám jetkerip beriw» (sabaqtaǵı shınıǵıw):\nkarta_aktiv = True, balans = 120000, summa = 150000, buyirtpa = 180000, promokod = \"FREE\" berilgen.\n1. Bankomattan pul alıw ushın karta aktiv HÁM balansta jetkilikli pul (balans >= summa) bolıwı kerek.\n2. Biypul jetkerip beriw buyırtpa 200 000 somnan kem bolmasa YAMASA promokod \"FREE\" bolsa beriledi.\n2 qatarda shıǵarıń:\nPul alıwǵa boladı: False\nBiypul jetkerip beriw: True"
+      },
+      "hint": {
+        "ru": "Первое выражение использует and и >=, второе — >=, or и ==.",
+        "uz": "Birinchi ifodada and va >=, ikkinchisida >=, or va == ishlatiladi.",
+        "kaa": "Birinshi ańlatpada and hám >=, ekinshisinde >=, or hám == qollanıladı."
+      },
+      "explanation": {
+        "ru": "Отлично! Оба логических выражения вычислены точно.",
+        "uz": "Ajoyib! Ikkala mantiqiy ifoda ham aniq hisoblandi.",
+        "kaa": "Ájayıp! Eki logikalıq ańlatpa da anıq esaplandı."
+      },
+      "code_snippet": "",
+      "options": {
+        "starter_code": {
+          "ru": "karta_aktivna = True\nbalans = 120000\nsumma = 150000\nzakaz = 180000\npromokod = \"FREE\"\n",
+          "uz": "karta_faol = True\nbalans = 120000\nsumma = 150000\nbuyurtma = 180000\npromokod = \"FREE\"\n",
+          "kaa": "karta_aktiv = True\nbalans = 120000\nsumma = 150000\nbuyirtpa = 180000\npromokod = \"FREE\"\n"
+        }
+      },
+      "correct_answer": {
+        "by_lang": {
+          "ru": {
+            "expected_output": "Можно снять деньги: False\nБесплатная доставка: True",
+            "required_patterns": [
+              "\\band\\b",
+              "\\bor\\b",
+              ">="
+            ],
+            "test_code": "assert len(__stdout__.strip().splitlines()) == 2, 'Выведите 2 строки результата'"
+          },
+          "uz": {
+            "expected_output": "Pul yechish mumkin: False\nBepul yetkazib berish: True",
+            "required_patterns": [
+              "\\band\\b",
+              "\\bor\\b",
+              ">="
+            ],
+            "test_code": "assert len(__stdout__.strip().splitlines()) == 2, '2 qator natija chiqaring'"
+          },
+          "kaa": {
+            "expected_output": "Pul alıwǵa boladı: False\nBiypul jetkerip beriw: True",
+            "required_patterns": [
+              "\\band\\b",
+              "\\bor\\b",
+              ">="
+            ],
+            "test_code": "assert len(__stdout__.strip().splitlines()) == 2, '2 qatar nátiyje shıǵarıń'"
+          }
+        }
+      }
+    },
+    {
+      "number": 2,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Домашнее задание №2 — «Форма регистрации» (упражнение из урока):\nДаны pochta = \"madina.aliyeva@mail.uz\", parol = \"qwerty\", prostye_paroli = [\"qwerty\", \"12345678\", \"password\"].\n1. Проверьте одним выражением, есть ли в pochta и \"@\", и \".\".\n2. Состоит ли parol минимум из 8 символов (len >= 8)?\n3. Отсутствует ли parol в списке prostye_paroli (not in)?\nВыведите ровно 3 строки:\nEmail верный: True\nПароль достаточно длинный: False\nПароль не простой: False",
+        "uz": "2-uy vazifasi — «Ro'yxatdan o'tish formasi» (darsdagi mashq):\nemail = \"madina.aliyeva@mail.uz\", parol = \"qwerty\", oddiy_parollar = [\"qwerty\", \"12345678\", \"password\"] berilgan.\n1. email ichida ham \"@\", ham \".\" borligini bitta ifoda bilan tekshiring.\n2. parol kamida 8 belgidan iboratmi (len >= 8)?\n3. parol oddiy_parollar ro'yxatida yo'qmi (not in)?\n3 qatorda chiqaring:\nEmail to'g'ri: True\nParol yetarlicha uzun: False\nParol oddiy emas: False",
+        "kaa": "2-úy tapsırması — «Dizimnen ótiw forması» (sabaqtaǵı shınıǵıw):\nemail = \"madina.aliyeva@mail.uz\", parol = \"qwerty\", apiwayi_parollar = [\"qwerty\", \"12345678\", \"password\"] berilgen.\n1. email ishinde \"@\" belgisi de, noqat ta bar ma? Bir ańlatpa menen tekseriń.\n2. parol keminde 8 belgiden tura ma (len >= 8)?\n3. parol apiwayi_parollar diziminde joq pa (not in)?\n3 qatarda shıǵarıń:\nEmail durıs: True\nParol jetkilikli uzın: False\nParol ápiwayı emes: False"
+      },
+      "hint": {
+        "ru": "Используйте in + and для почты, len(parol) >= 8 и parol not in prostye_paroli.",
+        "uz": "email uchun in + and, len(parol) >= 8 va parol not in oddiy_parollar dan foydalaning.",
+        "kaa": "email ushın in + and, len(parol) >= 8 hám parol not in apiwayi_parollar dan paydalanıń."
+      },
+      "explanation": {
+        "ru": "Отлично! Базовая валидация формы регистрации готова.",
+        "uz": "Ajoyib! Ro'yxatdan o'tish formasining tekshiruvi tayyor.",
+        "kaa": "Ájayıp! Dizimnen ótiw formasınıń tekseriwi tayın."
+      },
+      "code_snippet": "",
+      "options": {
+        "starter_code": {
+          "ru": "pochta = \"madina.aliyeva@mail.uz\"\nparol = \"qwerty\"\nprostye_paroli = [\"qwerty\", \"12345678\", \"password\"]\n",
+          "uz": "email = \"madina.aliyeva@mail.uz\"\nparol = \"qwerty\"\noddiy_parollar = [\"qwerty\", \"12345678\", \"password\"]\n",
+          "kaa": "email = \"madina.aliyeva@mail.uz\"\nparol = \"qwerty\"\napiwayi_parollar = [\"qwerty\", \"12345678\", \"password\"]\n"
+        }
+      },
+      "correct_answer": {
+        "by_lang": {
+          "ru": {
+            "expected_output": "Email верный: True\nПароль достаточно длинный: False\nПароль не простой: False",
+            "required_patterns": [
+              "\\bin\\b",
+              "\\band\\b",
+              "len\\(",
+              "\\bnot\\s+in\\b"
+            ],
+            "test_code": "assert len(__stdout__.strip().splitlines()) == 3, 'Выведите 3 строки проверки формы'"
+          },
+          "uz": {
+            "expected_output": "Email to'g'ri: True\nParol yetarlicha uzun: False\nParol oddiy emas: False",
+            "required_patterns": [
+              "\\bin\\b",
+              "\\band\\b",
+              "len\\(",
+              "\\bnot\\s+in\\b"
+            ],
+            "test_code": "assert len(__stdout__.strip().splitlines()) == 3, '3 qator tekshiruv natijasini chiqaring'"
+          },
+          "kaa": {
+            "expected_output": "Email durıs: True\nParol jetkilikli uzın: False\nParol ápiwayı emes: False",
+            "required_patterns": [
+              "\\bin\\b",
+              "\\band\\b",
+              "len\\(",
+              "\\bnot\\s+in\\b"
+            ],
+            "test_code": "assert len(__stdout__.strip().splitlines()) == 3, '3 qatar tekseriw nátiyjesin shıǵarıń'"
+          }
+        }
+      }
+    },
+    {
+      "number": 3,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Домашнее задание №3 — «Два числа»:\n1. Прочитайте у пользователя два целых числа (int(input())).\n2. Выведите в 4 строках: больше ли первое второго (>), равны ли они (==), не равны ли они (!=) и делится ли первое на второе без остатка (% ... == 0).\nОжидаемый вывод (для чисел 24 и 6):\nПервое больше: True\nРавны ли: False\nНе равны ли: True\nДелится без остатка: True",
+        "uz": "3-uy vazifasi — «Ikki son»:\n1. Foydalanuvchidan ikkita butun son so'rang (int(input())).\n2. 4 qatorda chiqaring: birinchisi ikkinchisidan kattami (>), ular tengmi (==), teng emasmi (!=) va birinchisi ikkinchisiga qoldiqsiz bo'linadimi (% ... == 0).\nKutilayotgan natija (24 va 6 sonlari uchun):\nBirinchisi kattami: True\nTengmi: False\nTeng emasmi: True\nQoldiqsiz bo'linadimi: True",
+        "kaa": "3-úy tapsırması — «Eki san»:\n1. Paydalanıwshıdan eki pútin san sorań (int(input())).\n2. 4 qatarda shıǵarıń: birinshisi ekinshisinen úlken be (>), olar teń be (==), teń emes pe (!=) hám birinshisi ekinshisine qaldıqsız bóline me (% ... == 0).\nKútiletuǵın nátiyje (24 hám 6 sanları ushın):\nBirinshisi úlken be: True\nTeń be: False\nTeń emes pe: True\nQaldıqsız bólinedi me: True"
+      },
+      "hint": {
+        "ru": "Не забудьте int(input()), иначе числа останутся строками.",
+        "uz": "int(input()) ni unutmang, aks holda sonlar matn bo'lib qoladi.",
+        "kaa": "int(input()) tı umıtpań, bolmasa sanlar tekst bolıp qaladı."
+      },
+      "explanation": {
+        "ru": "Отлично! Все 4 числовые проверки выполнены верно.",
+        "uz": "Ajoyib! Barcha 4 ta sonli tekshiruv to'g'ri bajarildi.",
+        "kaa": "Ájayıp! Barlıq 4 sanlı tekseriw durıs orınlandı."
+      },
+      "code_snippet": "",
+      "options": {
+        "starter_code": {
+          "ru": "a = int(input(\"Первое число: \"))\nb = int(input(\"Второе число: \"))\n",
+          "uz": "a = int(input(\"Birinchi son: \"))\nb = int(input(\"Ikkinchi son: \"))\n",
+          "kaa": "a = int(input(\"Birinshi san: \"))\nb = int(input(\"Ekinshi san: \"))\n"
+        }
+      },
+      "correct_answer": {
+        "by_lang": {
+          "ru": {
+            "expected_output": "Первое больше: True\nРавны ли: False\nНе равны ли: True\nДелится без остатка: True",
+            "mock_inputs": [
+              "24",
+              "6"
+            ],
+            "required_patterns": [
+              "int\\(",
+              ">",
+              "==",
+              "!=",
+              "%"
+            ],
+            "test_code": "assert __input_calls__ >= 2 and len(__stdout__.strip().splitlines()) == 4, 'Прочитайте 2 числа и выведите 4 строки результата'"
+          },
+          "uz": {
+            "expected_output": "Birinchisi kattami: True\nTengmi: False\nTeng emasmi: True\nQoldiqsiz bo'linadimi: True",
+            "mock_inputs": [
+              "24",
+              "6"
+            ],
+            "required_patterns": [
+              "int\\(",
+              ">",
+              "==",
+              "!=",
+              "%"
+            ],
+            "test_code": "assert __input_calls__ >= 2 and len(__stdout__.strip().splitlines()) == 4, '2 ta son o\\'qib 4 qator natija chiqaring'"
+          },
+          "kaa": {
+            "expected_output": "Birinshisi úlken be: True\nTeń be: False\nTeń emes pe: True\nQaldıqsız bólinedi me: True",
+            "mock_inputs": [
+              "24",
+              "6"
+            ],
+            "required_patterns": [
+              "int\\(",
+              ">",
+              "==",
+              "!=",
+              "%"
+            ],
+            "test_code": "assert __input_calls__ >= 2 and len(__stdout__.strip().splitlines()) == 4, '2 san oqıp 4 qatar nátiyje shıǵarıń'"
+          }
+        }
+      }
+    },
+    {
+      "number": 4,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Домашнее задание №4 — «Кинотеатр»:\nВ кинотеатре идёт фильм 16+.\n1. Прочитайте возраст (int) и наличие билета (ввод «да»/«нет», приведите через .strip().lower()).\n2. Можно ли войти в зал? Возраст >= 16 И билет равен \"да\".\n3. Есть ли льгота? Льгота даётся тем, кто младше 18 лет (< 18) ИЛИ 65 лет и старше (>= 65).\nОжидаемый вывод (для ввода 17 и \"Да\"):\nМожно войти в зал: True\nЕсть льгота: True",
+        "uz": "4-uy vazifasi — «Kinoteatr»:\nKinoteatrda 16+ film namoyish etilmoqda.\n1. Yosh (int) va bilet bor-yo'qligini («ha»/«yo'q», .strip().lower() bilan) o'qing.\n2. Zalga kirish mumkinmi? Yosh >= 16 VA bilet \"ha\" ga teng.\n3. Imtiyoz bormi? 18 yoshga to'lmaganlar (< 18) YOKI 65 yosh va undan kattalarga (>= 65).\nKutilayotgan natija (17 va \"Ha\" uchun):\nZalga kirish mumkin: True\nImtiyoz bor: True",
+        "kaa": "4-úy tapsırması — «Kinoteatr»:\nKinoteatrda 16+ film kórsetilip atır.\n1. Jas (int) hám bileti bar ma («awa»/«yaq», .strip().lower() menen) ekenin oqıń.\n2. Zalǵa kiriwge bola ma? Jası >= 16 HÁM bileti \"awa\" ǵa teń.\n3. Jeńillik bar ma? 18 jasqa tolmaǵanlar (< 18) YAMASA 65 jas hám onnan úlkenlerge (>= 65).\nKútiletuǵın nátiyje (17 hám \"Awa\" ushın):\nZalǵa kiriwge boladı: True\nJeńillik bar: True"
+      },
+      "hint": {
+        "ru": "Используйте .strip().lower() == \"да\", >= 16 and ..., и < 18 or >= 65.",
+        "uz": ".strip().lower() == \"ha\", >= 16 and ..., hamda < 18 or >= 65 dan foydalaning.",
+        "kaa": ".strip().lower() == \"awa\", >= 16 and ..., hám < 18 or >= 65 ten paydalanıń."
+      },
+      "explanation": {
+        "ru": "Замечательно! Вы правильно проверили вход 16+ и льготу без единого if.",
+        "uz": "Ajoyib! Siz bitta ham if siz 16+ kirish va imtiyoz shartini to'g'ri tekshirdingiz.",
+        "kaa": "Ájayıp! Siz birde-bir if sız 16+ kiriw hám jeńillik shártin durıs tekserdińiz."
+      },
+      "code_snippet": "",
+      "options": {
+        "starter_code": {
+          "ru": "vozrast = int(input(\"Ваш возраст: \"))\nbilet = input(\"Есть ли билет (да/нет): \").strip().lower()\n",
+          "uz": "yosh = int(input(\"Yoshingiz: \"))\nbilet = input(\"Biletingiz bormi (ha/yo'q): \").strip().lower()\n",
+          "kaa": "jas = int(input(\"Jasıńız: \"))\nbilet = input(\"Biletińiz bar ma (awa/yaq): \").strip().lower()\n"
+        }
+      },
+      "correct_answer": {
+        "by_lang": {
+          "ru": {
+            "expected_output": "Можно войти в зал: True\nЕсть льгота: True",
+            "mock_inputs": [
+              "17",
+              "Да"
+            ],
+            "required_patterns": [
+              "\\.lower\\(",
+              "\\band\\b",
+              "\\bor\\b",
+              ">=\\s*16",
+              "65"
+            ],
+            "test_code": "assert __input_calls__ >= 2 and len(__stdout__.strip().splitlines()) == 2, 'Прочитайте возраст и билет и выведите 2 строки'"
+          },
+          "uz": {
+            "expected_output": "Zalga kirish mumkin: True\nImtiyoz bor: True",
+            "mock_inputs": [
+              "17",
+              "Ha"
+            ],
+            "required_patterns": [
+              "\\.lower\\(",
+              "\\band\\b",
+              "\\bor\\b",
+              ">=\\s*16",
+              "65"
+            ],
+            "test_code": "assert __input_calls__ >= 2 and len(__stdout__.strip().splitlines()) == 2, 'Yosh va biletni o\\'qib 2 qator chiqaring'"
+          },
+          "kaa": {
+            "expected_output": "Zalǵa kiriwge boladı: True\nJeńillik bar: True",
+            "mock_inputs": [
+              "17",
+              "Awa"
+            ],
+            "required_patterns": [
+              "\\.lower\\(",
+              "\\band\\b",
+              "\\bor\\b",
+              ">=\\s*16",
+              "65"
+            ],
+            "test_code": "assert __input_calls__ >= 2 and len(__stdout__.strip().splitlines()) == 2, 'Jas hám biletti oqıp 2 qatar shıǵarıń'"
+          }
+        }
+      }
+    },
+    {
+      "number": 5,
+      "task_type": "code",
+      "prompt": {
+        "ru": "Домашнее задание №5 — «Проверка пароля»:\nНадёжный пароль должен удовлетворять трём требованиям: минимум 8 символов (len >= 8), НЕ состоит только из цифр (not parol.isdigit()) и не равен слову \"password\" (parol != \"password\").\n1. Прочитайте пароль через input().\n2. Выведите результат каждого из 3 требований по отдельности, а 4-й строкой — выполнение всех трёх вместе (через and).\nОжидаемый вывод (для \"20262026\"):\nДлина достаточная: True\nНе только из цифр: False\nНе password: True\nПароль надёжный: False",
+        "uz": "5-uy vazifasi — «Parol tekshirish»:\nIshonchli parol uchun uchta talab bor: kamida 8 belgi (len >= 8), faqat raqamlardan iborat emas (not parol.isdigit()) va \"password\" so'ziga teng emas (parol != \"password\").\n1. input() bilan parol so'rang.\n2. Har bir talabni alohida va 4-qatorda uchalasining birgalikdagi natijasini (and bilan) chiqaring.\nKutilayotgan natija (\"20262026\" uchun):\nUzunligi yetarli: True\nFaqat raqamlardan emas: False\npassword emas: True\nParol ishonchli: False",
+        "kaa": "5-úy tapsırması — «Parol tekseriw»:\nIsenimli parol ushın úsh talap bar: keminde 8 belgi bolıwı (len >= 8), tek sanlardan turmawı (not parol.isdigit()) hám \"password\" sózine teń bolmawı (parol != \"password\").\n1. Paydalanıwshıdan parol sorań (input()).\n2. Hár talaptı bólek, al 4-qatarda úsh talaptıń hámmesi orınlanǵanın (and penen) tekserip shıǵarıń.\nKútiletuǵın nátiyje (\"20262026\" ushın):\nUzınlıǵı jetkilikli: True\nTek sanlardan turmaydı: False\npassword emes: True\nParol isenimli: False"
+      },
+      "hint": {
+        "ru": "Сохраните 3 проверки в логические переменные (или объедините их через and в 4-й строке).",
+        "uz": "3 ta tekshiruvni alohida o'zgaruvchilarga saqlang va 4-qatorda and bilan birlashtiring.",
+        "kaa": "3 tekseriwdi ózgeriwshilerge saqlap, 4-qatarda and penen birlestiriń."
+      },
+      "explanation": {
+        "ru": "Поздравляем! Тема №9 полностью пройдена — теперь вы готовы к ветвлениям if / else в следующем уроке!",
+        "uz": "Tabriklaymiz! 9-mavzu to'liq tugadi — endi keyingi darsdagi if / else shartlariga tayyorsiz!",
+        "kaa": "Qutlıqlaymız! 9-tema tolıq ózlestirildi — endi kelesi sabaqtaǵı if / else shártlerine tayarsız!"
+      },
+      "code_snippet": "",
+      "options": {
+        "starter_code": {
+          "ru": "parol = input(\"Введите пароль: \")\n",
+          "uz": "parol = input(\"Parol kiriting: \")\n",
+          "kaa": "parol = input(\"Parol kiritiń: \")\n"
+        }
+      },
+      "correct_answer": {
+        "by_lang": {
+          "ru": {
+            "expected_output": "Длина достаточная: True\nНе только из цифр: False\nНе password: True\nПароль надёжный: False",
+            "mock_inputs": [
+              "20262026"
+            ],
+            "required_patterns": [
+              "len\\(",
+              "isdigit\\(",
+              "\\bnot\\b",
+              "!=",
+              "\\band\\b"
+            ],
+            "test_code": "assert __input_calls__ >= 1 and len(__stdout__.strip().splitlines()) == 4, 'Прочитайте пароль и выведите 4 строки проверки'"
+          },
+          "uz": {
+            "expected_output": "Uzunligi yetarli: True\nFaqat raqamlardan emas: False\npassword emas: True\nParol ishonchli: False",
+            "mock_inputs": [
+              "20262026"
+            ],
+            "required_patterns": [
+              "len\\(",
+              "isdigit\\(",
+              "\\bnot\\b",
+              "!=",
+              "\\band\\b"
+            ],
+            "test_code": "assert __input_calls__ >= 1 and len(__stdout__.strip().splitlines()) == 4, 'Parolni o\\'qib 4 qator natija chiqaring'"
+          },
+          "kaa": {
+            "expected_output": "Uzınlıǵı jetkilikli: True\nTek sanlardan turmaydı: False\npassword emes: True\nParol isenimli: False",
+            "mock_inputs": [
+              "20262026"
+            ],
+            "required_patterns": [
+              "len\\(",
+              "isdigit\\(",
+              "\\bnot\\b",
+              "!=",
+              "\\band\\b"
+            ],
+            "test_code": "assert __input_calls__ >= 1 and len(__stdout__.strip().splitlines()) == 4, 'Paroldı oqıp 4 qatar nátiyje shıǵarıń'"
+          }
+        }
+      }
+    }
+  ]
+}
