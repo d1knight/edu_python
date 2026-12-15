@@ -2,7 +2,7 @@
 
 let pyodideReadyPromise = null;
 
-function cleanPythonError(rawErr) {
+function cleanPythonError(rawErr, isTestError = false) {
   const text = String(rawErr || '').replace(/\r\n/g, '\n').trim();
   if (!text) return '';
   const lines = text.split('\n');
@@ -10,6 +10,12 @@ function cleanPythonError(rawErr) {
   for (let i = lines.length - 1; i >= 0; i--) {
     const m = lines[i].match(/^AssertionError:\s*(.+)$/);
     if (m) return m[1].trim();
+  }
+
+  if (isTestError) {
+    const lastLine = [...lines].reverse().find((line) => line.trim());
+    if (!lastLine || lastLine.trim() === 'AssertionError') return '';
+    return lastLine.trim();
   }
 
   const execIdx = lines.findIndex((line) => line.includes('File "<exec>"'));
@@ -146,7 +152,7 @@ self.onmessage = async (event) => {
         await pyodide.runPythonAsync(testConfig.test_code, { globals: namespace });
       } catch (assertErr) {
         passed = false;
-        errorMsg = cleanPythonError(assertErr);
+        errorMsg = cleanPythonError(assertErr, true);
       }
     }
 

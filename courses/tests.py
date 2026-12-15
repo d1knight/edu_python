@@ -979,6 +979,115 @@ class CoursePlatformTests(TestCase):
         self.assertEqual(resp7_kaa.status_code, 200)
         self.assertContains(resp7_kaa, 'sklad = {&quot;alma&quot;: 50, &quot;nan&quot;: 30, &quot;sút&quot;: 20}')
 
+    def test_load_topic_08_and_localized_variables(self):
+        call_command('load_all_topics')
+
+        t8 = Topic.objects.get(number=8)
+        self.assertEqual(t8.title_ru, 'Множества (set) и сравнение типов коллекций')
+        self.assertEqual(t8.title_uz, "To'plamlar (set) va kolleksiya turlarini taqqoslash")
+        self.assertEqual(t8.title_kaa, 'Set (toplam) hám collection túrlerin salıstırıw')
+        self.assertEqual(t8.stages.count(), 8)
+        self.assertEqual(StageTask.objects.filter(stage__topic=t8).count(), 80)
+        self.assertEqual(t8.homework_tasks.count(), 5)
+
+        self.student.has_full_access = True
+        self.student.save()
+        for num in range(1, 8):
+            t = Topic.objects.get(number=num)
+            for task in StageTask.objects.filter(stage__topic=t):
+                UserStageTaskProgress.objects.create(user=self.student, task=task, is_completed=True, attempts=1)
+            for hw in HomeworkTask.objects.filter(topic=t):
+                UserHomeworkTaskProgress.objects.create(user=self.student, task=hw, is_completed=True, attempts=1)
+
+        # Unlock Topic 8 Stage 5 by completing Stages 1..4 of Topic 8
+        for st_num in range(1, 5):
+            for task in t8.stages.get(number=st_num).tasks.all():
+                UserStageTaskProgress.objects.create(user=self.student, task=task, is_completed=True, attempts=1)
+
+        set_lang_url = reverse('set_language')
+        t8_stage5_url = reverse('courses:stage_detail', args=[8, 5])
+
+        self.client.post(set_lang_url, {'lang': 'ru', 'next': t8_stage5_url})
+        resp_ru = self.client.get(t8_stage5_url)
+        self.assertEqual(resp_ru.status_code, 200)
+        self.assertContains(resp_ru, 'На обоих курсах:')
+        self.assertNotContains(resp_ru, 'Eki kursta da')
+
+        self.client.post(set_lang_url, {'lang': 'uz', 'next': t8_stage5_url})
+        resp_uz = self.client.get(t8_stage5_url)
+        self.assertEqual(resp_uz.status_code, 200)
+        self.assertContains(resp_uz, 'Ikkala kursda:')
+        self.assertNotContains(resp_uz, 'Eki kursta da')
+
+        self.client.post(set_lang_url, {'lang': 'kaa', 'next': t8_stage5_url})
+        resp_kaa = self.client.get(t8_stage5_url)
+        self.assertEqual(resp_kaa.status_code, 200)
+        self.assertContains(resp_kaa, 'Eki kursta da oqıydı:')
+
+    def test_topic_03_stage_3_task_10_accepts_inplace_increment_and_print_sum(self):
+        from courses.validators import evaluate_task_submission
+
+        call_command('load_topic', str(Path(settings.BASE_DIR) / 'data' / 'topics' / 'topic_03.json'))
+        task10 = Topic.objects.get(number=3).stages.get(number=3).tasks.get(number=10)
+
+        for lang, var_name in (('ru', 'rost'), ('uz', 'boy'), ('kaa', 'boy')):
+            cfg = task10.get_correct_config(lang)
+            variants = (
+                f'{var_name} = float(input())\n{var_name} += 0.05\nprint({var_name})',
+                f'{var_name} = float(input())\n{var_name} = {var_name} + 0.05\nprint({var_name})',
+                f'{var_name} = float(input())\nprint({var_name} + 0.05)',
+            )
+            for code in variants:
+                out_lines = []
+                inputs = list(cfg['mock_inputs'])
+                ns = {
+                    '__input_calls__': 0,
+                    'print': lambda *args: out_lines.append(' '.join(str(a) for a in args)),
+                }
+
+                def fake_input(_prompt='', _ns=ns, _inputs=inputs):
+                    idx = _ns['__input_calls__']
+                    _ns['__input_calls__'] += 1
+                    return str(_inputs[idx])
+
+                ns['input'] = fake_input
+                exec(code, ns)
+                self.assertEqual('\n'.join(out_lines), cfg['expected_output'])
+                exec(cfg['test_code'], ns)
+                self.assertTrue(
+                    evaluate_task_submission(task10, {'code': code, 'pyodide_passed': True}, lang=lang)['is_correct']
+                )
+
+            # Wrong variable name should raise AssertionError with a descriptive message
+            bad_ns = {'__input_calls__': 1}
+            with self.assertRaises(AssertionError) as ctx:
+                exec(cfg['test_code'], bad_ns)
+            self.assertTrue(str(ctx.exception))
+
+    def test_topic_04_stage_6_task_10_kaa_expected_matches_test_code(self):
+        from courses.validators import evaluate_task_submission
+
+        call_command('load_topic', str(Path(settings.BASE_DIR) / 'data' / 'topics' / 'topic_04.json'))
+        task10 = Topic.objects.get(number=4).stages.get(number=6).tasks.get(number=10)
+        cfg = task10.get_correct_config('kaa')
+        code = (
+            'tekst = "Python ańsat, Python kúshli"\n'
+            'print(tekst.count("Python"))\n'
+            'print(tekst.replace("Python", "Code", 1))'
+        )
+        out_lines = []
+        ns = {
+            'print': lambda *args: out_lines.append(' '.join(str(a) for a in args)),
+        }
+        exec(code, ns)
+        stdout_str = '\n'.join(out_lines)
+        self.assertEqual(stdout_str, cfg['expected_output'])
+        ns['__stdout__'] = stdout_str
+        exec(cfg['test_code'], ns)
+        self.assertTrue(
+            evaluate_task_submission(task10, {'code': code, 'pyodide_passed': True}, lang='kaa')['is_correct']
+        )
+
 
 class MonitoringDashboardTests(TestCase):
     """Tests for admin monitoring error tracking, topic difficulty, Top & Anti-Top analytics."""

@@ -986,17 +986,17 @@
               "ru": {
                 "mock_inputs": ["1.75"],
                 "expected_output": "1.8",
-                "test_code": "assert __input_calls__ >= 1 and abs(rost - 1.75) < 1e-9"
+                "test_code": "assert __input_calls__ >= 1, 'Вызовите float(input()) для ввода роста'\nassert 'rost' in globals() and isinstance(rost, float) and (abs(rost - 1.75) < 1e-9 or abs(rost - 1.8) < 1e-9), 'Сохраните рост через float(input()) в переменную rost и выведите результат (1.8)'"
               },
               "uz": {
                 "mock_inputs": ["1.75"],
                 "expected_output": "1.8",
-                "test_code": "assert __input_calls__ >= 1 and abs(boy - 1.75) < 1e-9"
+                "test_code": "assert __input_calls__ >= 1, \"Bo'yni kiritish uchun float(input()) dan foydalaning\"\nassert 'boy' in globals() and isinstance(boy, float) and (abs(boy - 1.75) < 1e-9 or abs(boy - 1.8) < 1e-9), \"float(input()) orqali boy o'zgaruvchisini yarating va natijani (1.8) chiqaring\""
               },
               "kaa": {
                 "mock_inputs": ["1.75"],
                 "expected_output": "1.8",
-                "test_code": "assert __input_calls__ >= 1 and abs(boy - 1.75) < 1e-9"
+                "test_code": "assert __input_calls__ >= 1, 'Boydı kirgiziw ushın float(input()) tan paydalanıń'\nassert 'boy' in globals() and isinstance(boy, float) and (abs(boy - 1.75) < 1e-9 or abs(boy - 1.8) < 1e-9), 'float(input()) arqalı boy ózgeriwshisin jaratıń hám nátiyjeni (1.8) shıǵarıń'"
               }
             }
           }

@@ -2976,7 +2976,7 @@
                   "\\.count\\(",
                   "\\.replace\\("
                 ],
-                "test_code": "assert __stdout__.strip().splitlines() == ['2', 'Code ańsat, Python kuchli']"
+                "test_code": "assert __stdout__.strip().splitlines() == ['2', 'Code ańsat, Python kúshli']"
               }
             }
           }
