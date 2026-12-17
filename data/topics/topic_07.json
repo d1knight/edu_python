@@ -3089,7 +3089,11 @@
             "uz": "Ali va 2 chiqadi.",
             "kaa": "Ali hám 2 shıǵadı."
           },
-          "code_snippet": "sp = [{\"ati\": \"Ali\", \"ball\": 85}, {\"ati\": \"Madina\", \"ball\": 92}]\nprint(sp[0][\"ati\"])\nprint(len(sp))",
+          "code_snippet": {
+            "ru": "sp = [{\"imya\": \"Ali\", \"ball\": 85}, {\"imya\": \"Madina\", \"ball\": 92}]\nprint(sp[0][\"imya\"])\nprint(len(sp))",
+            "uz": "sp = [{\"ism\": \"Ali\", \"ball\": 85}, {\"ism\": \"Madina\", \"ball\": 92}]\nprint(sp[0][\"ism\"])\nprint(len(sp))",
+            "kaa": "sp = [{\"ati\": \"Ali\", \"ball\": 85}, {\"ati\": \"Madina\", \"ball\": 92}]\nprint(sp[0][\"ati\"])\nprint(len(sp))"
+          },
           "options": {},
           "correct_answer": {
             "accepted": [
@@ -3112,9 +3116,9 @@
             "kaa": "Dizimniń ekinshi elementi 1-indekste."
           },
           "explanation": {
-            "ru": "spisok[1][\"imya\"] берёт имя второго ученика.",
-            "uz": "royxat[1][\"ism\"] ikkinchi o'quvchining ismini oladi.",
-            "kaa": "dizim[1][\"ati\"] ekinshi oqıwshınıń atın aladı."
+            "ru": "ucheniki[1][\"imya\"] берёт имя второго ученика.",
+            "uz": "oquvchilar[1][\"ism\"] ikkinchi o'quvchining ismini oladi.",
+            "kaa": "oqiwshilar[1][\"ati\"] ekinshi oqıwshınıń atın aladı."
           },
           "code_snippet": {
             "ru": "print(ucheniki[____][\"imya\"])",
@@ -3345,14 +3349,14 @@
       "number": 1,
       "task_type": "code",
       "prompt": {
-        "ru": "Домашнее задание №1 — «Мой профиль»:\n1. Создайте словарь profil с ключами \"imya\": \"Айбек\", \"vozrast\": 17, \"gorod\": \"Нукус\", \"hobbi\": [\"футбол\", \"чтение\"].\n2. Выведите имя, возраст и хобби в 3 строках.\n3. Увеличьте возраст на 1 (+= 1), добавьте \"дизайн\" в hobbi (.append).\n4. Добавьте ключ \"telefon\": \"+998901234567\" и удалите \"gorod\" через .pop().\n5. Выведите обновлённый profil и список ключей list(profil.keys()):\nИмя: Айбек\nВозраст: 17\nХобби: ['футбол', 'чтение']\nОбновлённый профиль: {'imya': 'Айбек', 'vozrast': 18, 'hobbi': ['футбол', 'чтение', 'дизайн'], 'telefon': '+998901234567'}\nКлючи: ['imya', 'vozrast', 'hobbi', 'telefon']",
-        "uz": "1-uy vazifasi — «Mening profilim»:\n1. profil lug'atini yarating: \"ism\": \"Oybek\", \"yosh\": 17, \"shahar\": \"Nukus\", \"hobbilar\": [\"futbol\", \"kitob o'qish\"].\n2. Ism, yosh va hobbilar ni 3 qatorda chiqaring.\n3. Yoshni += 1 bilan oshiring, hobbilar ga \"dizayn\" qo'shing (.append).\n4. \"telefon\": \"+998901234567\" qo'shing va \"shahar\" ni .pop() bilan o'chiring.\n5. Yangilangan profil va list(profil.keys()) ni chiqaring:\nIsm: Oybek\nYosh: 17\nHobbilar: ['futbol', \"kitob o'qish\"]\nYangilangan profil: {'ism': 'Oybek', 'yosh': 18, 'hobbilar': ['futbol', \"kitob o'qish\", 'dizayn'], 'telefon': '+998901234567'}\nKalitlar: ['ism', 'yosh', 'hobbilar', 'telefon']",
-        "kaa": "1-úy tapsırması — «Meniń profilim»:\n1. profil sózligin jaratıń: \"ati\": \"Aybek\", \"jasi\": 17, \"qala\": \"Nókis\", \"hobbiler\": [\"futbol\", \"kitap oqıw\"].\n2. At, jas hám hobbiler di 3 qatarda shıǵarıń.\n3. Jastı += 1 menen kóbeytiń, hobbiler ge \"dizayn\" qosıń (.append).\n4. \"telefon\": \"+998901234567\" qosıń hám \"qala\" giltin .pop() penen óshiriń.\n5. Jańalanǵan profil hám list(profil.keys()) dı shıǵarıń:\nAtı: Aybek\nJası: 17\nHobbileri: ['futbol', 'kitap oqıw']\nJańalanǵan profil: {'ati': 'Aybek', 'jasi': 18, 'hobbiler': ['futbol', 'kitap oqıw', 'dizayn'], 'telefon': '+998901234567'}\nGiltler: ['ati', 'jasi', 'hobbiler', 'telefon']"
+        "ru": "Домашнее задание №1 — «Мой профиль»:\nДан словарь profil (\"imya\": \"Айбек\", \"vozrast\": 17, \"gorod\": \"Нукус\", \"hobbi\": [\"футбол\", \"чтение\"]).\n1. Увеличьте возраст на 1 (+= 1) и добавьте \"дизайн\" в hobbi (.append).\n2. Добавьте ключ \"telefon\": \"+998901234567\" и удалите \"gorod\" через .pop().\n3. Выведите обновлённый profil и список ключей list(profil.keys()) в 2 строках:\nОбновлённый профиль: {'imya': 'Айбек', 'vozrast': 18, 'hobbi': ['футбол', 'чтение', 'дизайн'], 'telefon': '+998901234567'}\nКлючи: ['imya', 'vozrast', 'hobbi', 'telefon']",
+        "uz": "1-uy vazifasi — «Mening profilim»:\nprofil lug'ati berilgan (\"ism\": \"Oybek\", \"yosh\": 17, \"shahar\": \"Nukus\", \"hobbilar\": [\"futbol\", \"kitob o'qish\"]).\n1. Yoshni += 1 bilan oshiring va hobbilar ga \"dizayn\" qo'shing (.append).\n2. \"telefon\": \"+998901234567\" qo'shing va \"shahar\" ni .pop() bilan o'chiring.\n3. Yangilangan profil va list(profil.keys()) ni 2 qatorda chiqaring:\nYangilangan profil: {'ism': 'Oybek', 'yosh': 18, 'hobbilar': ['futbol', \"kitob o'qish\", 'dizayn'], 'telefon': '+998901234567'}\nKalitlar: ['ism', 'yosh', 'hobbilar', 'telefon']",
+        "kaa": "1-úy tapsırması — «Meniń profilim»:\nprofil sózligi berilgen (\"ati\": \"Aybek\", \"jasi\": 17, \"qala\": \"Nókis\", \"hobbiler\": [\"futbol\", \"kitap oqıw\"]).\n1. Jastı += 1 menen kóbeytiń hám hobbiler ge \"dizayn\" qosıń (.append).\n2. \"telefon\": \"+998901234567\" qosıń hám \"qala\" giltin .pop() penen óshiriń.\n3. Jańalanǵan profil hám list(profil.keys()) dı 2 qatarda shıǵarıń:\nJańalanǵan profil: {'ati': 'Aybek', 'jasi': 18, 'hobbiler': ['futbol', 'kitap oqıw', 'dizayn'], 'telefon': '+998901234567'}\nGiltler: ['ati', 'jasi', 'hobbiler', 'telefon']"
       },
       "hint": {
-        "ru": "Сначала выведите начальные данные, затем изменяйте словарь и вложенный список.",
-        "uz": "Avval boshlang'ich ma'lumotlarni chiqaring, keyin lug'at va ichki ro'yxatni yangilang.",
-        "kaa": "Dáslep baslanǵısh maǵlıwmattı shıǵarıń, keyin sózlik hám ishki dizimdi jańalań."
+        "ru": "Измените словарь и вложенный список по шагам, затем выведите 2 строки.",
+        "uz": "Lug'at va ichki ro'yxatni bosqichma-bosqich yangilab, 2 qator chiqaring.",
+        "kaa": "Sózlik hám ishki dizimdi basqıshpa-basqısh jańalap, 2 qatar shıǵarıń."
       },
       "explanation": {
         "ru": "Вы объединили работу со словарём, вложенным списком, +=, append(), pop() и keys().",
@@ -3370,7 +3374,7 @@
       "correct_answer": {
         "by_lang": {
           "ru": {
-            "expected_output": "Имя: Айбек\nВозраст: 17\nХобби: ['футбол', 'чтение']\nОбновлённый профиль: {'imya': 'Айбек', 'vozrast': 18, 'hobbi': ['футбол', 'чтение', 'дизайн'], 'telefon': '+998901234567'}\nКлючи: ['imya', 'vozrast', 'hobbi', 'telefon']",
+            "expected_output": "Обновлённый профиль: {'imya': 'Айбек', 'vozrast': 18, 'hobbi': ['футбол', 'чтение', 'дизайн'], 'telefon': '+998901234567'}\nКлючи: ['imya', 'vozrast', 'hobbi', 'telefon']",
             "required_patterns": [
               "\\+=\\s*1",
               "\\.append\\(",
@@ -3380,7 +3384,7 @@
             "test_code": "assert profil['vozrast'] == 18 and 'gorod' not in profil and profil['telefon'] == '+998901234567'"
           },
           "uz": {
-            "expected_output": "Ism: Oybek\nYosh: 17\nHobbilar: ['futbol', \"kitob o'qish\"]\nYangilangan profil: {'ism': 'Oybek', 'yosh': 18, 'hobbilar': ['futbol', \"kitob o'qish\", 'dizayn'], 'telefon': '+998901234567'}\nKalitlar: ['ism', 'yosh', 'hobbilar', 'telefon']",
+            "expected_output": "Yangilangan profil: {'ism': 'Oybek', 'yosh': 18, 'hobbilar': ['futbol', \"kitob o'qish\", 'dizayn'], 'telefon': '+998901234567'}\nKalitlar: ['ism', 'yosh', 'hobbilar', 'telefon']",
             "required_patterns": [
               "\\+=\\s*1",
               "\\.append\\(",
@@ -3390,7 +3394,7 @@
             "test_code": "assert profil['yosh'] == 18 and 'shahar' not in profil and profil['telefon'] == '+998901234567'"
           },
           "kaa": {
-            "expected_output": "Atı: Aybek\nJası: 17\nHobbileri: ['futbol', 'kitap oqıw']\nJańalanǵan profil: {'ati': 'Aybek', 'jasi': 18, 'hobbiler': ['futbol', 'kitap oqıw', 'dizayn'], 'telefon': '+998901234567'}\nGiltler: ['ati', 'jasi', 'hobbiler', 'telefon']",
+            "expected_output": "Jańalanǵan profil: {'ati': 'Aybek', 'jasi': 18, 'hobbiler': ['futbol', 'kitap oqıw', 'dizayn'], 'telefon': '+998901234567'}\nGiltler: ['ati', 'jasi', 'hobbiler', 'telefon']",
             "required_patterns": [
               "\\+=\\s*1",
               "\\.append\\(",
@@ -3467,14 +3471,14 @@
       "number": 3,
       "task_type": "code",
       "prompt": {
-        "ru": "Домашнее задание №3 — «Склад магазина»:\n1. Создайте словарь sklad = {\"яблоко\": 50, \"хлеб\": 30, \"молоко\": 20} и выведите его.\n2. Продали 5 яблок (-= 5), молоко закончилось (удалите через del), добавили \"чай\": 15.\n3. Выведите обновлённый sklad, количество видов товаров (3), общее количество (90) и список товаров (list(sklad.keys())):\nНачальный склад: {'яблоко': 50, 'хлеб': 30, 'молоко': 20}\nОбновлённый склад: {'яблоко': 45, 'хлеб': 30, 'чай': 15}\nВидов товаров: 3\nВсего товаров: 90\nТовары: ['яблоко', 'хлеб', 'чай']",
-        "uz": "3-uy vazifasi — «Do'kon ombori»:\n1. ombor = {\"olma\": 50, \"non\": 30, \"sut\": 20} lug'atini yarating va chiqaring.\n2. 5 ta olma sotildi (-= 5), sut tugadi (del bilan o'chiring), \"choy\": 15 qo'shing.\n3. Yangilangan ombor, mahsulot turlari (3), jami soni (90) va ro'yxatini chiqaring:\nDastlabki ombor: {'olma': 50, 'non': 30, 'sut': 20}\nYangilangan ombor: {'olma': 45, 'non': 30, 'choy': 15}\nMahsulot turlari: 3\nJami mahsulot: 90\nMahsulotlar: ['olma', 'non', 'choy']",
-        "kaa": "3-úy tapsırması — «Dúkan skladı»:\n1. sklad = {\"alma\": 50, \"nan\": 30, \"sút\": 20} sózligin jaratıp shıǵarıń.\n2. 5 alma satıldı (-= 5), sút tawsıldı (del menen óshiriń), \"shay\": 15 qosıń.\n3. Jańalanǵan sklad, ónim túrleri (3), jámi sanı (90) hám ónimler dizimin shıǵarıń:\nDáslepki sklad: {'alma': 50, 'nan': 30, 'sút': 20}\nJańalanǵan sklad: {'alma': 45, 'nan': 30, 'shay': 15}\nÓnim túrleri: 3\nJámi ónim sanı: 90\nÓnimler: ['alma', 'nan', 'shay']"
+        "ru": "Домашнее задание №3 — «Склад магазина»:\nДан словарь sklad = {\"яблоко\": 50, \"хлеб\": 30, \"молоко\": 20}.\n1. Продали 5 яблок (-= 5), молоко закончилось (удалите через del), добавили \"чай\": 15.\n2. Выведите обновлённый sklad, общее количество (90) и список товаров (list(sklad.keys())):\nНачальный склад: {'яблоко': 50, 'хлеб': 30, 'молоко': 20}\nОбновлённый склад: {'яблоко': 45, 'хлеб': 30, 'чай': 15}\nВсего товаров: 90\nТовары: ['яблоко', 'хлеб', 'чай']",
+        "uz": "3-uy vazifasi — «Do'kon ombori»:\nombor = {\"olma\": 50, \"non\": 30, \"sut\": 20} lug'ati berilgan.\n1. 5 ta olma sotildi (-= 5), sut tugadi (del bilan o'chiring), \"choy\": 15 qo'shing.\n2. Yangilangan ombor, jami soni (90) va ro'yxatini chiqaring:\nDastlabki ombor: {'olma': 50, 'non': 30, 'sut': 20}\nYangilangan ombor: {'olma': 45, 'non': 30, 'choy': 15}\nJami mahsulot: 90\nMahsulotlar: ['olma', 'non', 'choy']",
+        "kaa": "3-úy tapsırması — «Dúkan skladı»:\nsklad = {\"alma\": 50, \"nan\": 30, \"sút\": 20} sózligi berilgen.\n1. 5 alma satıldı (-= 5), sút tawsıldı (del menen óshiriń), \"shay\": 15 qosıń.\n2. Jańalanǵan sklad, jámi sanı (90) hám ónimler dizimin shıǵarıń:\nDáslepki sklad: {'alma': 50, 'nan': 30, 'sút': 20}\nJańalanǵan sklad: {'alma': 45, 'nan': 30, 'shay': 15}\nJámi ónim sanı: 90\nÓnimler: ['alma', 'nan', 'shay']"
       },
       "hint": {
-        "ru": "Используйте -= 5, del, len(), sum(...values()) и list(...keys()).",
-        "uz": "-= 5, del, len(), sum(...values()) va list(...keys()) dan foydalaning.",
-        "kaa": "-= 5, del, len(), sum(...values()) hám list(...keys()) ten paydalanıń."
+        "ru": "Используйте -= 5, del, sum(...values()) и list(...keys()).",
+        "uz": "-= 5, del, sum(...values()) va list(...keys()) dan foydalaning.",
+        "kaa": "-= 5, del, sum(...values()) hám list(...keys()) ten paydalanıń."
       },
       "explanation": {
         "ru": "Вы управляли складскими остатками всеми ключевыми методами словаря.",
@@ -3492,11 +3496,10 @@
       "correct_answer": {
         "by_lang": {
           "ru": {
-            "expected_output": "Начальный склад: {'яблоко': 50, 'хлеб': 30, 'молоко': 20}\nОбновлённый склад: {'яблоко': 45, 'хлеб': 30, 'чай': 15}\nВидов товаров: 3\nВсего товаров: 90\nТовары: ['яблоко', 'хлеб', 'чай']",
+            "expected_output": "Начальный склад: {'яблоко': 50, 'хлеб': 30, 'молоко': 20}\nОбновлённый склад: {'яблоко': 45, 'хлеб': 30, 'чай': 15}\nВсего товаров: 90\nТовары: ['яблоко', 'хлеб', 'чай']",
             "required_patterns": [
               "-=\\s*5",
               "\\bdel\\b",
-              "len\\(",
               "sum\\(",
               "\\.values\\(",
               "\\.keys\\("
@@ -3504,11 +3507,10 @@
             "test_code": "assert sklad == {'яблоко': 45, 'хлеб': 30, 'чай': 15}"
           },
           "uz": {
-            "expected_output": "Dastlabki ombor: {'olma': 50, 'non': 30, 'sut': 20}\nYangilangan ombor: {'olma': 45, 'non': 30, 'choy': 15}\nMahsulot turlari: 3\nJami mahsulot: 90\nMahsulotlar: ['olma', 'non', 'choy']",
+            "expected_output": "Dastlabki ombor: {'olma': 50, 'non': 30, 'sut': 20}\nYangilangan ombor: {'olma': 45, 'non': 30, 'choy': 15}\nJami mahsulot: 90\nMahsulotlar: ['olma', 'non', 'choy']",
             "required_patterns": [
               "-=\\s*5",
               "\\bdel\\b",
-              "len\\(",
               "sum\\(",
               "\\.values\\(",
               "\\.keys\\("
@@ -3516,11 +3518,10 @@
             "test_code": "assert ombor == {'olma': 45, 'non': 30, 'choy': 15}"
           },
           "kaa": {
-            "expected_output": "Dáslepki sklad: {'alma': 50, 'nan': 30, 'sút': 20}\nJańalanǵan sklad: {'alma': 45, 'nan': 30, 'shay': 15}\nÓnim túrleri: 3\nJámi ónim sanı: 90\nÓnimler: ['alma', 'nan', 'shay']",
+            "expected_output": "Dáslepki sklad: {'alma': 50, 'nan': 30, 'sút': 20}\nJańalanǵan sklad: {'alma': 45, 'nan': 30, 'shay': 15}\nJámi ónim sanı: 90\nÓnimler: ['alma', 'nan', 'shay']",
             "required_patterns": [
               "-=\\s*5",
               "\\bdel\\b",
-              "len\\(",
               "sum\\(",
               "\\.values\\(",
               "\\.keys\\("
@@ -3534,14 +3535,14 @@
       "number": 4,
       "task_type": "code",
       "prompt": {
-        "ru": "Домашнее задание №4 — «Карточка ученика»:\nДан вложенный словарь uchenik (Расул, 9 класс, оценки). Выведите имя и класс, оценку по физике, добавьте \"информатика\": 5, а затем выведите количество предметов (5), средний балл (4.40) и список предметов:\nУченик: Расул (9-класс)\nОценка по физике: 4\nПредметов: 5\nСредний балл: 4.40\nПредметы: ['математика', 'физика', 'родной язык', 'английский', 'информатика']",
-        "uz": "4-uy vazifasi — «O'quvchi kartasi»:\noquvchi ichki lug'ati berilgan (Rasul, 9-sinf). Ism va sinfni, fizika bahosini chiqaring, \"informatika\": 5 qo'shing, so'ng fanlar soni (5), o'rtacha baho (4.40) va fanlar ro'yxatini chiqaring:\nO'quvchi: Rasul (9-sinf)\nFizika bahosi: 4\nFanlar soni: 5\nO'rtacha baho: 4.40\nFanlar: ['matematika', 'fizika', 'ona tili', 'ingliz tili', 'informatika']",
-        "kaa": "4-úy tapsırması — «Oqıwshı kartası»:\noqiwshi ishki sózligi berilgen (Rasul, 9-klass). At hám klassın, fizika bahasın shıǵarıń, \"informatika\": 5 qosıń, soń pánler sanı (5), ortasha baha (4.40) hám pánler dizimin shıǵarıń:\nOqıwshı: Rasul (9-klass)\nFizika bahası: 4\nPánler sanı: 5\nOrtasha baha: 4.40\nPánler: ['matematika', 'fizika', 'ana tili', 'ingliz tili', 'informatika']"
+        "ru": "Домашнее задание №4 — «Карточка ученика»:\nДан вложенный словарь uchenik (Расул, оценки). Добавьте \"информатика\": 5, а затем выведите в 3 строках имя, средний балл (4.40) и список предметов:\nУченик: Расул\nСредний балл: 4.40\nПредметы: ['математика', 'физика', 'родной язык', 'английский', 'информатика']",
+        "uz": "4-uy vazifasi — «O'quvchi kartasi»:\noquvchi ichki lug'ati berilgan (Rasul, baholar). \"informatika\": 5 qo'shing, so'ng 3 qatorda ism, o'rtacha baho (4.40) va fanlar ro'yxatini chiqaring:\nO'quvchi: Rasul\nO'rtacha baho: 4.40\nFanlar: ['matematika', 'fizika', 'ona tili', 'ingliz tili', 'informatika']",
+        "kaa": "4-úy tapsırması — «Oqıwshı kartası»:\noqiwshi ishki sózligi berilgen (Rasul, bahalar). \"informatika\": 5 qosıń, soń 3 qatarda atı, ortasha baha (4.40) hám pánler dizimin shıǵarıń:\nOqıwshı: Rasul\nOrtasha baha: 4.40\nPánler: ['matematika', 'fizika', 'ana tili', 'ingliz tili', 'informatika']"
       },
       "hint": {
-        "ru": "Для среднего балла используйте sum(uchenik[\"otsenki\"].values()) / len(uchenik[\"otsenki\"]).",
-        "uz": "O'rtacha uchun sum(oquvchi[\"baholar\"].values()) / len(oquvchi[\"baholar\"]) dan foydalaning.",
-        "kaa": "Ortasha ushın sum(oqiwshi[\"bahalar\"].values()) / len(oqiwshi[\"bahalar\"]) dan paydalanıń."
+        "ru": "Для среднего балла используйте sum(uchenik[\"otsenki\"].values()) / len(uchenik[\"otsenki\"]) и :.2f.",
+        "uz": "O'rtacha uchun sum(oquvchi[\"baholar\"].values()) / len(oquvchi[\"baholar\"]) va :.2f dan foydalaning.",
+        "kaa": "Ortasha ushın sum(oqiwshi[\"bahalar\"].values()) / len(oqiwshi[\"bahalar\"]) hám :.2f ten paydalanıń."
       },
       "explanation": {
         "ru": "Вы уверенно работаете с вложенными словарями и статистикой.",
@@ -3559,7 +3560,7 @@
       "correct_answer": {
         "by_lang": {
           "ru": {
-            "expected_output": "Ученик: Расул (9-класс)\nОценка по физике: 4\nПредметов: 5\nСредний балл: 4.40\nПредметы: ['математика', 'физика', 'родной язык', 'английский', 'информатика']",
+            "expected_output": "Ученик: Расул\nСредний балл: 4.40\nПредметы: ['математика', 'физика', 'родной язык', 'английский', 'информатика']",
             "required_patterns": [
               "sum\\(",
               "len\\(",
@@ -3570,7 +3571,7 @@
             "test_code": "assert uchenik['otsenki']['информатика'] == 5"
           },
           "uz": {
-            "expected_output": "O'quvchi: Rasul (9-sinf)\nFizika bahosi: 4\nFanlar soni: 5\nO'rtacha baho: 4.40\nFanlar: ['matematika', 'fizika', 'ona tili', 'ingliz tili', 'informatika']",
+            "expected_output": "O'quvchi: Rasul\nO'rtacha baho: 4.40\nFanlar: ['matematika', 'fizika', 'ona tili', 'ingliz tili', 'informatika']",
             "required_patterns": [
               "sum\\(",
               "len\\(",
@@ -3581,7 +3582,7 @@
             "test_code": "assert oquvchi['baholar']['informatika'] == 5"
           },
           "kaa": {
-            "expected_output": "Oqıwshı: Rasul (9-klass)\nFizika bahası: 4\nPánler sanı: 5\nOrtasha baha: 4.40\nPánler: ['matematika', 'fizika', 'ana tili', 'ingliz tili', 'informatika']",
+            "expected_output": "Oqıwshı: Rasul\nOrtasha baha: 4.40\nPánler: ['matematika', 'fizika', 'ana tili', 'ingliz tili', 'informatika']",
             "required_patterns": [
               "sum\\(",
               "len\\(",
@@ -3598,9 +3599,9 @@
       "number": 5,
       "task_type": "code",
       "prompt": {
-        "ru": "Домашнее задание №5 — «Конвертер валют»:\nДан словарь kursy = {\"USD\": 12650, \"EUR\": 13700, \"RUB\": 155}. Прочитайте через input() валюту (.strip().upper()) и сумму (float), найдите курс через .get(valyuta, 0), посчитайте результат и выведите 3 строки:\n-------------------------\nКурс: 1 USD = 12,650 сум\nРезультат: 1,265,000.00 сум",
-        "uz": "5-uy vazifasi — «Valyuta konvertori»:\nkurslar = {\"USD\": 12650, \"EUR\": 13700, \"RUB\": 155} berilgan. input() orqali valyutani (.strip().upper()) va summani (float) o'qing, .get(valyuta, 0) bilan kursni toping va 3 qatorda chiqaring:\n-------------------------\nKurs: 1 USD = 12,650 so'm\nNatija: 1,265,000.00 so'm",
-        "kaa": "5-úy tapsırması — «Valyuta konvertori»:\nkurslar = {\"USD\": 12650, \"EUR\": 13700, \"RUB\": 155} berilgen. input() arqalı valyutanı (.strip().upper()) hám summanı (float) oqıń, .get(valyuta, 0) penen kurstı tabıń hám 3 qatarda shıǵarıń:\n-------------------------\nKurs: 1 USD = 12,650 som\nNátiyje: 1,265,000.00 som"
+        "ru": "Домашнее задание №5 — «Конвертер валют»:\nДан словарь kursy = {\"USD\": 12650, \"EUR\": 13700, \"RUB\": 155}. Прочитайте через input() валюту (.strip().upper()) и сумму (float), найдите курс через .get(valyuta, 0), посчитайте результат и выведите 2 строки:\nКурс: 1 USD = 12,650 сум\nРезультат: 1,265,000.00 сум",
+        "uz": "5-uy vazifasi — «Valyuta konvertori»:\nkurslar = {\"USD\": 12650, \"EUR\": 13700, \"RUB\": 155} berilgan. input() orqali valyutani (.strip().upper()) va summani (float) o'qing, .get(valyuta, 0) bilan kursni toping va 2 qatorda chiqaring:\nKurs: 1 USD = 12,650 so'm\nNatija: 1,265,000.00 so'm",
+        "kaa": "5-úy tapsırması — «Valyuta konvertori»:\nkurslar = {\"USD\": 12650, \"EUR\": 13700, \"RUB\": 155} berilgen. input() arqalı valyutanı (.strip().upper()) hám summanı (float) oqıń, .get(valyuta, 0) penen kurstı tabıń hám 2 qatarda shıǵarıń:\nKurs: 1 USD = 12,650 som\nNátiyje: 1,265,000.00 som"
       },
       "hint": {
         "ru": "Для разделителей тысяч используйте :, и :,.2f.",
@@ -3623,7 +3624,7 @@
       "correct_answer": {
         "by_lang": {
           "ru": {
-            "expected_output": "-------------------------\nКурс: 1 USD = 12,650 сум\nРезультат: 1,265,000.00 сум",
+            "expected_output": "Курс: 1 USD = 12,650 сум\nРезультат: 1,265,000.00 сум",
             "mock_inputs": [
               "usd",
               "100"
@@ -3636,7 +3637,7 @@
             "test_code": "assert valyuta == 'USD' and summa == 100.0"
           },
           "uz": {
-            "expected_output": "-------------------------\nKurs: 1 USD = 12,650 so'm\nNatija: 1,265,000.00 so'm",
+            "expected_output": "Kurs: 1 USD = 12,650 so'm\nNatija: 1,265,000.00 so'm",
             "mock_inputs": [
               "usd",
               "100"
@@ -3649,7 +3650,7 @@
             "test_code": "assert valyuta == 'USD' and summa == 100.0"
           },
           "kaa": {
-            "expected_output": "-------------------------\nKurs: 1 USD = 12,650 som\nNátiyje: 1,265,000.00 som",
+            "expected_output": "Kurs: 1 USD = 12,650 som\nNátiyje: 1,265,000.00 som",
             "mock_inputs": [
               "usd",
               "100"
@@ -3668,14 +3669,14 @@
       "number": 6,
       "task_type": "code",
       "prompt": {
-        "ru": "Домашнее задание №6 — «Меню кафе»:\nДан словарь menyu = {\"плов\": 35000, \"лагман\": 30000, \"шашлык\": 25000, \"чай\": 5000}.\n1. Посчитайте стоимость 1 плова + 2 чая (формат :,).\n2. Одним вызовом .update() обновите \"лагман\": 32000 и добавьте \"манты\": 28000.\n3. Шашлык закончился — удалите через .pop(\"шашлык\") и выведите цену.\n4. Выведите самое дорогое блюдо (max), список блюд (list(menyu.keys())) и их количество (len):\nСумма заказа: 45,000 сум\nШашлык удалён, цена: 25,000 сум\nСамое дорогое блюдо: 35,000 сум\nМеню: ['плов', 'лагман', 'чай', 'манты']\nБлюд: 4",
-        "uz": "6-uy vazifasi — «Kafe menyusi»:\nmenyu = {\"palov\": 35000, \"lag'mon\": 30000, \"shashlik\": 25000, \"choy\": 5000} berilgan.\n1. 1 palov + 2 choy narxini hisoblang (:, formati).\n2. Bitta .update() bilan \"lag'mon\": 32000 ni yangilang va \"manti\": 28000 qo'shing.\n3. Shashlik tugadi — .pop(\"shashlik\") bilan o'chiring va narxini chiqaring.\n4. Eng qimmat taom (max), taomlar ro'yxati (list(menyu.keys())) va sonini (len) chiqaring:\nBuyurtma summasi: 45,000 so'm\nShashlik olib tashlandi, narxi: 25,000 so'm\nEng qimmat taom: 35,000 so'm\nMenyu: ['palov', \"lag'mon\", 'choy', 'manti']\nTaomlar soni: 4",
-        "kaa": "6-úy tapsırması — «Kafe menyu»:\nmenyu = {\"palaw\": 35000, \"lagman\": 30000, \"shashlik\": 25000, \"shay\": 5000} berilgen.\n1. 1 palaw + 2 shay bahasın esaplań (:, formatı).\n2. Bir .update() penen \"lagman\": 32000 dı jańalań hám \"manti\": 28000 qosıń.\n3. Shashlıq tawsıldı — .pop(\"shashlik\") penen óshiriń hám bahasın shıǵarıń.\n4. Eń qımbat taǵam (max), taǵamlar dizimi (list(menyu.keys())) hám sanın (len) shıǵarıń:\nBuyırtpa summası: 45,000 som\nShashlıq alındı, bahası: 25,000 som\nEń qımbat taǵam: 35,000 som\nMenyu: ['palaw', 'lagman', 'shay', 'manti']\nTaǵamlar sanı: 4"
+        "ru": "Домашнее задание №6 — «Меню кафе»:\nДан словарь menyu = {\"плов\": 35000, \"лагман\": 30000, \"шашлык\": 25000, \"чай\": 5000}.\n1. Одним вызовом .update() обновите \"лагман\": 32000 и добавьте \"манты\": 28000.\n2. Удалите \"шашлык\" через .pop(\"шашлык\") и выведите его цену (:,).\n3. Выведите самое дорогое блюдо (max) и список блюд (list(menyu.keys())):\nШашлык удалён, цена: 25,000 сум\nСамое дорогое блюдо: 35,000 сум\nМеню: ['плов', 'лагман', 'чай', 'манты']",
+        "uz": "6-uy vazifasi — «Kafe menyusi»:\nmenyu = {\"palov\": 35000, \"lag'mon\": 30000, \"shashlik\": 25000, \"choy\": 5000} berilgan.\n1. Bitta .update() bilan \"lag'mon\": 32000 ni yangilang va \"manti\": 28000 qo'shing.\n2. \"shashlik\" ni .pop(\"shashlik\") bilan o'chiring va narxini chiqaring (:,).\n3. Eng qimmat taom (max) va taomlar ro'yxatini (list(menyu.keys())) chiqaring:\nShashlik olib tashlandi, narxi: 25,000 so'm\nEng qimmat taom: 35,000 so'm\nMenyu: ['palov', \"lag'mon\", 'choy', 'manti']",
+        "kaa": "6-úy tapsırması — «Kafe menyu»:\nmenyu = {\"palaw\": 35000, \"lagman\": 30000, \"shashlik\": 25000, \"shay\": 5000} berilgen.\n1. Bir .update() penen \"lagman\": 32000 dı jańalań hám \"manti\": 28000 qosıń.\n2. \"shashlik\" tı .pop(\"shashlik\") penen óshiriń hám bahasın shıǵarıń (:,).\n3. Eń qımbat taǵam (max) hám taǵamlar dizimin (list(menyu.keys())) shıǵarıń:\nShashlıq alındı, bahası: 25,000 som\nEń qımbat taǵam: 35,000 som\nMenyu: ['palaw', 'lagman', 'shay', 'manti']"
       },
       "hint": {
-        "ru": "Используйте .update({...}), .pop(\"шашлык\"), max(menyu.values()), list(menyu.keys()) и len(menyu).",
-        "uz": ".update({...}), .pop(\"shashlik\"), max(menyu.values()), list(menyu.keys()) va len(menyu) dan foydalaning.",
-        "kaa": ".update({...}), .pop(\"shashlik\"), max(menyu.values()), list(menyu.keys()) hám len(menyu) dan paydalanıń."
+        "ru": "Используйте .update({...}), .pop(\"шашлык\"), max(menyu.values()) и list(menyu.keys()).",
+        "uz": ".update({...}), .pop(\"shashlik\"), max(menyu.values()) va list(menyu.keys()) dan foydalaning.",
+        "kaa": ".update({...}), .pop(\"shashlik\"), max(menyu.values()) hám list(menyu.keys()) dan paydalanıń."
       },
       "explanation": {
         "ru": "Вы прошли полный цикл операций над словарём в реальном сценарии кафе!",
@@ -3693,38 +3694,35 @@
       "correct_answer": {
         "by_lang": {
           "ru": {
-            "expected_output": "Сумма заказа: 45,000 сум\nШашлык удалён, цена: 25,000 сум\nСамое дорогое блюдо: 35,000 сум\nМеню: ['плов', 'лагман', 'чай', 'манты']\nБлюд: 4",
+            "expected_output": "Шашлык удалён, цена: 25,000 сум\nСамое дорогое блюдо: 35,000 сум\nМеню: ['плов', 'лагман', 'чай', 'манты']",
             "required_patterns": [
               "\\.update\\(",
               "\\.pop\\(",
               "max\\(",
               "\\.values\\(",
-              "\\.keys\\(",
-              "len\\("
+              "\\.keys\\("
             ],
             "test_code": "assert menyu == {'плов': 35000, 'лагман': 32000, 'чай': 5000, 'манты': 28000}"
           },
           "uz": {
-            "expected_output": "Buyurtma summasi: 45,000 so'm\nShashlik olib tashlandi, narxi: 25,000 so'm\nEng qimmat taom: 35,000 so'm\nMenyu: ['palov', \"lag'mon\", 'choy', 'manti']\nTaomlar soni: 4",
+            "expected_output": "Shashlik olib tashlandi, narxi: 25,000 so'm\nEng qimmat taom: 35,000 so'm\nMenyu: ['palov', \"lag'mon\", 'choy', 'manti']",
             "required_patterns": [
               "\\.update\\(",
               "\\.pop\\(",
               "max\\(",
               "\\.values\\(",
-              "\\.keys\\(",
-              "len\\("
+              "\\.keys\\("
             ],
             "test_code": "assert menyu == {'palov': 35000, \"lag'mon\": 32000, 'choy': 5000, 'manti': 28000}"
           },
           "kaa": {
-            "expected_output": "Buyırtpa summası: 45,000 som\nShashlıq alındı, bahası: 25,000 som\nEń qımbat taǵam: 35,000 som\nMenyu: ['palaw', 'lagman', 'shay', 'manti']\nTaǵamlar sanı: 4",
+            "expected_output": "Shashlıq alındı, bahası: 25,000 som\nEń qımbat taǵam: 35,000 som\nMenyu: ['palaw', 'lagman', 'shay', 'manti']",
             "required_patterns": [
               "\\.update\\(",
               "\\.pop\\(",
               "max\\(",
               "\\.values\\(",
-              "\\.keys\\(",
-              "len\\("
+              "\\.keys\\("
             ],
             "test_code": "assert menyu == {'palaw': 35000, 'lagman': 32000, 'shay': 5000, 'manti': 28000}"
           }

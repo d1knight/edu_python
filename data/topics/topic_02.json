@@ -1205,7 +1205,7 @@
             "kaa": "Ekranda ne shıǵadı?"
           },
           "hint": {
-            "ru": "Операции // и % одного приоритета, выполняются слева направо после сложения? Нет, раньше!",
+            "ru": "Операции // и % имеют более высокий приоритет, чем +, поэтому выполняются раньше слева направо.",
             "uz": "// va % bir xil ustuvorlikka ega va qo'shishdan oldin chapdan o'ngga bajariladi.",
             "kaa": "// hám % birdey ústinlikke iye hám qosıwdan aldın shepten ońǵa orınlanadı."
           },
@@ -2090,7 +2090,7 @@
       "number": 3,
       "task_type": "code",
       "prompt": {
-        "ru": "Задание 3 (Чётное или нечётное?). Задайте chislo = 347. Вычислите остаток от деления на 2 (ostatok_2 = chislo % 2) и последнюю цифру (poslednyaya = chislo % 10), затем выведите их в двух строках: число, остаток и последнюю цифру.",
+        "ru": "Задание 3 (Чётное или нечётное?). Задайте chislo = 347. Вычислите остаток от деления на 2 (ostatok_2 = chislo % 2) и последнюю цифру (poslednyaya = chislo % 10), затем выведите их в двух строках: остаток и последнюю цифру.",
         "uz": "3-vazifa (Juft yoki toq?). son = 347 bering. 2 ga bo'lgandagi qoldiqni (qoldiq_2 = son % 2) va oxirgi raqamni (oxirgi = son % 10) hisoblang, so'ngra ikki qatorda chiqaring: qoldiq_2 va oxirgi.",
         "kaa": "3-tapsırma (Jup yamasa taq?). san = 347 beriń. 2 ge bólgendegi qaldıqtı (qaldiq_2 = san % 2) hám aqırǵı cifrdı (aqirgi = san % 10) esaplań, keyin eki qatarda shıǵarıń: qaldiq_2 hám aqirgi."
       },

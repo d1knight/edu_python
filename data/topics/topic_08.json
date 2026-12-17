@@ -659,12 +659,12 @@
             "kaa": "Bul kod neni shıǵaradı?"
           },
           "hint": {
-            "ru": "Посчитайте число разных букв в слове \"мама\".",
+            "ru": "Посчитайте число разных букв в слове \"mama\".",
             "uz": "\"mama\" so'zidagi har xil harflar sonini sanang.",
             "kaa": "\"mama\" sózindegi hár túrli háripler sanın sanań."
           },
           "explanation": {
-            "ru": "Уникальных букв в \"мама\" только две: 'м' и 'а' (в uz/kaa: 'm' и 'a').",
+            "ru": "Уникальных букв в \"mama\" только две: 'm' и 'a'.",
             "uz": "\"mama\" so'zida 2 ta noyob harf bor: 'm' va 'a'.",
             "kaa": "\"mama\" sózinde 2 unikal hárip bar: 'm' hám 'a'."
           },
@@ -2208,7 +2208,7 @@
           "number": 10,
           "task_type": "code",
           "prompt": {
-            "ru": "Даны два множества навыки_1 = {1, 2, 3, 4} и навыки_2 = {3, 4, 5, 6} (в коде nabor_1 и nabor_2). Выведите симметрическую разность (^), а также убедитесь, что nabor_2 - nabor_1 отличается от nabor_1 - nabor_2, выведя sorted(nabor_2 - nabor_1) на второй строке.",
+            "ru": "Даны два множества nabor_1 = {1, 2, 3, 4} и nabor_2 = {3, 4, 5, 6}. На первой строке выведите симметрическую разность (^), а на второй строке — sorted(nabor_2 - nabor_1).",
             "uz": "toplam_1 = {1, 2, 3, 4} va toplam_2 = {3, 4, 5, 6} berilgan. Birinchi qatorda simmetrik ayirmani (^), ikkinchi qatorda esa sorted(toplam_2 - toplam_1) ni chiqaring.",
             "kaa": "toplam_1 = {1, 2, 3, 4} hám toplam_2 = {3, 4, 5, 6} berilgen. Birinshi qatarda simmetriyalıq ayırmanı (^), ekinshi qatarda bolsa sorted(toplam_2 - toplam_1) dı shıǵarıń."
           },
@@ -3558,9 +3558,9 @@
           "code_snippet": "",
           "options": {
             "starter_code": {
-              "ru": "",
-              "uz": "",
-              "kaa": ""
+              "ru": "magazin = {\n    \"tovary\": [{\"nazvanie\": \"Тетрадь\", \"tsena\": 8000}],\n    \"kategorii\": (\"Канцелярия\", \"Техника\"),\n    \"gosti\": {\"Алия\", \"Тимур\"}\n}\n",
+              "uz": "dokon = {\n    \"tovarlar\": [{\"nomi\": \"Daftar\", \"narxi\": 8000}],\n    \"toifalar\": (\"Kantselyariya\", \"Texnika\"),\n    \"mehmonlar\": {\"Aliya\", \"Timur\"}\n}\n",
+              "kaa": "dukan = {\n    \"tovarlar\": [{\"ati\": \"Dápter\", \"bahasi\": 8000}],\n    \"turler\": (\"Kancelyariya\", \"Texnika\"),\n    \"qonaqlar\": {\"Áliya\", \"Timur\"}\n}\n"
             }
           },
           "correct_answer": {
@@ -3670,14 +3670,14 @@
       "number": 2,
       "task_type": "code",
       "prompt": {
-        "ru": "Домашнее задание №2 — «Меню двух филиалов»:\nДаны меню двух кафе: filial_1 = {\"Плов\", \"Манты\", \"Самса\", \"Лагман\"} и filial_2 = {\"Плов\", \"Самса\", \"Каурдак\", \"Шурпа\"}.\nВыведите в 5 строках (с sorted() для списков блюд):\n1. Общие блюда (&)\n2. Блюда только в 1-м филиале (-)\n3. Блюда только в одном из филиалов (^)\n4. Всего разных видов блюд (|)\n5. Является ли {\"Плов\", \"Самса\"} подмножеством filial_1 (.issubset()):\nВ обоих филиалах: ['Плов', 'Самса']\nТолько в 1-м филиале: ['Лагман', 'Манты']\nТолько в одном филиале: ['Каурдак', 'Лагман', 'Манты', 'Шурпа']\nВсего видов блюд: 6\nПодмножество ли: True",
-        "uz": "2-uy vazifasi — «Ikki filial menyusi»:\nfilial_1 = {\"Palov\", \"Manti\", \"Somsa\", \"Lag'mon\"} va filial_2 = {\"Palov\", \"Somsa\", \"Qovurdoq\", \"Sho'rva\"} berilgan.\n5 qatorda chiqaring:\nIkkala filialda bor: ['Palov', 'Somsa']\nFaqat 1-filialda: [\"Lag'mon\", 'Manti']\nFaqat bittasida bor: [\"Lag'mon\", 'Manti', 'Qovurdoq', \"Sho'rva\"]\nJami taom turlari: 6\nQism to'plammi: True",
-        "kaa": "2-úy tapsırması — «Eki filial menyusı»:\nfilial_1 = {\"Palaw\", \"Mántı\", \"Samsa\", \"Laǵman\"} hám filial_2 = {\"Palaw\", \"Samsa\", \"Qawırdaq\", \"Shorpa\"} berilgen.\n5 qatarda shıǵarıń:\nEki filialda da bar: ['Palaw', 'Samsa']\nTek 1-filialda: ['Laǵman', 'Mántı']\nTek birewinde bar: ['Laǵman', 'Mántı', 'Qawırdaq', 'Shorpa']\nJámi taǵam túrleri: 6\nIshki toplam ba: True"
+        "ru": "Домашнее задание №2 — «Меню двух филиалов»:\nДаны меню двух кафе: filial_1 = {\"Плов\", \"Манты\", \"Самса\", \"Лагман\"} и filial_2 = {\"Плов\", \"Самса\", \"Каурдак\", \"Шурпа\"}.\nВыведите в 4 строках (с sorted() для списков блюд):\n1. Общие блюда (&)\n2. Блюда только в 1-м филиале (-)\n3. Всего разных видов блюд (|)\n4. Является ли {\"Плов\", \"Самса\"} подмножеством filial_1 (.issubset()):\nВ обоих филиалах: ['Плов', 'Самса']\nТолько в 1-м филиале: ['Лагман', 'Манты']\nВсего видов блюд: 6\nПодмножество ли: True",
+        "uz": "2-uy vazifasi — «Ikki filial menyusi»:\nfilial_1 = {\"Palov\", \"Manti\", \"Somsa\", \"Lag'mon\"} va filial_2 = {\"Palov\", \"Somsa\", \"Qovurdoq\", \"Sho'rva\"} berilgan.\n4 qatorda chiqaring:\nIkkala filialda bor: ['Palov', 'Somsa']\nFaqat 1-filialda: [\"Lag'mon\", 'Manti']\nJami taom turlari: 6\nQism to'plammi: True",
+        "kaa": "2-úy tapsırması — «Eki filial menyusı»:\nfilial_1 = {\"Palaw\", \"Mántı\", \"Samsa\", \"Laǵman\"} hám filial_2 = {\"Palaw\", \"Samsa\", \"Qawırdaq\", \"Shorpa\"} berilgen.\n4 qatarda shıǵarıń:\nEki filialda da bar: ['Palaw', 'Samsa']\nTek 1-filialda: ['Laǵman', 'Mántı']\nJámi taǵam túrleri: 6\nIshki toplam ba: True"
       },
       "hint": {
-        "ru": "Примените &, -, ^, | и .issubset(filial_1).",
-        "uz": "&, -, ^, | va .issubset(filial_1) dan foydalaning.",
-        "kaa": "&, -, ^, | hám .issubset(filial_1) den paydalanıń."
+        "ru": "Примените &, -, | и .issubset(filial_1).",
+        "uz": "&, -, | va .issubset(filial_1) dan foydalaning.",
+        "kaa": "&, -, | hám .issubset(filial_1) den paydalanıń."
       },
       "explanation": {
         "ru": "Отлично! Все операции сравнения и объединения множеств отработали без ошибок.",
@@ -3695,37 +3695,34 @@
       "correct_answer": {
         "by_lang": {
           "ru": {
-            "expected_output": "В обоих филиалах: ['Плов', 'Самса']\nТолько в 1-м филиале: ['Лагман', 'Манты']\nТолько в одном филиале: ['Каурдак', 'Лагман', 'Манты', 'Шурпа']\nВсего видов блюд: 6\nПодмножество ли: True",
+            "expected_output": "В обоих филиалах: ['Плов', 'Самса']\nТолько в 1-м филиале: ['Лагман', 'Манты']\nВсего видов блюд: 6\nПодмножество ли: True",
             "required_patterns": [
               "&",
               "-",
-              "\\^",
               "\\|",
               "\\.issubset\\("
             ],
-            "test_code": "assert len(__stdout__.strip().splitlines()) == 5"
+            "test_code": "assert len(__stdout__.strip().splitlines()) == 4"
           },
           "uz": {
-            "expected_output": "Ikkala filialda bor: ['Palov', 'Somsa']\nFaqat 1-filialda: [\"Lag'mon\", 'Manti']\nFaqat bittasida bor: [\"Lag'mon\", 'Manti', 'Qovurdoq', \"Sho'rva\"]\nJami taom turlari: 6\nQism to'plammi: True",
+            "expected_output": "Ikkala filialda bor: ['Palov', 'Somsa']\nFaqat 1-filialda: [\"Lag'mon\", 'Manti']\nJami taom turlari: 6\nQism to'plammi: True",
             "required_patterns": [
               "&",
               "-",
-              "\\^",
               "\\|",
               "\\.issubset\\("
             ],
-            "test_code": "assert len(__stdout__.strip().splitlines()) == 5"
+            "test_code": "assert len(__stdout__.strip().splitlines()) == 4"
           },
           "kaa": {
-            "expected_output": "Eki filialda da bar: ['Palaw', 'Samsa']\nTek 1-filialda: ['Laǵman', 'Mántı']\nTek birewinde bar: ['Laǵman', 'Mántı', 'Qawırdaq', 'Shorpa']\nJámi taǵam túrleri: 6\nIshki toplam ba: True",
+            "expected_output": "Eki filialda da bar: ['Palaw', 'Samsa']\nTek 1-filialda: ['Laǵman', 'Mántı']\nJámi taǵam túrleri: 6\nIshki toplam ba: True",
             "required_patterns": [
               "&",
               "-",
-              "\\^",
               "\\|",
               "\\.issubset\\("
             ],
-            "test_code": "assert len(__stdout__.strip().splitlines()) == 5"
+            "test_code": "assert len(__stdout__.strip().splitlines()) == 4"
           }
         }
       }
@@ -3795,9 +3792,9 @@
       "number": 4,
       "task_type": "code",
       "prompt": {
-        "ru": "Домашнее задание №4 — «Анализ текста»:\nПрочитайте строку через input().lower(), разбейте на список слов .split() и создайте множество уникальных слов set(). Выведите разделитель и 4 строки статистики:\n-------------------------\nКоличество слов: 7\nУникальных слов: 5\nУникальные слова: ['изучаю', 'интересный', 'питон', 'простой', 'я']\nПовторяющихся слов: 2",
-        "uz": "4-uy vazifasi — «Matn tahlili»:\ninput().lower() bilan gap o'qing, .split() bilan so'zlarga bo'ling va set() yarating. Ajratgich va 4 qator statistikani chiqaring:\n-------------------------\nSo'zlar soni: 7\nNoyob so'zlar soni: 5\nNoyob so'zlar: ['men', \"o'rganyapman\", 'python', 'qiziq', \"zo'r\"]\nTakrorlangan so'zlar soni: 2",
-        "kaa": "4-úy tapsırması — «Tekst analizi»:\ninput().lower() menen gáp oqıń, .split() penen sózler dizimin hám set() jaratıń. Ajıratıwshı sızıq hám 4 qatar statistikanı shıǵarıń:\n-------------------------\nSózler sanı: 7\nUnikal sózler sanı: 5\nUnikal sózler: ['atırman', 'men', 'python', 'qızıq', 'úyrenip']\nQaytalanǵan sózler sanı: 2"
+        "ru": "Домашнее задание №4 — «Анализ текста»:\nПрочитайте строку через input().lower(), разбейте на список слов .split() и создайте множество уникальных слов set(). Выведите 4 строки статистики:\nКоличество слов: 7\nУникальных слов: 5\nУникальные слова: ['изучаю', 'интересный', 'питон', 'простой', 'я']\nПовторяющихся слов: 2",
+        "uz": "4-uy vazifasi — «Matn tahlili»:\ninput().lower() bilan gap o'qing, .split() bilan so'zlarga bo'ling va set() yarating. 4 qator statistikani chiqaring:\nSo'zlar soni: 7\nNoyob so'zlar soni: 5\nNoyob so'zlar: ['men', \"o'rganyapman\", 'python', 'qiziq', \"zo'r\"]\nTakrorlangan so'zlar soni: 2",
+        "kaa": "4-úy tapsırması — «Tekst analizi»:\ninput().lower() menen gáp oqıń, .split() penen sózler dizimin hám set() jaratıń. 4 qatar statistikanı shıǵarıń:\nSózler sanı: 7\nUnikal sózler sanı: 5\nUnikal sózler: ['atırman', 'men', 'python', 'qızıq', 'úyrenip']\nQaytalanǵan sózler sanı: 2"
       },
       "hint": {
         "ru": "Сравните количество всех слов len(slova) и уникальных len(unikalnye), а список отсортируйте через sorted().",
@@ -3812,15 +3809,15 @@
       "code_snippet": "",
       "options": {
         "starter_code": {
-          "ru": "predlozhenie = input().lower()\nslova = predlozhenie.split()\nunikalnye_slova = set(slova)\nprint(\"-------------------------\")\n",
-          "uz": "gap = input().lower()\nsozlar = gap.split()\nnoyob_sozlar = set(sozlar)\nprint(\"-------------------------\")\n",
-          "kaa": "gap = input().lower()\nsozler = gap.split()\nunikal_sozler = set(sozler)\nprint(\"-------------------------\")\n"
+          "ru": "predlozhenie = input().lower()\nslova = predlozhenie.split()\nunikalnye_slova = set(slova)\n",
+          "uz": "gap = input().lower()\nsozlar = gap.split()\nnoyob_sozlar = set(sozlar)\n",
+          "kaa": "gap = input().lower()\nsozler = gap.split()\nunikal_sozler = set(sozler)\n"
         }
       },
       "correct_answer": {
         "by_lang": {
           "ru": {
-            "expected_output": "-------------------------\nКоличество слов: 7\nУникальных слов: 5\nУникальные слова: ['изучаю', 'интересный', 'питон', 'простой', 'я']\nПовторяющихся слов: 2",
+            "expected_output": "Количество слов: 7\nУникальных слов: 5\nУникальные слова: ['изучаю', 'интересный', 'питон', 'простой', 'я']\nПовторяющихся слов: 2",
             "mock_inputs": [
               "Я изучаю Питон интересный Питон простой я"
             ],
@@ -3830,10 +3827,10 @@
               "set\\(",
               "sorted\\("
             ],
-            "test_code": "assert len(__stdout__.strip().splitlines()) == 5"
+            "test_code": "assert len(__stdout__.strip().splitlines()) == 4"
           },
           "uz": {
-            "expected_output": "-------------------------\nSo'zlar soni: 7\nNoyob so'zlar soni: 5\nNoyob so'zlar: ['men', \"o'rganyapman\", 'python', 'qiziq', \"zo'r\"]\nTakrorlangan so'zlar soni: 2",
+            "expected_output": "So'zlar soni: 7\nNoyob so'zlar soni: 5\nNoyob so'zlar: ['men', \"o'rganyapman\", 'python', 'qiziq', \"zo'r\"]\nTakrorlangan so'zlar soni: 2",
             "mock_inputs": [
               "Men Python o'rganyapman Python qiziq zo'r men"
             ],
@@ -3843,10 +3840,10 @@
               "set\\(",
               "sorted\\("
             ],
-            "test_code": "assert len(__stdout__.strip().splitlines()) == 5"
+            "test_code": "assert len(__stdout__.strip().splitlines()) == 4"
           },
           "kaa": {
-            "expected_output": "-------------------------\nSózler sanı: 7\nUnikal sózler sanı: 5\nUnikal sózler: ['atırman', 'men', 'python', 'qızıq', 'úyrenip']\nQaytalanǵan sózler sanı: 2",
+            "expected_output": "Sózler sanı: 7\nUnikal sózler sanı: 5\nUnikal sózler: ['atırman', 'men', 'python', 'qızıq', 'úyrenip']\nQaytalanǵan sózler sanı: 2",
             "mock_inputs": [
               "Men Python úyrenip atırman Python qızıq men"
             ],
@@ -3856,7 +3853,7 @@
               "set\\(",
               "sorted\\("
             ],
-            "test_code": "assert len(__stdout__.strip().splitlines()) == 5"
+            "test_code": "assert len(__stdout__.strip().splitlines()) == 4"
           }
         }
       }
@@ -3865,9 +3862,9 @@
       "number": 5,
       "task_type": "code",
       "prompt": {
-        "ru": "Домашнее задание №5 (итоговое) — «Библиотека»:\nПримените все 4 типа коллекций вместе!\n1. Создайте словарь biblioteka (\"nazvanie\": \"Школьная библиотека\", \"knigi\": [], \"chitateli\": set()).\n2. Добавьте в \"knigi\" 3 словаря-книги (\"nazvanie\", \"avtor\", \"stranitsy\", \"zhanry\" — кортеж). Например, вторая книга автора «Б. Алиева», первый жанр первой книги «программирование», сумма страниц 870.\n3. Добавьте 4 читателей в set (одного дважды, чтобы проверить уникальность: Мадина, Айбек, Дилноза, Жасур).\n4. Выведите ровно 7 строк:\n=== Школьная библиотека ===\nКоличество книг: 3\nАвтор 2-й книги: Б. Алиева\nПервый жанр 1-й книги: программирование\nВсего страниц: 870\nКоличество читателей: 4\nЧитатели: ['Айбек', 'Дилноза', 'Жасур', 'Мадина']",
-        "uz": "5-uy vazifasi (yakuniy) — «Kutubxona»:\nTo'rtta kolleksiyani bitta dasturda qo'llang!\n1. kutubxona lug'atini yarating (\"nomi\": \"Maktab kutubxonasi\", \"kitoblar\": [], \"kitobxonlar\": set()).\n2. \"kitoblar\" ga 3 ta kitob lug'ati qo'shing (\"nomi\", \"muallif\", \"sahifalar\", \"janrlar\" — kortej). 2-kitob muallifi «B. Aliyeva», 1-kitobning birinchi janri «dasturlash», jami sahifalar 870.\n3. \"kitobxonlar\" to'plamiga 4 ta ism qo'shing (bittasini ikki marta yozing: Madina, Oybek, Dilnoza, Jasur).\n4. Ro'yxatda tartiblangan 7 qator chiqaring:\n=== Maktab kutubxonasi ===\nKitoblar soni: 3\n2-kitob muallifi: B. Aliyeva\n1-kitob birinchi janri: dasturlash\nJami sahifalar: 870\nKitobxonlar soni: 4\nKitobxonlar: ['Dilnoza', 'Jasur', 'Madina', 'Oybek']",
-        "kaa": "5-úy tapsırması (juwmaqlawshı) — «Kitapxana»:\nTórt kollekciya túrini bir programmada qollanıń!\n1. kitapxana sózligin jaratıń (\"ati\": \"Mektep kitapxanası\", \"kitaplar\": [], \"oqirmanlar\": set()).\n2. \"kitaplar\" ǵa 3 kitap sózligin qosıń (\"ati\", \"avtor\", \"betler\", \"janrlar\" — kortej). 2-kitaptıń avtorı «B. Aliyeva», 1-kitaptıń birinshi janrı «programmalastırıw», jámi betler 870.\n3. \"oqirmanlar\" toplamına 4 at qosıń (birewin eki ret qosıp kóriń: Madina, Aybek, Dilnoza, Jasur).\n4. Úlgidegidey 7 qatar shıǵarıń:\n=== Mektep kitapxanası ===\nKitaplar sanı: 3\n2-kitaptıń avtorı: B. Aliyeva\n1-kitaptıń birinshi janrı: programmalastırıw\nJámi betler: 870\nOqırmanlar sanı: 4\nOqırmanlar: ['Aybek', 'Dilnoza', 'Jasur', 'Madina']"
+        "ru": "Домашнее задание №5 (итоговое) — «Библиотека»:\nСловарь biblioteka (с ключами \"knigi\" и \"chitateli\") уже задан в заготовке кода. Добавьте в множество biblioteka[\"chitateli\"] имена Мадина, Айбек, Дилноза, Жасур (можете добавить одно дважды — set сохранит только уникальные) и выведите 4 строки:\nАвтор 2-й книги: Б. Алиева\nВсего страниц: 870\nКоличество читателей: 4\nЧитатели: ['Айбек', 'Дилноза', 'Жасур', 'Мадина']",
+        "uz": "5-uy vazifasi (yakuniy) — «Kutubxona»:\nkutubxona lug'ati (\"kitoblar\" va \"kitobxonlar\" kalitlari bilan) boshlang'ich kodda berilgan. kutubxona[\"kitobxonlar\"] to'plamiga Madina, Oybek, Dilnoza, Jasur ismlarini qo'shing (bittasini ikki marta yozib ko'ring — set faqat noyoblarini saqlaydi) va 4 qator chiqaring:\n2-kitob muallifi: B. Aliyeva\nJami sahifalar: 870\nKitobxonlar soni: 4\nKitobxonlar: ['Dilnoza', 'Jasur', 'Madina', 'Oybek']",
+        "kaa": "5-úy tapsırması (juwmaqlawshı) — «Kitapxana»:\nkitapxana sózligi (\"kitaplar\" hám \"oqirmanlar\" giltleri menen) baslanǵısh kodta berilgen. kitapxana[\"oqirmanlar\"] toplamına Madina, Aybek, Dilnoza, Jasur atların qosıń (birewin eki ret qosıp kóriń — set tek unikalların saqlaydı) hám 4 qatar shıǵarıń:\n2-kitaptıń avtorı: B. Aliyeva\nJámi betler: 870\nOqırmanlar sanı: 4\nOqırmanlar: ['Aybek', 'Dilnoza', 'Jasur', 'Madina']"
       },
       "hint": {
         "ru": "Для суммы страниц используйте knigi[0]['stranitsy'] + knigi[1]['stranitsy'] + knigi[2]['stranitsy'], а для читателей — .add() / .update() и sorted().",
@@ -3890,7 +3887,7 @@
       "correct_answer": {
         "by_lang": {
           "ru": {
-            "expected_output": "=== Школьная библиотека ===\nКоличество книг: 3\nАвтор 2-й книги: Б. Алиева\nПервый жанр 1-й книги: программирование\nВсего страниц: 870\nКоличество читателей: 4\nЧитатели: ['Айбек', 'Дилноза', 'Жасур', 'Мадина']",
+            "expected_output": "Автор 2-й книги: Б. Алиева\nВсего страниц: 870\nКоличество читателей: 4\nЧитатели: ['Айбек', 'Дилноза', 'Жасур', 'Мадина']",
             "required_patterns": [
               "biblioteka\\s*=",
               "sorted\\(",
@@ -3899,7 +3896,7 @@
             "test_code": "assert isinstance(biblioteka, dict) and isinstance(biblioteka['knigi'], list) and isinstance(biblioteka['chitateli'], set) and isinstance(biblioteka['knigi'][0]['zhanry'], tuple) and len(biblioteka['chitateli']) == 4"
           },
           "uz": {
-            "expected_output": "=== Maktab kutubxonasi ===\nKitoblar soni: 3\n2-kitob muallifi: B. Aliyeva\n1-kitob birinchi janri: dasturlash\nJami sahifalar: 870\nKitobxonlar soni: 4\nKitobxonlar: ['Dilnoza', 'Jasur', 'Madina', 'Oybek']",
+            "expected_output": "2-kitob muallifi: B. Aliyeva\nJami sahifalar: 870\nKitobxonlar soni: 4\nKitobxonlar: ['Dilnoza', 'Jasur', 'Madina', 'Oybek']",
             "required_patterns": [
               "kutubxona\\s*=",
               "sorted\\(",
@@ -3908,7 +3905,7 @@
             "test_code": "assert isinstance(kutubxona, dict) and isinstance(kutubxona['kitoblar'], list) and isinstance(kutubxona['kitobxonlar'], set) and isinstance(kutubxona['kitoblar'][0]['janrlar'], tuple) and len(kutubxona['kitobxonlar']) == 4"
           },
           "kaa": {
-            "expected_output": "=== Mektep kitapxanası ===\nKitaplar sanı: 3\n2-kitaptıń avtorı: B. Aliyeva\n1-kitaptıń birinshi janrı: programmalastırıw\nJámi betler: 870\nOqırmanlar sanı: 4\nOqırmanlar: ['Aybek', 'Dilnoza', 'Jasur', 'Madina']",
+            "expected_output": "2-kitaptıń avtorı: B. Aliyeva\nJámi betler: 870\nOqırmanlar sanı: 4\nOqırmanlar: ['Aybek', 'Dilnoza', 'Jasur', 'Madina']",
             "required_patterns": [
               "kitapxana\\s*=",
               "sorted\\(",

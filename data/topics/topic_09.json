@@ -1108,7 +1108,7 @@
             "kaa": "Tekseriń: 5 sanı 5.0 ge teń be hám sóz uzınlıǵı 5 ke teń be."
           },
           "explanation": {
-            "ru": "5 == 5.0 -> True, а len(\"Nókis\") == 5 -> True (в слове 5 букв).",
+            "ru": "5 == 5.0 -> True, а len(\"Нукус\") == 5 -> True (в слове 5 букв).",
             "uz": "5 == 5.0 -> True, len(\"Nukus\") == 5 -> True (so'zda 5 ta harf bor).",
             "kaa": "5 == 5.0 -> True, al len(\"Nókis\") == 5 -> True (sózde 5 hárip bar)."
           },
@@ -1184,8 +1184,8 @@
           "number": 7,
           "task_type": "fill_blank",
           "prompt": {
-            "ru": "Вставьте метод строки, чтобы ответ \"AWA\" или \"Awa\" успешно сравнился с \"awa\".",
-            "uz": "\"AWA\" yoki \"Awa\" javobi \"awa\" bilan muvaffaqiyatli solishtirilishi uchun metodni yozing.",
+            "ru": "Вставьте метод строки, чтобы ответ \"ДА\" или \"Да\" успешно сравнился с \"да\".",
+            "uz": "\"HA\" yoki \"Ha\" javobi \"ha\" bilan muvaffaqiyatli solishtirilishi uchun metodni yozing.",
             "kaa": "\"AWA\" yamasa \"Awa\" juwabı \"awa\" menen tabıslı salıstırılıwı ushın metodtı jazıń."
           },
           "hint": {
@@ -1194,7 +1194,7 @@
             "kaa": "Kishi háripke túsiriw metodı."
           },
           "explanation": {
-            "ru": "juwap.lower() приводит все буквы к строчным.",
+            "ru": "otvet.lower() приводит все буквы к строчным.",
             "uz": "javob.lower() barcha harflarni kichik harfga o'tkazadi.",
             "kaa": "juwap.lower() barlıq háriplerdi kishi háripke túsiredi."
           },
@@ -1306,8 +1306,8 @@
           "number": 10,
           "task_type": "code",
           "prompt": {
-            "ru": "Закрепим упражнение из урока: выведите в 6 отдельных строках результаты выражений:\n10 > 9\n\"10\" == 10\n7 != 7\nlen(\"Nókis\") == 5\n\"Python\" == \"python\"\n3 * 4 >= 12",
-            "uz": "Darsdagi mashqni mustahkamlaymiz: 6 ta alohida qatorda quyidagi ifodalar natijalarini chiqaring:\n10 > 9\n\"10\" == 10\n7 != 7\nlen(\"Nókis\") == 5\n\"Python\" == \"python\"\n3 * 4 >= 12",
+            "ru": "Закрепим упражнение из урока: выведите в 6 отдельных строках результаты выражений:\n10 > 9\n\"10\" == 10\n7 != 7\nlen(\"Нукус\") == 5\n\"Python\" == \"python\"\n3 * 4 >= 12",
+            "uz": "Darsdagi mashqni mustahkamlaymiz: 6 ta alohida qatorda quyidagi ifodalar natijalarini chiqaring:\n10 > 9\n\"10\" == 10\n7 != 7\nlen(\"Nukus\") == 5\n\"Python\" == \"python\"\n3 * 4 >= 12",
             "kaa": "Sabaqtaǵı shınıǵıwdı orınlaymız: 6 bólek qatarda mına ańlatpalardıń nátiyjelerin shıǵarıń:\n10 > 9\n\"10\" == 10\n7 != 7\nlen(\"Nókis\") == 5\n\"Python\" == \"python\"\n3 * 4 >= 12"
           },
           "hint": {
@@ -1596,7 +1596,7 @@
             "kaa": "Qawsırmasız and or dan aldın orınlanadı: 1-qatar True, 2-qatar False."
           },
           "code_snippet": {
-            "ru": "dem_alis = False\nissi = True\nquyashli = True\nprint(dem_alis and issi or quyashli)\nprint(dem_alis and (issi or quyashli))",
+            "ru": "vyhodnoy = False\nteplo = True\nsolntse = True\nprint(vyhodnoy and teplo or solntse)\nprint(vyhodnoy and (teplo or solntse))",
             "uz": "dam_olish = False\nissiq = True\nquyoshli = True\nprint(dam_olish and issiq or quyoshli)\nprint(dam_olish and (issiq or quyoshli))",
             "kaa": "dem_alis = False\nissi = True\nquyashli = True\nprint(dem_alis and issi or quyashli)\nprint(dem_alis and (issi or quyashli))"
           },
@@ -2467,7 +2467,7 @@
             "kaa": "17 >= 16 -> True; 17 < 18 -> True (demek or da True)."
           },
           "code_snippet": {
-            "ru": "jas = 17\nprint(jas >= 16)\nprint(jas < 18 or jas >= 65)",
+            "ru": "vozrast = 17\nprint(vozrast >= 16)\nprint(vozrast < 18 or vozrast >= 65)",
             "uz": "yosh = 17\nprint(yosh >= 16)\nprint(yosh < 18 or yosh >= 65)",
             "kaa": "jas = 17\nprint(jas >= 16)\nprint(jas < 18 or jas >= 65)"
           },
@@ -2517,7 +2517,7 @@
             "kaa": "Zalǵa kiriw juwabın tekseriw neni shıǵaradı?"
           },
           "hint": {
-            "ru": "strip().lower() превратит \"  Awa \" в \"awa\".",
+            "ru": "strip().lower() превратит \"  Да \" в \"да\".",
             "uz": "strip().lower() \"  Ha \" ni \"ha\" ga aylantiradi.",
             "kaa": "strip().lower() \"  Awa \" nı \"awa\" ǵa aylandıradı."
           },
@@ -2527,7 +2527,7 @@
             "kaa": "Eki shárt te durıs -> True."
           },
           "code_snippet": {
-            "ru": "jas = 19\nbilet = \"  Да \".strip().lower() == \"да\"\nprint(jas >= 16 and bilet)",
+            "ru": "vozrast = 19\nbilet = \"  Да \".strip().lower() == \"да\"\nprint(vozrast >= 16 and bilet)",
             "uz": "yosh = 19\nbilet = \"  Ha \".strip().lower() == \"ha\"\nprint(yosh >= 16 and bilet)",
             "kaa": "jas = 19\nbilet = \"  Awa \".strip().lower() == \"awa\"\nprint(jas >= 16 and bilet)"
           },
@@ -2603,9 +2603,9 @@
           "number": 9,
           "task_type": "code",
           "prompt": {
-            "ru": "Повторим пример из урока: прочитайте через input() сумму заказа (float), промокод (.strip().upper()) и текущий час (int). Посчитайте логические переменные для бесплатной доставки (summa >= 200000 or promokod == \"FREE\") и доставки сегодня (9 <= chas < 18) и выведите 3 строки:\n-------------------------\nБесплатная доставка: True\nДоставка сегодня: False",
-            "uz": "Darsdagi misolni bajaramiz: input() orqali buyurtma summasi (float), promokod (.strip().upper()) va hozirgi soat (int) ni o'qing. Bepul yetkazish (summa >= 200000 or promokod == \"FREE\") va bugun yetkazish (9 <= soat < 18) natijalarini 3 qatorda chiqaring:\n-------------------------\nBepul yetkazib berish: True\nBugun yetkazib beriladi: False",
-            "kaa": "Sabaqtaǵı mısaldı orınlaymız: input() arqalı buyırtpa summasın (float), promokodtı (.strip().upper()) hám házirgi saattı (int) oqıń. Biypul jetkeriw (summa >= 200000 or promokod == \"FREE\") hám búgin jetkeriw (9 <= saat < 18) nátiyjelerin 3 qatarda shıǵarıń:\n-------------------------\nBiypul jetkerip beriw: True\nBúgin jetkerip beriledi: False"
+            "ru": "Повторим пример из урока: прочитайте через input() сумму заказа (float), промокод (.strip().upper()) и текущий час (int). Посчитайте логические переменные для бесплатной доставки (summa >= 200000 or promokod == \"FREE\") и доставки сегодня (9 <= chas < 18) и выведите 2 строки:\nБесплатная доставка: True\nДоставка сегодня: False",
+            "uz": "Darsdagi misolni bajaramiz: input() orqali buyurtma summasi (float), promokod (.strip().upper()) va hozirgi soat (int) ni o'qing. Bepul yetkazish (summa >= 200000 or promokod == \"FREE\") va bugun yetkazish (9 <= soat < 18) natijalarini 2 qatorda chiqaring:\nBepul yetkazib berish: True\nBugun yetkazib beriladi: False",
+            "kaa": "Sabaqtaǵı mısaldı orınlaymız: input() arqalı buyırtpa summasın (float), promokodtı (.strip().upper()) hám házirgi saattı (int) oqıń. Biypul jetkeriw (summa >= 200000 or promokod == \"FREE\") hám búgin jetkeriw (9 <= saat < 18) nátiyjelerin 2 qatarda shıǵarıń:\nBiypul jetkerip beriw: True\nBúgin jetkerip beriledi: False"
           },
           "hint": {
             "ru": "Используйте or для доставки, цепочку 9 <= chas < 18 и приведите промокод к .strip().upper().",
@@ -2628,7 +2628,7 @@
           "correct_answer": {
             "by_lang": {
               "ru": {
-                "expected_output": "-------------------------\nБесплатная доставка: True\nДоставка сегодня: False",
+                "expected_output": "Бесплатная доставка: True\nДоставка сегодня: False",
                 "mock_inputs": [
                   "150000",
                   "free",
@@ -2638,10 +2638,10 @@
                   "\\bor\\b",
                   "9\\s*<=\\s*chas\\s*<\\s*18"
                 ],
-                "test_code": "assert len(__stdout__.strip().splitlines()) == 3, 'Выведите разделитель и две строки результата'"
+                "test_code": "assert len(__stdout__.strip().splitlines()) == 2, 'Выведите две строки результата'"
               },
               "uz": {
-                "expected_output": "-------------------------\nBepul yetkazib berish: True\nBugun yetkazib beriladi: False",
+                "expected_output": "Bepul yetkazib berish: True\nBugun yetkazib beriladi: False",
                 "mock_inputs": [
                   "150000",
                   "free",
@@ -2651,10 +2651,10 @@
                   "\\bor\\b",
                   "9\\s*<=\\s*soat\\s*<\\s*18"
                 ],
-                "test_code": "assert len(__stdout__.strip().splitlines()) == 3, 'Ajratgich va ikki qator natijani chiqaring'"
+                "test_code": "assert len(__stdout__.strip().splitlines()) == 2, 'Ikki qator natijani chiqaring'"
               },
               "kaa": {
-                "expected_output": "-------------------------\nBiypul jetkerip beriw: True\nBúgin jetkerip beriledi: False",
+                "expected_output": "Biypul jetkerip beriw: True\nBúgin jetkerip beriledi: False",
                 "mock_inputs": [
                   "150000",
                   "free",
@@ -2664,7 +2664,7 @@
                   "\\bor\\b",
                   "9\\s*<=\\s*saat\\s*<\\s*18"
                 ],
-                "test_code": "assert len(__stdout__.strip().splitlines()) == 3, 'Ajıratıwshı sızıq hám eki qatar nátiyjeni shıǵarıń'"
+                "test_code": "assert len(__stdout__.strip().splitlines()) == 2, 'Eki qatar nátiyjeni shıǵarıń'"
               }
             }
           }

@@ -1064,6 +1064,120 @@ class CoursePlatformTests(TestCase):
                 exec(cfg['test_code'], bad_ns)
             self.assertTrue(str(ctx.exception))
 
+    def test_topic_03_hw3_and_input_conversion_accepts_both_inline_and_separate_cast(self):
+        from courses.validators import _matches_required_pattern, evaluate_task_submission
+
+        # Legacy wrapped regex patterns must also accept separate input() + float()/int() calls
+        separate_sample = 'a = input()\nprint(float(a))'
+        self.assertTrue(
+            _matches_required_pattern(
+                r'float\s*\(\s*input', separate_sample, separate_sample, separate_sample, separate_sample
+            )
+        )
+        no_cast = 'a = input()\nprint(a)'
+        self.assertFalse(
+            _matches_required_pattern(r'float\s*\(\s*input', no_cast, no_cast, no_cast, no_cast)
+        )
+
+        call_command('load_topic', str(Path(settings.BASE_DIR) / 'data' / 'topics' / 'topic_01.json'))
+        call_command('load_topic', str(Path(settings.BASE_DIR) / 'data' / 'topics' / 'topic_03.json'))
+
+        def run_and_check(task, lang, code):
+            cfg = task.get_correct_config(lang)
+            out_lines = []
+            inputs = list(cfg.get('mock_inputs', []))
+            ns = {
+                '__input_calls__': 0,
+                'print': lambda *args: out_lines.append(' '.join(str(a) for a in args)),
+            }
+
+            def fake_input(_prompt='', _ns=ns, _inputs=inputs):
+                idx = _ns['__input_calls__']
+                _ns['__input_calls__'] += 1
+                return str(_inputs[idx])
+
+            ns['input'] = fake_input
+            exec(code, ns)
+            self.assertEqual('\n'.join(out_lines), cfg['expected_output'])
+            if cfg.get('test_code'):
+                exec(cfg['test_code'], ns)
+            res = evaluate_task_submission(task, {'code': code, 'pyodide_passed': True}, lang=lang)
+            self.assertTrue(res['is_correct'], msg=f'{task} ({lang}): {res}')
+
+        # Topic 3 HW3 across all 3 languages: inline float(input()) vs separate float(var)
+        hw3 = Topic.objects.get(number=3).homework_tasks.get(number=3)
+        for lang, v_len, v_wid, v_area, label in (
+            ('ru', 'dlina', 'shirina', 'ploshchad', 'Площадь'),
+            ('uz', 'uzunlik', 'eni', 'maydon', 'Maydoni'),
+            ('kaa', 'uzinliq', 'eni', 'maydan', 'Maydanı'),
+        ):
+            inline_code = (
+                '# Строки из input() нельзя умножать\n'
+                f'{v_len} = float(input("1: "))\n'
+                f'{v_wid} = float(input("2: "))\n'
+                f'{v_area} = {v_len} * {v_wid}\n'
+                f'print("{label}: " + f"{{{v_area}:.2f}}" + (" м2" if "{lang}" == "ru" else " m2"))'
+            )
+            separate_code = (
+                '# Строки из input() переводим через float()\n'
+                f'{v_len} = input("1: ")\n'
+                f'{v_wid} = input("2: ")\n'
+                f'{v_area} = float({v_len}) * float({v_wid})\n'
+                f'print("{label}: " + f"{{{v_area}:.2f}}" + (" м2" if "{lang}" == "ru" else " m2"))'
+            )
+            run_and_check(hw3, lang, inline_code)
+            run_and_check(hw3, lang, separate_code)
+
+        # Negative checks on HW3: missing comment '#' or missing float()
+        no_comment = (
+            'dlina = input("1: ")\nshirina = input("2: ")\n'
+            'ploshchad = float(dlina) * float(shirina)\n'
+            'print(f"Площадь: {ploshchad:.2f} м2")'
+        )
+        self.assertFalse(evaluate_task_submission(hw3, {'code': no_comment, 'pyodide_passed': True}, lang='ru')['is_correct'])
+        no_float = '# comment\ndlina = 4.5\nshirina = 3.2\nprint(f"Площадь: {dlina * shirina:.2f} м2")'
+        self.assertFalse(evaluate_task_submission(hw3, {'code': no_float, 'pyodide_passed': True}, lang='ru')['is_correct'])
+
+        # Topic 3 Stage 1 Task 10: inline vs separate int()
+        t3_s1_t10 = Topic.objects.get(number=3).stages.get(number=1).tasks.get(number=10)
+        for lang, v1, v2 in (('ru', 'pervoe', 'vtoroe'), ('uz', 'birinchi', 'ikkinchi'), ('kaa', 'birinshi', 'ekinshi')):
+            run_and_check(t3_s1_t10, lang, f'{v1} = int(input())\n{v2} = int(input())\nprint({v1} + {v2})')
+            run_and_check(t3_s1_t10, lang, f'{v1} = input()\n{v2} = input()\nprint(int({v1}) + int({v2}))')
+
+        # Topic 3 Stage 3 Task 10: separate float(rost) after input()
+        t3_s3_t10 = Topic.objects.get(number=3).stages.get(number=3).tasks.get(number=10)
+        for lang, var_name in (('ru', 'rost'), ('uz', 'boy'), ('kaa', 'boy')):
+            run_and_check(t3_s3_t10, lang, f'{var_name} = input()\nprint(float({var_name}) + 0.05)')
+
+        # Topic 3 HW1: inline vs separate float()
+        t3_hw1 = Topic.objects.get(number=3).homework_tasks.get(number=1)
+        for lang, labels in (
+            ('ru', ('Сумма', 'Разность', 'Произведение', 'Частное')),
+            ('uz', ("Yig'indi", 'Ayirma', "Ko'paytma", "Bo'linma")),
+            ('kaa', ('Qosındı', 'Ayırma', 'Kóbeyme', 'Bólindi')),
+        ):
+            sep_hw1 = (
+                'a = input()\nb = input()\n'
+                f'print(f"{labels[0]}: {{float(a) + float(b)}}")\n'
+                f'print(f"{labels[1]}: {{float(a) - float(b)}}")\n'
+                f'print(f"{labels[2]}: {{float(a) * float(b)}}")\n'
+                f'print(f"{labels[3]}: {{float(a) / float(b):.2f}}")'
+            )
+            run_and_check(t3_hw1, lang, sep_hw1)
+
+        # Topic 1 HW5: inline vs separate int()
+        t1_hw5 = Topic.objects.get(number=1).homework_tasks.get(number=5)
+        run_and_check(
+            t1_hw5,
+            'ru',
+            '# Раздельный int()\n'
+            'imya = input()\ngod_rozhdeniya = input()\n'
+            'vozrast = 2026 - int(god_rozhdeniya)\n'
+            'dni = vozrast * 365\nchasy = dni * 24\n'
+            'print(f"{imya}, вам {vozrast} лет.")\n'
+            'print(f"{dni:,} дней - {chasy:,} часов.")',
+        )
+
     def test_topic_04_stage_6_task_10_kaa_expected_matches_test_code(self):
         from courses.validators import evaluate_task_submission
 
@@ -1132,6 +1246,159 @@ class CoursePlatformTests(TestCase):
         resp_kaa = self.client.get(t9_stage4_url)
         self.assertEqual(resp_kaa.status_code, 200)
         self.assertContains(resp_kaa, 'dem_alis = False')
+
+    def test_yo_and_e_equivalence_across_task_types(self):
+        from courses.validators import _normalize_yo, evaluate_task_submission
+
+        self.assertEqual(_normalize_yo('Зелёный Ёжик'), 'Зеленый Ежик')
+
+        output_task = StageTask(
+            task_type='output_predict',
+            prompt_ru='Test output',
+            correct_answer={
+                'by_lang': {
+                    'ru': {'accepted': ['Округлённый: 86\nЗелёный ёж\nЁжик']},
+                }
+            },
+        )
+        self.assertTrue(
+            evaluate_task_submission(
+                output_task,
+                {'answer': 'Округленный: 86\nЗеленый еж\nЕжик'},
+                lang='ru',
+            )['is_correct']
+        )
+        self.assertTrue(
+            evaluate_task_submission(
+                output_task,
+                {'answer': '  Округленный: 86 \n Зеленый еж \n Ежик  '},
+                lang='ru',
+            )['is_correct']
+        )
+        output_ci_task = StageTask(
+            task_type='output_predict',
+            prompt_ru='Test output case-insensitive',
+            correct_answer={
+                'by_lang': {
+                    'ru': {'accepted': ['Зелёный Ёжик'], 'case_sensitive': False},
+                }
+            },
+        )
+        self.assertTrue(
+            evaluate_task_submission(
+                output_ci_task,
+                {'answer': '  зеленый ежик  '},
+                lang='ru',
+            )['is_correct']
+        )
+
+        blank_task = StageTask(
+            task_type='fill_blank',
+            prompt_ru='Test blank',
+            correct_answer={
+                'by_lang': {
+                    'ru': {'blanks': [['зелёный'], ['Ёжик']]},
+                }
+            },
+        )
+        self.assertTrue(
+            evaluate_task_submission(
+                blank_task,
+                {'blanks': ['зеленый', 'Ежик']},
+                lang='ru',
+            )['is_correct']
+        )
+
+        code_task = StageTask(
+            task_type='code',
+            prompt_ru='Test code',
+            correct_answer={
+                'by_lang': {
+                    'ru': {
+                        'expected_output': 'Округлённый: 86',
+                        'required_patterns': ['Округлённый'],
+                        'forbidden_patterns': ['счёт'],
+                    },
+                }
+            },
+        )
+        self.assertTrue(
+            evaluate_task_submission(
+                code_task,
+                {'code': 'print("Округленный: 86")', 'pyodide_passed': True},
+                lang='ru',
+            )['is_correct']
+        )
+        self.assertFalse(
+            evaluate_task_submission(
+                code_task,
+                {'code': 'счет = 1\nprint("Округленный: 86")', 'pyodide_passed': True},
+                lang='ru',
+            )['is_correct']
+        )
+
+        worker_js = (Path(settings.BASE_DIR) / 'static' / 'js' / 'pyodide-worker.js').read_text(encoding='utf-8')
+        self.assertIn('normalizeYo', worker_js)
+        self.assertIn('__norm_yo__', worker_js)
+        self.assertIn('testNs', worker_js)
+        self.assertIn('normalizeYo(testConfig.test_code)', worker_js)
+
+    def test_simplified_tasks_and_screenshot_regressions(self):
+        from courses.validators import _normalize_yo, evaluate_task_submission
+
+        call_command('load_all_topics')
+
+        # No unmentioned 25-dash separator lines anywhere in stage or homework tasks
+        dash_line = '-' * 25
+        for st_task in StageTask.objects.all():
+            self.assertNotIn(dash_line, st_task.prompt_ru)
+            self.assertNotIn(dash_line, st_task.prompt_uz)
+            self.assertNotIn(dash_line, st_task.prompt_kaa)
+        for hw_task in HomeworkTask.objects.all():
+            self.assertNotIn(dash_line, hw_task.prompt_ru)
+            self.assertNotIn(dash_line, hw_task.prompt_uz)
+            self.assertNotIn(dash_line, hw_task.prompt_kaa)
+
+        # Screenshot 1 regression check: Topic 3 Stage 5 Tasks 4-6
+        t3 = Topic.objects.get(number=3)
+        t3_s5 = t3.stages.get(number=5)
+        t3_s5_t4 = t3_s5.tasks.get(number=4)
+        self.assertIn('15.50\n8.7', t3_s5_t4.correct_answer['accepted'])
+        t3_s5_t6 = t3_s5.tasks.get(number=6)
+        self.assertIn('12.35', t3_s5_t6.hint_ru)
+        self.assertNotIn('.45', t3_s5_t6.hint_ru)
+
+        # Screenshot 2 regression check: Topic 3 Homework Task 4 accepts inline round() and 'е' instead of 'ё'
+        hw4 = t3.homework_tasks.get(number=4)
+        cfg_ru = hw4.correct_answer['by_lang']['ru']
+        mock_inputs = list(cfg_ru['mock_inputs'])
+        out_lines = []
+        student_code = (
+            'imya = input("Имя: ")\n'
+            'ball_1 = float(input("Математика: "))\n'
+            'ball_2 = float(input("Физика: "))\n'
+            'ball_3 = float(input("Информатика: "))\n'
+            'print(f"Ученик: {imya}")\n'
+            'print(f"Средний балл: {round((ball_1+ball_2+ball_3)/3,2)}")\n'
+            'print(f"Округленный: {round((ball_1+ball_2+ball_3)/3)}")\n'
+        )
+        def fake_input(prompt=''):
+            ns['__input_calls__'] += 1
+            return mock_inputs.pop(0)
+
+        ns = {
+            '__input_calls__': 0,
+            'input': fake_input,
+            'print': lambda *args: out_lines.append(' '.join(str(a) for a in args)),
+        }
+        exec(student_code, ns)
+        stdout_str = '\n'.join(out_lines)
+        self.assertEqual(_normalize_yo(stdout_str), _normalize_yo(cfg_ru['expected_output']))
+        ns['__stdout__'] = stdout_str
+        exec(cfg_ru['test_code'], ns)
+        self.assertTrue(
+            evaluate_task_submission(hw4, {'code': student_code, 'pyodide_passed': True}, lang='ru')['is_correct']
+        )
 
 
 class MonitoringDashboardTests(TestCase):

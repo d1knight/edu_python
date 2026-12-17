@@ -9,13 +9,53 @@ from core.i18n import DEFAULT_LANGUAGE, get_translations
 from courses.models import BaseTask
 
 _CLASS_TYPE_RE = re.compile(r"<class'([a-zA-Z_][a-zA-Z0-9_]*)'>")
+_WRAPPED_INPUT_RE = re.compile(
+    r'^(int|float)(?:\\s\*)?\\\((?:\\s\*)?input(?:(?:\\s\*)?\\\()?(?:\\s\*)?$'
+)
+
+
+def _normalize_yo(text: str) -> str:
+    return text.replace('ё', 'е').replace('Ё', 'Е')
+
+
+def _matches_required_pattern(
+    pattern: str,
+    code: str,
+    compact_code: str,
+    norm_code: str,
+    norm_compact: str,
+) -> bool:
+    """Match a required regex pattern against submitted code.
+
+    Treats wrapped conversion patterns (``int\\s*\\(\\s*input`` and
+    ``float\\s*\\(\\s*input``) equivalently to calling the converter and
+    ``input(`` separately so multi-step conversions also pass.
+    """
+    norm_pattern = _normalize_yo(pattern)
+    if (
+        re.search(pattern, code, re.MULTILINE)
+        or re.search(pattern, compact_code, re.MULTILINE)
+        or re.search(norm_pattern, norm_code, re.MULTILINE)
+        or re.search(norm_pattern, norm_compact, re.MULTILINE)
+    ):
+        return True
+
+    wrapped = _WRAPPED_INPUT_RE.match(pattern.strip())
+    if not wrapped:
+        return False
+
+    conv_fn = wrapped.group(1)
+    return bool(
+        re.search(rf'\b{conv_fn}\s*\(', code, re.MULTILINE)
+        and re.search(r'\binput\s*\(', code, re.MULTILINE)
+    )
 
 
 def _collapse_line_spaces(line: str) -> str:
     cleaned = re.sub(r'[\u2012\u2013\u2014\u2015\u2212]', '-', line)
     cleaned = re.sub(r'[«»“”„]', '"', cleaned)
     cleaned = re.sub(r"[‘’ʻʼ′`]", "'", cleaned)
-    cleaned = cleaned.replace('ё', 'е').replace('Ё', 'Е')
+    cleaned = _normalize_yo(cleaned)
     cleaned = re.sub(r'[\u00a0\u202f\u2009]', ' ', cleaned)
     cleaned = re.sub(r'(\d)[ \t]+(?=\d)', '\\1\x00', cleaned)
     cleaned = re.sub(r'[ \t]+', '', cleaned)
@@ -162,12 +202,20 @@ def evaluate_task_submission(task: BaseTask, payload: dict, lang: str = DEFAULT_
             return {'is_correct': False, 'message': pyodide_error}
 
         compact_code = re.sub(r'[ \t]+', '', code)
+        norm_code = _normalize_yo(code)
+        norm_compact = _normalize_yo(compact_code)
         for pattern in correct_cfg.get('required_patterns', []):
-            if not (re.search(pattern, code, re.MULTILINE) or re.search(pattern, compact_code, re.MULTILINE)):
+            if not _matches_required_pattern(
+                pattern, code, compact_code, norm_code, norm_compact
+            ):
                 return {'is_correct': False, 'message': t['required_pattern_error']}
 
         for pattern in correct_cfg.get('forbidden_patterns', []):
-            if re.search(pattern, code, re.MULTILINE):
+            norm_pattern = _normalize_yo(pattern)
+            if (
+                re.search(pattern, code, re.MULTILINE)
+                or re.search(norm_pattern, norm_code, re.MULTILINE)
+            ):
                 return {'is_correct': False, 'message': t['forbidden_pattern_error']}
 
         if not pyodide_passed:

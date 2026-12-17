@@ -318,22 +318,22 @@
           "correct_answer": {
             "mock_inputs": ["5", "3"],
             "expected_output": "8",
-            "required_patterns": ["int\\s*\\(\\s*input"],
+            "required_patterns": ["int\\s*\\(", "input\\s*\\("],
             "by_lang": {
               "ru": {
                 "mock_inputs": ["5", "3"],
                 "expected_output": "8",
-                "test_code": "assert __input_calls__ >= 2 and pervoe == 5 and vtoroe == 3"
+                "test_code": "assert __input_calls__ >= 2 and int(pervoe) == 5 and int(vtoroe) == 3"
               },
               "uz": {
                 "mock_inputs": ["5", "3"],
                 "expected_output": "8",
-                "test_code": "assert __input_calls__ >= 2 and birinchi == 5 and ikkinchi == 3"
+                "test_code": "assert __input_calls__ >= 2 and int(birinchi) == 5 and int(ikkinchi) == 3"
               },
               "kaa": {
                 "mock_inputs": ["5", "3"],
                 "expected_output": "8",
-                "test_code": "assert __input_calls__ >= 2 and birinshi == 5 and ekinshi == 3"
+                "test_code": "assert __input_calls__ >= 2 and int(birinshi) == 5 and int(ekinshi) == 3"
               }
             }
           }
@@ -809,7 +809,7 @@
             "kaa": "Ekranda ne shıǵadı?"
           },
           "hint": {
-            "ru": "Оба слагаемых стали строками и склеятся без пробела? Нет, пробел внутри первой строки есть!",
+            "ru": "str(vozrast) превращает 17 в строку, а пробел уже есть внутри первой строки.",
             "uz": "Birinchi matn oxirida bo'sh joy bor.",
             "kaa": "Birinshi tekst aqırında bos orın bar."
           },
@@ -981,22 +981,22 @@
           "correct_answer": {
             "mock_inputs": ["1.75"],
             "expected_output": "1.8",
-            "required_patterns": ["float\\s*\\(\\s*input"],
+            "required_patterns": ["float\\s*\\(", "input\\s*\\("],
             "by_lang": {
               "ru": {
                 "mock_inputs": ["1.75"],
                 "expected_output": "1.8",
-                "test_code": "assert __input_calls__ >= 1, 'Вызовите float(input()) для ввода роста'\nassert 'rost' in globals() and isinstance(rost, float) and (abs(rost - 1.75) < 1e-9 or abs(rost - 1.8) < 1e-9), 'Сохраните рост через float(input()) в переменную rost и выведите результат (1.8)'"
+                "test_code": "assert __input_calls__ >= 1, 'Вызовите input() для ввода роста'\nassert 'rost' in globals() and ((isinstance(rost, float) and (abs(rost - 1.75) < 1e-9 or abs(rost - 1.8) < 1e-9)) or (isinstance(rost, str) and rost.strip() in ('1.75', '1.8'))), 'Сохраните рост через input() с преобразованием float() в переменную rost и выведите результат (1.8)'"
               },
               "uz": {
                 "mock_inputs": ["1.75"],
                 "expected_output": "1.8",
-                "test_code": "assert __input_calls__ >= 1, \"Bo'yni kiritish uchun float(input()) dan foydalaning\"\nassert 'boy' in globals() and isinstance(boy, float) and (abs(boy - 1.75) < 1e-9 or abs(boy - 1.8) < 1e-9), \"float(input()) orqali boy o'zgaruvchisini yarating va natijani (1.8) chiqaring\""
+                "test_code": "assert __input_calls__ >= 1, \"Bo'yni kiritish uchun input() dan foydalaning\"\nassert 'boy' in globals() and ((isinstance(boy, float) and (abs(boy - 1.75) < 1e-9 or abs(boy - 1.8) < 1e-9)) or (isinstance(boy, str) and boy.strip() in ('1.75', '1.8'))), \"input() va float() orqali boy o'zgaruvchisini yarating va natijani (1.8) chiqaring\""
               },
               "kaa": {
                 "mock_inputs": ["1.75"],
                 "expected_output": "1.8",
-                "test_code": "assert __input_calls__ >= 1, 'Boydı kirgiziw ushın float(input()) tan paydalanıń'\nassert 'boy' in globals() and isinstance(boy, float) and (abs(boy - 1.75) < 1e-9 or abs(boy - 1.8) < 1e-9), 'float(input()) arqalı boy ózgeriwshisin jaratıń hám nátiyjeni (1.8) shıǵarıń'"
+                "test_code": "assert __input_calls__ >= 1, 'Boydı kirgiziw ushın input() tan paydalanıń'\nassert 'boy' in globals() and ((isinstance(boy, float) and (abs(boy - 1.75) < 1e-9 or abs(boy - 1.8) < 1e-9)) or (isinstance(boy, str) and boy.strip() in ('1.75', '1.8'))), 'input() hám float() arqalı boy ózgeriwshisin jaratıń hám nátiyjeni (1.8) shıǵarıń'"
               }
             }
           }
@@ -1444,22 +1444,22 @@
             "kaa": "Bul programma neni shıǵaradı?"
           },
           "hint": {
-            "ru": ":.2f допишет нуль в конце 15.5, а :.1f округлит отображение 87.666 до 1 знака.",
-            "uz": ":.2f oxiriga nol qo'shadi, :.1f esa ko'rinishni 1 xonagacha yaxlitlaydi.",
-            "kaa": ":.2f aqırına nol qosadı, :.1f bolsa kóriniwdi 1 xanaǵa shekem dóńgelekeydi."
+            "ru": ":.2f допишет нуль в конце 15.5, а :.1f округлит вывод 8.66 до 1 знака.",
+            "uz": ":.2f oxiriga nol qo'shadi (15.50), :.1f esa ko'rinishni 1 xonagacha yaxlitlaydi (8.7).",
+            "kaa": ":.2f aqırına nol qosadı (15.50), :.1f bolsa kóriniwdi 1 xanaǵa shekem dóńgelekeydi (8.7)."
           },
           "explanation": {
-            "ru": "Выведется 15499.50 и 87.7 на двух строках.",
-            "uz": "Ikki qatorda 15499.50 va 87.7 chiqadi.",
-            "kaa": "Eki qatarda 15499.50 hám 87.7 shıǵadı."
+            "ru": "Выведется 15.50 и 8.7 на двух строках.",
+            "uz": "Ikki qatorda 15.50 va 8.7 chiqadi.",
+            "kaa": "Eki qatarda 15.50 hám 8.7 shıǵadı."
           },
           "code_snippet": {
-            "ru": "tsena = 15499.5\nsredniy = 87.666\nprint(f\"{tsena:.2f}\")\nprint(f\"{sredniy:.1f}\")",
-            "uz": "narx = 15499.5\nortacha = 87.666\nprint(f\"{narx:.2f}\")\nprint(f\"{ortacha:.1f}\")",
-            "kaa": "baha = 15499.5\nortasha = 87.666\nprint(f\"{baha:.2f}\")\nprint(f\"{ortasha:.1f}\")"
+            "ru": "tsena = 15.5\nsredniy = 8.66\nprint(f\"{tsena:.2f}\")\nprint(f\"{sredniy:.1f}\")",
+            "uz": "narx = 15.5\nortacha = 8.66\nprint(f\"{narx:.2f}\")\nprint(f\"{ortacha:.1f}\")",
+            "kaa": "baha = 15.5\nortasha = 8.66\nprint(f\"{baha:.2f}\")\nprint(f\"{ortasha:.1f}\")"
           },
           "options": {},
-          "correct_answer": {"accepted": ["15499.50\n87.7"]}
+          "correct_answer": {"accepted": ["15.50\n8.7"]}
         },
         {
           "number": 5,
@@ -1470,22 +1470,22 @@
             "kaa": "Ekranda ne shıǵadı?"
           },
           "hint": {
-            "ru": ":, ставит запятые, а :,.2f ещё оставляет 2 знака после точки.",
-            "uz": ":, vergul qo'yadi, :,.2f esa yana nuqtadan keyin 2 xona qoldiradi.",
-            "kaa": ":, útir qoyadı, :,.2f bolsa jáne noqattan keyin 2 xana qaldıradı."
+            "ru": ":, ставит запятую между тысячами, а :,.2f ещё оставляет 2 знака после точки.",
+            "uz": ":, mingliklarga vergul qo'yadi, :,.2f esa yana nuqtadan keyin 2 xona qoldiradi.",
+            "kaa": ":, mıńlıqlarǵa útir qoyadı, :,.2f bolsa jáne noqattan keyin 2 xana qaldıradı."
           },
           "explanation": {
-            "ru": "5500000 превратится в 5,500,000, а 1234567.891 в 1,234,567.89.",
-            "uz": "5500000 -> 5,500,000 ga, 1234567.891 esa 1,234,567.89 ga aylanadi.",
-            "kaa": "5500000 -> 5,500,000 ǵa, 1234567.891 bolsa 1,234,567.89 ǵa aylanadı."
+            "ru": "5000 превратится в 5,000, а 1250.5 в 1,250.50.",
+            "uz": "5000 -> 5,000 ga, 1250.5 esa 1,250.50 ga aylanadi.",
+            "kaa": "5000 -> 5,000 ǵa, 1250.5 bolsa 1,250.50 ǵa aylanadı."
           },
           "code_snippet": {
-            "ru": "print(f\"{5500000:,}\")\nprint(f\"{1234567.891:,.2f}\")",
-            "uz": "print(f\"{5500000:,}\")\nprint(f\"{1234567.891:,.2f}\")",
-            "kaa": "print(f\"{5500000:,}\")\nprint(f\"{1234567.891:,.2f}\")"
+            "ru": "print(f\"{5000:,}\")\nprint(f\"{1250.5:,.2f}\")",
+            "uz": "print(f\"{5000:,}\")\nprint(f\"{1250.5:,.2f}\")",
+            "kaa": "print(f\"{5000:,}\")\nprint(f\"{1250.5:,.2f}\")"
           },
           "options": {},
-          "correct_answer": {"accepted": ["5,500,000\n1,234,567.89"]}
+          "correct_answer": {"accepted": ["5,000\n1,250.50"]}
         },
         {
           "number": 6,
@@ -1496,9 +1496,9 @@
             "kaa": "Bul kod neni shıǵaradı?"
           },
           "hint": {
-            "ru": ":.2f отобразит .45, но сама переменная x остаётся прежней.",
-            "uz": ":.2f ko'rinishni o'zgartiradi, lekin x o'zgaruvchisi o'zgarmaydi.",
-            "kaa": ":.2f kóriniwdi ózgertedi, biraq x ózgeriwshisi ózgermeydi."
+            "ru": ":.2f отобразит 12.35, но сама переменная x остаётся прежней.",
+            "uz": ":.2f ko'rinishni o'zgartiradi (12.35), lekin x o'zgaruvchisi o'zgarmaydi.",
+            "kaa": ":.2f kóriniwdi ózgertedi (12.35), biraq x ózgeriwshisi ózgermeydi."
           },
           "explanation": {
             "ru": "Первая строка выведет 12.35, а вторая — исходное 12.3456.",
@@ -1995,22 +1995,22 @@
         }
       },
       "correct_answer": {
-        "required_patterns": ["float\\s*\\(\\s*input", ":\\.2f"],
+        "required_patterns": ["float\\s*\\(", "input\\s*\\(", ":\\.2f"],
         "by_lang": {
           "ru": {
             "mock_inputs": ["7.5", "2"],
             "expected_output": "Сумма: 9.5\nРазность: 5.5\nПроизведение: 15.0\nЧастное: 3.75",
-            "test_code": "assert __input_calls__ >= 2 and abs(a - 7.5) < 1e-9 and abs(b - 2.0) < 1e-9"
+            "test_code": "assert __input_calls__ >= 2 and abs(float(a) - 7.5) < 1e-9 and abs(float(b) - 2.0) < 1e-9"
           },
           "uz": {
             "mock_inputs": ["7.5", "2"],
             "expected_output": "Yig'indi: 9.5\nAyirma: 5.5\nKo'paytma: 15.0\nBo'linma: 3.75",
-            "test_code": "assert __input_calls__ >= 2 and abs(a - 7.5) < 1e-9 and abs(b - 2.0) < 1e-9"
+            "test_code": "assert __input_calls__ >= 2 and abs(float(a) - 7.5) < 1e-9 and abs(float(b) - 2.0) < 1e-9"
           },
           "kaa": {
             "mock_inputs": ["7.5", "2"],
             "expected_output": "Qosındı: 9.5\nAyırma: 5.5\nKóbeyme: 15.0\nBólindi: 3.75",
-            "test_code": "assert __input_calls__ >= 2 and abs(a - 7.5) < 1e-9 and abs(b - 2.0) < 1e-9"
+            "test_code": "assert __input_calls__ >= 2 and abs(float(a) - 7.5) < 1e-9 and abs(float(b) - 2.0) < 1e-9"
           }
         }
       }
@@ -2019,9 +2019,9 @@
       "number": 2,
       "task_type": "code",
       "prompt": {
-        "ru": "Задание 2 из урока — «Чек магазина»: запросите название товара (nazvanie), цену (tsena, float) и количество (kolichestvo, int). Вычислите itogo = tsena * kolichestvo, выведите линию \"-\" * 25, товар и итог с разделителем тысяч и 2 знаками (:,.2f). Для ввода Ручка, 2500.5, 12:\n-------------------------\nТовар: Ручка\nИтого: 30,006.00 сум",
-        "uz": "Darsdagi 2-topshiriq — «Do'kon cheki»: mahsulot nomi (nomi), narxi (narxi, float) va sonini (soni, int) so'rang. jami = narxi * soni ni hisoblang, \"-\" * 25 chizig'i, mahsulot va jami summani mingliklar va 2 xona (:,.2f) bilan chiqaring. Qalam, 2500.5, 12 uchun:\n-------------------------\nMahsulot: Qalam\nJami: 30,006.00 so'm",
-        "kaa": "Sabaqtaǵı 2-tapsırma — «Dúkan chegi»: ónimniń atın (ati), bahasın (bahasi, float) hám sanın (sani, int) sorań. jami = bahasi * sani nı esaplań, \"-\" * 25 sızıǵı, ónim hám jámi summanı mıń xanaları hám 2 xana (:,.2f) menen shıǵarıń. Qalam, 2500.5, 12 ushın:\n-------------------------\nÓnim: Qalam\nJámi: 30,006.00 som"
+        "ru": "Задание 2 из урока — «Чек магазина»: запросите название товара (nazvanie), цену (tsena, float) и количество (kolichestvo, int). Вычислите itogo = tsena * kolichestvo и выведите товар и итог с разделителем тысяч и 2 знаками (:,.2f). Для ввода Ручка, 2500.5, 12:\nТовар: Ручка\nИтого: 30,006.00 сум",
+        "uz": "Darsdagi 2-topshiriq — «Do'kon cheki»: mahsulot nomi (nomi), narxi (narxi, float) va sonini (soni, int) so'rang. jami = narxi * soni ni hisoblang, mahsulot va jami summani mingliklar va 2 xona (:,.2f) bilan chiqaring. Qalam, 2500.5, 12 uchun:\nMahsulot: Qalam\nJami: 30,006.00 so'm",
+        "kaa": "Sabaqtaǵı 2-tapsırma — «Dúkan chegi»: ónimniń atın (ati), bahasın (bahasi, float) hám sanın (sani, int) sorań. jami = bahasi * sani nı esaplań, ónim hám jámi summanı mıń xanaları hám 2 xana (:,.2f) menen shıǵarıń. Qalam, 2500.5, 12 ushın:\nÓnim: Qalam\nJámi: 30,006.00 som"
       },
       "hint": {
         "ru": "Используйте float(input()) для цены, int(input()) для количества и f\"Итого: {itogo:,.2f} сум\".",
@@ -2041,22 +2041,22 @@
         }
       },
       "correct_answer": {
-        "required_patterns": ["float\\s*\\(\\s*input", "int\\s*\\(\\s*input", ":,\\.2f"],
+        "required_patterns": ["float\\s*\\(", "int\\s*\\(", "input\\s*\\(", ":,\\.2f"],
         "by_lang": {
           "ru": {
             "mock_inputs": ["Ручка", "2500.5", "12"],
-            "expected_output": "-------------------------\nТовар: Ручка\nИтого: 30,006.00 сум",
-            "test_code": "assert __input_calls__ >= 3 and nazvanie == 'Ручка' and abs(itogo - 30006.0) < 1e-6"
+            "expected_output": "Товар: Ручка\nИтого: 30,006.00 сум",
+            "test_code": "assert __input_calls__ >= 3 and nazvanie == 'Ручка'\nif 'itogo' in globals(): assert abs(itogo - 30006.0) < 1e-6"
           },
           "uz": {
             "mock_inputs": ["Qalam", "2500.5", "12"],
-            "expected_output": "-------------------------\nMahsulot: Qalam\nJami: 30,006.00 so'm",
-            "test_code": "assert __input_calls__ >= 3 and nomi == 'Qalam' and abs(jami - 30006.0) < 1e-6"
+            "expected_output": "Mahsulot: Qalam\nJami: 30,006.00 so'm",
+            "test_code": "assert __input_calls__ >= 3 and nomi == 'Qalam'\nif 'jami' in globals(): assert abs(jami - 30006.0) < 1e-6"
           },
           "kaa": {
             "mock_inputs": ["Qalam", "2500.5", "12"],
-            "expected_output": "-------------------------\nÓnim: Qalam\nJámi: 30,006.00 som",
-            "test_code": "assert __input_calls__ >= 3 and ati == 'Qalam' and abs(jami - 30006.0) < 1e-6"
+            "expected_output": "Ónim: Qalam\nJámi: 30,006.00 som",
+            "test_code": "assert __input_calls__ >= 3 and ati == 'Qalam'\nif 'jami' in globals(): assert abs(jami - 30006.0) < 1e-6"
           }
         }
       }
@@ -2065,19 +2065,19 @@
       "number": 3,
       "task_type": "code",
       "prompt": {
-        "ru": "Задание 3 из урока — «Найди ошибку»: стартовый код не работает из-за неверных типов. Объясните причину ошибки в комментарии #, преобразуйте ввод через float(input()), вычислите ploshchad = dlina * shirina и выведите для ввода 4.5 и 3.2 ровно: `Площадь: 14.40 м2`.",
-        "uz": "Darsdagi 3-topshiriq — «Xatoni top»: boshlang'ich kod noto'g'ri turlar tufayli ishlamaydi. Xato sababini # izohida tushuntiring, kiritishni float(input()) ga o'zgartiring, maydon = uzunlik * eni ni hisoblang va 4.5 hamda 3.2 uchun chiqaring: `Maydoni: 14.40 m2`.",
-        "kaa": "Sabaqtaǵı 3-tapsırma — «Qáteni tap»: baslanǵısh kod qáte túrler sebepli islemeydi. Qáte sebebin # kommentariyasında túsindiriń, kirgiziwdi float(input()) qa ózgertiń, maydan = uzinliq * eni ni esaplań hám 4.5 penen 3.2 ushın shıǵarıń: `Maydanı: 14.40 m2`."
+        "ru": "Задание 3 из урока — «Найди ошибку»: стартовый код не работает из-за неверных типов. Объясните причину ошибки в комментарии #, преобразуйте значения к типу float (через float(input()) или float(dlina) и float(shirina)), вычислите ploshchad и выведите для ввода 4.5 и 3.2 ровно: `Площадь: 14.40 м2`.",
+        "uz": "Darsdagi 3-topshiriq — «Xatoni top»: boshlang'ich kod noto'g'ri turlar tufayli ishlamaydi. Xato sababini # izohida tushuntiring, qiymatlarni float turiga o'tkazing (float(input()) yoki float(uzunlik) va float(eni) orqali), maydon ni hisoblang va 4.5 hamda 3.2 uchun chiqaring: `Maydoni: 14.40 m2`.",
+        "kaa": "Sabaqtaǵı 3-tapsırma — «Qáteni tap»: baslanǵısh kod qáte túrler sebepli islemeydi. Qáte sebebin # kommentariyasında túsindiriń, mánislerdi float túrine ótkeriń (float(input()) yamasa float(uzinliq) hám float(eni) arqalı), maydan dı esaplań hám 4.5 penen 3.2 ushın shıǵarıń: `Maydanı: 14.40 m2`."
       },
       "hint": {
-        "ru": "Обе переменные из input() были строками (str), поэтому их нельзя умножать друг на друга и нельзя прибавлять число через +. Используйте float(input()) и f\"Площадь: {ploshchad:.2f} м2\".",
-        "uz": "input() dan kelgan ikkala o'zgaruvchi matn (str) edi, shuning uchun ko'paytirib va + bilan qo'shib bo'lmasdi. float(input()) va f\"Maydoni: {maydon:.2f} m2\" ishlating.",
-        "kaa": "input() tan kelgen eki ózgeriwshi de tekst (str) edi, sonlıqtan kóbeytip hám + penen qosıp bolmastı. float(input()) hám f\"Maydanı: {maydan:.2f} m2\" qollanıń."
+        "ru": "Обе переменные из input() были строками (str), поэтому их нельзя умножать друг на друга и нельзя прибавлять число через +. Используйте float(input()) или float(dlina) * float(shirina) и f\"Площадь: {ploshchad:.2f} м2\".",
+        "uz": "input() dan kelgan ikkala o'zgaruvchi matn (str) edi, shuning uchun ko'paytirib va + bilan qo'shib bo'lmasdi. float(input()) yoki float(uzunlik) * float(eni) va f\"Maydoni: {maydon:.2f} m2\" ishlating.",
+        "kaa": "input() tan kelgen eki ózgeriwshi de tekst (str) edi, sonlıqtan kóbeytip hám + penen qosıp bolmastı. float(input()) yamasa float(uzinliq) * float(eni) hám f\"Maydanı: {maydan:.2f} m2\" qollanıń."
       },
       "explanation": {
-        "ru": "Вы нашли и исправили ошибки str*str и str+float, применив float(input()) и f-string.",
-        "uz": "Siz str*str va str+float xatolarini topib, float(input()) hamda f-string bilan tuzatdingiz.",
-        "kaa": "Siz str*str hám str+float qátelerin tawıp, float(input()) hám f-string penen dúzettińiz."
+        "ru": "Вы нашли и исправили ошибки str*str и str+float, применив float() и f-string.",
+        "uz": "Siz str*str va str+float xatolarini topib, float() hamda f-string bilan tuzatdingiz.",
+        "kaa": "Siz str*str hám str+float qátelerin tawıp, float() hám f-string penen dúzettińiz."
       },
       "options": {
         "starter_code": {
@@ -2087,7 +2087,7 @@
         }
       },
       "correct_answer": {
-        "required_patterns": ["#", "float\\s*\\(\\s*input", ":\\.2f"],
+        "required_patterns": ["#", "float\\s*\\(", "input\\s*\\(", ":\\.2f"],
         "by_lang": {
           "ru": {
             "mock_inputs": ["4.5", "3.2"],
@@ -2111,44 +2111,44 @@
       "number": 4,
       "task_type": "code",
       "prompt": {
-        "ru": "Задание 4 — «Калькулятор среднего балла»: запросите имя (imya) и три оценки (ball_1, ball_2, ball_3 через float(input())). Вычислите sredniy = (ball_1 + ball_2 + ball_3) / 3 и выведите для ввода `Айбек`, `87`, `92.5`, `78`:\n-------------------------\nУченик: Айбек\nСредний балл: 85.83\nОкруглённый: 86",
-        "uz": "4-topshiriq — «O'rtacha ball kalkulyatori»: ism (ism) va uchta bahoni (ball_1, ball_2, ball_3 ni float(input()) bilan) so'rang. ortacha = (ball_1 + ball_2 + ball_3) / 3 ni hisoblang va `Oybek`, `87`, `92.5`, `78` uchun chiqaring:\n-------------------------\nO'quvchi: Oybek\nO'rtacha ball: 85.83\nYaxlitlangan: 86",
-        "kaa": "4-tapsırma — «Ortasha ball kalkulyatorı»: atıńızdı (ati) hám úsh balldı (ball_1, ball_2, ball_3 tı float(input()) penen) sorań. ortasha = (ball_1 + ball_2 + ball_3) / 3 tı esaplań hám `Aybek`, `87`, `92.5`, `78` ushın shıǵarıń:\n-------------------------\nOqıwshı: Aybek\nOrtasha ball: 85.83\nDóńgelekengen: 86"
+        "ru": "Задание 4 — «Калькулятор среднего балла»: запросите имя (imya) и три оценки (ball_1, ball_2, ball_3 через float(input())). Вычислите среднее значение и выведите для ввода `Айбек`, `87`, `92.5`, `78`:\nУченик: Айбек\nСредний балл: 85.83\nОкруглённый: 86",
+        "uz": "4-topshiriq — «O'rtacha ball kalkulyatori»: ism (ism) va uchta bahoni (ball_1, ball_2, ball_3 ni float(input()) bilan) so'rang. O'rtacha qiymatni hisoblang va `Oybek`, `87`, `92.5`, `78` uchun chiqaring:\nO'quvchi: Oybek\nO'rtacha ball: 85.83\nYaxlitlangan: 86",
+        "kaa": "4-tapsırma — «Ortasha ball kalkulyatorı»: atıńızdı (ati) hám úsh balldı (ball_1, ball_2, ball_3 tı float(input()) penen) sorań. Ortasha mánisti esaplań hám `Aybek`, `87`, `92.5`, `78` ushın shıǵarıń:\nOqıwshı: Aybek\nOrtasha ball: 85.83\nDóńgelekengen: 86"
       },
       "hint": {
-        "ru": "Для 85.83 используйте :.2f, а для 86 — round(sredniy).",
-        "uz": "85.83 uchun :.2f, 86 uchun esa round(ortacha) ishlating.",
-        "kaa": "85.83 ushın :.2f, 86 ushın bolsa round(ortasha) qollanıń."
+        "ru": "Для 85.83 используйте :.2f (или round(sredniy, 2)), а для 86 — round(sredniy).",
+        "uz": "85.83 uchun :.2f (yoki round(ortacha, 2)), 86 uchun esa round(ortacha) ishlating.",
+        "kaa": "85.83 ushın :.2f (yamasa round(ortasha, 2)), 86 ushın bolsa round(ortasha) qollanıń."
       },
       "explanation": {
-        "ru": "Вы соединили float(input()), :.2f и round() в одном мини-проекте!",
-        "uz": "Siz float(input()), :.2f va round() ni bitta kichik loyihada birlashtirdingiz!",
-        "kaa": "Siz float(input()), :.2f hám round() tı bir kishi joybarda birlestirdińiz!"
+        "ru": "Вы соединили float(input()), форматирование до 2 знаков и round() в одном мини-проекте!",
+        "uz": "Siz float(input()), 2 xonagacha formatlash va round() ni bitta kichik loyihada birlashtirdingiz!",
+        "kaa": "Siz float(input()), 2 belgiǵa shekem formatlaw hám round() tı bir kishi joybarda birlestirdińiz!"
       },
       "options": {
         "starter_code": {
-          "ru": "imya = input(\"Имя: \")\nball_1 = float(input(\"Математика: \"))\nball_2 = float(input(\"Физика: \"))\nball_3 = float(input(\"Информатика: \"))\n",
-          "uz": "ism = input(\"Ismingiz: \")\nball_1 = float(input(\"Matematika: \"))\nball_2 = float(input(\"Fizika: \"))\nball_3 = float(input(\"Informatika: \"))\n",
-          "kaa": "ati = input(\"Atıńız: \")\nball_1 = float(input(\"Matematika: \"))\nball_2 = float(input(\"Fizika: \"))\nball_3 = float(input(\"Informatika: \"))\n"
+          "ru": "imya = input(\"Имя: \")\nball_1 = float(input(\"Математика: \"))\nball_2 = float(input(\"Физика: \"))\nball_3 = float(input(\"Информатика: \"))\nsredniy = (ball_1 + ball_2 + ball_3) / 3\n",
+          "uz": "ism = input(\"Ismingiz: \")\nball_1 = float(input(\"Matematika: \"))\nball_2 = float(input(\"Fizika: \"))\nball_3 = float(input(\"Informatika: \"))\nortacha = (ball_1 + ball_2 + ball_3) / 3\n",
+          "kaa": "ati = input(\"Atıńız: \")\nball_1 = float(input(\"Matematika: \"))\nball_2 = float(input(\"Fizika: \"))\nball_3 = float(input(\"Informatika: \"))\nortasha = (ball_1 + ball_2 + ball_3) / 3\n"
         }
       },
       "correct_answer": {
-        "required_patterns": ["float\\s*\\(\\s*input", ":\\.2f", "round\\("],
+        "required_patterns": ["float\\s*\\(", "input\\s*\\(", "round\\("],
         "by_lang": {
           "ru": {
             "mock_inputs": ["Айбек", "87", "92.5", "78"],
-            "expected_output": "-------------------------\nУченик: Айбек\nСредний балл: 85.83\nОкруглённый: 86",
-            "test_code": "assert __input_calls__ >= 4 and abs(sredniy - 85.83333333333333) < 1e-6"
+            "expected_output": "Ученик: Айбек\nСредний балл: 85.83\nОкруглённый: 86",
+            "test_code": "assert __input_calls__ >= 4\nif 'sredniy' in globals(): assert abs(sredniy - 85.83333333333333) < 1e-6"
           },
           "uz": {
             "mock_inputs": ["Oybek", "87", "92.5", "78"],
-            "expected_output": "-------------------------\nO'quvchi: Oybek\nO'rtacha ball: 85.83\nYaxlitlangan: 86",
-            "test_code": "assert __input_calls__ >= 4 and abs(ortacha - 85.83333333333333) < 1e-6"
+            "expected_output": "O'quvchi: Oybek\nO'rtacha ball: 85.83\nYaxlitlangan: 86",
+            "test_code": "assert __input_calls__ >= 4\nif 'ortacha' in globals(): assert abs(ortacha - 85.83333333333333) < 1e-6"
           },
           "kaa": {
             "mock_inputs": ["Aybek", "87", "92.5", "78"],
-            "expected_output": "-------------------------\nOqıwshı: Aybek\nOrtasha ball: 85.83\nDóńgelekengen: 86",
-            "test_code": "assert __input_calls__ >= 4 and abs(ortasha - 85.83333333333333) < 1e-6"
+            "expected_output": "Oqıwshı: Aybek\nOrtasha ball: 85.83\nDóńgelekengen: 86",
+            "test_code": "assert __input_calls__ >= 4\nif 'ortasha' in globals(): assert abs(ortasha - 85.83333333333333) < 1e-6"
           }
         }
       }

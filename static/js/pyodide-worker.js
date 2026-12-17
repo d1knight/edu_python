@@ -30,15 +30,17 @@ function cleanPythonError(rawErr, isTestError = false) {
   return text;
 }
 
+function normalizeYo(text) {
+  return String(text || '').replace(/ё/g, 'е').replace(/Ё/g, 'Е');
+}
+
 function normalizeOutputIgnoreSpaces(text) {
-  return String(text || '')
+  return normalizeYo(String(text || ''))
     .replace(/\r\n/g, '\n')
     .replace(/\r/g, '\n')
     .replace(/[\u2012\u2013\u2014\u2015\u2212]/g, '-')
     .replace(/[«»“”„]/g, '"')
     .replace(/[‘’ʻʼ′`]/g, "'")
-    .replace(/ё/g, 'е')
-    .replace(/Ё/g, 'Е')
     .replace(/[\u00a0\u202f\u2009]/g, ' ')
     .trim()
     .split('\n')
@@ -138,7 +140,7 @@ self.onmessage = async (event) => {
 
       const isMatch = strip
         ? normalizeOutputIgnoreSpaces(actualOut) === normalizeOutputIgnoreSpaces(expectedOut)
-        : actualOut === expectedOut;
+        : normalizeYo(actualOut) === normalizeYo(expectedOut);
 
       if (!isMatch) {
         passed = false;
@@ -147,12 +149,45 @@ self.onmessage = async (event) => {
     }
 
     if (passed && testConfig.test_code) {
+      const testNs = pyodide.globals.get('dict')();
       try {
-        namespace.set('__stdout__', stdout);
-        await pyodide.runPythonAsync(testConfig.test_code, { globals: namespace });
+        testNs.set('__user_ns__', namespace);
+        testNs.set('__stdout_raw__', stdout);
+        await pyodide.runPythonAsync(
+          [
+            'def __norm_yo__(val):',
+            '    t = type(val)',
+            '    if t is str:',
+            '        return val.replace("ё", "е").replace("Ё", "Е")',
+            '    if t is tuple:',
+            '        return tuple(__norm_yo__(x) for x in val)',
+            '    if t is list:',
+            '        return [__norm_yo__(x) for x in val]',
+            '    if t is set:',
+            '        return {__norm_yo__(x) for x in val}',
+            '    if t is frozenset:',
+            '        return frozenset(__norm_yo__(x) for x in val)',
+            '    if t is dict:',
+            '        return {__norm_yo__(k): __norm_yo__(v) for k, v in val.items()}',
+            '    return val',
+            '__test_items__ = list(__user_ns__.items())',
+            'del __user_ns__',
+            'for __k__, __v__ in __test_items__:',
+            '    if __k__.startswith("__") and __k__.endswith("__"):',
+            '        globals()[__k__] = __v__',
+            '    else:',
+            '        globals()[__k__] = __norm_yo__(__v__)',
+            'globals()["__stdout__"] = __norm_yo__(__stdout_raw__)',
+            'del __test_items__, __stdout_raw__, __norm_yo__, __k__, __v__',
+          ].join('\n'),
+          { globals: testNs }
+        );
+        await pyodide.runPythonAsync(normalizeYo(testConfig.test_code), { globals: testNs });
       } catch (assertErr) {
         passed = false;
         errorMsg = cleanPythonError(assertErr, true);
+      } finally {
+        testNs.destroy();
       }
     }
 

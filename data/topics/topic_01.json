@@ -1647,7 +1647,7 @@
           "correct_answer": {
             "mock_inputs": ["15", "25"],
             "expected_output": "40",
-            "required_patterns": ["int\\s*\\(\\s*input"],
+            "required_patterns": ["int\\s*\\(", "input\\s*\\("],
             "by_lang": {
               "ru": { "test_code": "assert __input_calls__ >= 2, 'Вызовите input() дважды'\nassert summa == 40, 'summa должна быть равна 40'" },
               "uz": { "test_code": "assert __input_calls__ >= 2, 'input() ni ikki marta chaqiring'\nassert yigindi == 40, 'yigindi 40 ga teng bo\\'lishi kerak'" },
@@ -1677,7 +1677,7 @@
           "options": { "starter_code": "" },
           "correct_answer": {
             "mock_inputs": ["2012"],
-            "required_patterns": ["int\\s*\\(\\s*input", ":,\\s*\\}"],
+            "required_patterns": ["int\\s*\\(", "input\\s*\\(", ":,\\s*\\}"],
             "by_lang": {
               "ru": {
                 "expected_output": "Вы прожили 5,110 дней.",
@@ -2602,7 +2602,7 @@
         }
       },
       "correct_answer": {
-        "required_patterns": ["#", "int\\s*\\(\\s*input", ":,\\s*\\}"],
+        "required_patterns": ["#", "int\\s*\\(", "input\\s*\\(", ":,\\s*\\}"],
         "by_lang": {
           "ru": {
             "mock_inputs": ["Айбек", "2012"],

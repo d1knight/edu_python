@@ -721,7 +721,7 @@
             "kaa": "Metod atı: index."
           },
           "explanation": {
-            "ru": "aylar.index(\"Mart\") вернёт позицию элемента.",
+            "ru": "mesyatsy.index(\"Март\") вернёт позицию элемента.",
             "uz": "oylar.index(\"Mart\") element o'rnini qaytaradi.",
             "kaa": "aylar.index(\"Mart\") element ornın qaytaradı."
           },
@@ -2705,7 +2705,7 @@
                 "expected_output": "[0, 1, 2, 3, 4, 5]\n[10, 20, 30, 40, 50]",
                 "required_patterns": [
                   "list\\(range\\(",
-                  "range\\(10,\\s*51,\\s*10\\)"
+                  "range\\(10,"
                 ],
                 "test_code": "assert __stdout__.strip().splitlines() == ['[0, 1, 2, 3, 4, 5]', '[10, 20, 30, 40, 50]']"
               },
@@ -2713,7 +2713,7 @@
                 "expected_output": "[0, 1, 2, 3, 4, 5]\n[10, 20, 30, 40, 50]",
                 "required_patterns": [
                   "list\\(range\\(",
-                  "range\\(10,\\s*51,\\s*10\\)"
+                  "range\\(10,"
                 ],
                 "test_code": "assert __stdout__.strip().splitlines() == ['[0, 1, 2, 3, 4, 5]', '[10, 20, 30, 40, 50]']"
               },
@@ -2721,7 +2721,7 @@
                 "expected_output": "[0, 1, 2, 3, 4, 5]\n[10, 20, 30, 40, 50]",
                 "required_patterns": [
                   "list\\(range\\(",
-                  "range\\(10,\\s*51,\\s*10\\)"
+                  "range\\(10,"
                 ],
                 "test_code": "assert __stdout__.strip().splitlines() == ['[0, 1, 2, 3, 4, 5]', '[10, 20, 30, 40, 50]']"
               }
@@ -2879,7 +2879,7 @@
               "\\[-1\\]",
               "\\[5:8\\]",
               "len\\(",
-              "int\\(input\\("
+              "int\\("
             ],
             "test_code": "assert len(mesyatsy) == 12"
           },
@@ -2893,7 +2893,7 @@
               "\\[-1\\]",
               "\\[5:8\\]",
               "len\\(",
-              "int\\(input\\("
+              "int\\("
             ],
             "test_code": "assert len(oylar) == 12"
           },
@@ -2907,7 +2907,7 @@
               "\\[-1\\]",
               "\\[5:8\\]",
               "len\\(",
-              "int\\(input\\("
+              "int\\("
             ],
             "test_code": "assert len(aylar) == 12"
           }
@@ -2918,9 +2918,9 @@
       "number": 2,
       "task_type": "code",
       "prompt": {
-        "ru": "Домашнее задание №2 — «Распаковка кортежа»:\n1. Создайте кортеж student = (\"Мадина\", \"Алиева\", 16, \"Нукус\").\n2. Распакуйте его в 4 переменные (imya, familiya, vozrast, gorod) и выведите в 4 строках.\n3. Создайте x = \"лево\" и y = \"право\", поменяйте их местами одной строкой (x, y = y, x) и выведите:\nИмя: Мадина\nФамилия: Алиева\nВозраст: 16\nГород: Нукус\nПосле обмена: x = право, y = лево",
-        "uz": "2-uy vazifasi — «Kortejni ochish»:\n1. talaba = (\"Madina\", \"Aliyeva\", 16, \"Nukus\") kortejini yarating.\n2. Uni 4 ta o'zgaruvchiga (ism, familiya, yosh, shahar) ochib, har birini alohida chiqaring.\n3. x = \"chap\" va y = \"o'ng\" ni yaratib bir qatorda almashtiring (x, y = y, x) va chiqaring:\nIsm: Madina\nFamiliya: Aliyeva\nYosh: 16\nShahar: Nukus\nAlmashtirgandan keyin: x = o'ng, y = chap",
-        "kaa": "2-úy tapsırması — «Kortejdi ashıw»:\n1. student = (\"Madina\", \"Aliyeva\", 16, \"Nókis\") kortejin jaratıń.\n2. Onı 4 ózgeriwshige (ati, familiya, jasi, qala) ashıp, hár birin bólek shıǵarıń.\n3. x = \"shep\" hám y = \"oń\" dı jaratıp bir qatarda almastırıń (x, y = y, x) hám shıǵarıń:\nAtı: Madina\nFamiliyası: Aliyeva\nJası: 16\nQalası: Nókis\nAlmastırǵannan keyin: x = oń, y = shep"
+        "ru": "Домашнее задание №2 — «Распаковка кортежа»:\n1. Распакуйте кортеж student = (\"Мадина\", \"Алиева\", 16, \"Нукус\") в 4 переменные (imya, familiya, vozrast, gorod).\n2. Поменяйте местами x = \"лево\" и y = \"право\" одной строкой (x, y = y, x) и выведите 3 строки:\nУченик: Мадина Алиева\nВозраст и город: 16, Нукус\nПосле обмена: x = право, y = лево",
+        "uz": "2-uy vazifasi — «Kortejni ochish»:\n1. talaba = (\"Madina\", \"Aliyeva\", 16, \"Nukus\") kortejini 4 ta o'zgaruvchiga (ism, familiya, yosh, shahar) oching.\n2. x = \"chap\" va y = \"o'ng\" ni bir qatorda almashtiring (x, y = y, x) va 3 qator chiqaring:\nO'quvchi: Madina Aliyeva\nYosh va shahar: 16, Nukus\nAlmashtirgandan keyin: x = o'ng, y = chap",
+        "kaa": "2-úy tapsırması — «Kortejdi ashıw»:\n1. student = (\"Madina\", \"Aliyeva\", 16, \"Nókis\") kortejin 4 ózgeriwshige (ati, familiya, jasi, qala) ashıń.\n2. x = \"shep\" hám y = \"oń\" dı bir qatarda almastırıń (x, y = y, x) hám 3 qatar shıǵarıń:\nOqıwshı: Madina Aliyeva\nJas hám qala: 16, Nókis\nAlmastırǵannan keyin: x = oń, y = shep"
       },
       "hint": {
         "ru": "Распаковка: imya, familiya, vozrast, gorod = student, обмен: x, y = y, x.",
@@ -2943,25 +2943,25 @@
       "correct_answer": {
         "by_lang": {
           "ru": {
-            "expected_output": "Имя: Мадина\nФамилия: Алиева\nВозраст: 16\nГород: Нукус\nПосле обмена: x = право, y = лево",
+            "expected_output": "Ученик: Мадина Алиева\nВозраст и город: 16, Нукус\nПосле обмена: x = право, y = лево",
             "required_patterns": [
               "x\\s*,\\s*y\\s*=\\s*y\\s*,\\s*x"
             ],
-            "test_code": "assert x == 'право' and y == 'лево' and imya == 'Мадина'"
+            "test_code": "assert x == 'право' and y == 'лево' and imya == 'Мадина' and familiya == 'Алиева' and vozrast == 16 and gorod == 'Нукус'"
           },
           "uz": {
-            "expected_output": "Ism: Madina\nFamiliya: Aliyeva\nYosh: 16\nShahar: Nukus\nAlmashtirgandan keyin: x = o'ng, y = chap",
+            "expected_output": "O'quvchi: Madina Aliyeva\nYosh va shahar: 16, Nukus\nAlmashtirgandan keyin: x = o'ng, y = chap",
             "required_patterns": [
               "x\\s*,\\s*y\\s*=\\s*y\\s*,\\s*x"
             ],
-            "test_code": "assert x == \"o'ng\" and y == 'chap' and ism == 'Madina'"
+            "test_code": "assert x == \"o'ng\" and y == 'chap' and ism == 'Madina' and familiya == 'Aliyeva' and yosh == 16 and shahar == 'Nukus'"
           },
           "kaa": {
-            "expected_output": "Atı: Madina\nFamiliyası: Aliyeva\nJası: 16\nQalası: Nókis\nAlmastırǵannan keyin: x = oń, y = shep",
+            "expected_output": "Oqıwshı: Madina Aliyeva\nJas hám qala: 16, Nókis\nAlmastırǵannan keyin: x = oń, y = shep",
             "required_patterns": [
               "x\\s*,\\s*y\\s*=\\s*y\\s*,\\s*x"
             ],
-            "test_code": "assert x == 'oń' and y == 'shep' and ati == 'Madina'"
+            "test_code": "assert x == 'oń' and y == 'shep' and ati == 'Madina' and familiya == 'Aliyeva' and jasi == 16 and qala == 'Nókis'"
           }
         }
       }

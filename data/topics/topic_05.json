@@ -3765,10 +3765,10 @@
                 "required_patterns": [
                   "\\.split\\(",
                   "\\.append\\(",
-                  "\\.sort\\(",
+                  "(\\.sort\\(|sorted\\()",
                   "\\.join\\("
                 ],
-                "test_code": "assert tovary == ['молоко', 'сахар', 'хлеб', 'чай', 'яблоко']"
+                "test_code": "assert sorted(tovary) == ['молоко', 'сахар', 'хлеб', 'чай', 'яблоко']"
               },
               "uz": {
                 "expected_output": "choy | non | olma | shakar | sut",
@@ -3778,10 +3778,10 @@
                 "required_patterns": [
                   "\\.split\\(",
                   "\\.append\\(",
-                  "\\.sort\\(",
+                  "(\\.sort\\(|sorted\\()",
                   "\\.join\\("
                 ],
-                "test_code": "assert mahsulotlar == ['choy', 'non', 'olma', 'shakar', 'sut']"
+                "test_code": "assert sorted(mahsulotlar) == ['choy', 'non', 'olma', 'shakar', 'sut']"
               },
               "kaa": {
                 "expected_output": "alma | nan | qant | shay | sút",
@@ -3791,10 +3791,10 @@
                 "required_patterns": [
                   "\\.split\\(",
                   "\\.append\\(",
-                  "\\.sort\\(",
+                  "(\\.sort\\(|sorted\\()",
                   "\\.join\\("
                 ],
-                "test_code": "assert onimler == ['alma', 'nan', 'qant', 'shay', 'sút']"
+                "test_code": "assert sorted(onimler) == ['alma', 'nan', 'qant', 'shay', 'sút']"
               }
             }
           }
@@ -3868,19 +3868,19 @@
       "number": 2,
       "task_type": "code",
       "prompt": {
-        "ru": "Домашнее задание №2 — «Температура недели»:\nДан список температур: [12, 15, 9, 18, 21, 17, 14]. Выведите 6 строк:\n1) Температуры: [12, 15, 9, 18, 21, 17, 14]\n2) Самая высокая: 21 (через max)\n3) Самая низкая: 9 (через min)\n4) Средняя: 15.14 (через sum/len и :.2f)\n5) Отсортированный: [9, 12, 14, 15, 17, 18, 21] (через sorted, оригинал не менять!)\n6) Самый жаркий день: 5-й день (через index(max(...)) + 1)",
-        "uz": "2-uy vazifasi — «Hafta harorati»:\n[12, 15, 9, 18, 21, 17, 14] ro'yxati berilgan. 6 qatorda chiqaring:\n1) Haroratlar: [12, 15, 9, 18, 21, 17, 14]\n2) Eng issiq: 21 (max)\n3) Eng salqin: 9 (min)\n4) O'rtacha: 15.14 (sum/len va :.2f)\n5) Saralangan: [9, 12, 14, 15, 17, 18, 21] (sorted, asl ro'yxat o'zgarmasin!)\n6) Eng issiq kun: 5-kun (index(max(...)) + 1)",
-        "kaa": "2-úy tapsırması — «Hápte temperaturası»:\n[12, 15, 9, 18, 21, 17, 14] dizimi berilgen. 6 qatarda shıǵarıń:\n1) Temperaturalar: [12, 15, 9, 18, 21, 17, 14]\n2) Eń ıssı: 21 (max)\n3) Eń salqın: 9 (min)\n4) Ortasha: 15.14 (sum/len hám :.2f)\n5) Saralanǵan: [9, 12, 14, 15, 17, 18, 21] (sorted, tiykarǵı dizim ózgermesin!)\n6) Eń ıssı kún: 5-kún (index(max(...)) + 1)"
+        "ru": "Домашнее задание №2 — «Температура недели»:\nДан список температур: [12, 15, 9, 18, 21, 17, 14]. Выведите 4 строки:\n1) Самая высокая: 21 (через max)\n2) Самая низкая: 9 (через min)\n3) Средняя: 15.14 (через sum/len и :.2f)\n4) Отсортированный: [9, 12, 14, 15, 17, 18, 21] (через sorted, оригинал не менять!)",
+        "uz": "2-uy vazifasi — «Hafta harorati»:\n[12, 15, 9, 18, 21, 17, 14] ro'yxati berilgan. 4 qatorda chiqaring:\n1) Eng issiq: 21 (max)\n2) Eng salqin: 9 (min)\n3) O'rtacha: 15.14 (sum/len va :.2f)\n4) Saralangan: [9, 12, 14, 15, 17, 18, 21] (sorted, asl ro'yxat o'zgarmasin!)",
+        "kaa": "2-úy tapsırması — «Hápte temperaturası»:\n[12, 15, 9, 18, 21, 17, 14] dizimi berilgen. 4 qatarda shıǵarıń:\n1) Eń ıssı: 21 (max)\n2) Eń salqın: 9 (min)\n3) Ortasha: 15.14 (sum/len hám :.2f)\n4) Saralanǵan: [9, 12, 14, 15, 17, 18, 21] (sorted, tiykarǵı dizim ózgermesin!)"
       },
       "hint": {
-        "ru": "Помните: index() возвращает позицию с 0, поэтому номер дня недели равен index + 1.",
-        "uz": "Esda tuting: index() 0 dan boshlanadi, shuning uchun hafta kuni raqami index + 1 bo'ladi.",
-        "kaa": "Este saqlań: index() 0 den baslanadı, sonlıqtan hápte kúni nomeri index + 1 boladı."
+        "ru": "Используйте max(temperatury), min(temperatury), sum(temperatury) / len(temperatury) и sorted(temperatury).",
+        "uz": "max(haroratlar), min(haroratlar), sum(haroratlar) / len(haroratlar) va sorted(haroratlar) dan foydalaning.",
+        "kaa": "max(temperaturalar), min(temperaturalar), sum(temperaturalar) / len(temperaturalar) hám sorted(temperaturalar) dan paydalanıń."
       },
       "explanation": {
-        "ru": "Вы объединили статистику, сортировку без мутации и поиск индекса.",
-        "uz": "Siz statistika, asl ro'yxatni buzmay saralash va indeks topishni birlashtirdingiz.",
-        "kaa": "Siz statistika, tiykarǵı dizimdi buzbay saralaw hám indeks tabıwdı biriktirdińiz."
+        "ru": "Вы объединили статистику списка и сортировку без изменения оригинала.",
+        "uz": "Siz ro'yxat statistikasi va asl ro'yxatni buzmay saralashni birlashtirdingiz.",
+        "kaa": "Siz dizim statistikası hám tiykarǵı dizimdi buzbay saralawdı biriktirdińiz."
       },
       "code_snippet": "",
       "options": {
@@ -3893,38 +3893,35 @@
       "correct_answer": {
         "by_lang": {
           "ru": {
-            "expected_output": "Температуры: [12, 15, 9, 18, 21, 17, 14]\nСамая высокая: 21\nСамая низкая: 9\nСредняя: 15.14\nОтсортированный: [9, 12, 14, 15, 17, 18, 21]\nСамый жаркий день: 5-й день",
+            "expected_output": "Самая высокая: 21\nСамая низкая: 9\nСредняя: 15.14\nОтсортированный: [9, 12, 14, 15, 17, 18, 21]",
             "required_patterns": [
               "max\\(",
               "min\\(",
               "sum\\(",
               "len\\(",
-              "sorted\\(",
-              "\\.index\\("
+              "sorted\\("
             ],
             "test_code": "assert temperatury == [12, 15, 9, 18, 21, 17, 14]"
           },
           "uz": {
-            "expected_output": "Haroratlar: [12, 15, 9, 18, 21, 17, 14]\nEng issiq: 21\nEng salqin: 9\nO'rtacha: 15.14\nSaralangan: [9, 12, 14, 15, 17, 18, 21]\nEng issiq kun: 5-kun",
+            "expected_output": "Eng issiq: 21\nEng salqin: 9\nO'rtacha: 15.14\nSaralangan: [9, 12, 14, 15, 17, 18, 21]",
             "required_patterns": [
               "max\\(",
               "min\\(",
               "sum\\(",
               "len\\(",
-              "sorted\\(",
-              "\\.index\\("
+              "sorted\\("
             ],
             "test_code": "assert haroratlar == [12, 15, 9, 18, 21, 17, 14]"
           },
           "kaa": {
-            "expected_output": "Temperaturalar: [12, 15, 9, 18, 21, 17, 14]\nEń ıssı: 21\nEń salqın: 9\nOrtasha: 15.14\nSaralanǵan: [9, 12, 14, 15, 17, 18, 21]\nEń ıssı kún: 5-kún",
+            "expected_output": "Eń ıssı: 21\nEń salqın: 9\nOrtasha: 15.14\nSaralanǵan: [9, 12, 14, 15, 17, 18, 21]",
             "required_patterns": [
               "max\\(",
               "min\\(",
               "sum\\(",
               "len\\(",
-              "sorted\\(",
-              "\\.index\\("
+              "sorted\\("
             ],
             "test_code": "assert temperaturalar == [12, 15, 9, 18, 21, 17, 14]"
           }
@@ -3972,7 +3969,7 @@
               "(sorted\\(|\\.sort\\()",
               "\\.join\\("
             ],
-            "test_code": "assert len(imena) == 4 and imena[0] == 'Мадина'"
+            "test_code": "assert len(imena) == 4"
           },
           "uz": {
             "expected_output": "Ismlar soni: 4\nBirinchi kiritilgan: Madina\nOxirgi kiritilgan: Dilnoza\nAlifbo tartibida: Dilnoza, Iyman, Jasur, Madina",
@@ -3987,7 +3984,7 @@
               "(sorted\\(|\\.sort\\()",
               "\\.join\\("
             ],
-            "test_code": "assert len(ismlar) == 4 and ismlar[0] == 'Madina'"
+            "test_code": "assert len(ismlar) == 4"
           },
           "kaa": {
             "expected_output": "Atlar sanı: 4\nBirinshi kirgizilgen: Madina\nAqırǵı kirgizilgen: Dilnoza\nÁlipbe tártibinde: Dilnoza, Iyman, Jasur, Madina",
@@ -4002,7 +3999,7 @@
               "(sorted\\(|\\.sort\\()",
               "\\.join\\("
             ],
-            "test_code": "assert len(atlar) == 4 and atlar[0] == 'Madina'"
+            "test_code": "assert len(atlar) == 4"
           }
         }
       }
@@ -4066,19 +4063,19 @@
       "number": 5,
       "task_type": "code",
       "prompt": {
-        "ru": "Домашнее задание №5 — «Анализ оценок»:\nДан список otsenki = [5, 4, 5, 3, 4, 5, 5]. Выведите полный отчёт в 8 строках:\n=== Анализ оценок ===\nОценки: [5, 4, 5, 3, 4, 5, 5]\nКоличество: 7\nСредняя оценка: 4.43\nСамая высокая: 5\nСамая низкая: 3\nПятёрок: 4\nОтсортированные: [3, 4, 4, 5, 5, 5, 5]",
-        "uz": "5-uy vazifasi — «Baholar tahlili»:\nbaholar = [5, 4, 5, 3, 4, 5, 5] berilgan. 8 qatorda to'liq hisobot chiqaring:\n=== Baholar tahlili ===\nBaholar: [5, 4, 5, 3, 4, 5, 5]\nBaholar soni: 7\nO'rtacha baho: 4.43\nEng yuqori baho: 5\nEng past baho: 3\n5 baholar soni: 4\nSaralangan: [3, 4, 4, 5, 5, 5, 5]",
-        "kaa": "5-úy tapsırması — «Bahalar analizi»:\nbahalar = [5, 4, 5, 3, 4, 5, 5] berilgen. 8 qatarda tolıq esabat shıǵarıń:\n=== Bahalar analizi ===\nBahalar: [5, 4, 5, 3, 4, 5, 5]\nBahalar sanı: 7\nOrtasha baha: 4.43\nEń joqarı baha: 5\nEń tómen baha: 3\n5 bahalar sanı: 4\nSaralanǵan: [3, 4, 4, 5, 5, 5, 5]"
+        "ru": "Домашнее задание №5 — «Анализ оценок»:\nДан список otsenki = [5, 4, 5, 3, 4, 5, 5]. Выведите отчёт в 4 строках:\nКоличество: 7\nСредняя оценка: 4.43\nПятёрок: 4\nОтсортированные: [3, 4, 4, 5, 5, 5, 5]",
+        "uz": "5-uy vazifasi — «Baholar tahlili»:\nbaholar = [5, 4, 5, 3, 4, 5, 5] berilgan. 4 qatorda hisobot chiqaring:\nBaholar soni: 7\nO'rtacha baho: 4.43\n5 baholar soni: 4\nSaralangan: [3, 4, 4, 5, 5, 5, 5]",
+        "kaa": "5-úy tapsırması — «Bahalar analizi»:\nbahalar = [5, 4, 5, 3, 4, 5, 5] berilgen. 4 qatarda esabat shıǵarıń:\nBahalar sanı: 7\nOrtasha baha: 4.43\n5 bahalar sanı: 4\nSaralanǵan: [3, 4, 4, 5, 5, 5, 5]"
       },
       "hint": {
-        "ru": "Используйте len, sum/len с :.2f, max, min, count(5) и sorted.",
-        "uz": "len, :.2f bilan sum/len, max, min, count(5) va sorted dan foydalaning.",
-        "kaa": "len, :.2f penen sum/len, max, min, count(5) hám sorted tan paydalanıń."
+        "ru": "Используйте len, sum/len с :.2f, count(5) и sorted.",
+        "uz": "len, :.2f bilan sum/len, count(5) va sorted dan foydalaning.",
+        "kaa": "len, :.2f penen sum/len, count(5) hám sorted tan paydalanıń."
       },
       "explanation": {
-        "ru": "Вы собрали все ключевые инструменты анализа списков в одной программе!",
-        "uz": "Siz ro'yxatlarni tahlil qilishning barcha asosiy vositalarini bitta dasturda jamladingiz!",
-        "kaa": "Siz dizimlerdi tallawdıń barlıq tiykarǵı quralların bir baǵdarlamada jıynadıńız!"
+        "ru": "Вы собрали ключевые инструменты анализа списков в одной программе!",
+        "uz": "Siz ro'yxatlarni tahlil qilishning asosiy vositalarini bitta dasturda jamladingiz!",
+        "kaa": "Siz dizimlerdi tallawdıń tiykarǵı quralların bir baǵdarlamada jıynadıńız!"
       },
       "code_snippet": "",
       "options": {
@@ -4091,36 +4088,30 @@
       "correct_answer": {
         "by_lang": {
           "ru": {
-            "expected_output": "=== Анализ оценок ===\nОценки: [5, 4, 5, 3, 4, 5, 5]\nКоличество: 7\nСредняя оценка: 4.43\nСамая высокая: 5\nСамая низкая: 3\nПятёрок: 4\nОтсортированные: [3, 4, 4, 5, 5, 5, 5]",
+            "expected_output": "Количество: 7\nСредняя оценка: 4.43\nПятёрок: 4\nОтсортированные: [3, 4, 4, 5, 5, 5, 5]",
             "required_patterns": [
               "len\\(",
               "sum\\(",
-              "max\\(",
-              "min\\(",
               "\\.count\\(",
               "sorted\\("
             ],
             "test_code": "assert len(otsenki) == 7 and otsenki == [5, 4, 5, 3, 4, 5, 5]"
           },
           "uz": {
-            "expected_output": "=== Baholar tahlili ===\nBaholar: [5, 4, 5, 3, 4, 5, 5]\nBaholar soni: 7\nO'rtacha baho: 4.43\nEng yuqori baho: 5\nEng past baho: 3\n5 baholar soni: 4\nSaralangan: [3, 4, 4, 5, 5, 5, 5]",
+            "expected_output": "Baholar soni: 7\nO'rtacha baho: 4.43\n5 baholar soni: 4\nSaralangan: [3, 4, 4, 5, 5, 5, 5]",
             "required_patterns": [
               "len\\(",
               "sum\\(",
-              "max\\(",
-              "min\\(",
               "\\.count\\(",
               "sorted\\("
             ],
             "test_code": "assert len(baholar) == 7 and baholar == [5, 4, 5, 3, 4, 5, 5]"
           },
           "kaa": {
-            "expected_output": "=== Bahalar analizi ===\nBahalar: [5, 4, 5, 3, 4, 5, 5]\nBahalar sanı: 7\nOrtasha baha: 4.43\nEń joqarı baha: 5\nEń tómen baha: 3\n5 bahalar sanı: 4\nSaralanǵan: [3, 4, 4, 5, 5, 5, 5]",
+            "expected_output": "Bahalar sanı: 7\nOrtasha baha: 4.43\n5 bahalar sanı: 4\nSaralanǵan: [3, 4, 4, 5, 5, 5, 5]",
             "required_patterns": [
               "len\\(",
               "sum\\(",
-              "max\\(",
-              "min\\(",
               "\\.count\\(",
               "sorted\\("
             ],

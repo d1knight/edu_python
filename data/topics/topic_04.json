@@ -494,9 +494,9 @@
           "code_snippet": "",
           "options": {
             "starter_code": {
-              "ru": "soobshchenie = \"\"\"\n\"\"\"\nprint(soobshchenie)\n",
-              "uz": "xabar = \"\"\"\n\"\"\"\nprint(xabar)\n",
-              "kaa": "xabar = \"\"\"\n\"\"\"\nprint(xabar)\n"
+              "ru": "soobshchenie = \"\"\"\"\"\"\nprint(soobshchenie)\n",
+              "uz": "xabar = \"\"\"\"\"\"\nprint(xabar)\n",
+              "kaa": "xabar = \"\"\"\"\"\"\nprint(xabar)\n"
             }
           },
           "correct_answer": {
@@ -506,21 +506,21 @@
                 "required_patterns": [
                   "(\"\"\"|''')"
                 ],
-                "test_code": "assert soobshchenie == 'Привет, мир!\\nИзучаем Python!', 'Проверьте текст в переменной soobshchenie'"
+                "test_code": "assert soobshchenie.strip() == 'Привет, мир!\\nИзучаем Python!', 'Проверьте текст в переменной soobshchenie'"
               },
               "uz": {
                 "expected_output": "Salom, dunyo!\nPython o'rganamiz!",
                 "required_patterns": [
                   "(\"\"\"|''')"
                 ],
-                "test_code": "assert xabar == \"Salom, dunyo!\\nPython o'rganamiz!\", 'xabar o\\'zgaruvchisini tekshiring'"
+                "test_code": "assert xabar.strip() == \"Salom, dunyo!\\nPython o'rganamiz!\", 'xabar o\\'zgaruvchisini tekshiring'"
               },
               "kaa": {
                 "expected_output": "Sálem, dúnya!\nPython úyrenemiz!",
                 "required_patterns": [
                   "(\"\"\"|''')"
                 ],
-                "test_code": "assert xabar == 'Sálem, dúnya!\\nPython úyrenemiz!', 'xabar ózgeriwshisin tekseriń'"
+                "test_code": "assert xabar.strip() == 'Sálem, dúnya!\\nPython úyrenemiz!', 'xabar ózgeriwshisin tekseriń'"
               }
             }
           }
@@ -4190,19 +4190,19 @@
       "number": 4,
       "task_type": "code",
       "prompt": {
-        "ru": "Домашнее задание №4 — «Чек товара (продвинутый)»: прочитайте через input(): название товара (очистите через .strip().title()), цену (float) и количество (int), вычислите itogo = tsena * kolichestvo и выведите аккуратный чек в 9 строках:\n- \"=\" * 30\n- \"ЧЕК\".center(30)\n- \"=\" * 30\n- Товар: Ноутбук Asus\n- Цена: 10,500,000.00\n- Количество: 2\n- \"-\" * 30\n- Итого: 21,000,000.00\n- \"=\" * 30",
-        "uz": "4-uy vazifasi — «Mahsulot cheki (kengaytirilgan)»: input() orqali mahsulot nomini (.strip().title() bilan tozalang), narxini (float) va sonini (int) o'qing, jami = narx * soni ni hisoblang hamda 9 qatorda chiroyli chek chiqaring:\n- \"=\" * 30\n- \"CHEK\".center(30)\n- \"=\" * 30\n- Mahsulot: Noutbuk Asus\n- Narx: 10,500,000.00\n- Soni: 2\n- \"-\" * 30\n- Jami: 21,000,000.00\n- \"=\" * 30",
-        "kaa": "4-úy tapsırması — «Ónim chegi (keńeytilgen)»: input() arqalı ónim atın (.strip().title() penen tazalań), bahasın (float) hám sanın (int) oqıń, jami = baha * sani dı esaplań hám 9 qatarda shıraylı chek shıǵarıń:\n- \"=\" * 30\n- \"CHEK\".center(30)\n- \"=\" * 30\n- Ónim: Noutbuk Asus\n- Baha: 10,500,000.00\n- Sanı: 2\n- \"-\" * 30\n- Jámi: 21,000,000.00\n- \"=\" * 30"
+        "ru": "Домашнее задание №4 — «Чек товара»: прочитайте через input() название товара (очистите через .strip().title()), цену (float) и количество (int), вычислите itogo = tsena * kolichestvo и выведите чек в 4 строках (заголовок через \"ЧЕК\".center(15, \"=\") и итог через :,.2f):\n======ЧЕК======\nТовар: Ноутбук Asus\nКоличество: 2\nИтого: 21,000,000.00",
+        "uz": "4-uy vazifasi — «Mahsulot cheki»: input() orqali mahsulot nomini (.strip().title() bilan tozalang), narxini (float) va sonini (int) o'qing, jami = narx * soni ni hisoblang hamda 4 qatorda chek chiqaring (sarlavha \"CHEK\".center(16, \"=\") va jami :,.2f bilan):\n======CHEK======\nMahsulot: Noutbuk Asus\nSoni: 2\nJami: 21,000,000.00",
+        "kaa": "4-úy tapsırması — «Ónim chegi»: input() arqalı ónim atın (.strip().title() penen tazalań), bahasın (float) hám sanın (int) oqıń, jami = baha * sani dı esaplań hám 4 qatarda chek shıǵarıń (baslama \"CHEK\".center(16, \"=\") hám jámi :,.2f penen):\n======CHEK======\nÓnim: Noutbuk Asus\nSanı: 2\nJámi: 21,000,000.00"
       },
       "hint": {
-        "ru": "Для разделителей тысяч и 2 знаков после запятой используйте :,.2f внутри f-строки.",
-        "uz": "Minglik ajratuvchi va 2 kasr xonasi uchun f-satrda :,.2f dan foydalaning.",
-        "kaa": "Mıńlıq bóliwshi hám 2 bólshek ornı ushın f-tekstte :,.2f tan paydalanıń."
+        "ru": "Используйте \"ЧЕК\".center(15, \"=\") и f\"Итого: {itogo:,.2f}\" внутри print().",
+        "uz": "\"CHEK\".center(16, \"=\") va f\"Jami: {jami:,.2f}\" dan foydalaning.",
+        "kaa": "\"CHEK\".center(16, \"=\") hám f\"Jámi: {jami:,.2f}\" dan paydalanıń."
       },
       "explanation": {
-        "ru": "Вы соединили очистку текста, выравнивание center(30), линии из * и финансовое форматирование.",
-        "uz": "Siz matn tozalash, center(30) tekislash, * chiziqlari va moliyaviy formatlashni birlashtirdingiz.",
-        "kaa": "Siz tekst tazalaw, center(30) tegislew, * sızıqları hám finanslıq formatlawdı biriktirdińiz."
+        "ru": "Вы соединили очистку текста, выравнивание center() и форматирование чисел :,.2f.",
+        "uz": "Siz matn tozalash, center() tekislash va :,.2f son formatlashni birlashtirdingiz.",
+        "kaa": "Siz tekst tazalaw, center() tegislew hám :,.2f san formatlawdı biriktirdińiz."
       },
       "code_snippet": "",
       "options": {
@@ -4215,7 +4215,7 @@
       "correct_answer": {
         "by_lang": {
           "ru": {
-            "expected_output": "==============================\n             ЧЕК              \n==============================\nТовар: Ноутбук Asus\nЦена: 10,500,000.00\nКоличество: 2\n------------------------------\nИтого: 21,000,000.00\n==============================",
+            "expected_output": "======ЧЕК======\nТовар: Ноутбук Asus\nКоличество: 2\nИтого: 21,000,000.00",
             "mock_inputs": [
               "  ноутбук asus  ",
               "10500000",
@@ -4227,10 +4227,10 @@
               "\\.center\\(",
               ":,.2f"
             ],
-            "test_code": "assert tovar == 'Ноутбук Asus' and itogo == 21000000.0 and len(__stdout__.strip().splitlines()) == 9"
+            "test_code": "assert tovar == 'Ноутбук Asus' and itogo == 21000000.0 and len(__stdout__.strip().splitlines()) == 4"
           },
           "uz": {
-            "expected_output": "==============================\n             CHEK             \n==============================\nMahsulot: Noutbuk Asus\nNarx: 10,500,000.00\nSoni: 2\n------------------------------\nJami: 21,000,000.00\n==============================",
+            "expected_output": "======CHEK======\nMahsulot: Noutbuk Asus\nSoni: 2\nJami: 21,000,000.00",
             "mock_inputs": [
               "  noutbuk asus  ",
               "10500000",
@@ -4242,10 +4242,10 @@
               "\\.center\\(",
               ":,.2f"
             ],
-            "test_code": "assert mahsulot == 'Noutbuk Asus' and jami == 21000000.0 and len(__stdout__.strip().splitlines()) == 9"
+            "test_code": "assert mahsulot == 'Noutbuk Asus' and jami == 21000000.0 and len(__stdout__.strip().splitlines()) == 4"
           },
           "kaa": {
-            "expected_output": "==============================\n             CHEK             \n==============================\nÓnim: Noutbuk Asus\nBaha: 10,500,000.00\nSanı: 2\n------------------------------\nJámi: 21,000,000.00\n==============================",
+            "expected_output": "======CHEK======\nÓnim: Noutbuk Asus\nSanı: 2\nJámi: 21,000,000.00",
             "mock_inputs": [
               "  noutbuk asus  ",
               "10500000",
@@ -4257,7 +4257,7 @@
               "\\.center\\(",
               ":,.2f"
             ],
-            "test_code": "assert onim == 'Noutbuk Asus' and jami == 21000000.0 and len(__stdout__.strip().splitlines()) == 9"
+            "test_code": "assert onim == 'Noutbuk Asus' and jami == 21000000.0 and len(__stdout__.strip().splitlines()) == 4"
           }
         }
       }
@@ -4266,9 +4266,9 @@
       "number": 5,
       "task_type": "code",
       "prompt": {
-        "ru": "Домашнее задание №5 — «Генератор логина»: прочитайте через input() имя (очистите пробелы и приведите к нижнему регистру), фамилию (.strip().lower()) и год рождения (.strip()), соберите login = imya[0] + familiya + god_rozhdeniya[-2:] и выведите 3 строки:\n1) \"-\" * 25\n2) готовый login\n3) длину логина (len(login))",
-        "uz": "5-uy vazifasi — «Login generatori»: input() orqali ism (.strip().lower()), familiya (.strip().lower()) va tugilgan_yil (.strip()) ni o'qing, login = ism[0] + familiya + tugilgan_yil[-2:] ni tuzing va 3 qatorda chiqaring:\n1) \"-\" * 25\n2) tayyor login\n3) login uzunligi (len(login))",
-        "kaa": "5-úy tapsırması — «Login generatorı»: input() arqalı ati (.strip().lower()), familiya (.strip().lower()) hám tuwilgan_jil (.strip()) dı oqıń, login = ati[0] + familiya + tuwilgan_jil[-2:] dı dúziń hám 3 qatarda shıǵarıń:\n1) \"-\" * 25\n2) tayar login\n3) login uzınlıǵı (len(login))"
+        "ru": "Домашнее задание №5 — «Генератор логина»: прочитайте через input() имя (очистите пробелы и приведите к нижнему регистру), фамилию (.strip().lower()) и год рождения (.strip()), соберите login = imya[0] + familiya + god_rozhdeniya[-2:] и выведите в 2 строках:\n1) готовый login (ipetrov08)\n2) длину логина (len(login))",
+        "uz": "5-uy vazifasi — «Login generatori»: input() orqali ism (.strip().lower()), familiya (.strip().lower()) va tugilgan_yil (.strip()) ni o'qing, login = ism[0] + familiya + tugilgan_yil[-2:] ni tuzing va 2 qatorda chiqaring:\n1) tayyor login (oqurbonov08)\n2) login uzunligi (len(login))",
+        "kaa": "5-úy tapsırması — «Login generatorı»: input() arqalı ati (.strip().lower()), familiya (.strip().lower()) hám tuwilgan_jil (.strip()) dı oqıń, login = ati[0] + familiya + tuwilgan_jil[-2:] dı dúziń hám 2 qatarda shıǵarıń:\n1) tayar login (aqurbanov08)\n2) login uzınlıǵı (len(login))"
       },
       "hint": {
         "ru": "Для имени первой буквы используйте [0], а для последних 2 цифр года — [-2:].",
@@ -4291,7 +4291,7 @@
       "correct_answer": {
         "by_lang": {
           "ru": {
-            "expected_output": "-------------------------\nipetrov08\n9",
+            "expected_output": "ipetrov08\n9",
             "mock_inputs": [
               "  Ivan ",
               " Petrov ",
@@ -4307,7 +4307,7 @@
             "test_code": "assert login == 'ipetrov08' and len(login) == 9"
           },
           "uz": {
-            "expected_output": "-------------------------\noqurbonov08\n11",
+            "expected_output": "oqurbonov08\n11",
             "mock_inputs": [
               "  Oybek ",
               " Qurbonov ",
@@ -4323,7 +4323,7 @@
             "test_code": "assert login == 'oqurbonov08' and len(login) == 11"
           },
           "kaa": {
-            "expected_output": "-------------------------\naqurbanov08\n11",
+            "expected_output": "aqurbanov08\n11",
             "mock_inputs": [
               "  Aybek ",
               " Qurbanov ",
