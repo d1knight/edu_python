@@ -29,14 +29,18 @@ def _matches_required_pattern(
 
     Treats wrapped conversion patterns (``int\\s*\\(\\s*input`` and
     ``float\\s*\\(\\s*input``) equivalently to calling the converter and
-    ``input(`` separately so multi-step conversions also pass.
+    ``input(`` separately, and tolerates single/double quote variants.
     """
     norm_pattern = _normalize_yo(pattern)
+    quote_code = re.sub(r'(?<!")"(?!")', "'", code)
+    quote_norm_code = _normalize_yo(quote_code)
     if (
         re.search(pattern, code, re.MULTILINE)
         or re.search(pattern, compact_code, re.MULTILINE)
         or re.search(norm_pattern, norm_code, re.MULTILINE)
         or re.search(norm_pattern, norm_compact, re.MULTILINE)
+        or re.search(pattern, quote_code, re.MULTILINE)
+        or re.search(norm_pattern, quote_norm_code, re.MULTILINE)
     ):
         return True
 
@@ -62,6 +66,22 @@ def _collapse_line_spaces(line: str) -> str:
     return cleaned.replace('\x00', ' ')
 
 
+_TRAILING_PUNCT_RE = re.compile(r'[!?]+$|(?<=[^\d\s.])\.+$')
+_SOFT_CHAR_TRANS = str.maketrans({
+    'á': 'a', 'Á': 'A',
+    'í': 'i', 'Í': 'I', 'ı': 'i', 'İ': 'I',
+    'ó': 'o', 'Ó': 'O',
+    'ú': 'u', 'Ú': 'U',
+    'ǵ': 'g', 'Ǵ': 'G',
+    'ń': 'n', 'Ń': 'N',
+})
+
+
+def _unify_quoted_literals(text: str) -> str:
+    """Treat matching double-quoted literals identically to single-quoted ones."""
+    return re.sub(r'"([^"\n]*)"', r"'\1'", text)
+
+
 def _normalize_ignore_spaces(value: str, strip_lines: bool = True, case_sensitive: bool = True) -> str:
     text = (value or '').replace('\r\n', '\n').replace('\r', '\n').strip()
     if strip_lines:
@@ -71,6 +91,19 @@ def _normalize_ignore_spaces(value: str, strip_lines: bool = True, case_sensitiv
     if not case_sensitive:
         text = text.lower()
     return text
+
+
+def _soft_normalize(value: str, strip_lines: bool = True, case_sensitive: bool = True) -> str:
+    """Normalize quotes, KAA diacritics, and trailing punctuation while preserving digit boundaries."""
+    base = _normalize_ignore_spaces(value, strip_lines=strip_lines, case_sensitive=case_sensitive)
+    quoted = _unify_quoted_literals(base).translate(_SOFT_CHAR_TRANS)
+    if strip_lines:
+        return '\n'.join(_TRAILING_PUNCT_RE.sub('', line) for line in quoted.split('\n'))
+    return _TRAILING_PUNCT_RE.sub('', quoted)
+
+
+def _answer_variants_match(user_norm: str, user_soft: str, exp_norm: str, exp_soft: str) -> bool:
+    return user_norm == exp_norm or user_soft == exp_soft
 
 
 def evaluate_task_submission(task: BaseTask, payload: dict, lang: str = DEFAULT_LANGUAGE) -> dict:
@@ -100,11 +133,16 @@ def evaluate_task_submission(task: BaseTask, payload: dict, lang: str = DEFAULT_
             return {'is_correct': False, 'message': t['empty_answer_error']}
         case_sensitive = bool(correct_cfg.get('case_sensitive', True))
         submitted = _normalize_ignore_spaces(raw_answer, strip_lines=True, case_sensitive=case_sensitive)
+        submitted_soft = _soft_normalize(raw_answer, strip_lines=True, case_sensitive=case_sensitive)
         accepted_list = correct_cfg.get('accepted', [])
         if isinstance(accepted_list, str):
             accepted_list = [accepted_list]
         accepted_norm = [
             _normalize_ignore_spaces(str(item), strip_lines=True, case_sensitive=case_sensitive)
+            for item in accepted_list
+        ]
+        accepted_soft = [
+            _soft_normalize(str(item), strip_lines=True, case_sensitive=case_sensitive)
             for item in accepted_list
         ]
         short_accepted = {
@@ -113,19 +151,30 @@ def evaluate_task_submission(task: BaseTask, payload: dict, lang: str = DEFAULT_
             if _CLASS_TYPE_RE.search(item)
         }
         submitted_short = _CLASS_TYPE_RE.sub(r'\1', submitted)
-        is_correct = submitted in accepted_norm or (
-            bool(short_accepted) and submitted_short in short_accepted
+        is_correct = (
+            any(
+                _answer_variants_match(submitted, submitted_soft, a_norm, a_soft)
+                for a_norm, a_soft in zip(accepted_norm, accepted_soft)
+            )
+            or (bool(short_accepted) and submitted_short in short_accepted)
         )
         message = t['correct_feedback'] if is_correct else t['wrong_feedback']
         if not is_correct and '\n' not in submitted:
             all_expected = [*accepted_norm, *short_accepted]
             if any(
                 '\n' in item
-                and _normalize_ignore_spaces(
-                    item.replace('\n', ' '),
-                    strip_lines=False,
-                    case_sensitive=case_sensitive,
-                ) == submitted_short
+                and (
+                    _normalize_ignore_spaces(
+                        item.replace('\n', ' '),
+                        strip_lines=False,
+                        case_sensitive=case_sensitive,
+                    ) == submitted_short
+                    or _soft_normalize(
+                        item.replace('\n', ' '),
+                        strip_lines=False,
+                        case_sensitive=case_sensitive,
+                    ) == submitted_soft
+                )
                 for item in all_expected
             ):
                 message = t['multiline_newline_hint_error']
@@ -150,11 +199,15 @@ def evaluate_task_submission(task: BaseTask, payload: dict, lang: str = DEFAULT_
                 if isinstance(accepted_choices, str):
                     accepted_choices = [accepted_choices]
                 u_norm = _normalize_ignore_spaces(str(user_val), strip_lines=False, case_sensitive=case_sensitive)
-                a_norm = [
-                    _normalize_ignore_spaces(str(c), strip_lines=False, case_sensitive=case_sensitive)
-                    for c in accepted_choices
-                ]
-                if u_norm not in a_norm:
+                u_soft = _soft_normalize(str(user_val), strip_lines=False, case_sensitive=case_sensitive)
+                matched = False
+                for c in accepted_choices:
+                    a_norm = _normalize_ignore_spaces(str(c), strip_lines=False, case_sensitive=case_sensitive)
+                    a_soft = _soft_normalize(str(c), strip_lines=False, case_sensitive=case_sensitive)
+                    if _answer_variants_match(u_norm, u_soft, a_norm, a_soft):
+                        matched = True
+                        break
+                if not matched:
                     all_match = False
                     break
             return {
@@ -169,14 +222,19 @@ def evaluate_task_submission(task: BaseTask, payload: dict, lang: str = DEFAULT_
             return {'is_correct': False, 'message': t['empty_answer_error']}
         case_sensitive = bool(correct_cfg.get('case_sensitive', True))
         submitted = _normalize_ignore_spaces(raw_answer, strip_lines=False, case_sensitive=case_sensitive)
+        submitted_soft = _soft_normalize(raw_answer, strip_lines=False, case_sensitive=case_sensitive)
         accepted_list = correct_cfg.get('accepted', [])
         if isinstance(accepted_list, str):
             accepted_list = [accepted_list]
-        accepted_norm = [
-            _normalize_ignore_spaces(str(item), strip_lines=False, case_sensitive=case_sensitive)
+        is_correct = any(
+            _answer_variants_match(
+                submitted,
+                submitted_soft,
+                _normalize_ignore_spaces(str(item), strip_lines=False, case_sensitive=case_sensitive),
+                _soft_normalize(str(item), strip_lines=False, case_sensitive=case_sensitive),
+            )
             for item in accepted_list
-        ]
-        is_correct = submitted in accepted_norm
+        )
         return {
             'is_correct': is_correct,
             'message': t['correct_feedback'] if is_correct else t['wrong_feedback'],
@@ -205,10 +263,19 @@ def evaluate_task_submission(task: BaseTask, payload: dict, lang: str = DEFAULT_
         norm_code = _normalize_yo(code)
         norm_compact = _normalize_yo(compact_code)
         for pattern in correct_cfg.get('required_patterns', []):
-            if not _matches_required_pattern(
-                pattern, code, compact_code, norm_code, norm_compact
+            alternatives = [pattern] if isinstance(pattern, str) else list(pattern)
+            if not any(
+                _matches_required_pattern(alt, code, compact_code, norm_code, norm_compact)
+                for alt in alternatives
             ):
                 return {'is_correct': False, 'message': t['required_pattern_error']}
+
+        any_patterns = correct_cfg.get('required_patterns_any', [])
+        if any_patterns and not any(
+            _matches_required_pattern(alt, code, compact_code, norm_code, norm_compact)
+            for alt in any_patterns
+        ):
+            return {'is_correct': False, 'message': t['required_pattern_error']}
 
         for pattern in correct_cfg.get('forbidden_patterns', []):
             norm_pattern = _normalize_yo(pattern)

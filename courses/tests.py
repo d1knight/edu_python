@@ -1247,6 +1247,205 @@ class CoursePlatformTests(TestCase):
         self.assertEqual(resp_kaa.status_code, 200)
         self.assertContains(resp_kaa, 'dem_alis = False')
 
+    def test_load_topic_10_and_flexible_alternative_solutions(self):
+        from courses.validators import _soft_normalize, evaluate_task_submission
+        from courses.views import _serialize_task_for_template
+
+        call_command('load_all_topics')
+
+        t10 = Topic.objects.get(number=10)
+        self.assertEqual(t10.title_ru, 'Условные операторы if и else')
+        self.assertEqual(t10.title_uz, 'if va else shart operatorlari')
+        self.assertEqual(t10.title_kaa, 'if hám else shárt operatorları')
+        self.assertEqual(t10.stages.count(), 6)
+        self.assertEqual(StageTask.objects.filter(stage__topic=t10).count(), 60)
+        self.assertEqual(t10.homework_tasks.count(), 5)
+
+        # Verify soft normalization tolerates quote style, trailing punctuation & KAA diacritics
+        # while keeping digits and distinct words separate.
+        self.assertEqual(_soft_normalize('"Фрукт"'), _soft_normalize("'Фрукт'"))
+        self.assertEqual(_soft_normalize('("A", "X", "C")'), _soft_normalize("('A', 'X', 'C')"))
+        self.assertEqual(_soft_normalize('Привет, Расул'), _soft_normalize('Привет, Расул!'))
+        self.assertEqual(
+            _soft_normalize('Qaldiq: 15000', case_sensitive=False),
+            _soft_normalize('Qaldıq: 15000', case_sensitive=False),
+        )
+        self.assertNotEqual(_soft_normalize('45 67'), _soft_normalize('456 7'))
+
+        # Verify Topic 1 Stage 1 Task 6 fill_blank accepts single quotes as well as double quotes
+        fill_quotes_task = Topic.objects.get(number=1).stages.get(number=1).tasks.get(number=6)
+        self.assertTrue(
+            evaluate_task_submission(fill_quotes_task, {'blanks': ['=', "'Фрукт'"]}, lang='ru')['is_correct']
+        )
+
+        # Verify worker JS and serialized task payload include multi-case & multi-output support
+        worker_js = (Path(settings.BASE_DIR) / 'static' / 'js' / 'pyodide-worker.js').read_text(encoding='utf-8')
+        self.assertIn('outputsMatch', worker_js)
+        self.assertIn('softNormalizeOutput', worker_js)
+        self.assertIn('foldSoftChars', worker_js)
+        self.assertIn('test_cases', worker_js)
+
+        def run_case(code, mock_inputs, expected_outputs, test_code='', case_sensitive=True):
+            out_lines = []
+            inputs = list(mock_inputs or [])
+            ns = {
+                '__input_calls__': 0,
+                'print': lambda *args: out_lines.append(' '.join(str(a) for a in args)),
+            }
+
+            def fake_input(_prompt='', _ns=ns, _inputs=inputs):
+                idx = _ns['__input_calls__']
+                _ns['__input_calls__'] += 1
+                return str(_inputs[idx]) if idx < len(_inputs) else ''
+
+            ns['input'] = fake_input
+            exec(code, ns)
+            actual = '\n'.join(out_lines)
+            actual_soft = _soft_normalize(actual, strip_lines=True, case_sensitive=case_sensitive)
+            expected_softs = [
+                _soft_normalize(str(e), strip_lines=True, case_sensitive=case_sensitive)
+                for e in expected_outputs
+            ]
+            self.assertIn(actual_soft, expected_softs, msg=f'Actual={actual!r} not in {expected_outputs!r}')
+            if test_code:
+                exec(test_code, ns)
+
+        def verify_topic10_task_variants(task, lang, variants):
+            cfg = task.get_correct_config(lang)
+            primary_expected = cfg.get('expected_outputs') or ([cfg['expected_output']] if 'expected_output' in cfg else [])
+            case_sensitive = cfg.get('case_sensitive', True)
+            for code in variants:
+                run_case(code, cfg.get('mock_inputs', []), primary_expected, cfg.get('test_code', ''), case_sensitive)
+                for tc in cfg.get('test_cases', []):
+                    tc_expected = tc.get('expected_outputs') or [tc['expected_output']]
+                    run_case(
+                        code,
+                        tc.get('mock_inputs', []),
+                        tc_expected,
+                        tc.get('test_code', ''),
+                        tc.get('case_sensitive', case_sensitive),
+                    )
+                res = evaluate_task_submission(task, {'code': code, 'pyodide_passed': True}, lang=lang)
+                self.assertTrue(res['is_correct'], msg=f'{task} ({lang}) failed: {res}')
+
+        # Stage 2 Task 10 (even/odd): reversed branch order, custom variable names, short vs full output, lowercase
+        t10_s2_t10 = t10.stages.get(number=2).tasks.get(number=10)
+        verify_topic10_task_variants(
+            t10_s2_t10,
+            'ru',
+            [
+                'n = int(input())\nif n % 2 == 0:\n    print("Чётное число")\nelse:\n    print("Нечётное число")',
+                'chislo = input()\nif int(chislo) % 2 != 0:\n    print("нечетное!")\nelse:\n    print("четное")',
+            ],
+        )
+        verify_topic10_task_variants(
+            t10_s2_t10,
+            'kaa',
+            [
+                'x = int(input())\nif not (x % 2):\n    print("Jup san")\nelse:\n    print("Taq san")',
+            ],
+        )
+
+        # Stage 4 Task 7 & Task 9 (Truthy/Falsy fill_blank alternatives + code alternatives)
+        t10_s4_t7 = t10.stages.get(number=4).tasks.get(number=7)
+        for ans in ('imya', 'bool(imya)', 'imya != ""', "imya != ''", 'len(imya) > 0'):
+            self.assertTrue(evaluate_task_submission(t10_s4_t7, {'answer': ans}, lang='ru')['is_correct'])
+
+        t10_s4_t9 = t10.stages.get(number=4).tasks.get(number=9)
+        verify_topic10_task_variants(
+            t10_s4_t9,
+            'ru',
+            [
+                'name = input().strip()\nif name:\n    print(f"Привет, {name}!")\nelse:\n    print("Имя не введено")',
+                'user = input().strip()\nif len(user) == 0:\n    print("пустое имя")\nelse:\n    print(f"Привет, {user}")',
+            ],
+        )
+
+        # Stage 5 Task 10 (Wi-Fi): nested if vs early != branch, KAA without diacritics
+        t10_s5_t10 = t10.stages.get(number=5).tasks.get(number=10)
+        serialized_wifi = _serialize_task_for_template(t10_s5_t10, None, 'kaa')
+        self.assertEqual(len(serialized_wifi['client_test_config']['test_cases']), 2)
+        verify_topic10_task_variants(
+            t10_s5_t10,
+            'kaa',
+            [
+                'p = input()\nif p == "wifi2026":\n    gb = int(input())\n    if gb > 0:\n        print("Internetke qosıldıńız")\n    else:\n        print("Trafik tawsıldı")\nelse:\n    print("Parol qáte")',
+                'pw = input()\ngb = int(input())\nif pw != "wifi2026":\n    print("Parol qate")\nelse:\n    if gb > 0:\n        print("Internetke qosildiniz")\n    else:\n        print("Trafik tawsildi")',
+            ],
+        )
+
+        # Stage 6 Task 9 (Store discount): comma-formatted vs plain numbers, // 10 vs * 10 // 100
+        t10_s6_t9 = t10.stages.get(number=6).tasks.get(number=9)
+        verify_topic10_task_variants(
+            t10_s6_t9,
+            'ru',
+            [
+                's = int(input())\nif s >= 500000:\n    d = s * 10 // 100\n    print(f"Вам скидка 10%: {d:,} сум")\nelse:\n    d = 0\n    print(f"Для скидки купите ещё на {500000 - s:,} сум")\nprint(f"К оплате: {s - d:,} сум")',
+                'total = int(input())\nif total < 500000:\n    print(f"не хватает: {500000 - total} сум")\n    print(f"к оплате: {total} сум")\nelse:\n    sk = total // 10\n    print(f"скидка: {sk} сум")\n    print(f"к оплате: {total - sk} сум")',
+            ],
+        )
+
+        # Homework 1..5 in Topic 10: alternative valid solutions & KAA diacritic tolerance
+        verify_topic10_task_variants(
+            t10.homework_tasks.get(number=1),
+            'kaa',
+            [
+                'z = int(input())\nif z >= 20:\n    print("Zaryad jetkilikli")\nelse:\n    print("Zaryadqa qoyin!")\nprint(f"Zaryad: {z}%")',
+            ],
+        )
+        verify_topic10_task_variants(
+            t10.homework_tasks.get(number=2),
+            'ru',
+            [
+                'name = input()\nb = int(input())\nif b >= 56:\n    print(f"{name}, вы сдали экзамен!")\nelse:\n    print(f"{name}, не хватило {56 - b} баллов")',
+            ],
+        )
+        verify_topic10_task_variants(
+            t10.homework_tasks.get(number=3),
+            'uz',
+            [
+                'sklad = {"olma": 50, "non": 0, "sut": 12}\nm = input()\nif m not in sklad:\n    print("Bunday mahsulot yo\'q")\nelse:\n    if sklad[m] == 0:\n        print("Mahsulot tugagan")\n    else:\n        print(f"Omborda {sklad[m]} dona bor")',
+            ],
+        )
+        verify_topic10_task_variants(
+            t10.homework_tasks.get(number=4),
+            'ru',
+            [
+                '# Исправил int() и отступ print()\nvozrast = int(input("Ваш возраст: "))\nif vozrast >= 18:\n    print("Вы совершеннолетний")\n    print("Можно голосовать на выборах")\nelse:\n    print("Вы ещё несовершеннолетний")',
+                '# Ввод преобразован ниже\nage = input()\nif 18 <= int(age):\n    print("Вы совершеннолетний")\n    print("Можно голосовать на выборах")\nelse:\n    print("Вы еще несовершеннолетний")',
+            ],
+        )
+        verify_topic10_task_variants(
+            t10.homework_tasks.get(number=5),
+            'ru',
+            [
+                'balans = 500000\nname = input().strip()\nif not name:\n    print("Укажите получателя")\nelse:\n    amt = int(input())\n    if amt > 0 and amt <= balans:\n        kom = amt * 2 // 100 if amt > 100000 else 0\n        print(f"Перевод выполнен. Комиссия: {kom}")\n    else:\n        print("Неверная сумма")',
+            ],
+        )
+
+        # Unlock Topic 10 and confirm localized Stage 2 renders for RU, UZ, KAA
+        self.student.has_full_access = True
+        self.student.save()
+        for num in range(1, 10):
+            t = Topic.objects.get(number=num)
+            for task in StageTask.objects.filter(stage__topic=t):
+                UserStageTaskProgress.objects.get_or_create(
+                    user=self.student, task=task, defaults={'is_completed': True, 'attempts': 1}
+                )
+            for hw in HomeworkTask.objects.filter(topic=t):
+                UserHomeworkTaskProgress.objects.get_or_create(
+                    user=self.student, task=hw, defaults={'is_completed': True, 'attempts': 1}
+                )
+
+        set_lang_url = reverse('set_language')
+        t10_stage1_url = reverse('courses:stage_detail', args=[10, 1])
+        self.client.post(set_lang_url, {'lang': 'ru', 'next': t10_stage1_url})
+        self.assertEqual(self.client.get(t10_stage1_url).status_code, 200)
+        self.client.post(set_lang_url, {'lang': 'uz', 'next': t10_stage1_url})
+        self.assertEqual(self.client.get(t10_stage1_url).status_code, 200)
+        self.client.post(set_lang_url, {'lang': 'kaa', 'next': t10_stage1_url})
+        self.assertContains(self.client.get(t10_stage1_url), 'Tólem ótti')
+
     def test_yo_and_e_equivalence_across_task_types(self):
         from courses.validators import _normalize_yo, evaluate_task_submission
 
@@ -1341,7 +1540,7 @@ class CoursePlatformTests(TestCase):
         self.assertIn('normalizeYo', worker_js)
         self.assertIn('__norm_yo__', worker_js)
         self.assertIn('testNs', worker_js)
-        self.assertIn('normalizeYo(testConfig.test_code)', worker_js)
+        self.assertIn('normalizeYo(cfg.test_code)', worker_js)
 
     def test_simplified_tasks_and_screenshot_regressions(self):
         from courses.validators import _normalize_yo, evaluate_task_submission

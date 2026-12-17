@@ -34,8 +34,18 @@ function normalizeYo(text) {
   return String(text || '').replace(/ё/g, 'е').replace(/Ё/g, 'Е');
 }
 
-function normalizeOutputIgnoreSpaces(text) {
-  return normalizeYo(String(text || ''))
+function unifyQuotes(text) {
+  return String(text || '').replace(/"([^"\n]*)"/g, "'$1'");
+}
+
+function stripTrailingSentencePunct(line) {
+  return String(line || '')
+    .replace(/([^\d\s.])\.+$/, '$1')
+    .replace(/[!?]+$/, '');
+}
+
+function normalizeOutputIgnoreSpaces(text, caseSensitive = true) {
+  let result = normalizeYo(String(text || ''))
     .replace(/\r\n/g, '\n')
     .replace(/\r/g, '\n')
     .replace(/[\u2012\u2013\u2014\u2015\u2212]/g, '-')
@@ -51,6 +61,70 @@ function normalizeOutputIgnoreSpaces(text) {
         .replace(/\u0000/g, ' ')
     )
     .join('\n');
+  if (!caseSensitive) {
+    result = result.toLowerCase();
+  }
+  return result;
+}
+
+const SOFT_CHAR_MAP = {
+  á: 'a', Á: 'A',
+  í: 'i', Í: 'I', ı: 'i', İ: 'I',
+  ó: 'o', Ó: 'O',
+  ú: 'u', Ú: 'U',
+  ǵ: 'g', Ǵ: 'G',
+  ń: 'n', Ń: 'N',
+};
+
+function foldSoftChars(text) {
+  return String(text || '').replace(/[áÁíÍıİóÓúÚǵǴńŃ]/g, (ch) => SOFT_CHAR_MAP[ch] || ch);
+}
+
+function softNormalizeOutput(text, caseSensitive = true) {
+  const base = normalizeOutputIgnoreSpaces(text, caseSensitive);
+  return foldSoftChars(unifyQuotes(base))
+    .split('\n')
+    .map((line) => stripTrailingSentencePunct(line))
+    .filter((line) => line.length > 0)
+    .join('\n');
+}
+
+function getExpectedOutputList(cfg) {
+  const list = [];
+  if (Array.isArray(cfg.expected_outputs)) {
+    list.push(...cfg.expected_outputs);
+  }
+  if (Array.isArray(cfg.expected_output)) {
+    list.push(...cfg.expected_output);
+  } else if (cfg.expected_output !== null && cfg.expected_output !== undefined) {
+    list.push(cfg.expected_output);
+  }
+  return list.map((item) => String(item));
+}
+
+function outputsMatch(actualRaw, expectedList, strip = true, caseSensitive = true) {
+  const normRaw = String(actualRaw || '').replace(/\r\n/g, '\n');
+  const actualStrict = strip ? normRaw.trim() : normRaw;
+  const actualNorm = normalizeOutputIgnoreSpaces(actualStrict, caseSensitive);
+  const actualSoft = softNormalizeOutput(actualStrict, caseSensitive);
+
+  for (const rawExp of expectedList) {
+    const expNormRaw = String(rawExp).replace(/\r\n/g, '\n');
+    const expStrict = strip ? expNormRaw.trim() : expNormRaw;
+    if (!strip) {
+      const a = caseSensitive ? normalizeYo(actualStrict) : normalizeYo(actualStrict).toLowerCase();
+      const e = caseSensitive ? normalizeYo(expStrict) : normalizeYo(expStrict).toLowerCase();
+      if (a === e) return true;
+      continue;
+    }
+    if (actualNorm === normalizeOutputIgnoreSpaces(expStrict, caseSensitive)) {
+      return true;
+    }
+    if (actualSoft === softNormalizeOutput(expStrict, caseSensitive)) {
+      return true;
+    }
+  }
+  return false;
 }
 
 async function ensurePyodide() {
@@ -66,24 +140,19 @@ async function ensurePyodide() {
   return pyodideReadyPromise;
 }
 
-self.onmessage = async (event) => {
-  const { id, code, testConfig, runOnly } = event.data;
+async function runSingleCase(pyodide, code, cfg, runOnly) {
+  let stdoutBuffer = [];
+  let stderrBuffer = [];
+  pyodide.setStdout({
+    batched: (msg) => stdoutBuffer.push(msg),
+  });
+  pyodide.setStderr({
+    batched: (msg) => stderrBuffer.push(msg),
+  });
+
+  const namespace = pyodide.globals.get('dict')();
   try {
-    const pyodide = await ensurePyodide();
-
-    let stdoutBuffer = [];
-    let stderrBuffer = [];
-    pyodide.setStdout({
-      batched: (msg) => stdoutBuffer.push(msg),
-    });
-    pyodide.setStderr({
-      batched: (msg) => stderrBuffer.push(msg),
-    });
-
-    const namespace = pyodide.globals.get('dict')();
-    const mockInputs = (testConfig && Array.isArray(testConfig.mock_inputs))
-      ? testConfig.mock_inputs
-      : [];
+    const mockInputs = cfg && Array.isArray(cfg.mock_inputs) ? cfg.mock_inputs : [];
     namespace.set('__mock_inputs_json__', JSON.stringify(mockInputs));
     namespace.set('__pyodide_run_only__', Boolean(runOnly));
 
@@ -107,48 +176,35 @@ self.onmessage = async (event) => {
     try {
       await pyodide.runPythonAsync(code, { globals: namespace });
     } catch (execErr) {
-      namespace.destroy();
-      self.postMessage({
-        id,
-        ok: true,
+      return {
         passed: false,
-        stdout: stdoutBuffer.join('\n'),
-        stderr: stderrBuffer.join('\n'),
+        stdout: stdoutBuffer.join('\n').replace(/\r\n/g, '\n'),
+        stderr: stderrBuffer.join('\n').replace(/\r\n/g, '\n'),
         error: cleanPythonError(execErr),
-      });
-      return;
+      };
     }
 
     const stdout = stdoutBuffer.join('\n').replace(/\r\n/g, '\n');
     const stderr = stderrBuffer.join('\n').replace(/\r\n/g, '\n');
 
-    if (runOnly || !testConfig) {
-      namespace.destroy();
-      self.postMessage({ id, ok: true, passed: true, stdout, stderr, error: '' });
-      return;
+    if (runOnly || !cfg) {
+      return { passed: true, stdout, stderr, error: '' };
     }
 
     let passed = true;
     let errorMsg = '';
-
-    if (testConfig.expected_output !== null && testConfig.expected_output !== undefined) {
-      const strip = testConfig.strip_output !== false;
-      const actualOut = strip ? stdout.trim() : stdout;
-      const expectedOut = strip
-        ? String(testConfig.expected_output).replace(/\r\n/g, '\n').trim()
-        : String(testConfig.expected_output).replace(/\r\n/g, '\n');
-
-      const isMatch = strip
-        ? normalizeOutputIgnoreSpaces(actualOut) === normalizeOutputIgnoreSpaces(expectedOut)
-        : normalizeYo(actualOut) === normalizeYo(expectedOut);
-
-      if (!isMatch) {
+    const expectedList = getExpectedOutputList(cfg);
+    if (expectedList.length > 0) {
+      const strip = cfg.strip_output !== false;
+      const caseSensitive = cfg.case_sensitive !== false;
+      if (!outputsMatch(stdout, expectedList, strip, caseSensitive)) {
         passed = false;
-        errorMsg = `Expected output:\n${expectedOut}\n\nActual output:\n${actualOut || '(empty)'}`;
+        const primaryExpected = String(expectedList[0]).replace(/\r\n/g, '\n').trim();
+        errorMsg = `Expected output:\n${primaryExpected}\n\nActual output:\n${stdout.trim() || '(empty)'}`;
       }
     }
 
-    if (passed && testConfig.test_code) {
+    if (passed && cfg.test_code) {
       const testNs = pyodide.globals.get('dict')();
       try {
         testNs.set('__user_ns__', namespace);
@@ -182,7 +238,7 @@ self.onmessage = async (event) => {
           ].join('\n'),
           { globals: testNs }
         );
-        await pyodide.runPythonAsync(normalizeYo(testConfig.test_code), { globals: testNs });
+        await pyodide.runPythonAsync(normalizeYo(cfg.test_code), { globals: testNs });
       } catch (assertErr) {
         passed = false;
         errorMsg = cleanPythonError(assertErr, true);
@@ -191,14 +247,54 @@ self.onmessage = async (event) => {
       }
     }
 
+    return { passed, stdout, stderr, error: errorMsg };
+  } finally {
     namespace.destroy();
+  }
+}
+
+self.onmessage = async (event) => {
+  const { id, code, testConfig, runOnly } = event.data;
+  try {
+    const pyodide = await ensurePyodide();
+    const cfg = testConfig || {};
+    const primaryRes = await runSingleCase(pyodide, code, cfg, runOnly);
+
+    if (!runOnly && primaryRes.passed && Array.isArray(cfg.test_cases)) {
+      for (const tc of cfg.test_cases) {
+        const mergedCase = {
+          mock_inputs: tc.mock_inputs || [],
+          expected_output: tc.expected_output,
+          expected_outputs: tc.expected_outputs,
+          test_code: tc.test_code || '',
+          strip_output: tc.strip_output !== undefined ? tc.strip_output : cfg.strip_output,
+          case_sensitive: tc.case_sensitive !== undefined ? tc.case_sensitive : cfg.case_sensitive,
+        };
+        const tcRes = await runSingleCase(pyodide, code, mergedCase, false);
+        if (!tcRes.passed) {
+          const inputLabel = mergedCase.mock_inputs.length
+            ? `[${mergedCase.mock_inputs.join(', ')}] `
+            : '';
+          self.postMessage({
+            id,
+            ok: true,
+            passed: false,
+            stdout: primaryRes.stdout,
+            stderr: primaryRes.stderr,
+            error: inputLabel ? `${inputLabel}->\n${tcRes.error}` : tcRes.error,
+          });
+          return;
+        }
+      }
+    }
+
     self.postMessage({
       id,
       ok: true,
-      passed,
-      stdout,
-      stderr,
-      error: errorMsg,
+      passed: primaryRes.passed,
+      stdout: primaryRes.stdout,
+      stderr: primaryRes.stderr,
+      error: primaryRes.error,
     });
   } catch (fatalErr) {
     self.postMessage({

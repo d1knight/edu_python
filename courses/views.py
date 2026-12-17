@@ -100,8 +100,13 @@ def _serialize_task_for_template(task: BaseTask, progress_obj, lang: str) -> dic
 
     client_test_config = None
     if task.task_type == BaseTask.TASK_CODE:
+        expected_outputs = correct_cfg.get('expected_outputs')
+        test_cases = correct_cfg.get('test_cases')
         client_test_config = {
             'expected_output': correct_cfg.get('expected_output'),
+            'expected_outputs': expected_outputs if isinstance(expected_outputs, list) else None,
+            'test_cases': test_cases if isinstance(test_cases, list) else None,
+            'case_sensitive': correct_cfg.get('case_sensitive', True),
             'test_code': correct_cfg.get('test_code', ''),
             'strip_output': correct_cfg.get('strip_output', True),
             'mock_inputs': correct_cfg.get('mock_inputs', []),

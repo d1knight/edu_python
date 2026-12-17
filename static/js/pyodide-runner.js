@@ -1,7 +1,7 @@
 /* Client wrapper around Pyodide Web Worker with execution timeout protection */
 
 window.PyodideRunner = (function () {
-  const WORKER_URL = '/static/js/pyodide-worker.js?v=5';
+  const WORKER_URL = '/static/js/pyodide-worker.js?v=6';
   const TIMEOUT_MS = 10000;
 
   let worker = null;
