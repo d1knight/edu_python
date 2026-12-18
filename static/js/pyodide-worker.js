@@ -253,12 +253,31 @@ async function runSingleCase(pyodide, code, cfg, runOnly) {
   }
 }
 
+async function runCaseWithInputFallback(pyodide, code, cfg, runOnly) {
+  const firstRes = await runSingleCase(pyodide, code, cfg, runOnly);
+  if (runOnly || firstRes.passed || !cfg || !Array.isArray(cfg.mock_inputs) || cfg.mock_inputs.length === 0) {
+    return firstRes;
+  }
+  const foldedInputs = cfg.mock_inputs.map((val) => foldSoftChars(normalizeYo(String(val))));
+  const changed = foldedInputs.some((val, idx) => val !== String(cfg.mock_inputs[idx]));
+  if (!changed) {
+    return firstRes;
+  }
+  const retryRes = await runSingleCase(
+    pyodide,
+    code,
+    { ...cfg, mock_inputs: foldedInputs },
+    false
+  );
+  return retryRes.passed ? retryRes : firstRes;
+}
+
 self.onmessage = async (event) => {
   const { id, code, testConfig, runOnly } = event.data;
   try {
     const pyodide = await ensurePyodide();
     const cfg = testConfig || {};
-    const primaryRes = await runSingleCase(pyodide, code, cfg, runOnly);
+    const primaryRes = await runCaseWithInputFallback(pyodide, code, cfg, runOnly);
 
     if (!runOnly && primaryRes.passed && Array.isArray(cfg.test_cases)) {
       for (const tc of cfg.test_cases) {
@@ -270,7 +289,7 @@ self.onmessage = async (event) => {
           strip_output: tc.strip_output !== undefined ? tc.strip_output : cfg.strip_output,
           case_sensitive: tc.case_sensitive !== undefined ? tc.case_sensitive : cfg.case_sensitive,
         };
-        const tcRes = await runSingleCase(pyodide, code, mergedCase, false);
+        const tcRes = await runCaseWithInputFallback(pyodide, code, mergedCase, false);
         if (!tcRes.passed) {
           const inputLabel = mergedCase.mock_inputs.length
             ? `[${mergedCase.mock_inputs.join(', ')}] `

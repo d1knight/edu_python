@@ -1446,6 +1446,288 @@ class CoursePlatformTests(TestCase):
         self.client.post(set_lang_url, {'lang': 'kaa', 'next': t10_stage1_url})
         self.assertContains(self.client.get(t10_stage1_url), 'Tólem ótti')
 
+    def test_load_topic_11_and_diverse_alternative_solutions(self):
+        from courses.validators import _SOFT_CHAR_TRANS, _normalize_yo, _soft_normalize, evaluate_task_submission
+
+        call_command('load_all_topics')
+
+        t11 = Topic.objects.get(number=11)
+        self.assertEqual(t11.title_ru, 'Оператор elif и многоветвевые условия')
+        self.assertEqual(t11.title_uz, "elif va ko'p tarmoqli shartlar")
+        self.assertEqual(t11.title_kaa, 'elif hám kóp tarmaqlı shártler')
+        self.assertEqual(t11.stages.count(), 6)
+        self.assertEqual(StageTask.objects.filter(stage__topic=t11).count(), 60)
+        self.assertEqual(t11.homework_tasks.count(), 5)
+
+        worker_js = (Path(settings.BASE_DIR) / 'static' / 'js' / 'pyodide-worker.js').read_text(encoding='utf-8')
+        self.assertIn('runCaseWithInputFallback', worker_js)
+
+        def _exec_single(code, mock_inputs, expected_outputs, test_code='', case_sensitive=True):
+            out_lines = []
+            inputs = list(mock_inputs or [])
+            ns = {
+                '__input_calls__': 0,
+                'print': lambda *args: out_lines.append(' '.join(str(a) for a in args)),
+            }
+
+            def fake_input(_prompt='', _ns=ns, _inputs=inputs):
+                idx = _ns['__input_calls__']
+                _ns['__input_calls__'] += 1
+                return str(_inputs[idx]) if idx < len(_inputs) else ''
+
+            ns['input'] = fake_input
+            exec(code, ns)
+            actual = '\n'.join(out_lines)
+            ns['__stdout__'] = _normalize_yo(actual)
+            if expected_outputs:
+                actual_soft = _soft_normalize(actual, strip_lines=True, case_sensitive=case_sensitive)
+                expected_softs = [
+                    _soft_normalize(str(e), strip_lines=True, case_sensitive=case_sensitive)
+                    for e in expected_outputs
+                ]
+                self.assertIn(actual_soft, expected_softs, msg=f'Actual={actual!r} not in {expected_outputs!r}')
+            if test_code:
+                exec(_normalize_yo(test_code), ns)
+
+        def run_case(code, mock_inputs, expected_outputs, test_code='', case_sensitive=True):
+            try:
+                _exec_single(code, mock_inputs, expected_outputs, test_code, case_sensitive)
+            except AssertionError:
+                folded = [_normalize_yo(str(x)).translate(_SOFT_CHAR_TRANS) for x in (mock_inputs or [])]
+                if folded != [str(x) for x in (mock_inputs or [])]:
+                    _exec_single(code, folded, expected_outputs, test_code, case_sensitive)
+                else:
+                    raise
+
+        def verify_variants(task, lang, variants):
+            cfg = task.get_correct_config(lang)
+            primary_expected = cfg.get('expected_outputs') or ([cfg['expected_output']] if cfg.get('expected_output') is not None else [])
+            case_sensitive = cfg.get('case_sensitive', True)
+            for code in variants:
+                run_case(code, cfg.get('mock_inputs', []), primary_expected, cfg.get('test_code', ''), case_sensitive)
+                for tc in cfg.get('test_cases', []):
+                    tc_expected = tc.get('expected_outputs') or ([tc['expected_output']] if tc.get('expected_output') is not None else [])
+                    run_case(
+                        code,
+                        tc.get('mock_inputs', []),
+                        tc_expected,
+                        tc.get('test_code', ''),
+                        tc.get('case_sensitive', case_sensitive),
+                    )
+                res = evaluate_task_submission(task, {'code': code, 'pyodide_passed': True}, lang=lang)
+                self.assertTrue(res['is_correct'], msg=f'{task} ({lang}) failed: {res}')
+
+        # Stage 1 Task 9 (Traffic light): works with both ё and е in student code
+        verify_variants(
+            t11.stages.get(number=1).tasks.get(number=9),
+            'ru',
+            [
+                'c = input()\nif c == "зелёный":\n    print("Можно ехать")\nelif c == "жёлтый":\n    print("Приготовьтесь")\nelif c == "красный":\n    print("Стоп")\nelse:\n    print("Светофор не работает")',
+                'color = input().lower().strip()\nif color == "зеленый":\n    print("Вперёд")\nelif color == "желтый":\n    print("Внимание")\nelif color == "красный":\n    print("Стой")\nelse:\n    print("Ошибка")',
+            ],
+        )
+
+        # Stage 2 Task 8 (fill_blank) accepts multiple equivalent range notations
+        s2_t8 = t11.stages.get(number=2).tasks.get(number=8)
+        for ans in ('t <= 14', 't < 15', '0 <= t <= 14', 't >= 0 and t <= 14'):
+            self.assertTrue(evaluate_task_submission(s2_t8, {'answer': ans}, lang='ru')['is_correct'])
+
+        # Stage 2 Task 10 (Weather clothing): ascending, descending, and chained ranges
+        verify_variants(
+            t11.stages.get(number=2).tasks.get(number=10),
+            'ru',
+            [
+                't = int(input())\nif t < 0:\n    print("Наденьте тёплую куртку и перчатки")\nelif t <= 14:\n    print("Наденьте куртку")\nelif t <= 24:\n    print("Достаточно лёгкой одежды")\nelse:\n    print("Наденьте футболку, возьмите воду")',
+                'temp = float(input())\nif temp >= 25:\n    print("Футболка и вода")\nelif 15 <= temp <= 24:\n    print("Лёгкая одежда")\nelif 0 <= temp <= 14:\n    print("Куртка")\nelse:\n    print("Зимняя куртка и перчатки")',
+            ],
+        )
+
+        # Stage 3 Task 9 (2 independent promos): separate ifs pass across RU/UZ/KAA; elif fails!
+        s3_t9 = t11.stages.get(number=3).tasks.get(number=9)
+        verify_variants(
+            s3_t9,
+            'ru',
+            ['s = int(input())\nk = input()\nif s >= 200000:\n    print("Подарок: шоколад")\nif k == "да":\n    print("Бонус 2%")'],
+        )
+        verify_variants(
+            s3_t9,
+            'uz',
+            ['s = int(input())\nk = input()\nif s >= 200000:\n    print("Sovg\'a: shokolad")\nif k == "ha":\n    print("Bonus 2%")'],
+        )
+        verify_variants(
+            s3_t9,
+            'kaa',
+            ['s = int(input())\nk = input()\nif s >= 200000:\n    print("Sawǵa: shokolad")\nif k == "awa":\n    print("Bonus 2%")'],
+        )
+        buggy_promo = 's = int(input())\nk = input()\nif s >= 200000:\n    print("Подарок: шоколад")\nelif k == "да":\n    print("Бонус 2%")'
+        with self.assertRaises(AssertionError):
+            verify_variants(s3_t9, 'ru', [buggy_promo])
+
+        # Stage 3 Task 10 (Taxi): // 100 with comma vs * 1.2 plain
+        verify_variants(
+            t11.stages.get(number=3).tasks.get(number=10),
+            'ru',
+            [
+                'km = int(input())\nh = int(input())\nif km <= 3:\n    p = 10000\nelif km <= 10:\n    p = 10000 + (km - 3) * 2500\nelse:\n    p = 27500 + (km - 10) * 2000\nif h >= 22 or h < 6:\n    print("Ночной тариф действует")\n    p = p * 120 // 100\nprint(f"К оплате: {p:,} сум")',
+                'd = float(input())\nt = int(input())\nif d > 10:\n    cost = 27500 + (d - 10) * 2000\nelif d > 3:\n    cost = 10000 + (d - 3) * 2500\nelse:\n    cost = 10000\nif t >= 22 or t < 6:\n    print("Ночной тариф +20%")\n    cost = int(cost * 1.2)\nprint(cost)',
+            ],
+        )
+
+        # Stage 4 Task 9 & 10 (Ternary operator): both directions accepted
+        verify_variants(
+            t11.stages.get(number=4).tasks.get(number=9),
+            'kaa',
+            [
+                'zaryad = 14\nxabar = "Zaryadqa qoyıń" if zaryad < 20 else "Zaryad jetkilikli"\nprint(xabar)',
+                'zaryad = 14\nmsg = "Zaryad jetkilikli" if zaryad >= 20 else "Zaryadqa qoyin"\nprint(msg)',
+            ],
+        )
+        verify_variants(
+            t11.stages.get(number=4).tasks.get(number=10),
+            'ru',
+            [
+                's = int(input())\nd = 0 if s >= 200000 else 15000\nprint(f"Доставка: {d:,} сум")',
+                's = int(input())\nprint(15000 if s < 200000 else 0)',
+            ],
+        )
+
+        # Stage 5 Task 9 & 10 (Pythonic simplification): rejects == True / == False and forbids if on T10
+        s5_t9 = t11.stages.get(number=5).tasks.get(number=9)
+        self.assertFalse(
+            evaluate_task_submission(
+                s5_t9,
+                {'code': 'b = input() == "да"\nif b == True:\n    print("Проходите")', 'pyodide_passed': True},
+                lang='ru',
+            )['is_correct']
+        )
+        verify_variants(
+            s5_t9,
+            'ru',
+            [
+                'b = input() == "да"\nif b:\n    print("Проходите")\nelse:\n    print("Купите билет")',
+                'b = input() == "да"\nif b:\n    print("Проходите")\nif not b:\n    print("Купите билет")',
+            ],
+        )
+        s5_t10 = t11.stages.get(number=5).tasks.get(number=10)
+        self.assertFalse(
+            evaluate_task_submission(
+                s5_t10,
+                {'code': 'n = int(input())\nif n > 0:\n    print(True)', 'pyodide_passed': True},
+                lang='ru',
+            )['is_correct']
+        )
+        verify_variants(s5_t10, 'ru', ['n = int(input())\nprint(n % 2 == 0)\nprint(n > 0)'])
+
+        # Stage 6 Task 9 (Cinema): all 4 test cases including child on Wednesday
+        verify_variants(
+            t11.stages.get(number=6).tasks.get(number=9),
+            'kaa',
+            [
+                'jas = int(input())\nkun = int(input())\nif jas < 7:\n    baha = 0\nelif jas < 18:\n    baha = 15000\nelse:\n    baha = 30000\nif kun == 3 and baha > 0:\n    baha //= 2\n    print("Sárshembi: 50% arzan!")\nif baha == 0:\n    print("Siz ushın kiriw biypul")\nelse:\n    print(f"Bilet bahası: {baha:,} som")',
+            ],
+        )
+
+        # Homework 1 (Grades 0..100): top-down AND bottom-up pass; wrong order fails!
+        hw1 = t11.homework_tasks.get(number=1)
+        verify_variants(
+            hw1,
+            'ru',
+            [
+                'b = int(input())\nif b < 0 or b > 100:\n    print("Балл должен быть от 0 до 100")\nelif b >= 86:\n    print("Ваша оценка: 5")\nelif b >= 71:\n    print("Ваша оценка: 4")\nelif b >= 56:\n    print("Ваша оценка: 3")\nelse:\n    print("Ваша оценка: 2")',
+                'x = int(input())\nif not (0 <= x <= 100):\n    print("Ошибка диапазона 0-100")\nelif x <= 55:\n    print(2)\nelif x <= 70:\n    print(3)\nelif x <= 85:\n    print(4)\nelse:\n    print(5)',
+            ],
+        )
+        with self.assertRaises(AssertionError):
+            verify_variants(
+                hw1,
+                'ru',
+                ['b = int(input())\nif b < 0 or b > 100:\n    print("0..100")\nelif b >= 56:\n    print(3)\nelif b >= 71:\n    print(4)\nelif b >= 86:\n    print(5)\nelse:\n    print(2)'],
+            )
+
+        # Homework 2 (Mobile tariff): ascending AND descending pass; buggy separate ifs fail!
+        hw2 = t11.homework_tasks.get(number=2)
+        verify_variants(
+            hw2,
+            'ru',
+            [
+                'gb = int(input())\nif gb <= 5:\n    print("Тариф Mini: 39,000 сум")\nelif gb <= 20:\n    print("Вам подходит тариф Standart: 69,000 сум")\nelif gb <= 50:\n    print("Тариф Pro: 99,000 сум")\nelse:\n    print("Тариф Безлимит: 149,000 сум")',
+                'g = float(input())\nif g > 50:\n    print("Limitsiz - 149000")\nelif g > 20:\n    print("Pro - 99000")\nelif g > 5:\n    print("Standart - 69000")\nelse:\n    print("Mini - 39000")',
+            ],
+        )
+        with self.assertRaises(AssertionError):
+            verify_variants(
+                hw2,
+                'ru',
+                ['gb = int(input())\nif gb <= 5:\n    print("Mini 39000")\nif gb <= 20:\n    print("Standart 69000")\nelif gb <= 50:\n    print("Pro 99000")\nelse:\n    print("Безлимит 149000")'],
+            )
+
+        # Homework 3 (Season): in-list, or-chain, and range conditions all pass!
+        hw3 = t11.homework_tasks.get(number=3)
+        verify_variants(
+            hw3,
+            'ru',
+            [
+                'm = int(input())\nif m == 12 or m == 1 or m == 2:\n    print("Зима")\nelif 3 <= m <= 5:\n    print("Весна")\nelif m in (6, 7, 8):\n    print("Лето")\nelif m in {9, 10, 11}:\n    print("Осень")\nelse:\n    print("Такого месяца нет")',
+            ],
+        )
+        verify_variants(
+            hw3,
+            'kaa',
+            [
+                'ay = int(input())\nif ay in [12, 1, 2]:\n    print("Qıs")\nelif ay in [3, 4, 5]:\n    print("Báhár")\nelif ay in [6, 7, 8]:\n    print("Jaz")\nelif ay in [9, 10, 11]:\n    print("Gúz")\nelse:\n    print("Bunday ay joq")',
+            ],
+        )
+
+        # Homework 4 (Max of 3 without max()): if-elif-else with and + running max pass; max() rejected!
+        hw4 = t11.homework_tasks.get(number=4)
+        self.assertFalse(
+            evaluate_task_submission(
+                hw4,
+                {'code': 'a = int(input())\nb = int(input())\nc = int(input())\nif True:\n    print(max(a, b, c))', 'pyodide_passed': True},
+                lang='ru',
+            )['is_correct']
+        )
+        verify_variants(
+            hw4,
+            'ru',
+            [
+                'a = int(input())\nb = int(input())\nc = int(input())\nif a >= b and a >= c:\n    print("Наибольшее:", a)\nelif b >= a and b >= c:\n    print("Наибольшее:", b)\nelse:\n    print("Наибольшее:", c)',
+                'x = float(input())\ny = float(input())\nz = float(input())\nm = x\nif y > m:\n    m = y\nif z > m:\n    m = z\nprint(m)',
+            ],
+        )
+
+        # Homework 5 (Smart delivery & status): RU and KAA without diacritics
+        verify_variants(
+            t11.homework_tasks.get(number=5),
+            'kaa',
+            [
+                's = int(input())\nt = input()\nif s >= 300000:\n    d = 0\nelif s >= 100000:\n    d = 15000\nelse:\n    d = 30000\nif t == "ekspress":\n    d += 20000\ntotal = s + d\nst = "VIP" if total >= 300000 else "Standart"\nprint(f"{total:,} {st}")',
+            ],
+        )
+
+        # Unlock Topic 11 and render Stage 1 across RU, UZ, KAA
+        self.student.has_full_access = True
+        self.student.save()
+        for num in range(1, 11):
+            t = Topic.objects.get(number=num)
+            for task in StageTask.objects.filter(stage__topic=t):
+                UserStageTaskProgress.objects.get_or_create(
+                    user=self.student, task=task, defaults={'is_completed': True, 'attempts': 1}
+                )
+            for hw in HomeworkTask.objects.filter(topic=t):
+                UserHomeworkTaskProgress.objects.get_or_create(
+                    user=self.student, task=hw, defaults={'is_completed': True, 'attempts': 1}
+                )
+
+        set_lang_url = reverse('set_language')
+        t11_stage1_url = reverse('courses:stage_detail', args=[11, 1])
+        self.client.post(set_lang_url, {'lang': 'ru', 'next': t11_stage1_url})
+        self.assertContains(self.client.get(t11_stage1_url), 'Приготовьтесь')
+        self.client.post(set_lang_url, {'lang': 'uz', 'next': t11_stage1_url})
+        self.assertContains(self.client.get(t11_stage1_url), 'Tayyor turing')
+        self.client.post(set_lang_url, {'lang': 'kaa', 'next': t11_stage1_url})
+        self.assertContains(self.client.get(t11_stage1_url), 'Tayar turıń')
+
     def test_yo_and_e_equivalence_across_task_types(self):
         from courses.validators import _normalize_yo, evaluate_task_submission
 
